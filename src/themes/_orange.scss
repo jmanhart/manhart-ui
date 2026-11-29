@@ -1,0 +1,52 @@
+/* ===========================================
+ *  ORANGE THEME  (.orange-theme / data-theme="orange")
+ * =========================================== */
+.orange-theme,
+[data-theme="orange"] {
+  --media-filter: sepia(0.5) saturate(3) hue-rotate(350deg) brightness(1.1);
+
+  /* Heavier weights read better on the warm field */
+  --h1-weight: 500;
+  --h2-weight: 500;
+  --h3-weight: 500;
+  --h4-weight: 500;
+  --h5-weight: 500;
+  --h6-weight: 500;
+  --p-weight: 500;
+
+  --surface010: #401100;
+  --surface000: #ff6b35;
+  --surface100: #ff7a4a;
+  --surface200: #ff8a5f;
+  --surface300: #ff9a74;
+  --surface400: #ffaa89;
+  --surface500: #8f2900;
+
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --text-tertiary: #ffffff;
+
+  --inverse: #ffffff;
+  --divider: #cc4400;
+  --link: #aa3300;
+  --link-hover: #aa3300;
+
+  --card-bg: #ff7a4a;
+  --card-bg-hover: #ff8a5f;
+  --card-text: #ffffff;
+  --card-shadow: 0 2px 8px rgba(204, 68, 0, 0.3);
+  --card-shadow-hover: 0 4px 16px rgba(204, 68, 0, 0.4);
+  --card-border-hover: #cc4400;
+
+  --shadow-100: 0 1px 3px rgba(204, 68, 0, 0.2), 0 1px 1px rgba(204, 68, 0, 0.15);
+  --shadow-200: 0 3px 8px rgba(204, 68, 0, 0.3), 0 1px 3px rgba(204, 68, 0, 0.2);
+  --shadow-300: 0 6px 16px rgba(204, 68, 0, 0.45), 0 2px 5px rgba(204, 68, 0, 0.25);
+
+  --red100: #c60202;
+  --red200: #ff8484;
+  --red300: #ffb3b3;
+
+  --sb-track: #ff8a5f;
+  --sb-thumb: #aa3300;
+  --sb-hover: #8f2900;
+}

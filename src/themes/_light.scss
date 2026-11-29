@@ -1,0 +1,42 @@
+/* ===========================================
+ *  LIGHT THEME (default, applied at :root)
+ * =========================================== */
+:root {
+  --media-filter: none;
+
+  --surface000: #ffffff;
+  --surface100: #f6f6f6;
+  --surface200: #eeeeee;
+  --surface300: #e9e8e8;
+  --surface400: #c4c4c4;
+  --surface500: #acacac;
+
+  --text-primary: #222222;
+  --text-secondary: #4c4c4c;
+  --text-tertiary: #7c7c7c;
+
+  --inverse: #000000;
+  --divider: #d1d1d1;
+  --link: #444444;
+  --link-hover: #000000;
+
+  --card-bg: #f8f8f8;
+  --card-bg-hover: #eaeaea;
+  --card-text: #222222;
+  --card-shadow: 0 0 1px rgba(0, 0, 0, 0.04);
+  --card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --card-border-hover: var(--surface400);
+
+  --shadow-100: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03);
+  --shadow-200: 0 2px 6px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-300: 0 6px 16px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+
+  --red100: #c60202;
+  --red200: #ff8484;
+  --red300: #ffb3b3;
+
+  /* Scrollbar (viewport scrollbar belongs to <html>) */
+  --sb-track: #f6f6f6;
+  --sb-thumb: #c4c4c4;
+  --sb-hover: #444444;
+}

@@ -1,0 +1,9 @@
+{
+  "themes": [
+    { "name": "dark", "label": "Dark", "className": "dark-theme" },
+    { "name": "orange", "label": "Orange", "className": "orange-theme" },
+    { "name": "metal", "label": "Metal", "className": "metal-theme" },
+    { "name": "light", "label": "Light", "className": null }
+  ],
+  "default": "dark"
+}

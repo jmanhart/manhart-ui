@@ -1,0 +1,42 @@
+/* ===========================================
+ *  TYPOGRAPHY TOKENS (theme-agnostic defaults)
+ *  Font families are named here; apps load the actual webfonts.
+ *  Themes may override any of these (e.g. metal swaps --font-heading).
+ * =========================================== */
+:root {
+  --font-sans: "Work Sans", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-heading: var(--font-sans);
+
+  /* Heading + body scale */
+  --h1-size: 2.5rem;
+  --h1-weight: 400;
+
+  --h2-size: 2rem;
+  --h2-weight: 400;
+  --h2-line-height: 2.75rem;
+
+  --h3-size: 1.5rem;
+  --h3-weight: 400;
+  --h3-line-height: 2rem;
+
+  --h4-size: 1.25rem;
+  --h4-weight: 400;
+  --h4-line-height: 2rem;
+
+  --h5-size: 1rem;
+  --h5-weight: 400;
+  --h5-line-height: 2rem;
+
+  --h6-size: 1rem;
+  --h6-weight: 400;
+  --h6-line-height: 2rem;
+
+  --p-size: 1rem;
+  --p-weight: 400;
+  --body-line-height: 1.5;
+
+  /* Small uppercase label/chip scale */
+  --label-size: 0.75rem;
+  --label-tracking: 0.05em;
+}

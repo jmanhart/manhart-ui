@@ -1,0 +1,15 @@
+/* ===========================================
+ *  manhart-tokens — single compiled entry.
+ *  Base tokens first (:root defaults), then per-theme overrides.
+ *  Add a theme: drop src/themes/_<name>.scss and @use it below. That's it.
+ * =========================================== */
+
+@use "tokens/typography";
+@use "tokens/spacing";
+@use "tokens/sizing";
+@use "tokens/system";
+
+@use "themes/light";
+@use "themes/dark";
+@use "themes/orange";
+@use "themes/metal";

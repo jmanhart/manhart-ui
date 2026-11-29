@@ -1,0 +1,14 @@
+/* ===========================================
+ *  SYSTEM
+ *  Cross-theme behavior that isn't a token value. Each theme owns its own
+ *  scrollbar vars (--sb-*) so adding a theme stays one file.
+ * =========================================== */
+
+/* Instant theme switch: apps add .theme-transitioning to <html> around the
+   class swap so colors snap instead of animating. */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
+}

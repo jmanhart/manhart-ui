@@ -1,0 +1,258 @@
+@charset "UTF-8";
+/* ===========================================
+ *  manhart-tokens — single compiled entry.
+ *  Base tokens first (:root defaults), then per-theme overrides.
+ *  Add a theme: drop src/themes/_<name>.scss and @use it below. That's it.
+ * =========================================== */
+/* ===========================================
+ *  TYPOGRAPHY TOKENS (theme-agnostic defaults)
+ *  Font families are named here; apps load the actual webfonts.
+ *  Themes may override any of these (e.g. metal swaps --font-heading).
+ * =========================================== */
+:root {
+  --font-sans: "Work Sans", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-heading: var(--font-sans);
+  /* Heading + body scale */
+  --h1-size: 2.5rem;
+  --h1-weight: 400;
+  --h2-size: 2rem;
+  --h2-weight: 400;
+  --h2-line-height: 2.75rem;
+  --h3-size: 1.5rem;
+  --h3-weight: 400;
+  --h3-line-height: 2rem;
+  --h4-size: 1.25rem;
+  --h4-weight: 400;
+  --h4-line-height: 2rem;
+  --h5-size: 1rem;
+  --h5-weight: 400;
+  --h5-line-height: 2rem;
+  --h6-size: 1rem;
+  --h6-weight: 400;
+  --h6-line-height: 2rem;
+  --p-size: 1rem;
+  --p-weight: 400;
+  --body-line-height: 1.5;
+  /* Small uppercase label/chip scale */
+  --label-size: 0.75rem;
+  --label-tracking: 0.05em;
+}
+
+/* ===========================================
+ *  SPACING TOKENS
+ *  A single rem-based scale. Starting point — extend as real usage lands.
+ * =========================================== */
+:root {
+  --space-0: 0;
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.5rem; /* 24px */
+  --space-6: 2rem; /* 32px */
+  --space-7: 2.5rem; /* 40px */
+  --space-8: 3rem; /* 48px */
+  --space-10: 4rem; /* 64px */
+  --space-12: 6rem; /* 96px */
+}
+
+/* ===========================================
+ *  SIZING TOKENS
+ *  Radii, icon sizes, layout widths, borders. Starting point.
+ * =========================================== */
+:root {
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  /* Icon sizes */
+  --icon-sm: 12px;
+  --icon-md: 16px;
+  --icon-lg: 24px;
+  /* Layout container widths */
+  --container-sm: 640px;
+  --container-md: 820px;
+  --container-lg: 1024px;
+  /* Borders */
+  --border-width: 1px;
+}
+
+/* ===========================================
+ *  SYSTEM
+ *  Cross-theme behavior that isn't a token value. Each theme owns its own
+ *  scrollbar vars (--sb-*) so adding a theme stays one file.
+ * =========================================== */
+/* Instant theme switch: apps add .theme-transitioning to <html> around the
+   class swap so colors snap instead of animating. */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
+}
+
+/* ===========================================
+ *  LIGHT THEME (default, applied at :root)
+ * =========================================== */
+:root {
+  --media-filter: none;
+  --surface000: #ffffff;
+  --surface100: #f6f6f6;
+  --surface200: #eeeeee;
+  --surface300: #e9e8e8;
+  --surface400: #c4c4c4;
+  --surface500: #acacac;
+  --text-primary: #222222;
+  --text-secondary: #4c4c4c;
+  --text-tertiary: #7c7c7c;
+  --inverse: #000000;
+  --divider: #d1d1d1;
+  --link: #444444;
+  --link-hover: #000000;
+  --card-bg: #f8f8f8;
+  --card-bg-hover: #eaeaea;
+  --card-text: #222222;
+  --card-shadow: 0 0 1px rgba(0, 0, 0, 0.04);
+  --card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --card-border-hover: var(--surface400);
+  --shadow-100: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03);
+  --shadow-200: 0 2px 6px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-300: 0 6px 16px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --red100: #c60202;
+  --red200: #ff8484;
+  --red300: #ffb3b3;
+  /* Scrollbar (viewport scrollbar belongs to <html>) */
+  --sb-track: #f6f6f6;
+  --sb-thumb: #c4c4c4;
+  --sb-hover: #444444;
+}
+
+/* ===========================================
+ *  DARK THEME  (.dark-theme on <body>, data-theme="dark" on <html>)
+ * =========================================== */
+.dark-theme,
+[data-theme=dark] {
+  --media-filter: grayscale(100%) contrast(1.1);
+  --surface010: #eeeeee;
+  --surface000: #0b0b0b;
+  --surface100: #171717;
+  --surface200: #221b28;
+  --surface300: #29232f;
+  --surface400: #4e3f58;
+  --surface500: #929292;
+  --text-primary: #ededed;
+  --text-secondary: #b3b3b3;
+  --text-tertiary: #747474;
+  --inverse: #ffffff;
+  --divider: #444444;
+  --link: #d1d1d1;
+  --link-hover: #ffffff;
+  --card-bg: #23272f;
+  --card-bg-hover: #2c313a;
+  --card-text: #f3f3f3;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.6);
+  --card-border-hover: var(--surface500);
+  --shadow-100: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.3);
+  --shadow-200: 0 3px 8px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-300: 0 6px 18px rgba(0, 0, 0, 0.65), 0 2px 5px rgba(0, 0, 0, 0.45);
+  --red100: #c60202;
+  --red200: #ff8484;
+  --red300: #ffb3b3;
+  --sb-track: #171717;
+  --sb-thumb: #4e3f58;
+  --sb-hover: #d1d1d1;
+}
+
+/* ===========================================
+ *  ORANGE THEME  (.orange-theme / data-theme="orange")
+ * =========================================== */
+.orange-theme,
+[data-theme=orange] {
+  --media-filter: sepia(0.5) saturate(3) hue-rotate(350deg) brightness(1.1);
+  /* Heavier weights read better on the warm field */
+  --h1-weight: 500;
+  --h2-weight: 500;
+  --h3-weight: 500;
+  --h4-weight: 500;
+  --h5-weight: 500;
+  --h6-weight: 500;
+  --p-weight: 500;
+  --surface010: #401100;
+  --surface000: #ff6b35;
+  --surface100: #ff7a4a;
+  --surface200: #ff8a5f;
+  --surface300: #ff9a74;
+  --surface400: #ffaa89;
+  --surface500: #8f2900;
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --text-tertiary: #ffffff;
+  --inverse: #ffffff;
+  --divider: #cc4400;
+  --link: #aa3300;
+  --link-hover: #aa3300;
+  --card-bg: #ff7a4a;
+  --card-bg-hover: #ff8a5f;
+  --card-text: #ffffff;
+  --card-shadow: 0 2px 8px rgba(204, 68, 0, 0.3);
+  --card-shadow-hover: 0 4px 16px rgba(204, 68, 0, 0.4);
+  --card-border-hover: #cc4400;
+  --shadow-100: 0 1px 3px rgba(204, 68, 0, 0.2), 0 1px 1px rgba(204, 68, 0, 0.15);
+  --shadow-200: 0 3px 8px rgba(204, 68, 0, 0.3), 0 1px 3px rgba(204, 68, 0, 0.2);
+  --shadow-300: 0 6px 16px rgba(204, 68, 0, 0.45), 0 2px 5px rgba(204, 68, 0, 0.25);
+  --red100: #c60202;
+  --red200: #ff8484;
+  --red300: #ffb3b3;
+  --sb-track: #ff8a5f;
+  --sb-thumb: #aa3300;
+  --sb-hover: #8f2900;
+}
+
+/* ===========================================
+ *  METAL THEME  (.metal-theme / data-theme="metal")
+ *  Bumps the type scale and swaps the heading face to Pirata One. Apps load
+ *  the webfont and apply var(--font-heading) to headings.
+ * =========================================== */
+.metal-theme,
+[data-theme=metal] {
+  --media-filter: grayscale(100%) contrast(1.3) brightness(0.9);
+  --font-heading: "Pirata One", cursive;
+  --h1-size: 3.5rem;
+  --h1-weight: 600;
+  --h2-size: 2.5rem;
+  --h2-weight: 400;
+  --h2-line-height: 2.75rem;
+  --h3-size: 2em;
+  --h4-size: 1.375rem;
+  --surface000: #000000;
+  --surface100: #1a0000;
+  --surface200: #2d0000;
+  --surface300: #3d0000;
+  --surface400: #5c0000;
+  --surface500: #8b0000;
+  --text-primary: #ff0000;
+  --text-secondary: #cc0000;
+  --text-tertiary: #990000;
+  --inverse: #ffffff;
+  --divider: #4d0000;
+  --link: #ff3333;
+  --link-hover: #ff6666;
+  --card-bg: #1a0000;
+  --card-bg-hover: #2d0000;
+  --card-text: #ff0000;
+  --card-shadow: 0 2px 8px rgba(255, 0, 0, 0.3);
+  --card-shadow-hover: 0 4px 16px rgba(255, 0, 0, 0.5);
+  --card-border-hover: #8b0000;
+  --shadow-100: 0 1px 3px rgba(255, 0, 0, 0.2), 0 1px 1px rgba(255, 0, 0, 0.15);
+  --shadow-200: 0 3px 8px rgba(255, 0, 0, 0.35), 0 1px 3px rgba(255, 0, 0, 0.25);
+  --shadow-300: 0 6px 16px rgba(255, 0, 0, 0.5), 0 2px 5px rgba(255, 0, 0, 0.3);
+  --red100: #ff0000;
+  --red200: #ff3333;
+  --red300: #ff6666;
+  --sb-track: #1a0000;
+  --sb-thumb: #5c0000;
+  --sb-hover: #ff3333;
+}

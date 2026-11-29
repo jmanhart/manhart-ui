@@ -1,0 +1,43 @@
+/* ===========================================
+ *  DARK THEME  (.dark-theme on <body>, data-theme="dark" on <html>)
+ * =========================================== */
+.dark-theme,
+[data-theme="dark"] {
+  --media-filter: grayscale(100%) contrast(1.1);
+
+  --surface010: #eeeeee;
+  --surface000: #0b0b0b;
+  --surface100: #171717;
+  --surface200: #221b28;
+  --surface300: #29232f;
+  --surface400: #4e3f58;
+  --surface500: #929292;
+
+  --text-primary: #ededed;
+  --text-secondary: #b3b3b3;
+  --text-tertiary: #747474;
+
+  --inverse: #ffffff;
+  --divider: #444444;
+  --link: #d1d1d1;
+  --link-hover: #ffffff;
+
+  --card-bg: #23272f;
+  --card-bg-hover: #2c313a;
+  --card-text: #f3f3f3;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.6);
+  --card-border-hover: var(--surface500);
+
+  --shadow-100: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.3);
+  --shadow-200: 0 3px 8px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-300: 0 6px 18px rgba(0, 0, 0, 0.65), 0 2px 5px rgba(0, 0, 0, 0.45);
+
+  --red100: #c60202;
+  --red200: #ff8484;
+  --red300: #ffb3b3;
+
+  --sb-track: #171717;
+  --sb-thumb: #4e3f58;
+  --sb-hover: #d1d1d1;
+}

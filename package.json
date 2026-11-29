@@ -1,0 +1,20 @@
+{
+  "name": "manhart-tokens",
+  "version": "0.1.0",
+  "description": "Shared design tokens (color, type, spacing, sizing + themes) for the manhart.io ecosystem.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./scss": "./src/index.scss",
+    "./themes.json": "./themes.json"
+  },
+  "files": ["dist", "src", "themes.json"],
+  "scripts": {
+    "build": "sass src/index.scss dist/tokens.css --no-source-map --style=expanded",
+    "watch": "sass --watch src/index.scss dist/tokens.css --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}
