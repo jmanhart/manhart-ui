@@ -1,5 +1,5 @@
 import * as react from 'react';
-import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, SVGProps } from 'react';
+import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, SVGProps } from 'react';
 
 type ButtonVariant = "primary" | "secondary" | "tertiary";
 type ButtonSize = "small" | "medium" | "large";
@@ -48,6 +48,23 @@ interface BadgeProps extends HTMLAttributes<HTMLElement> {
  * and links. Fully token-driven, so it adapts to every theme.
  */
 declare function Badge({ text, label, value, valueKey, icon, variant, size, interactive, selected, href, external, as, className, children, ...rest }: BadgeProps): react.JSX.Element;
+
+type CardVariant = "default" | "interactive";
+interface CardBaseProps {
+    variant?: CardVariant;
+    /** When set, the card renders as an anchor. */
+    href?: string;
+    children?: ReactNode;
+}
+type CardProps = CardBaseProps & Omit<HTMLAttributes<HTMLElement>, keyof CardBaseProps> & Pick<AnchorHTMLAttributes<HTMLAnchorElement>, "target" | "rel" | "download">;
+/**
+ * Card — the shared surface primitive. A plain container with a token-driven
+ * background, border, radius and padding. Renders as an `<a>` when `href` is
+ * provided, otherwise a `<div>`. Pass `variant="interactive"` (implied when a
+ * link) for hover elevation. Intentionally generic: app-specific content
+ * (titles, tags, imagery, stats) composes inside via `children`.
+ */
+declare function Card({ variant, href, className, children, ...rest }: CardProps): react.JSX.Element;
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
     /** Visual validation state, driving border/background accents. */
@@ -108,4 +125,4 @@ declare function GlobeIcon({ size, "aria-hidden": ariaHidden, ...props }: IconPr
 
 declare function LockIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, ChevronIcon, CloseIcon, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MenuIcon, Textarea, type TextareaProps };
+export { ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, ChevronIcon, CloseIcon, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MenuIcon, Textarea, type TextareaProps };
