@@ -106,6 +106,59 @@ interface FormGroupProps extends HTMLAttributes<HTMLDivElement> {
  */
 declare function FormGroup({ className, children, ...rest }: FormGroupProps): react.JSX.Element;
 
+interface ThemeOption {
+    /** Value written to `data-theme` on <html> and persisted to storage. */
+    name: string;
+    /** Human-readable label shown in the toggle. */
+    label: string;
+}
+/**
+ * The canonical manhart.io theme set, mirroring `themes.json`. `light` is the
+ * `:root` default; `dark` is the product default (first on cycle).
+ */
+declare const MANHART_THEMES: ThemeOption[];
+/** Product default — not the CSS `:root` default (which is `light`). */
+declare const DEFAULT_THEME = "dark";
+declare const THEME_STORAGE_KEY = "manhart-theme";
+interface ApplyThemeOptions {
+    storageKey?: string;
+    /** Persist the choice to localStorage. Defaults to true. */
+    persist?: boolean;
+    /** Suppress CSS transitions during the swap (instant snap). Defaults to true. */
+    transition?: boolean;
+}
+/**
+ * Apply a theme by setting `data-theme` on <html>, momentarily adding the
+ * `theme-transitioning` class so colours snap instead of animating. No-op on
+ * the server. Returns the applied theme name.
+ */
+declare function applyTheme(name: string, options?: ApplyThemeOptions): string;
+/** Read the persisted theme, or null if none/unavailable. */
+declare function getStoredTheme(storageKey?: string): string | null;
+
+interface ThemeToggleBaseProps {
+    /** Themes to cycle through, in order. Defaults to the manhart.io set. */
+    themes?: ThemeOption[];
+    /** Theme used when nothing is persisted. Defaults to `"dark"`. */
+    defaultTheme?: string;
+    /** localStorage key for persistence. Defaults to `"manhart-theme"`. */
+    storageKey?: string;
+    /** Called with the new theme name after each switch. */
+    onThemeChange?: (theme: string) => void;
+    /** Custom label renderer; receives the active theme option. */
+    renderLabel?: (theme: ThemeOption) => ReactNode;
+}
+type ThemeToggleProps = ThemeToggleBaseProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof ThemeToggleBaseProps | "onClick" | "type">;
+/**
+ * ThemeToggle — cycles the host document through the manhart.io themes by
+ * setting `data-theme` on <html> and persisting the choice. Client-safe
+ * (island/RSC boundary friendly): SSR renders the default theme's label, then
+ * syncs to the stored preference on mount to avoid a hydration mismatch. The
+ * raw apply logic lives in `./theme` so apps can reuse it in a pre-hydration
+ * script to prevent a flash of the wrong theme.
+ */
+declare function ThemeToggle({ themes, defaultTheme, storageKey, onThemeChange, renderLabel, className, ...rest }: ThemeToggleProps): react.JSX.Element;
+
 interface IconProps extends SVGProps<SVGSVGElement> {
     /** Width and height of the icon. Defaults to "1em" so it scales with font size. */
     size?: number | string;
@@ -125,4 +178,4 @@ declare function GlobeIcon({ size, "aria-hidden": ariaHidden, ...props }: IconPr
 
 declare function LockIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, ChevronIcon, CloseIcon, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MenuIcon, Textarea, type TextareaProps };
+export { type ApplyThemeOptions, ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, ChevronIcon, CloseIcon, DEFAULT_THEME, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MenuIcon, THEME_STORAGE_KEY, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, applyTheme, getStoredTheme };

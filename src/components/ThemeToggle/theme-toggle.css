@@ -1,0 +1,39 @@
+/* ThemeToggle — namespaced (mui-) so it never collides with host styles.
+   Every value comes from manhart-ui tokens, so it adapts across every theme
+   the host app loads. */
+
+.mui-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-3);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-primary);
+  background-color: var(--surface100);
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.mui-theme-toggle:hover {
+  background-color: var(--surface200);
+  border-color: var(--text-secondary);
+}
+
+.mui-theme-toggle:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.mui-theme-toggle__label {
+  white-space: nowrap;
+}

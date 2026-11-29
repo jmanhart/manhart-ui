@@ -28,4 +28,15 @@ export type { LabelProps } from "./components/Label/Label";
 export { FormGroup } from "./components/FormGroup/FormGroup";
 export type { FormGroupProps } from "./components/FormGroup/FormGroup";
 
+export { ThemeToggle } from "./components/ThemeToggle/ThemeToggle";
+export type { ThemeToggleProps } from "./components/ThemeToggle/ThemeToggle";
+export {
+  MANHART_THEMES,
+  DEFAULT_THEME,
+  THEME_STORAGE_KEY,
+  applyTheme,
+  getStoredTheme,
+} from "./components/ThemeToggle/theme";
+export type { ThemeOption, ApplyThemeOptions } from "./components/ThemeToggle/theme";
+
 export * from "./components/icons";
