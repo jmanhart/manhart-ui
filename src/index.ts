@@ -16,6 +16,9 @@ export type {
   BadgeSize,
 } from "./components/Badge/Badge";
 
+export { Card } from "./components/Card/Card";
+export type { CardProps, CardVariant } from "./components/Card/Card";
+
 export { Input } from "./components/Input/Input";
 export type { InputProps } from "./components/Input/Input";
 export { Textarea } from "./components/Textarea/Textarea";

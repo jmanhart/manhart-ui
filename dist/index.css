@@ -212,6 +212,37 @@
   box-shadow: 0 0 0 2px var(--link);
 }
 
+/* src/components/Card/card.css */
+.mui-card {
+  display: block;
+  box-sizing: border-box;
+  padding: var(--space-5);
+  background-color: var(--card-bg, var(--surface100));
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+  box-shadow: var(--card-shadow);
+}
+a.mui-card {
+  text-decoration: none;
+  color: inherit;
+}
+.mui-card--interactive {
+  transition:
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+.mui-card--interactive:hover {
+  background-color: var(--card-bg-hover, var(--surface100));
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+.mui-card--interactive:focus-visible {
+  outline: var(--border-width) solid var(--link);
+  outline-offset: calc(var(--space-1) * -1);
+}
+
 /* src/components/Input/input.css */
 .mui-input {
   width: 100%;
