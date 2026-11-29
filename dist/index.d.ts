@@ -1,5 +1,5 @@
 import * as react from 'react';
-import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, SVGProps } from 'react';
+import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, SelectHTMLAttributes, SVGProps } from 'react';
 
 type ButtonVariant = "primary" | "secondary" | "tertiary";
 type ButtonSize = "small" | "medium" | "large";
@@ -206,6 +206,25 @@ type DropdownProps = DropdownBaseProps & Omit<HTMLAttributes<HTMLDivElement>, ke
  */
 declare function Dropdown({ items, value, onSelect, trigger, label, align, className, ...rest }: DropdownProps): react.JSX.Element;
 
+interface SelectOption {
+    value: string;
+    label: string;
+    disabled?: boolean;
+}
+interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "children"> {
+    /** Choices rendered as native `<option>` elements. */
+    options: SelectOption[];
+    /** Optional, non-selectable prompt shown first when no value is set. */
+    placeholder?: string;
+    /** Visual validation state, driving the border accent. */
+    invalid?: boolean;
+}
+/**
+ * Select — the shared native-select primitive. Styling is driven entirely by
+ * manhart-ui tokens, so it adapts across every theme the host app loads.
+ */
+declare function Select({ options, placeholder, invalid, className, ...rest }: SelectProps): react.JSX.Element;
+
 interface IconProps extends SVGProps<SVGSVGElement> {
     /** Width and height of the icon. Defaults to "1em" so it scales with font size. */
     size?: number | string;
@@ -225,4 +244,4 @@ declare function GlobeIcon({ size, "aria-hidden": ariaHidden, ...props }: IconPr
 
 declare function LockIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { type ApplyThemeOptions, ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, ChevronIcon, CloseIcon, DEFAULT_THEME, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MenuIcon, Modal, type ModalProps, type ModalSize, THEME_STORAGE_KEY, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, applyTheme, getStoredTheme };
+export { type ApplyThemeOptions, ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, ChevronIcon, CloseIcon, DEFAULT_THEME, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MenuIcon, Modal, type ModalProps, type ModalSize, Select, type SelectOption, type SelectProps, THEME_STORAGE_KEY, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, applyTheme, getStoredTheme };

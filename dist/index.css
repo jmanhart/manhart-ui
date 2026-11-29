@@ -549,3 +549,54 @@ a.mui-card {
 .mui-dropdown__item-label {
   flex: 1 1 auto;
 }
+
+/* src/components/Select/select.css */
+.mui-select {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.mui-select__control {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-4);
+  padding-right: var(--space-7);
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-md);
+  background-color: var(--surface000);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--label-size);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.mui-select__control:not(:disabled):hover {
+  border-color: var(--surface300);
+}
+.mui-select__control:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-color: var(--link);
+}
+.mui-select__control:disabled {
+  background-color: var(--surface100);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.mui-select--invalid .mui-select__control {
+  border-color: var(--red100, var(--divider));
+}
+.mui-select__chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--space-3);
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+.mui-select__control:disabled + .mui-select__chevron {
+  opacity: 0.6;
+}

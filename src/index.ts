@@ -49,4 +49,7 @@ export type {
   DropdownAlign,
 } from "./components/Dropdown/Dropdown";
 
+export { Select } from "./components/Select/Select";
+export type { SelectProps, SelectOption } from "./components/Select/Select";
+
 export * from "./components/icons";
