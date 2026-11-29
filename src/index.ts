@@ -64,4 +64,7 @@ export type {
 export { Progress } from "./components/Progress/Progress";
 export type { ProgressProps } from "./components/Progress/Progress";
 
+export { AppBar } from "./components/AppBar/AppBar";
+export type { AppBarProps, AppBarLink } from "./components/AppBar/AppBar";
+
 export * from "./components/icons";

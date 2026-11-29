@@ -273,6 +273,29 @@ interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
  */
 declare function Progress({ value, max, label, className, ...rest }: ProgressProps): react.JSX.Element;
 
+interface AppBarLink {
+    label: ReactNode;
+    href: string;
+    active?: boolean;
+}
+interface AppBarBaseProps {
+    /** Logo or wordmark node, rendered on the left. */
+    brand?: ReactNode;
+    /** Navigation links, rendered in the desktop row and the mobile overlay. */
+    links?: AppBarLink[];
+    /** Trailing content (e.g. a ThemeToggle), rendered on the right. */
+    actions?: ReactNode;
+}
+type AppBarProps = AppBarBaseProps & Omit<HTMLAttributes<HTMLElement>, keyof AppBarBaseProps>;
+/**
+ * AppBar — the shared sticky header/nav primitive. A composable shell with
+ * three zones (brand, links, actions) plus a mobile hamburger that toggles a
+ * full-screen overlay. App-specific brand, links and actions come in as props,
+ * nothing is hardcoded. Styling is driven entirely by manhart-ui tokens, so it
+ * adapts across every theme the host app loads.
+ */
+declare function AppBar({ brand, links, actions, className, ...rest }: AppBarProps): react.JSX.Element;
+
 interface IconProps extends SVGProps<SVGSVGElement> {
     /** Width and height of the icon. Defaults to "1em" so it scales with font size. */
     size?: number | string;
@@ -292,4 +315,4 @@ declare function GlobeIcon({ size, "aria-hidden": ariaHidden, ...props }: IconPr
 
 declare function LockIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { type ApplyThemeOptions, ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, ChevronIcon, CloseIcon, DEFAULT_THEME, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MenuIcon, Modal, type ModalProps, type ModalSize, Progress, type ProgressProps, Select, type SelectOption, type SelectProps, THEME_STORAGE_KEY, type TabItem, Tabs, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, applyTheme, getStoredTheme };
+export { AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, ChevronIcon, CloseIcon, DEFAULT_THEME, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MenuIcon, Modal, type ModalProps, type ModalSize, Progress, type ProgressProps, Select, type SelectOption, type SelectProps, THEME_STORAGE_KEY, type TabItem, Tabs, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, applyTheme, getStoredTheme };
