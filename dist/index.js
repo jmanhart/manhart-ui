@@ -1142,6 +1142,7 @@ function Tabs({
 // src/components/TextLink/TextLink.tsx
 import { jsx as jsx40, jsxs as jsxs16 } from "react/jsx-runtime";
 function TextLink({
+  active = false,
   arrow = false,
   arrowDirection = "right",
   className = "",
@@ -1150,10 +1151,11 @@ function TextLink({
 }) {
   const classes = [
     "mui-text-link",
+    active && "mui-text-link--active",
     arrow && `mui-text-link--arrow-${arrowDirection}`,
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs16("a", { className: classes, ...rest, children: [
+  return /* @__PURE__ */ jsxs16("a", { className: classes, "aria-current": active ? "page" : void 0, ...rest, children: [
     children,
     arrow && /* @__PURE__ */ jsx40("span", { className: "mui-text-link__arrow", "aria-hidden": "true", children: arrowDirection === "up-right" ? "\u2197" : "\u2192" })
   ] });

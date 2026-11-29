@@ -1,13 +1,44 @@
-/* TextLink — namespaced (mui-) inline text-link, matching manhart.io: a
-   tertiary-coloured link with no underline, plus an optional trailing arrow
-   glyph that slides on hover. Token-driven, adapts across every theme. */
+/* TextLink — namespaced (mui-) inline link, matching manhart.io's .internal-link:
+   a tertiary-coloured link with an animated underline bar that thickens and
+   darkens on hover/active while the text goes tertiary -> primary. Underline
+   sizing scales with font-size and is tunable via the custom props below.
+   Token-driven, adapts across every theme. */
 
 .mui-text-link {
+  position: relative;
   display: inline-block;
   color: var(--text-tertiary);
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color 0.3s ease;
+
+  --mui-text-link-underline: 0.05em;
+  --mui-text-link-underline-active: 0.09em;
+  --mui-text-link-bottom: 0.05em;
+}
+
+.mui-text-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: var(--mui-text-link-bottom);
+  width: 100%;
+  height: var(--mui-text-link-underline);
+  background: var(--divider);
+  transition:
+    height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.4s ease;
+}
+
+.mui-text-link:hover::after,
+.mui-text-link--active::after {
+  height: var(--mui-text-link-underline-active);
+  background: var(--text-secondary);
+}
+
+.mui-text-link:hover,
+.mui-text-link--active {
+  color: var(--text-primary);
 }
 
 .mui-text-link:focus-visible {
@@ -16,6 +47,7 @@
   border-radius: var(--radius-sm);
 }
 
+/* Optional trailing arrow glyph. */
 .mui-text-link__arrow {
   display: inline-block;
   margin-left: 0.25em;
@@ -31,6 +63,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mui-text-link::after,
   .mui-text-link__arrow {
     transition: none;
   }

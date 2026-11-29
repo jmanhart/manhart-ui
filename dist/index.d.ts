@@ -262,17 +262,22 @@ declare function Tabs({ tabs, value, defaultValue, onChange, orientation, classN
 
 type TextLinkArrowDirection = "right" | "up-right";
 interface TextLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+    /** Current/selected link — matches the hover treatment and sets aria-current. */
+    active?: boolean;
+    /** Add an optional trailing arrow glyph that slides on hover. */
     arrow?: boolean;
     arrowDirection?: TextLinkArrowDirection;
     children?: ReactNode;
 }
 /**
- * TextLink — the shared inline text-link primitive, matching manhart.io: a
- * tertiary-coloured link with no underline, plus an optional trailing arrow
- * glyph that slides on hover. Styling is driven entirely by manhart-ui tokens,
- * so it adapts across every theme the host app loads.
+ * TextLink — the shared inline link primitive, matching manhart.io's
+ * `.internal-link`: a tertiary-coloured link with an animated underline that
+ * thickens and darkens on hover/active while the text goes tertiary -> primary.
+ * Underline thickness scales with font-size (tune via the
+ * `--mui-text-link-underline*` custom props). Styling is driven entirely by
+ * manhart-ui tokens, so it adapts across every theme the host app loads.
  */
-declare function TextLink({ arrow, arrowDirection, className, children, ...rest }: TextLinkProps): react.JSX.Element;
+declare function TextLink({ active, arrow, arrowDirection, className, children, ...rest }: TextLinkProps): react.JSX.Element;
 
 interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
     value: number;

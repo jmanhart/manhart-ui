@@ -661,11 +661,34 @@ a.mui-card {
 
 /* src/components/TextLink/text-link.css */
 .mui-text-link {
+  position: relative;
   display: inline-block;
   color: var(--text-tertiary);
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color 0.3s ease;
+  --mui-text-link-underline: 0.05em;
+  --mui-text-link-underline-active: 0.09em;
+  --mui-text-link-bottom: 0.05em;
+}
+.mui-text-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: var(--mui-text-link-bottom);
+  width: 100%;
+  height: var(--mui-text-link-underline);
+  background: var(--divider);
+  transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s ease;
+}
+.mui-text-link:hover::after,
+.mui-text-link--active::after {
+  height: var(--mui-text-link-underline-active);
+  background: var(--text-secondary);
+}
+.mui-text-link:hover,
+.mui-text-link--active {
+  color: var(--text-primary);
 }
 .mui-text-link:focus-visible {
   outline: 2px solid var(--link);
@@ -684,6 +707,7 @@ a.mui-card {
   transform: translate(var(--space-1), calc(var(--space-1) * -1));
 }
 @media (prefers-reduced-motion: reduce) {
+  .mui-text-link::after,
   .mui-text-link__arrow {
     transition: none;
   }
