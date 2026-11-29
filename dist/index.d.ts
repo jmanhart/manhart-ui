@@ -405,6 +405,68 @@ type SidebarItemProps = {
 } & Record<string, unknown>;
 declare function SidebarItem({ as, active, icon, className, children, ...rest }: SidebarItemProps): react.JSX.Element;
 
+interface SkeletonBaseProps {
+    width?: number | string;
+    height?: number | string;
+    radius?: number | string;
+    /** Render as a circle (for avatars/thumbnails). */
+    circle?: boolean;
+}
+type SkeletonProps = SkeletonBaseProps & Omit<HTMLAttributes<HTMLSpanElement>, keyof SkeletonBaseProps>;
+/**
+ * Skeleton — the shared loading-placeholder primitive. A token-driven shimmer
+ * block sized to stand in for content while it loads. Decorative, so it's
+ * `aria-hidden`. Respects prefers-reduced-motion.
+ */
+declare function Skeleton({ width, height, radius, circle, className, style, ...rest }: SkeletonProps): react.JSX.Element;
+
+type MediaFit = "cover" | "contain";
+interface MediaBaseProps {
+    src: string;
+    alt: string;
+    /** Force the element kind; otherwise video is auto-detected by extension/sources. */
+    type?: "image" | "video";
+    /** Video sources (for extension-less CDN links). */
+    sources?: {
+        src: string;
+        type?: string;
+    }[];
+    poster?: string;
+    /** CSS aspect-ratio for the frame (no layout shift). */
+    aspectRatio?: string | number;
+    maxWidth?: string;
+    fit?: MediaFit;
+    /** Rounded frame corners. Defaults to true. */
+    rounded?: boolean;
+    caption?: ReactNode;
+}
+type MediaProps = MediaBaseProps & Omit<HTMLAttributes<HTMLElement>, keyof MediaBaseProps>;
+/**
+ * Media — the shared media primitive. Renders an image or a muted, looping,
+ * controls-free video inside a fixed-aspect, skeleton-backed frame (no layout
+ * shift), fading in once loaded. Video plays when scrolled into view or
+ * hovered, pauses off-screen, and respects prefers-reduced-motion — coordinated
+ * by a global cap so dense pages never play many clips at once. Token-driven.
+ */
+declare function Media({ src, alt, type, sources, poster, aspectRatio, maxWidth, fit, rounded, caption, className, style, ...rest }: MediaProps): react.JSX.Element;
+
+interface LightboxBaseProps {
+    /** Thumbnail image source. */
+    src: string;
+    alt: string;
+    /** Larger source for the zoomed view. Defaults to `src`. */
+    zoomSrc?: string;
+    caption?: ReactNode;
+}
+type LightboxProps = LightboxBaseProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof LightboxBaseProps | "onClick" | "type">;
+/**
+ * Lightbox — the shared click-to-zoom image primitive. Renders a zoomable
+ * thumbnail that opens the full image in a scrim overlay (portalled to
+ * document.body), with Escape, backdrop-click and close-button dismissal and
+ * body-scroll lock. Token-driven; the scrim is intentionally a fixed dark.
+ */
+declare function Lightbox({ src, alt, zoomSrc, caption, className, ...rest }: LightboxProps): react.JSX.Element;
+
 interface IconProps extends SVGProps<SVGSVGElement> {
     /** Width and height of the icon. Defaults to "1em" so it scales with font size. */
     size?: number | string;
@@ -462,4 +524,4 @@ declare function GarminIcon({ size, "aria-hidden": ariaHidden, ...props }: IconP
 
 declare function MarlinIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, ReactIcon, SassIcon, Select, type SelectOption, type SelectProps, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, SunIcon, SupabaseIcon, SwiftIcon, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme };
+export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, Lightbox, type LightboxProps, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, ReactIcon, SassIcon, Select, type SelectOption, type SelectProps, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, SunIcon, SupabaseIcon, SwiftIcon, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme };

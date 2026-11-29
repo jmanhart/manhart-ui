@@ -1467,6 +1467,272 @@ function SidebarItem({
     }
   );
 }
+
+// src/components/Skeleton/Skeleton.tsx
+import { jsx as jsx46 } from "react/jsx-runtime";
+function Skeleton({
+  width,
+  height,
+  radius,
+  circle = false,
+  className = "",
+  style,
+  ...rest
+}) {
+  const classes = ["mui-skeleton", circle && "mui-skeleton--circle", className].filter(Boolean).join(" ");
+  const sizing = {
+    width,
+    height,
+    borderRadius: circle ? "50%" : radius
+  };
+  return /* @__PURE__ */ jsx46("span", { className: classes, "aria-hidden": "true", style: { ...sizing, ...style }, ...rest });
+}
+
+// src/components/Media/Media.tsx
+import { useEffect as useEffect6, useRef as useRef6, useState as useState6 } from "react";
+import { jsx as jsx47, jsxs as jsxs20 } from "react/jsx-runtime";
+var VIDEO_EXT = /\.(mp4|webm|mov|m4v|ogv|ogg)(\?|#|$)/i;
+var MAX_CONCURRENT = 3;
+var ratios = /* @__PURE__ */ new Map();
+var hovered = /* @__PURE__ */ new Set();
+var registered = /* @__PURE__ */ new Set();
+var videoIO = null;
+function prefersReducedMotion() {
+  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function playVideo(v) {
+  const p = v.play();
+  if (p && typeof p.catch === "function") p.catch(() => {
+  });
+}
+function reconcile() {
+  const visible = Array.from(registered).filter((v) => (ratios.get(v) || 0) > 0);
+  const toPlay = /* @__PURE__ */ new Set();
+  visible.forEach((v) => {
+    if (hovered.has(v)) toPlay.add(v);
+  });
+  if (!prefersReducedMotion()) {
+    const inView = visible.filter((v) => !toPlay.has(v) && (ratios.get(v) || 0) >= 0.35).sort((a, b) => (ratios.get(b) || 0) - (ratios.get(a) || 0));
+    let slots = Math.max(0, MAX_CONCURRENT - toPlay.size);
+    for (const v of inView) {
+      if (slots <= 0) break;
+      toPlay.add(v);
+      slots--;
+    }
+  }
+  registered.forEach((v) => toPlay.has(v) ? playVideo(v) : v.pause());
+}
+function registerVideo(v) {
+  if (registered.has(v) || typeof IntersectionObserver === "undefined") return;
+  registered.add(v);
+  v.muted = true;
+  if (!videoIO) {
+    videoIO = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const el = e.target;
+          ratios.set(el, e.isIntersecting ? e.intersectionRatio : 0);
+          if (!e.isIntersecting) hovered.delete(el);
+        }
+        reconcile();
+      },
+      { threshold: [0, 0.35, 0.6, 1] }
+    );
+  }
+  videoIO.observe(v);
+}
+function unregisterVideo(v) {
+  if (!registered.has(v)) return;
+  videoIO?.unobserve(v);
+  registered.delete(v);
+  ratios.delete(v);
+  hovered.delete(v);
+  v.pause();
+  reconcile();
+}
+function Media({
+  src,
+  alt,
+  type,
+  sources,
+  poster,
+  aspectRatio = "16 / 9",
+  maxWidth = "100%",
+  fit = "cover",
+  rounded = true,
+  caption,
+  className = "",
+  style,
+  ...rest
+}) {
+  const isVideo = type === "video" || type !== "image" && (sources != null && sources.length > 0 || VIDEO_EXT.test(src));
+  const imgRef = useRef6(null);
+  const videoRef = useRef6(null);
+  const [loaded, setLoaded] = useState6(false);
+  useEffect6(() => {
+    if (isVideo) return;
+    const el = imgRef.current;
+    if (!el) return;
+    if (el.complete) {
+      setLoaded(true);
+      return;
+    }
+    const reveal = () => setLoaded(true);
+    el.addEventListener("load", reveal);
+    el.addEventListener("error", reveal);
+    return () => {
+      el.removeEventListener("load", reveal);
+      el.removeEventListener("error", reveal);
+    };
+  }, [isVideo, src]);
+  useEffect6(() => {
+    if (!isVideo) return;
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = true;
+    if (v.readyState >= 2) setLoaded(true);
+    const reveal = () => setLoaded(true);
+    v.addEventListener("loadeddata", reveal);
+    v.addEventListener("error", reveal);
+    const onEnter = () => {
+      hovered.add(v);
+      reconcile();
+    };
+    const onLeave = () => {
+      hovered.delete(v);
+      reconcile();
+    };
+    v.addEventListener("pointerenter", onEnter);
+    v.addEventListener("pointerleave", onLeave);
+    registerVideo(v);
+    return () => {
+      v.removeEventListener("loadeddata", reveal);
+      v.removeEventListener("error", reveal);
+      v.removeEventListener("pointerenter", onEnter);
+      v.removeEventListener("pointerleave", onLeave);
+      unregisterVideo(v);
+    };
+  }, [isVideo]);
+  const classes = ["mui-media", rounded && "mui-media--rounded", className].filter(Boolean).join(" ");
+  const frameStyle = {
+    ["--mui-media-ar"]: `${aspectRatio}`,
+    ["--mui-media-max-w"]: maxWidth,
+    ["--mui-media-fit"]: fit,
+    ...style
+  };
+  const elClass = "mui-media__el" + (loaded ? " is-loaded" : "");
+  return /* @__PURE__ */ jsxs20("figure", { className: classes, style: frameStyle, ...rest, children: [
+    /* @__PURE__ */ jsxs20("div", { className: "mui-media__frame", children: [
+      /* @__PURE__ */ jsx47("span", { className: "mui-media__skeleton" + (loaded ? " is-loaded" : ""), "aria-hidden": "true" }),
+      isVideo ? /* @__PURE__ */ jsx47(
+        "video",
+        {
+          ref: videoRef,
+          className: elClass,
+          muted: true,
+          loop: true,
+          playsInline: true,
+          preload: "metadata",
+          poster,
+          "aria-label": alt,
+          tabIndex: -1,
+          disablePictureInPicture: true,
+          ...sources == null || sources.length === 0 ? { src } : {},
+          children: sources?.map((s) => /* @__PURE__ */ jsx47("source", { src: s.src, type: s.type }, s.src))
+        }
+      ) : /* @__PURE__ */ jsx47(
+        "img",
+        {
+          ref: imgRef,
+          className: elClass,
+          src,
+          alt,
+          loading: "lazy",
+          decoding: "async"
+        }
+      )
+    ] }),
+    caption != null && /* @__PURE__ */ jsx47("figcaption", { className: "mui-media__caption", children: caption })
+  ] });
+}
+
+// src/components/Lightbox/Lightbox.tsx
+import { useEffect as useEffect7, useState as useState7 } from "react";
+import { createPortal as createPortal2 } from "react-dom";
+import { Fragment, jsx as jsx48, jsxs as jsxs21 } from "react/jsx-runtime";
+var CloseGlyph2 = /* @__PURE__ */ jsxs21("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
+  /* @__PURE__ */ jsx48("line", { x1: "6", y1: "6", x2: "18", y2: "18" }),
+  /* @__PURE__ */ jsx48("line", { x1: "18", y1: "6", x2: "6", y2: "18" })
+] });
+function Lightbox({
+  src,
+  alt,
+  zoomSrc,
+  caption,
+  className = "",
+  ...rest
+}) {
+  const [open, setOpen] = useState7(false);
+  useEffect7(() => {
+    if (!open || typeof document === "undefined") return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
+  const thumbClasses = ["mui-lightbox__thumb", className].filter(Boolean).join(" ");
+  const closeOnBackdrop = (event) => {
+    if (event.target === event.currentTarget) setOpen(false);
+  };
+  return /* @__PURE__ */ jsxs21(Fragment, { children: [
+    /* @__PURE__ */ jsx48(
+      "button",
+      {
+        type: "button",
+        className: thumbClasses,
+        onClick: () => setOpen(true),
+        "aria-label": `Zoom: ${alt}`,
+        ...rest,
+        children: /* @__PURE__ */ jsx48("img", { src, alt, loading: "lazy", decoding: "async" })
+      }
+    ),
+    open && typeof document !== "undefined" && createPortal2(
+      /* @__PURE__ */ jsxs21(
+        "div",
+        {
+          className: "mui-lightbox__overlay",
+          role: "dialog",
+          "aria-modal": "true",
+          "aria-label": alt,
+          onClick: closeOnBackdrop,
+          children: [
+            /* @__PURE__ */ jsx48(
+              "button",
+              {
+                type: "button",
+                className: "mui-lightbox__close",
+                "aria-label": "Close",
+                onClick: () => setOpen(false),
+                children: CloseGlyph2
+              }
+            ),
+            /* @__PURE__ */ jsxs21("figure", { className: "mui-lightbox__figure", children: [
+              /* @__PURE__ */ jsx48("img", { className: "mui-lightbox__img", src: zoomSrc ?? src, alt }),
+              caption != null && /* @__PURE__ */ jsx48("figcaption", { className: "mui-lightbox__caption", children: caption })
+            ] })
+          ]
+        }
+      ),
+      document.body
+    )
+  ] });
+}
 export {
   AndurilIcon,
   AppBar,
@@ -1489,10 +1755,12 @@ export {
   GlobeIcon,
   Input,
   Label,
+  Lightbox,
   LockIcon,
   MANHART_THEMES,
   MANHART_THEME_ICONS,
   MarlinIcon,
+  Media,
   MenuIcon,
   MetalIcon,
   Modal,
@@ -1507,6 +1775,7 @@ export {
   Sidebar,
   SidebarGroup,
   SidebarItem,
+  Skeleton,
   SunIcon,
   SupabaseIcon,
   SwiftIcon,

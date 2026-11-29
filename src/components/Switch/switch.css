@@ -1,0 +1,78 @@
+/* Switch — namespaced (mui-) so it never collides with host styles.
+   Every value comes from manhart-ui tokens. */
+
+.mui-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--label-size);
+  color: var(--text-primary);
+}
+
+/* Visually-hidden native input retains full keyboard + a11y semantics. */
+.mui-switch__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mui-switch__track {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  width: 2.25rem;
+  height: 1.25rem;
+  padding: var(--space-1);
+  box-sizing: border-box;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface300);
+  transition: background-color 0.18s ease;
+}
+
+.mui-switch__thumb {
+  width: 1rem;
+  height: 1rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface000);
+  transition: transform 0.18s ease;
+  transform: translateX(0);
+}
+
+/* On state — track accent + thumb slides to the end. */
+.mui-switch__input:checked + .mui-switch__track {
+  background-color: var(--link);
+}
+
+.mui-switch__input:checked + .mui-switch__track .mui-switch__thumb {
+  transform: translateX(1rem);
+}
+
+/* Focus ring lives on the track when the hidden input is focused. */
+.mui-switch__input:focus-visible + .mui-switch__track {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.mui-switch__label {
+  line-height: 1.5;
+}
+
+/* Disabled dims the whole control. */
+.mui-switch__input:disabled + .mui-switch__track {
+  opacity: 0.5;
+}
+
+.mui-switch:has(.mui-switch__input:disabled) {
+  cursor: not-allowed;
+  color: var(--text-secondary);
+}

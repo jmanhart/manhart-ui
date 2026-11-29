@@ -1,0 +1,47 @@
+/* MaskedIcon — namespaced (mui-) so it never collides with host styles.
+   Every value comes from manhart-ui tokens. */
+
+.mui-masked-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--mui-masked-icon-size);
+  height: var(--mui-masked-icon-size);
+  line-height: 0;
+}
+
+.mui-masked-icon__glyph {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  -webkit-mask-image: var(--mui-masked-icon-src);
+  mask-image: var(--mui-masked-icon-src);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.mui-masked-icon--badge {
+  border-radius: var(--radius-pill);
+  background-color: var(--surface100);
+  border: var(--border-width) solid var(--divider);
+  padding: var(--space-2);
+  /* Keep the glyph box the requested size; the badge grows around it. */
+  width: auto;
+  height: auto;
+}
+
+.mui-masked-icon--badge .mui-masked-icon__glyph {
+  width: var(--mui-masked-icon-size);
+  height: var(--mui-masked-icon-size);
+}
+
+.mui-masked-icon:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}

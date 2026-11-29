@@ -87,4 +87,13 @@ export {
 } from "./components/Sidebar/Sidebar";
 export type { SidebarItemProps } from "./components/Sidebar/Sidebar";
 
+export { Skeleton } from "./components/Skeleton/Skeleton";
+export type { SkeletonProps } from "./components/Skeleton/Skeleton";
+
+export { Media } from "./components/Media/Media";
+export type { MediaProps, MediaFit } from "./components/Media/Media";
+
+export { Lightbox } from "./components/Lightbox/Lightbox";
+export type { LightboxProps } from "./components/Lightbox/Lightbox";
+
 export * from "./components/icons";

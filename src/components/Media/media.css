@@ -1,0 +1,72 @@
+/* Media — namespaced (mui-) media primitive. Token-driven, so it adapts across
+   every theme. The shimmer reuses Skeleton's `mui-skeleton-shimmer` keyframe. */
+
+.mui-media {
+  margin: 0;
+  width: 100%;
+  max-width: var(--mui-media-max-w, 100%);
+}
+
+.mui-media__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--mui-media-ar, 16 / 9);
+  overflow: hidden;
+  background: var(--surface100);
+  box-shadow: var(--shadow-200);
+}
+
+.mui-media--rounded .mui-media__frame {
+  border-radius: var(--radius-md);
+}
+
+.mui-media__skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--surface100) 25%,
+    var(--surface200) 50%,
+    var(--surface100) 75%
+  );
+  background-size: 200% 100%;
+  animation: mui-skeleton-shimmer 1.5s ease-in-out infinite;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.mui-media__skeleton.is-loaded {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mui-media__el {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: var(--mui-media-fit, cover);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.mui-media__el.is-loaded {
+  opacity: 1;
+}
+
+.mui-media__caption {
+  margin-top: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mui-media__el,
+  .mui-media__skeleton {
+    transition: none;
+    animation: none;
+  }
+}

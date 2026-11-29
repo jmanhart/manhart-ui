@@ -1,0 +1,102 @@
+/* Checkbox — namespaced (mui-) so it never collides with host styles.
+   The native input is visually hidden but still drives state, focus and a11y;
+   the custom box reacts to it via sibling selectors. Every value is a token. */
+
+.mui-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--label-size);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+/* Visually-hidden native input (kept in flow and interactive). */
+.mui-checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mui-checkbox__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 1.1em;
+  height: 1.1em;
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface000);
+  color: var(--surface000);
+}
+
+.mui-checkbox__check {
+  width: 100%;
+  height: 100%;
+}
+
+.mui-checkbox__tick,
+.mui-checkbox__dash {
+  opacity: 0;
+}
+
+/* Checked: fill with accent, reveal the tick. */
+.mui-checkbox__input:checked + .mui-checkbox__box {
+  border-color: var(--link);
+  background-color: var(--link);
+}
+
+.mui-checkbox__input:checked + .mui-checkbox__box .mui-checkbox__tick {
+  opacity: 1;
+}
+
+/* Indeterminate: fill with accent, reveal the dash (takes precedence). */
+.mui-checkbox__input:indeterminate + .mui-checkbox__box {
+  border-color: var(--link);
+  background-color: var(--link);
+}
+
+.mui-checkbox__input:indeterminate + .mui-checkbox__box .mui-checkbox__tick {
+  opacity: 0;
+}
+
+.mui-checkbox__input:indeterminate + .mui-checkbox__box .mui-checkbox__dash {
+  opacity: 1;
+}
+
+/* Hover (enabled only). */
+.mui-checkbox:not(.mui-checkbox--disabled):hover .mui-checkbox__box {
+  border-color: var(--surface400);
+}
+
+/* Keyboard focus ring on the custom box. */
+.mui-checkbox__input:focus-visible + .mui-checkbox__box {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* Disabled. */
+.mui-checkbox--disabled {
+  cursor: not-allowed;
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.mui-checkbox--disabled .mui-checkbox__box {
+  background-color: var(--surface100);
+}
+
+.mui-checkbox__label {
+  user-select: none;
+}
