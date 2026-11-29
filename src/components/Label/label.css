@@ -1,0 +1,17 @@
+/* Label — namespaced (mui-) so it never collides with host styles.
+   Every value comes from manhart-ui tokens. */
+
+.mui-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.mui-label--required::after {
+  content: " *";
+  color: var(--link);
+}

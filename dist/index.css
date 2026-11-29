@@ -211,3 +211,103 @@
   outline: none;
   box-shadow: 0 0 0 2px var(--link);
 }
+
+/* src/components/Input/input.css */
+.mui-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-md);
+  background-color: var(--surface000);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--label-size);
+  line-height: 1.5;
+}
+.mui-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+.mui-input:not(:disabled):hover {
+  border-color: var(--surface300);
+}
+.mui-input:focus {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-color: var(--link);
+}
+.mui-input:disabled {
+  background-color: var(--surface100);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.mui-input[readonly] {
+  cursor: default;
+}
+.mui-input--invalid {
+  border-color: var(--link);
+}
+
+/* src/components/Textarea/textarea.css */
+.mui-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-md);
+  background-color: var(--surface000);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--label-size);
+  line-height: 1.5;
+  resize: vertical;
+}
+.mui-textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+.mui-textarea:not(:disabled):hover {
+  border-color: var(--surface300);
+}
+.mui-textarea:focus {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-color: var(--link);
+}
+.mui-textarea:disabled {
+  background-color: var(--surface100);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.mui-textarea[readonly] {
+  cursor: default;
+}
+.mui-textarea--invalid {
+  border-color: var(--link);
+}
+
+/* src/components/Label/label.css */
+.mui-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+.mui-label--required::after {
+  content: " *";
+  color: var(--link);
+}
+
+/* src/components/FormGroup/form-group.css */
+.mui-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
