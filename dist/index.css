@@ -667,9 +667,9 @@ a.mui-card {
   text-decoration: none;
   cursor: pointer;
   transition: color 0.3s ease;
-  --mui-text-link-underline: 0.05em;
-  --mui-text-link-underline-active: 0.09em;
-  --mui-text-link-bottom: 0.05em;
+  --mui-text-link-underline: 2px;
+  --mui-text-link-underline-active: 0.2em;
+  --mui-text-link-bottom: 0.04em;
 }
 .mui-text-link--small {
   font-size: var(--h5-size);

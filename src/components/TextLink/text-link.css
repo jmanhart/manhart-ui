@@ -12,9 +12,11 @@
   cursor: pointer;
   transition: color 0.3s ease;
 
-  --mui-text-link-underline: 0.05em;
-  --mui-text-link-underline-active: 0.09em;
-  --mui-text-link-bottom: 0.05em;
+  /* Underline grows from the bottom anchor on hover, so it animates upward.
+     Matches manhart.io's main-page nav (h4 .internal-link): 2px -> 0.2em. */
+  --mui-text-link-underline: 2px;
+  --mui-text-link-underline-active: 0.2em;
+  --mui-text-link-bottom: 0.04em;
 }
 
 /* Type-scale sizes. Underline is em-based, so it scales automatically.
