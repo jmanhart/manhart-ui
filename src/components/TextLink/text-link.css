@@ -1,21 +1,13 @@
-/* TextLink — namespaced (mui-) inline-anchor primitive. Every value comes from
-   manhart-ui tokens, so it adapts across every theme the host app loads. */
+/* TextLink — namespaced (mui-) inline text-link, matching manhart.io: a
+   tertiary-coloured link with no underline, plus an optional trailing arrow
+   glyph that slides on hover. Token-driven, adapts across every theme. */
 
 .mui-text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  color: var(--link);
+  display: inline-block;
+  color: var(--text-tertiary);
   text-decoration: none;
-  transition: color 0.18s ease;
-}
-
-.mui-text-link:hover {
-  color: var(--link-hover);
-}
-
-.mui-text-link:hover .mui-text-link__label {
-  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.2s ease;
 }
 
 .mui-text-link:focus-visible {
@@ -25,9 +17,9 @@
 }
 
 .mui-text-link__arrow {
-  display: inline-flex;
-  flex-shrink: 0;
-  transition: transform 0.18s ease;
+  display: inline-block;
+  margin-left: 0.25em;
+  transition: transform 0.2s ease;
 }
 
 .mui-text-link--arrow-right:hover .mui-text-link__arrow {
@@ -36,4 +28,10 @@
 
 .mui-text-link--arrow-up-right:hover .mui-text-link__arrow {
   transform: translate(var(--space-1), calc(var(--space-1) * -1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mui-text-link__arrow {
+    transition: none;
+  }
 }

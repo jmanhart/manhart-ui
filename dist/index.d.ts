@@ -267,9 +267,10 @@ interface TextLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
     children?: ReactNode;
 }
 /**
- * TextLink — the shared inline-anchor primitive. Styling is driven entirely by
- * manhart-ui tokens, so it adapts across every theme the host app loads. Set
- * `arrow` for an inline trailing arrow that slides on hover.
+ * TextLink — the shared inline text-link primitive, matching manhart.io: a
+ * tertiary-coloured link with no underline, plus an optional trailing arrow
+ * glyph that slides on hover. Styling is driven entirely by manhart-ui tokens,
+ * so it adapts across every theme the host app loads.
  */
 declare function TextLink({ arrow, arrowDirection, className, children, ...rest }: TextLinkProps): react.JSX.Element;
 

@@ -11,9 +11,10 @@ export interface TextLinkProps
 }
 
 /**
- * TextLink — the shared inline-anchor primitive. Styling is driven entirely by
- * manhart-ui tokens, so it adapts across every theme the host app loads. Set
- * `arrow` for an inline trailing arrow that slides on hover.
+ * TextLink — the shared inline text-link primitive, matching manhart.io: a
+ * tertiary-coloured link with no underline, plus an optional trailing arrow
+ * glyph that slides on hover. Styling is driven entirely by manhart-ui tokens,
+ * so it adapts across every theme the host app loads.
  */
 export function TextLink({
   arrow = false,
@@ -32,26 +33,11 @@ export function TextLink({
 
   return (
     <a className={classes} {...rest}>
-      <span className="mui-text-link__label">{children}</span>
+      {children}
       {arrow && (
-        <svg
-          className="mui-text-link__arrow"
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          {arrowDirection === "up-right" ? (
-            <path d="M4 12 12 4M6 4h6v6" />
-          ) : (
-            <path d="M3 8h10M9 4l4 4-4 4" />
-          )}
-        </svg>
+        <span className="mui-text-link__arrow" aria-hidden="true">
+          {arrowDirection === "up-right" ? "↗" : "→"}
+        </span>
       )}
     </a>
   );

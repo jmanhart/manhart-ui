@@ -1154,23 +1154,8 @@ function TextLink({
     className
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs16("a", { className: classes, ...rest, children: [
-    /* @__PURE__ */ jsx40("span", { className: "mui-text-link__label", children }),
-    arrow && /* @__PURE__ */ jsx40(
-      "svg",
-      {
-        className: "mui-text-link__arrow",
-        width: "16",
-        height: "16",
-        viewBox: "0 0 16 16",
-        fill: "none",
-        stroke: "currentColor",
-        strokeWidth: "1.5",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        "aria-hidden": "true",
-        children: arrowDirection === "up-right" ? /* @__PURE__ */ jsx40("path", { d: "M4 12 12 4M6 4h6v6" }) : /* @__PURE__ */ jsx40("path", { d: "M3 8h10M9 4l4 4-4 4" })
-      }
-    )
+    children,
+    arrow && /* @__PURE__ */ jsx40("span", { className: "mui-text-link__arrow", "aria-hidden": "true", children: arrowDirection === "up-right" ? "\u2197" : "\u2192" })
   ] });
 }
 
