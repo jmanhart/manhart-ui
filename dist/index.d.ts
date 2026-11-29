@@ -179,6 +179,33 @@ type ModalProps = ModalBaseProps & Omit<HTMLAttributes<HTMLDivElement>, keyof Mo
  */
 declare function Modal({ open, onClose, title, size, closeOnBackdrop, closeOnEscape, className, children, ...rest }: ModalProps): react.ReactPortal | null;
 
+interface DropdownItem {
+    value: string;
+    label: ReactNode;
+    disabled?: boolean;
+}
+type DropdownAlign = "start" | "end";
+interface DropdownBaseProps {
+    items: DropdownItem[];
+    value?: string;
+    onSelect: (value: string) => void;
+    /** Custom trigger content. Defaults to the active item label (or `label`). */
+    trigger?: ReactNode;
+    /** Fallback trigger label when no item is active and no `trigger` is given. */
+    label?: ReactNode;
+    align?: DropdownAlign;
+    children?: ReactNode;
+}
+type DropdownProps = DropdownBaseProps & Omit<HTMLAttributes<HTMLDivElement>, keyof DropdownBaseProps>;
+/**
+ * Dropdown — the shared menu primitive. A trigger button toggles an
+ * absolutely-positioned popover of selectable items. Styling is driven
+ * entirely by manhart-ui tokens, so it adapts across every theme the host
+ * app loads. Dependency-free: open state, outside-click/Escape dismissal
+ * and basic arrow-key navigation are handled internally.
+ */
+declare function Dropdown({ items, value, onSelect, trigger, label, align, className, ...rest }: DropdownProps): react.JSX.Element;
+
 interface IconProps extends SVGProps<SVGSVGElement> {
     /** Width and height of the icon. Defaults to "1em" so it scales with font size. */
     size?: number | string;
@@ -198,4 +225,4 @@ declare function GlobeIcon({ size, "aria-hidden": ariaHidden, ...props }: IconPr
 
 declare function LockIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { type ApplyThemeOptions, ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, ChevronIcon, CloseIcon, DEFAULT_THEME, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MenuIcon, Modal, type ModalProps, type ModalSize, THEME_STORAGE_KEY, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, applyTheme, getStoredTheme };
+export { type ApplyThemeOptions, ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, ChevronIcon, CloseIcon, DEFAULT_THEME, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MenuIcon, Modal, type ModalProps, type ModalSize, THEME_STORAGE_KEY, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, applyTheme, getStoredTheme };

@@ -42,4 +42,11 @@ export type { ThemeOption, ApplyThemeOptions } from "./components/ThemeToggle/th
 export { Modal } from "./components/Modal/Modal";
 export type { ModalProps, ModalSize } from "./components/Modal/Modal";
 
+export { Dropdown } from "./components/Dropdown/Dropdown";
+export type {
+  DropdownProps,
+  DropdownItem,
+  DropdownAlign,
+} from "./components/Dropdown/Dropdown";
+
 export * from "./components/icons";
