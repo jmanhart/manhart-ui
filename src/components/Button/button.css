@@ -1,0 +1,112 @@
+/* Button — namespaced (mui-) so it never collides with host styles.
+   Every value comes from manhart-ui tokens. */
+
+.mui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mui-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mui-button__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.mui-button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* ---- Variants ---- */
+.mui-button--primary {
+  background-color: var(--surface300);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.mui-button--primary:hover:not(:disabled) {
+  background-color: var(--surface400);
+}
+.mui-button--primary:active:not(:disabled) {
+  background-color: var(--surface500);
+  transform: scale(0.98);
+}
+
+.mui-button--secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--surface300);
+}
+.mui-button--secondary:hover:not(:disabled) {
+  background-color: var(--surface100);
+  border-color: var(--divider);
+}
+.mui-button--secondary:active:not(:disabled) {
+  background-color: var(--surface200);
+  transform: scale(0.98);
+}
+
+.mui-button--tertiary {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 2px solid transparent;
+}
+.mui-button--tertiary:hover:not(:disabled) {
+  background-color: var(--surface100);
+  color: var(--text-primary);
+}
+.mui-button--tertiary:active:not(:disabled) {
+  background-color: var(--surface200);
+  color: var(--text-primary);
+  transform: scale(0.98);
+}
+
+/* ---- Sizes ---- */
+.mui-button--small {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+}
+.mui-button--medium {
+  padding: 0.875rem 1.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.mui-button--large {
+  padding: 1.125rem 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* ---- Loading ---- */
+.mui-button--loading {
+  position: relative;
+  color: transparent;
+}
+.mui-button--loading::after {
+  content: "";
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: mui-button-spin 1s linear infinite;
+}
+@keyframes mui-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
