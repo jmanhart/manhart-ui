@@ -1,4 +1,4 @@
-# manhart-tokens
+# manhart-ui
 
 **Source of truth for shared UI across the manhart.io ecosystem**
 (manhart.io, work.manhart.io, records.manhart.io, chess.manhart.io).
@@ -7,8 +7,7 @@
   themes** as plain CSS custom properties. Framework-agnostic: Astro, React
   (Vite/Next), or anything that loads CSS.
 - **Next:** shared React components that consume these tokens. Plan + context
-  in [`ROADMAP.md`](./ROADMAP.md). (Rename pending — this repo will likely be
-  renamed as it grows past tokens.)
+  in [`ROADMAP.md`](./ROADMAP.md).
 
 > Tokens are **the look** (values). Behavior — theme switching, applying
 > tokens to elements, decorative textures — stays in each app.
@@ -16,7 +15,7 @@
 ## Install (git, no registry)
 
 ```bash
-pnpm add github:jmanhart/manhart-tokens
+pnpm add github:jmanhart/manhart-ui
 ```
 
 ## Use
@@ -24,13 +23,13 @@ pnpm add github:jmanhart/manhart-tokens
 Drop-in compiled CSS:
 
 ```ts
-import "manhart-tokens/tokens.css";
+import "manhart-ui/tokens.css";
 ```
 
 Or pull the SCSS source (to compose with your own):
 
 ```scss
-@use "manhart-tokens/scss" as *;
+@use "manhart-ui/scss" as *;
 ```
 
 Then apply the tokens in your own base styles, e.g.:
