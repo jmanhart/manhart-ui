@@ -55,4 +55,10 @@ export type { SelectProps, SelectOption } from "./components/Select/Select";
 export { Tabs } from "./components/Tabs/Tabs";
 export type { TabsProps, TabItem } from "./components/Tabs/Tabs";
 
+export { TextLink } from "./components/TextLink/TextLink";
+export type {
+  TextLinkProps,
+  TextLinkArrowDirection,
+} from "./components/TextLink/TextLink";
+
 export * from "./components/icons";
