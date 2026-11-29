@@ -337,4 +337,20 @@ declare function XIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps)
 
 declare function LockIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, ChevronIcon, CloseIcon, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MenuIcon, Modal, type ModalProps, type ModalSize, NodeIcon, Progress, type ProgressProps, ReactIcon, SassIcon, Select, type SelectOption, type SelectProps, SupabaseIcon, SwiftIcon, THEME_STORAGE_KEY, type TabItem, Tabs, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, TypeScriptIcon, XIcon, applyTheme, getStoredTheme };
+declare function SunIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function MoonIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function MetalIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function OrangeIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function SentryIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function AndurilIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function GarminIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function MarlinIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, ChevronIcon, CloseIcon, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MarlinIcon, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, ReactIcon, SassIcon, Select, type SelectOption, type SelectProps, SentryIcon, SunIcon, SupabaseIcon, SwiftIcon, THEME_STORAGE_KEY, type TabItem, Tabs, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, TypeScriptIcon, XIcon, applyTheme, getStoredTheme };

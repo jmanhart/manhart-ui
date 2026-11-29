@@ -17,3 +17,15 @@ export { BlueskyIcon } from "./BlueskyIcon";
 export { DiscordIcon } from "./DiscordIcon";
 export { XIcon } from "./XIcon";
 export { LockIcon } from "./LockIcon";
+
+// Theme glyphs (pair with ThemeToggle)
+export { SunIcon } from "./SunIcon";
+export { MoonIcon } from "./MoonIcon";
+export { MetalIcon } from "./MetalIcon";
+export { OrangeIcon } from "./OrangeIcon";
+
+// Company marks
+export { SentryIcon } from "./SentryIcon";
+export { AndurilIcon } from "./AndurilIcon";
+export { GarminIcon } from "./GarminIcon";
+export { MarlinIcon } from "./MarlinIcon";
