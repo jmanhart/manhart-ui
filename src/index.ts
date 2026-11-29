@@ -54,7 +54,7 @@ export { Select } from "./components/Select/Select";
 export type { SelectProps, SelectOption } from "./components/Select/Select";
 
 export { Tabs } from "./components/Tabs/Tabs";
-export type { TabsProps, TabItem } from "./components/Tabs/Tabs";
+export type { TabsProps, TabItem, TabsOrientation } from "./components/Tabs/Tabs";
 
 export { TextLink } from "./components/TextLink/TextLink";
 export type {
@@ -79,5 +79,12 @@ export type {
   ContentLayoutProps,
   ProseWidth,
 } from "./components/ContentLayout/ContentLayout";
+
+export {
+  Sidebar,
+  SidebarGroup,
+  SidebarItem,
+} from "./components/Sidebar/Sidebar";
+export type { SidebarItemProps } from "./components/Sidebar/Sidebar";
 
 export * from "./components/icons";

@@ -8,6 +8,8 @@ export interface TabItem {
   disabled?: boolean;
 }
 
+export type TabsOrientation = "horizontal" | "vertical";
+
 interface TabsBaseProps {
   tabs: TabItem[];
   /** Controlled active value. When set, the component does not manage its own state. */
@@ -15,6 +17,8 @@ interface TabsBaseProps {
   /** Initial active value in uncontrolled mode. Defaults to the first tab. */
   defaultValue?: string;
   onChange?: (value: string) => void;
+  /** Horizontal (default) or vertical tab bar. */
+  orientation?: TabsOrientation;
 }
 
 export type TabsProps = TabsBaseProps &
@@ -22,15 +26,16 @@ export type TabsProps = TabsBaseProps &
 
 /**
  * Tabs — the shared tablist primitive. Renders an accessible roving-tabindex
- * tablist; consumers render content based on the active value (surfaced via
- * `onChange`). Styling is driven entirely by manhart-ui tokens, so it adapts
- * across every theme the host app loads.
+ * tablist, horizontal or vertical; consumers render content based on the active
+ * value (surfaced via `onChange`). Styling is driven entirely by manhart-ui
+ * tokens, so it adapts across every theme the host app loads.
  */
 export function Tabs({
   tabs,
   value,
   defaultValue,
   onChange,
+  orientation = "horizontal",
   className = "",
   ...rest
 }: TabsProps) {
@@ -60,13 +65,16 @@ export function Tabs({
     return acc;
   }, []);
 
+  const nextKey = orientation === "vertical" ? "ArrowDown" : "ArrowRight";
+  const prevKey = orientation === "vertical" ? "ArrowUp" : "ArrowLeft";
+
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     if (enabledIndexes.length === 0) return;
     const position = enabledIndexes.indexOf(index);
 
-    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+    if (event.key === nextKey || event.key === prevKey) {
       event.preventDefault();
-      const delta = event.key === "ArrowRight" ? 1 : -1;
+      const delta = event.key === nextKey ? 1 : -1;
       const base = position === -1 ? 0 : position;
       const nextPosition =
         (base + delta + enabledIndexes.length) % enabledIndexes.length;
@@ -80,16 +88,19 @@ export function Tabs({
     }
   };
 
-  const classes = ["mui-tabs", className].filter(Boolean).join(" ");
+  const classes = [
+    "mui-tabs",
+    orientation === "vertical" && "mui-tabs--vertical",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <div className={classes} role="tablist" {...rest}>
+    <div className={classes} role="tablist" aria-orientation={orientation} {...rest}>
       {tabs.map((tab, index) => {
         const active = tab.value === activeValue;
-        const tabClasses = [
-          "mui-tabs__tab",
-          active && "mui-tabs__tab--active",
-        ]
+        const tabClasses = ["mui-tabs__tab", active && "mui-tabs__tab--active"]
           .filter(Boolean)
           .join(" ");
         return (

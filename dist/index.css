@@ -641,6 +641,23 @@ a.mui-card {
   outline: 2px solid var(--link);
   outline-offset: 2px;
 }
+.mui-tabs--vertical {
+  flex-direction: column;
+  align-items: stretch;
+  border-bottom: none;
+  border-left: var(--border-width) solid var(--divider);
+}
+.mui-tabs--vertical .mui-tabs__tab {
+  margin-bottom: 0;
+  margin-left: calc(var(--border-width) * -1);
+  border-bottom: none;
+  border-left: 2px solid transparent;
+  text-align: left;
+}
+.mui-tabs--vertical .mui-tabs__tab--active {
+  border-bottom-color: transparent;
+  border-left-color: var(--link);
+}
 
 /* src/components/TextLink/text-link.css */
 .mui-text-link {
@@ -866,4 +883,65 @@ a.mui-card {
 }
 .mui-content--wide {
   max-width: var(--container-lg);
+}
+
+/* src/components/Sidebar/sidebar.css */
+.mui-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  box-sizing: border-box;
+  padding: var(--space-5) var(--space-4);
+  background: var(--surface000);
+  border-right: var(--border-width) solid var(--divider);
+}
+.mui-sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.mui-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.mui-sidebar__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.mui-sidebar__group-title {
+  margin: 0 0 var(--space-1);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.mui-sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--text-secondary);
+}
+.mui-sidebar__link:hover {
+  background: var(--surface100);
+  color: var(--text-primary);
+}
+.mui-sidebar__link--active {
+  background: var(--surface200);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.mui-sidebar__link:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.mui-sidebar__icon {
+  display: inline-flex;
+  align-items: center;
 }

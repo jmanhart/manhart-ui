@@ -1,5 +1,5 @@
 import * as react from 'react';
-import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, SelectHTMLAttributes, SVGProps } from 'react';
+import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, SelectHTMLAttributes, ElementType, SVGProps } from 'react';
 
 type ButtonVariant = "primary" | "secondary" | "tertiary";
 type ButtonSize = "small" | "medium" | "large";
@@ -240,6 +240,7 @@ interface TabItem {
     label: ReactNode;
     disabled?: boolean;
 }
+type TabsOrientation = "horizontal" | "vertical";
 interface TabsBaseProps {
     tabs: TabItem[];
     /** Controlled active value. When set, the component does not manage its own state. */
@@ -247,15 +248,17 @@ interface TabsBaseProps {
     /** Initial active value in uncontrolled mode. Defaults to the first tab. */
     defaultValue?: string;
     onChange?: (value: string) => void;
+    /** Horizontal (default) or vertical tab bar. */
+    orientation?: TabsOrientation;
 }
 type TabsProps = TabsBaseProps & Omit<HTMLAttributes<HTMLDivElement>, keyof TabsBaseProps | "onChange">;
 /**
  * Tabs — the shared tablist primitive. Renders an accessible roving-tabindex
- * tablist; consumers render content based on the active value (surfaced via
- * `onChange`). Styling is driven entirely by manhart-ui tokens, so it adapts
- * across every theme the host app loads.
+ * tablist, horizontal or vertical; consumers render content based on the active
+ * value (surfaced via `onChange`). Styling is driven entirely by manhart-ui
+ * tokens, so it adapts across every theme the host app loads.
  */
-declare function Tabs({ tabs, value, defaultValue, onChange, className, ...rest }: TabsProps): react.JSX.Element;
+declare function Tabs({ tabs, value, defaultValue, onChange, orientation, className, ...rest }: TabsProps): react.JSX.Element;
 
 type TextLinkArrowDirection = "right" | "up-right";
 interface TextLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -368,6 +371,40 @@ type ContentLayoutProps = ContentLayoutBaseProps & Omit<HTMLAttributes<HTMLDivEl
  */
 declare function ContentLayout({ variant, sidebar, leftRatio, rightRatio, stickyLeft, maxWidth, className, children, ...rest }: ContentLayoutProps): react.JSX.Element;
 
+interface SidebarProps extends HTMLAttributes<HTMLElement> {
+    /** Header region pinned at the top (brand, actions, a ThemeToggle). */
+    header?: ReactNode;
+    /** The grouped nav content — SidebarGroup / SidebarItem. */
+    children?: ReactNode;
+    /** Accessible name for the nav landmark. */
+    navLabel?: string;
+}
+/**
+ * Sidebar — the shared vertical navigation shell. A bordered panel with an
+ * optional header and a grouped nav body. Routing-agnostic: compose it from
+ * SidebarGroup + SidebarItem, where SidebarItem is polymorphic (`as`) so you
+ * drop in a router Link or a plain anchor. Positioning (sticky, full height)
+ * belongs to the surrounding layout. Token-driven; adapts across every theme.
+ */
+declare function Sidebar({ header, navLabel, className, children, ...rest }: SidebarProps): react.JSX.Element;
+interface SidebarGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
+    /** Optional uppercase section label. */
+    title?: ReactNode;
+    children?: ReactNode;
+}
+declare function SidebarGroup({ title, className, children, ...rest }: SidebarGroupProps): react.JSX.Element;
+type SidebarItemProps = {
+    /** Element/component to render — defaults to `a`. Pass a router Link here. */
+    as?: ElementType;
+    /** Marks the item as current (active highlight + `aria-current="page"`). */
+    active?: boolean;
+    /** Optional leading glyph. */
+    icon?: ReactNode;
+    className?: string;
+    children?: ReactNode;
+} & Record<string, unknown>;
+declare function SidebarItem({ as, active, icon, className, children, ...rest }: SidebarItemProps): react.JSX.Element;
+
 interface IconProps extends SVGProps<SVGSVGElement> {
     /** Width and height of the icon. Defaults to "1em" so it scales with font size. */
     size?: number | string;
@@ -425,4 +462,4 @@ declare function GarminIcon({ size, "aria-hidden": ariaHidden, ...props }: IconP
 
 declare function MarlinIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, ReactIcon, SassIcon, Select, type SelectOption, type SelectProps, SentryIcon, SunIcon, SupabaseIcon, SwiftIcon, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme };
+export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, ReactIcon, SassIcon, Select, type SelectOption, type SelectProps, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, SunIcon, SupabaseIcon, SwiftIcon, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme };

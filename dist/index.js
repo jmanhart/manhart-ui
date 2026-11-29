@@ -1065,6 +1065,7 @@ function Tabs({
   value,
   defaultValue,
   onChange,
+  orientation = "horizontal",
   className = "",
   ...rest
 }) {
@@ -1090,12 +1091,14 @@ function Tabs({
     if (!tab.disabled) acc.push(index);
     return acc;
   }, []);
+  const nextKey = orientation === "vertical" ? "ArrowDown" : "ArrowRight";
+  const prevKey = orientation === "vertical" ? "ArrowUp" : "ArrowLeft";
   const handleKeyDown = (event, index) => {
     if (enabledIndexes.length === 0) return;
     const position = enabledIndexes.indexOf(index);
-    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+    if (event.key === nextKey || event.key === prevKey) {
       event.preventDefault();
-      const delta = event.key === "ArrowRight" ? 1 : -1;
+      const delta = event.key === nextKey ? 1 : -1;
       const base = position === -1 ? 0 : position;
       const nextPosition = (base + delta + enabledIndexes.length) % enabledIndexes.length;
       focusAndSelect(enabledIndexes[nextPosition]);
@@ -1107,13 +1110,14 @@ function Tabs({
       focusAndSelect(enabledIndexes[enabledIndexes.length - 1]);
     }
   };
-  const classes = ["mui-tabs", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx39("div", { className: classes, role: "tablist", ...rest, children: tabs.map((tab, index) => {
+  const classes = [
+    "mui-tabs",
+    orientation === "vertical" && "mui-tabs--vertical",
+    className
+  ].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsx39("div", { className: classes, role: "tablist", "aria-orientation": orientation, ...rest, children: tabs.map((tab, index) => {
     const active = tab.value === activeValue;
-    const tabClasses = [
-      "mui-tabs__tab",
-      active && "mui-tabs__tab--active"
-    ].filter(Boolean).join(" ");
+    const tabClasses = ["mui-tabs__tab", active && "mui-tabs__tab--active"].filter(Boolean).join(" ");
     return /* @__PURE__ */ jsx39(
       "button",
       {
@@ -1408,6 +1412,61 @@ function ContentLayout({
     /* @__PURE__ */ jsx44("div", { className: "mui-content__main", style: { flex: `${rightRatio} 1 0` }, children })
   ] });
 }
+
+// src/components/Sidebar/Sidebar.tsx
+import { jsx as jsx45, jsxs as jsxs19 } from "react/jsx-runtime";
+function Sidebar({
+  header,
+  navLabel = "Sidebar",
+  className = "",
+  children,
+  ...rest
+}) {
+  const classes = ["mui-sidebar", className].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsxs19("aside", { className: classes, ...rest, children: [
+    header != null && /* @__PURE__ */ jsx45("div", { className: "mui-sidebar__header", children: header }),
+    /* @__PURE__ */ jsx45("nav", { className: "mui-sidebar__nav", "aria-label": navLabel, children })
+  ] });
+}
+function SidebarGroup({
+  title,
+  className = "",
+  children,
+  ...rest
+}) {
+  const classes = ["mui-sidebar__group", className].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsxs19("div", { className: classes, ...rest, children: [
+    title != null && /* @__PURE__ */ jsx45("p", { className: "mui-sidebar__group-title", children: title }),
+    children
+  ] });
+}
+function SidebarItem({
+  as,
+  active = false,
+  icon,
+  className = "",
+  children,
+  ...rest
+}) {
+  const Component = as ?? "a";
+  const classes = [
+    "mui-sidebar__link",
+    active && "mui-sidebar__link--active",
+    className
+  ].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsxs19(
+    Component,
+    {
+      className: classes,
+      "aria-current": active ? "page" : void 0,
+      ...rest,
+      children: [
+        icon != null && /* @__PURE__ */ jsx45("span", { className: "mui-sidebar__icon", children: icon }),
+        /* @__PURE__ */ jsx45("span", { className: "mui-sidebar__label", children })
+      ]
+    }
+  );
+}
 export {
   AndurilIcon,
   AppBar,
@@ -1445,6 +1504,9 @@ export {
   SassIcon,
   Select,
   SentryIcon,
+  Sidebar,
+  SidebarGroup,
+  SidebarItem,
   SunIcon,
   SupabaseIcon,
   SwiftIcon,
