@@ -313,6 +313,28 @@ declare function GithubIcon({ size, "aria-hidden": ariaHidden, ...props }: IconP
 
 declare function GlobeIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
+declare function CheckIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function ReactIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function TypeScriptIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function SupabaseIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function AstroIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function SassIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function NodeIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function SwiftIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function BlueskyIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function DiscordIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
+declare function XIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+
 declare function LockIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, ChevronIcon, CloseIcon, DEFAULT_THEME, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MenuIcon, Modal, type ModalProps, type ModalSize, Progress, type ProgressProps, Select, type SelectOption, type SelectProps, THEME_STORAGE_KEY, type TabItem, Tabs, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, applyTheme, getStoredTheme };
+export { AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, ChevronIcon, CloseIcon, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MenuIcon, Modal, type ModalProps, type ModalSize, NodeIcon, Progress, type ProgressProps, ReactIcon, SassIcon, Select, type SelectOption, type SelectProps, SupabaseIcon, SwiftIcon, THEME_STORAGE_KEY, type TabItem, Tabs, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, TypeScriptIcon, XIcon, applyTheme, getStoredTheme };
