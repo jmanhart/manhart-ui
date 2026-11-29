@@ -105,4 +105,13 @@ export type { RadioProps, RadioGroupProps } from "./components/Radio/Radio";
 export { Switch } from "./components/Switch/Switch";
 export type { SwitchProps } from "./components/Switch/Switch";
 
+export { CopyField, CopyButton } from "./components/CopyField/CopyField";
+export type {
+  CopyFieldProps,
+  CopyButtonProps,
+} from "./components/CopyField/CopyField";
+
+export { MaskedIcon } from "./components/MaskedIcon/MaskedIcon";
+export type { MaskedIconProps } from "./components/MaskedIcon/MaskedIcon";
+
 export * from "./components/icons";

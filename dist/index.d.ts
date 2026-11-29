@@ -522,6 +522,55 @@ interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"
  */
 declare function Switch({ label, className, ...rest }: SwitchProps): react.JSX.Element;
 
+interface CopyButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+    /** Text copied to the clipboard when the button is pressed. */
+    value: string;
+    /** Resting label; swapped for "Copied" feedback for ~1.5s after a copy. */
+    children?: ReactNode;
+}
+/**
+ * CopyButton — the shared copy-to-clipboard button primitive. Styling is driven
+ * entirely by manhart-ui tokens, so it adapts across every theme the host app
+ * loads. Copies its `value`, then shows transient "Copied" feedback.
+ */
+declare function CopyButton({ value, children, className, onClick, type, ...rest }: CopyButtonProps): react.JSX.Element;
+interface CopyFieldProps {
+    /** Value shown in the field and copied to the clipboard. */
+    value: string;
+    /** Accessible label for the read-only field. */
+    label?: string;
+    /** Whether the field is read-only. Defaults to true. */
+    readOnly?: boolean;
+    /** Render the value in a monospace font. Defaults to false. */
+    mono?: boolean;
+    /** Extra class names merged onto the field wrapper. */
+    className?: string;
+}
+/**
+ * CopyField — the shared copy-to-clipboard field primitive: a read-only input
+ * paired with a trailing CopyButton. Styling is driven entirely by manhart-ui
+ * tokens, so it adapts across every theme the host app loads.
+ */
+declare function CopyField({ value, label, readOnly, mono, className, }: CopyFieldProps): react.JSX.Element;
+
+interface MaskedIconProps extends HTMLAttributes<HTMLSpanElement> {
+    /** URL of the SVG (or any image) to render as a mask. */
+    src: string;
+    /** Rendered size; a number is treated as pixels. Defaults to 24. */
+    size?: number | string;
+    /** Wrap the icon in a bordered circle badge. */
+    badge?: boolean;
+    /** Accessible name. When given the icon is role="img"; otherwise it is aria-hidden. */
+    label?: string;
+}
+/**
+ * MaskedIcon — the shared icon primitive. It renders any SVG URL as a CSS
+ * mask painted with currentColor, so the icon tints to the surrounding text
+ * colour. Styling is driven entirely by manhart-ui tokens, so it adapts
+ * across every theme the host app loads.
+ */
+declare function MaskedIcon({ src, size, badge, label, className, style, ...rest }: MaskedIconProps): react.JSX.Element;
+
 interface IconProps extends SVGProps<SVGSVGElement> {
     /** Width and height of the icon. Defaults to "1em" so it scales with font size. */
     size?: number | string;
@@ -579,4 +628,4 @@ declare function GarminIcon({ size, "aria-hidden": ariaHidden, ...props }: IconP
 
 declare function MarlinIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, Lightbox, type LightboxProps, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, ReactIcon, SassIcon, Select, type SelectOption, type SelectProps, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme };
+export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, Lightbox, type LightboxProps, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, ReactIcon, SassIcon, Select, type SelectOption, type SelectProps, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme };

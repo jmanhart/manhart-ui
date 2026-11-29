@@ -1869,6 +1869,119 @@ function Switch({ label, className = "", ...rest }) {
     label != null && /* @__PURE__ */ jsx51("span", { className: "mui-switch__label", children: label })
   ] });
 }
+
+// src/components/CopyField/CopyField.tsx
+import { useCallback as useCallback2, useEffect as useEffect9, useRef as useRef8, useState as useState9 } from "react";
+import { jsx as jsx52, jsxs as jsxs25 } from "react/jsx-runtime";
+async function copyToClipboard(value) {
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch {
+    }
+  }
+  if (typeof document === "undefined") return false;
+  try {
+    const textarea = document.createElement("textarea");
+    textarea.value = value;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "absolute";
+    textarea.style.left = "-9999px";
+    document.body.appendChild(textarea);
+    textarea.select();
+    textarea.setSelectionRange(0, value.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(textarea);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+function CopyButton({
+  value,
+  children = "Copy",
+  className = "",
+  onClick,
+  type = "button",
+  ...rest
+}) {
+  const [copied, setCopied] = useState9(false);
+  const timer = useRef8(void 0);
+  useEffect9(
+    () => () => clearTimeout(timer.current),
+    []
+  );
+  const handleClick = useCallback2(
+    async (event) => {
+      onClick?.(event);
+      if (event.defaultPrevented) return;
+      const ok = await copyToClipboard(value);
+      if (!ok) return;
+      setCopied(true);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 1500);
+    },
+    [onClick, value]
+  );
+  const classes = ["mui-copy-button", copied && "mui-copy-button--copied", className].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsx52(
+    "button",
+    {
+      type,
+      className: classes,
+      onClick: handleClick,
+      "aria-live": "polite",
+      ...rest,
+      children: copied ? "Copied" : children
+    }
+  );
+}
+function CopyField({
+  value,
+  label,
+  readOnly = true,
+  mono = false,
+  className = ""
+}) {
+  const classes = ["mui-copy-field", mono && "mui-copy-field--mono", className].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsxs25("div", { className: classes, children: [
+    /* @__PURE__ */ jsx52(
+      "input",
+      {
+        type: "text",
+        className: "mui-copy-field__input",
+        value,
+        readOnly,
+        "aria-label": label,
+        onFocus: (event) => event.currentTarget.select()
+      }
+    ),
+    /* @__PURE__ */ jsx52(CopyButton, { value, "aria-label": label ? `Copy ${label}` : "Copy" })
+  ] });
+}
+
+// src/components/MaskedIcon/MaskedIcon.tsx
+import { jsx as jsx53 } from "react/jsx-runtime";
+var toDimension = (value) => typeof value === "number" ? `${value}px` : value;
+function MaskedIcon({
+  src,
+  size = 24,
+  badge = false,
+  label,
+  className = "",
+  style,
+  ...rest
+}) {
+  const classes = ["mui-masked-icon", badge && "mui-masked-icon--badge", className].filter(Boolean).join(" ");
+  const a11y = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };
+  const mergedStyle = {
+    ...style,
+    ["--mui-masked-icon-size"]: toDimension(size),
+    ["--mui-masked-icon-src"]: `url("${src}")`
+  };
+  return /* @__PURE__ */ jsx53("span", { className: classes, style: mergedStyle, ...a11y, ...rest, children: /* @__PURE__ */ jsx53("span", { className: "mui-masked-icon__glyph" }) });
+}
 export {
   AndurilIcon,
   AppBar,
@@ -1883,6 +1996,8 @@ export {
   ChevronIcon,
   CloseIcon,
   ContentLayout,
+  CopyButton,
+  CopyField,
   DEFAULT_THEME,
   DiscordIcon,
   Dropdown,
@@ -1897,6 +2012,7 @@ export {
   MANHART_THEMES,
   MANHART_THEME_ICONS,
   MarlinIcon,
+  MaskedIcon,
   Media,
   MenuIcon,
   MetalIcon,
