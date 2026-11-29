@@ -9,4 +9,11 @@ export type {
   ButtonSize,
 } from "./components/Button/Button";
 
+export { Badge } from "./components/Badge/Badge";
+export type {
+  BadgeProps,
+  BadgeVariant,
+  BadgeSize,
+} from "./components/Badge/Badge";
+
 export * from "./components/icons";
