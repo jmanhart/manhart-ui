@@ -261,9 +261,13 @@ type TabsProps = TabsBaseProps & Omit<HTMLAttributes<HTMLDivElement>, keyof Tabs
 declare function Tabs({ tabs, value, defaultValue, onChange, orientation, className, ...rest }: TabsProps): react.JSX.Element;
 
 type TextLinkArrowDirection = "right" | "up-right";
+type TextLinkSize = "small" | "medium" | "large";
 interface TextLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
     /** Current/selected link — matches the hover treatment and sets aria-current. */
     active?: boolean;
+    /** Type-scale size. Omit to inherit the surrounding font-size.
+     *  `medium` ≈ the manhart.io app-bar nav, `large` ≈ its main-page nav. */
+    size?: TextLinkSize;
     /** Add an optional trailing arrow glyph that slides on hover. */
     arrow?: boolean;
     arrowDirection?: TextLinkArrowDirection;
@@ -277,7 +281,7 @@ interface TextLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
  * `--mui-text-link-underline*` custom props). Styling is driven entirely by
  * manhart-ui tokens, so it adapts across every theme the host app loads.
  */
-declare function TextLink({ active, arrow, arrowDirection, className, children, ...rest }: TextLinkProps): react.JSX.Element;
+declare function TextLink({ active, size, arrow, arrowDirection, className, children, ...rest }: TextLinkProps): react.JSX.Element;
 
 interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
     value: number;
@@ -634,4 +638,4 @@ declare function GarminIcon({ size, "aria-hidden": ariaHidden, ...props }: IconP
 
 declare function MarlinIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, Lightbox, type LightboxProps, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, ReactIcon, SassIcon, Select, type SelectOption, type SelectProps, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme };
+export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, Lightbox, type LightboxProps, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, ReactIcon, SassIcon, Select, type SelectOption, type SelectProps, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme };

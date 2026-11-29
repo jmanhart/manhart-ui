@@ -17,6 +17,20 @@
   --mui-text-link-bottom: 0.05em;
 }
 
+/* Type-scale sizes. Underline is em-based, so it scales automatically.
+   medium ≈ manhart.io app-bar nav; large ≈ its main-page nav. */
+.mui-text-link--small {
+  font-size: var(--h5-size);
+}
+
+.mui-text-link--medium {
+  font-size: var(--h4-size);
+}
+
+.mui-text-link--large {
+  font-size: var(--h3-size);
+}
+
 .mui-text-link::after {
   content: "";
   position: absolute;

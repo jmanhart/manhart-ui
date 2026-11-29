@@ -2,11 +2,15 @@ import type { AnchorHTMLAttributes, ReactNode } from "react";
 import "./text-link.css";
 
 export type TextLinkArrowDirection = "right" | "up-right";
+export type TextLinkSize = "small" | "medium" | "large";
 
 export interface TextLinkProps
   extends AnchorHTMLAttributes<HTMLAnchorElement> {
   /** Current/selected link — matches the hover treatment and sets aria-current. */
   active?: boolean;
+  /** Type-scale size. Omit to inherit the surrounding font-size.
+   *  `medium` ≈ the manhart.io app-bar nav, `large` ≈ its main-page nav. */
+  size?: TextLinkSize;
   /** Add an optional trailing arrow glyph that slides on hover. */
   arrow?: boolean;
   arrowDirection?: TextLinkArrowDirection;
@@ -23,6 +27,7 @@ export interface TextLinkProps
  */
 export function TextLink({
   active = false,
+  size,
   arrow = false,
   arrowDirection = "right",
   className = "",
@@ -32,6 +37,7 @@ export function TextLink({
   const classes = [
     "mui-text-link",
     active && "mui-text-link--active",
+    size && `mui-text-link--${size}`,
     arrow && `mui-text-link--arrow-${arrowDirection}`,
     className,
   ]

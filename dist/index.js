@@ -1143,6 +1143,7 @@ function Tabs({
 import { jsx as jsx40, jsxs as jsxs16 } from "react/jsx-runtime";
 function TextLink({
   active = false,
+  size,
   arrow = false,
   arrowDirection = "right",
   className = "",
@@ -1152,6 +1153,7 @@ function TextLink({
   const classes = [
     "mui-text-link",
     active && "mui-text-link--active",
+    size && `mui-text-link--${size}`,
     arrow && `mui-text-link--arrow-${arrowDirection}`,
     className
   ].filter(Boolean).join(" ");

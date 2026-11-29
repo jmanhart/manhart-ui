@@ -60,6 +60,7 @@ export { TextLink } from "./components/TextLink/TextLink";
 export type {
   TextLinkProps,
   TextLinkArrowDirection,
+  TextLinkSize,
 } from "./components/TextLink/TextLink";
 
 export { Progress } from "./components/Progress/Progress";
