@@ -5,9 +5,9 @@
   display: block;
   box-sizing: border-box;
   padding: var(--space-5);
-  background-color: var(--card-bg, var(--surface100));
+  background-color: var(--card-bg, var(--surface200));
   border: var(--border-width) solid var(--divider);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   color: var(--text-primary);
   box-shadow: var(--card-shadow);
 }
@@ -21,14 +21,12 @@ a.mui-card {
 /* ---- Interactive (hover elevation) ---- */
 .mui-card--interactive {
   transition:
-    box-shadow 0.18s ease,
-    border-color 0.18s ease,
-    background-color 0.18s ease;
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .mui-card--interactive:hover {
-  background-color: var(--card-bg-hover, var(--surface100));
-  border-color: var(--card-border-hover);
+  background-color: var(--card-bg-hover, var(--surface300));
   box-shadow: var(--card-shadow-hover);
 }
 

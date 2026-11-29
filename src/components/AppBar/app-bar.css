@@ -24,7 +24,7 @@
 .mui-app-bar__links {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: 1.25rem;
   margin-right: auto;
 }
 
@@ -35,9 +35,9 @@
 }
 
 .mui-app-bar__link {
-  color: var(--text-secondary);
+  color: var(--text-tertiary);
   text-decoration: none;
-  font-size: 0.9375rem;
+  font-size: 0.75rem;
   line-height: 1;
 }
 
@@ -80,6 +80,7 @@
   gap: var(--space-5);
   padding: var(--space-4);
   background-color: var(--surface000);
+  animation: mui-app-bar-overlay-in 0.3s ease;
 }
 
 .mui-app-bar__overlay-top {
@@ -93,12 +94,16 @@
 
 .mui-app-bar__overlay-links {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: var(--space-5);
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
 }
 
 .mui-app-bar__overlay-links .mui-app-bar__link {
-  font-size: 1.25rem;
+  font-size: 2rem;
+  font-weight: 500;
 }
 
 .mui-app-bar__overlay-actions {
@@ -109,12 +114,21 @@
 }
 
 /* ---- Responsive: hide links row, show burger on small screens ---- */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .mui-app-bar__links {
     display: none;
   }
 
   .mui-app-bar__actions > .mui-app-bar__burger {
     display: inline-flex;
+  }
+}
+
+@keyframes mui-app-bar-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }

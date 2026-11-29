@@ -31,6 +31,11 @@
   gap: 0.25rem;
 }
 
+.mui-badge--small .mui-badge__text {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 /* ---- Icon ---- */
 .mui-badge__icon {
   display: inline-flex;
@@ -54,6 +59,9 @@
 /* ---- Stat label + value pair ---- */
 .mui-badge__label {
   color: var(--text-tertiary);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 .mui-badge__value {
   color: var(--text-secondary);
@@ -104,6 +112,12 @@
 }
 .mui-badge:not(.mui-badge--static):not(.mui-badge--icon-only):hover {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark themes deepen the hover shadow, matching manhart.io's Tag. */
+.dark-theme .mui-badge:not(.mui-badge--static):not(.mui-badge--icon-only):hover,
+[data-theme="dark"] .mui-badge:not(.mui-badge--static):not(.mui-badge--icon-only):hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 /* ---- Static / icon-only: no pointer, no hover ---- */
