@@ -260,6 +260,19 @@ interface TextLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
  */
 declare function TextLink({ arrow, arrowDirection, className, children, ...rest }: TextLinkProps): react.JSX.Element;
 
+interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
+    value: number;
+    max?: number;
+    /** Accessible name announced for the progress bar. */
+    label?: string;
+}
+/**
+ * Progress — the shared meter primitive. A slim track with a token-driven
+ * fill whose width reflects the clamped percentage. Styling is driven entirely
+ * by manhart-ui tokens, so it adapts across every theme the host app loads.
+ */
+declare function Progress({ value, max, label, className, ...rest }: ProgressProps): react.JSX.Element;
+
 interface IconProps extends SVGProps<SVGSVGElement> {
     /** Width and height of the icon. Defaults to "1em" so it scales with font size. */
     size?: number | string;
@@ -279,4 +292,4 @@ declare function GlobeIcon({ size, "aria-hidden": ariaHidden, ...props }: IconPr
 
 declare function LockIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { type ApplyThemeOptions, ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, ChevronIcon, CloseIcon, DEFAULT_THEME, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MenuIcon, Modal, type ModalProps, type ModalSize, Select, type SelectOption, type SelectProps, THEME_STORAGE_KEY, type TabItem, Tabs, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, applyTheme, getStoredTheme };
+export { type ApplyThemeOptions, ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, ChevronIcon, CloseIcon, DEFAULT_THEME, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MenuIcon, Modal, type ModalProps, type ModalSize, Progress, type ProgressProps, Select, type SelectOption, type SelectProps, THEME_STORAGE_KEY, type TabItem, Tabs, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, applyTheme, getStoredTheme };

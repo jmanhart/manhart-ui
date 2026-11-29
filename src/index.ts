@@ -61,4 +61,7 @@ export type {
   TextLinkArrowDirection,
 } from "./components/TextLink/TextLink";
 
+export { Progress } from "./components/Progress/Progress";
+export type { ProgressProps } from "./components/Progress/Progress";
+
 export * from "./components/icons";

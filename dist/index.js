@@ -617,8 +617,35 @@ function TextLink({
   ] });
 }
 
+// src/components/Progress/Progress.tsx
+import { jsx as jsx14 } from "react/jsx-runtime";
+function Progress({
+  value,
+  max = 100,
+  label,
+  className = "",
+  ...rest
+}) {
+  const clamped = Math.min(Math.max(value, 0), max);
+  const percent = max > 0 ? clamped / max * 100 : 0;
+  const classes = ["mui-progress", className].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsx14(
+    "div",
+    {
+      className: classes,
+      role: "progressbar",
+      "aria-valuemin": 0,
+      "aria-valuemax": max,
+      "aria-valuenow": clamped,
+      "aria-label": label,
+      ...rest,
+      children: /* @__PURE__ */ jsx14("div", { className: "mui-progress__fill", style: { width: `${percent}%` } })
+    }
+  );
+}
+
 // src/components/icons/ArrowIcon.tsx
-import { jsx as jsx14, jsxs as jsxs7 } from "react/jsx-runtime";
+import { jsx as jsx15, jsxs as jsxs7 } from "react/jsx-runtime";
 function ArrowIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
   return /* @__PURE__ */ jsxs7(
     "svg",
@@ -635,17 +662,17 @@ function ArrowIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
       "aria-hidden": ariaHidden,
       ...props,
       children: [
-        /* @__PURE__ */ jsx14("path", { d: "M5 12h14" }),
-        /* @__PURE__ */ jsx14("path", { d: "M12 5l-7 7 7 7" })
+        /* @__PURE__ */ jsx15("path", { d: "M5 12h14" }),
+        /* @__PURE__ */ jsx15("path", { d: "M12 5l-7 7 7 7" })
       ]
     }
   );
 }
 
 // src/components/icons/ChevronIcon.tsx
-import { jsx as jsx15 } from "react/jsx-runtime";
+import { jsx as jsx16 } from "react/jsx-runtime";
 function ChevronIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
-  return /* @__PURE__ */ jsx15(
+  return /* @__PURE__ */ jsx16(
     "svg",
     {
       xmlns: "http://www.w3.org/2000/svg",
@@ -655,13 +682,13 @@ function ChevronIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props 
       fill: "currentColor",
       "aria-hidden": ariaHidden,
       ...props,
-      children: /* @__PURE__ */ jsx15("path", { d: "M7.43934 12.9393C6.85355 13.5251 6.85355 14.4749 7.43934 15.0607L16.9853 24.6066C17.5711 25.1924 18.5208 25.1924 19.1066 24.6066C19.6924 24.0208 19.6924 23.0711 19.1066 22.4853L10.6213 14L19.1066 5.51472C19.6924 4.92893 19.6924 3.97918 19.1066 3.3934C18.5208 2.80761 17.5711 2.80761 16.9853 3.3934L7.43934 12.9393Z" })
+      children: /* @__PURE__ */ jsx16("path", { d: "M7.43934 12.9393C6.85355 13.5251 6.85355 14.4749 7.43934 15.0607L16.9853 24.6066C17.5711 25.1924 18.5208 25.1924 19.1066 24.6066C19.6924 24.0208 19.6924 23.0711 19.1066 22.4853L10.6213 14L19.1066 5.51472C19.6924 4.92893 19.6924 3.97918 19.1066 3.3934C18.5208 2.80761 17.5711 2.80761 16.9853 3.3934L7.43934 12.9393Z" })
     }
   );
 }
 
 // src/components/icons/MenuIcon.tsx
-import { jsx as jsx16, jsxs as jsxs8 } from "react/jsx-runtime";
+import { jsx as jsx17, jsxs as jsxs8 } from "react/jsx-runtime";
 function MenuIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
   return /* @__PURE__ */ jsxs8(
     "svg",
@@ -674,16 +701,16 @@ function MenuIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) 
       "aria-hidden": ariaHidden,
       ...props,
       children: [
-        /* @__PURE__ */ jsx16("path", { d: "M23 5H5V8H23V5Z" }),
-        /* @__PURE__ */ jsx16("path", { d: "M23 17H5V20H23V17Z" }),
-        /* @__PURE__ */ jsx16("path", { d: "M23 11H5V14H23V11Z" })
+        /* @__PURE__ */ jsx17("path", { d: "M23 5H5V8H23V5Z" }),
+        /* @__PURE__ */ jsx17("path", { d: "M23 17H5V20H23V17Z" }),
+        /* @__PURE__ */ jsx17("path", { d: "M23 11H5V14H23V11Z" })
       ]
     }
   );
 }
 
 // src/components/icons/CloseIcon.tsx
-import { jsx as jsx17, jsxs as jsxs9 } from "react/jsx-runtime";
+import { jsx as jsx18, jsxs as jsxs9 } from "react/jsx-runtime";
 function CloseIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
   return /* @__PURE__ */ jsxs9(
     "svg",
@@ -700,17 +727,17 @@ function CloseIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
       "aria-hidden": ariaHidden,
       ...props,
       children: [
-        /* @__PURE__ */ jsx17("line", { x1: "18", y1: "6", x2: "6", y2: "18" }),
-        /* @__PURE__ */ jsx17("line", { x1: "6", y1: "6", x2: "18", y2: "18" })
+        /* @__PURE__ */ jsx18("line", { x1: "18", y1: "6", x2: "6", y2: "18" }),
+        /* @__PURE__ */ jsx18("line", { x1: "6", y1: "6", x2: "18", y2: "18" })
       ]
     }
   );
 }
 
 // src/components/icons/GithubIcon.tsx
-import { jsx as jsx18 } from "react/jsx-runtime";
+import { jsx as jsx19 } from "react/jsx-runtime";
 function GithubIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
-  return /* @__PURE__ */ jsx18(
+  return /* @__PURE__ */ jsx19(
     "svg",
     {
       xmlns: "http://www.w3.org/2000/svg",
@@ -724,13 +751,13 @@ function GithubIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }
       strokeLinejoin: "round",
       "aria-hidden": ariaHidden,
       ...props,
-      children: /* @__PURE__ */ jsx18("path", { d: "M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" })
+      children: /* @__PURE__ */ jsx19("path", { d: "M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" })
     }
   );
 }
 
 // src/components/icons/GlobeIcon.tsx
-import { jsx as jsx19, jsxs as jsxs10 } from "react/jsx-runtime";
+import { jsx as jsx20, jsxs as jsxs10 } from "react/jsx-runtime";
 function GlobeIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
   return /* @__PURE__ */ jsxs10(
     "svg",
@@ -747,16 +774,16 @@ function GlobeIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
       "aria-hidden": ariaHidden,
       ...props,
       children: [
-        /* @__PURE__ */ jsx19("circle", { cx: "12", cy: "12", r: "10" }),
-        /* @__PURE__ */ jsx19("path", { d: "M2 12h20" }),
-        /* @__PURE__ */ jsx19("path", { d: "M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" })
+        /* @__PURE__ */ jsx20("circle", { cx: "12", cy: "12", r: "10" }),
+        /* @__PURE__ */ jsx20("path", { d: "M2 12h20" }),
+        /* @__PURE__ */ jsx20("path", { d: "M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" })
       ]
     }
   );
 }
 
 // src/components/icons/LockIcon.tsx
-import { jsx as jsx20, jsxs as jsxs11 } from "react/jsx-runtime";
+import { jsx as jsx21, jsxs as jsxs11 } from "react/jsx-runtime";
 function LockIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
   return /* @__PURE__ */ jsxs11(
     "svg",
@@ -773,8 +800,8 @@ function LockIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) 
       "aria-hidden": ariaHidden,
       ...props,
       children: [
-        /* @__PURE__ */ jsx20("rect", { x: "3", y: "11", width: "18", height: "11", rx: "2", ry: "2" }),
-        /* @__PURE__ */ jsx20("path", { d: "M7 11V7a5 5 0 0 1 10 0v4" })
+        /* @__PURE__ */ jsx21("rect", { x: "3", y: "11", width: "18", height: "11", rx: "2", ry: "2" }),
+        /* @__PURE__ */ jsx21("path", { d: "M7 11V7a5 5 0 0 1 10 0v4" })
       ]
     }
   );
@@ -797,6 +824,7 @@ export {
   MANHART_THEMES,
   MenuIcon,
   Modal,
+  Progress,
   Select,
   THEME_STORAGE_KEY,
   Tabs,

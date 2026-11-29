@@ -669,3 +669,19 @@ a.mui-card {
 .mui-text-link--arrow-up-right:hover .mui-text-link__arrow {
   transform: translate(var(--space-1), calc(var(--space-1) * -1));
 }
+
+/* src/components/Progress/progress.css */
+.mui-progress {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--space-2);
+  background-color: var(--surface200);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.mui-progress__fill {
+  height: 100%;
+  background-color: var(--link);
+  border-radius: var(--radius-pill);
+  transition: width 0.3s ease;
+}
