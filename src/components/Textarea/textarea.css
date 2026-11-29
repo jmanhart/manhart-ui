@@ -1,0 +1,46 @@
+/* Textarea — namespaced (mui-) so it never collides with host styles.
+   Every value comes from manhart-ui tokens. */
+
+.mui-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-md);
+  background-color: var(--surface000);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--label-size);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.mui-textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.mui-textarea:not(:disabled):hover {
+  border-color: var(--surface300);
+}
+
+.mui-textarea:focus {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-color: var(--link);
+}
+
+.mui-textarea:disabled {
+  background-color: var(--surface100);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.mui-textarea[readonly] {
+  cursor: default;
+}
+
+.mui-textarea--invalid {
+  border-color: var(--link);
+}

@@ -16,4 +16,13 @@ export type {
   BadgeSize,
 } from "./components/Badge/Badge";
 
+export { Input } from "./components/Input/Input";
+export type { InputProps } from "./components/Input/Input";
+export { Textarea } from "./components/Textarea/Textarea";
+export type { TextareaProps } from "./components/Textarea/Textarea";
+export { Label } from "./components/Label/Label";
+export type { LabelProps } from "./components/Label/Label";
+export { FormGroup } from "./components/FormGroup/FormGroup";
+export type { FormGroupProps } from "./components/FormGroup/FormGroup";
+
 export * from "./components/icons";

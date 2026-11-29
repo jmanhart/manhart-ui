@@ -1,5 +1,5 @@
 import * as react from 'react';
-import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, SVGProps } from 'react';
+import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, SVGProps } from 'react';
 
 type ButtonVariant = "primary" | "secondary" | "tertiary";
 type ButtonSize = "small" | "medium" | "large";
@@ -49,6 +49,46 @@ interface BadgeProps extends HTMLAttributes<HTMLElement> {
  */
 declare function Badge({ text, label, value, valueKey, icon, variant, size, interactive, selected, href, external, as, className, children, ...rest }: BadgeProps): react.JSX.Element;
 
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+    /** Visual validation state, driving border/background accents. */
+    invalid?: boolean;
+}
+/**
+ * Input — the shared text-field primitive. Styling is driven entirely by
+ * manhart-ui tokens, so it adapts across every theme the host app loads.
+ */
+declare function Input({ type, invalid, className, ...rest }: InputProps): react.JSX.Element;
+
+interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+    /** Visual validation state, driving border/background accents. */
+    invalid?: boolean;
+}
+/**
+ * Textarea — the shared multi-line text-field primitive. Styling is driven
+ * entirely by manhart-ui tokens, so it adapts across every theme the host
+ * app loads.
+ */
+declare function Textarea({ rows, invalid, className, ...rest }: TextareaProps): react.JSX.Element;
+
+interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
+    /** Append a required-field indicator after the label text. */
+    required?: boolean;
+}
+/**
+ * Label — the shared form-label primitive. Styling is driven entirely by
+ * manhart-ui tokens, so it adapts across every theme the host app loads.
+ */
+declare function Label({ required, className, children, ...rest }: LabelProps): react.JSX.Element;
+
+interface FormGroupProps extends HTMLAttributes<HTMLDivElement> {
+}
+/**
+ * FormGroup — layout wrapper that vertically stacks a label, field and any
+ * optional help or error text. Styling is driven entirely by manhart-ui
+ * tokens, so it adapts across every theme the host app loads.
+ */
+declare function FormGroup({ className, children, ...rest }: FormGroupProps): react.JSX.Element;
+
 interface IconProps extends SVGProps<SVGSVGElement> {
     /** Width and height of the icon. Defaults to "1em" so it scales with font size. */
     size?: number | string;
@@ -68,4 +108,4 @@ declare function GlobeIcon({ size, "aria-hidden": ariaHidden, ...props }: IconPr
 
 declare function LockIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, ChevronIcon, CloseIcon, GithubIcon, GlobeIcon, type IconProps, LockIcon, MenuIcon };
+export { ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, ChevronIcon, CloseIcon, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MenuIcon, Textarea, type TextareaProps };
