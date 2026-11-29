@@ -27,9 +27,7 @@
     "build:components": "tsup",
     "build": "pnpm build:tokens && pnpm build:components",
     "watch:tokens": "sass --watch src/index.scss dist/tokens.css --no-source-map",
-    "dev": "tsup --watch",
-    "dev:colophon": "vite colophon",
-    "build:colophon": "vite build colophon"
+    "dev": "tsup --watch"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -38,12 +36,10 @@
   "devDependencies": {
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^6.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "sass": "^1.80.0",
     "tsup": "^8.3.0",
-    "typescript": "^5.6.0",
-    "vite": "^8.4.0"
+    "typescript": "^5.6.0"
   }
 }
