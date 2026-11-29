@@ -1,0 +1,51 @@
+/* ContentLayout — namespaced (mui-). Token-driven, so it adapts across every
+   theme. Two shapes: a sidebar+content split and a centered prose column. */
+
+/* ---- Split ---- */
+.mui-content--split {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.mui-content__side,
+.mui-content__main {
+  min-width: 0;
+}
+
+.mui-content__side--sticky {
+  position: sticky;
+  top: var(--mui-content-sticky-top, var(--space-6));
+  align-self: flex-start;
+}
+
+/* Collapse to a single column on narrow viewports. */
+@media (max-width: 48rem) {
+  .mui-content--split {
+    flex-direction: column;
+  }
+  .mui-content__side--sticky {
+    position: static;
+  }
+}
+
+/* ---- Prose ---- */
+.mui-content--prose {
+  margin-inline: auto;
+}
+
+.mui-content--narrow {
+  max-width: 48ch;
+}
+
+.mui-content--standard {
+  max-width: 68ch;
+}
+
+.mui-content--medium {
+  max-width: 90ch;
+}
+
+.mui-content--wide {
+  max-width: var(--container-lg);
+}

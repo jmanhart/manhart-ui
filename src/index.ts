@@ -38,6 +38,7 @@ export {
   getStoredTheme,
 } from "./components/ThemeToggle/theme";
 export type { ThemeOption, ApplyThemeOptions } from "./components/ThemeToggle/theme";
+export { MANHART_THEME_ICONS } from "./components/ThemeToggle/theme-icons";
 
 export { Modal } from "./components/Modal/Modal";
 export type { ModalProps, ModalSize } from "./components/Modal/Modal";
@@ -66,5 +67,17 @@ export type { ProgressProps } from "./components/Progress/Progress";
 
 export { AppBar } from "./components/AppBar/AppBar";
 export type { AppBarProps, AppBarLink } from "./components/AppBar/AppBar";
+
+export { TableOfContents } from "./components/TableOfContents/TableOfContents";
+export type {
+  TableOfContentsProps,
+  TocItem,
+} from "./components/TableOfContents/TableOfContents";
+
+export { ContentLayout } from "./components/ContentLayout/ContentLayout";
+export type {
+  ContentLayoutProps,
+  ProseWidth,
+} from "./components/ContentLayout/ContentLayout";
 
 export * from "./components/icons";

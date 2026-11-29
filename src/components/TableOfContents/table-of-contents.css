@@ -1,0 +1,44 @@
+/* TableOfContents — namespaced (mui-). Token-driven, so it adapts across every
+   theme the host app loads. Positioning (sticky rail) is left to the layout. */
+
+.mui-toc__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.mui-toc__link {
+  display: block;
+  padding: var(--space-1) var(--space-3);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.mui-toc__link:hover {
+  color: var(--text-primary);
+  background-color: var(--surface100);
+  border-left-color: var(--divider);
+}
+
+.mui-toc__link--active {
+  color: var(--text-primary);
+  font-weight: 500;
+  background-color: var(--surface100);
+  border-left-color: var(--text-primary);
+}
+
+.mui-toc__link:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}

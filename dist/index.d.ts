@@ -147,6 +147,9 @@ interface ThemeToggleBaseProps {
     onThemeChange?: (theme: string) => void;
     /** Custom label renderer; receives the active theme option. */
     renderLabel?: (theme: ThemeOption) => ReactNode;
+    /** Map of theme name -> glyph. When set, the toggle shows the active theme's
+     *  icon instead of its label. Pass `MANHART_THEME_ICONS` for the default set. */
+    icons?: Record<string, ReactNode>;
 }
 type ThemeToggleProps = ThemeToggleBaseProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof ThemeToggleBaseProps | "onClick" | "type">;
 /**
@@ -157,7 +160,14 @@ type ThemeToggleProps = ThemeToggleBaseProps & Omit<ButtonHTMLAttributes<HTMLBut
  * raw apply logic lives in `./theme` so apps can reuse it in a pre-hydration
  * script to prevent a flash of the wrong theme.
  */
-declare function ThemeToggle({ themes, defaultTheme, storageKey, onThemeChange, renderLabel, className, ...rest }: ThemeToggleProps): react.JSX.Element;
+declare function ThemeToggle({ themes, defaultTheme, storageKey, onThemeChange, renderLabel, icons, className, ...rest }: ThemeToggleProps): react.JSX.Element;
+
+/**
+ * Default glyph per manhart theme, for `<ThemeToggle icons={MANHART_THEME_ICONS} />`.
+ * Keyed by theme name; sized a touch larger than the toggle's text. Opt-in, so
+ * importing ThemeToggle alone never pulls these icons into the bundle.
+ */
+declare const MANHART_THEME_ICONS: Record<string, ReactNode>;
 
 type ModalSize = "sm" | "md" | "lg";
 interface ModalBaseProps {
@@ -276,7 +286,10 @@ declare function Progress({ value, max, label, className, ...rest }: ProgressPro
 interface AppBarLink {
     label: ReactNode;
     href: string;
+    /** Marks the link as current (sets `aria-current="page"`). */
     active?: boolean;
+    /** Opens in a new tab with safe rel. */
+    external?: boolean;
 }
 interface AppBarBaseProps {
     /** Logo or wordmark node, rendered on the left. */
@@ -290,11 +303,70 @@ type AppBarProps = AppBarBaseProps & Omit<HTMLAttributes<HTMLElement>, keyof App
 /**
  * AppBar — the shared sticky header/nav primitive. A composable shell with
  * three zones (brand, links, actions) plus a mobile hamburger that toggles a
- * full-screen overlay. App-specific brand, links and actions come in as props,
- * nothing is hardcoded. Styling is driven entirely by manhart-ui tokens, so it
- * adapts across every theme the host app loads.
+ * full-screen overlay. The overlay locks body scroll, traps focus, and closes
+ * on Escape, backdrop click, or link click. App-specific brand, links and
+ * actions come in as props. Styling is token-driven, so it adapts across every
+ * theme the host app loads.
  */
 declare function AppBar({ brand, links, actions, className, ...rest }: AppBarProps): react.JSX.Element;
+
+interface TocItem {
+    /** Target element id (the link points at `#id`). */
+    id: string;
+    /** Visible label. */
+    label: string;
+}
+interface TocBaseProps {
+    /**
+     * Explicit items. Omit to auto-collect from elements matching `selector`
+     * (each collected element must have an `id`; its label comes from
+     * `data-toc-title` or its text content).
+     */
+    items?: TocItem[];
+    /** Selector for headings to collect when `items` is omitted. */
+    selector?: string;
+    /** IntersectionObserver rootMargin for active-section detection. */
+    rootMargin?: string;
+    /** Smooth-scroll to the target on click. */
+    smooth?: boolean;
+    ariaLabel?: string;
+}
+type TableOfContentsProps = TocBaseProps & Omit<HTMLAttributes<HTMLElement>, keyof TocBaseProps>;
+/**
+ * TableOfContents — the shared scroll-spy navigation primitive. Auto-discovers
+ * headings (or takes explicit `items`), highlights the section in view via an
+ * IntersectionObserver, and smooth-scrolls on click. Styling is token-driven,
+ * so it adapts across every theme. Renders nothing when there are no items.
+ * Positioning (sticky rail, etc.) belongs to the surrounding layout.
+ */
+declare function TableOfContents({ items, selector, rootMargin, smooth, ariaLabel, className, ...rest }: TableOfContentsProps): react.JSX.Element | null;
+
+type ProseWidth = "narrow" | "standard" | "medium" | "wide";
+interface ContentLayoutBaseProps {
+    /** `"split"` = sidebar + content; `"prose"` = single centered column. */
+    variant?: "split" | "prose";
+    /** Left-rail content (split only). */
+    sidebar?: ReactNode;
+    /** Flex ratio of the sidebar rail (split only). */
+    leftRatio?: number;
+    /** Flex ratio of the content column (split only). */
+    rightRatio?: number;
+    /** Stick the sidebar rail while the content scrolls (split only). */
+    stickyLeft?: boolean;
+    /** Reading-measure cap for the prose column (prose only). */
+    maxWidth?: ProseWidth;
+    children?: ReactNode;
+}
+type ContentLayoutProps = ContentLayoutBaseProps & Omit<HTMLAttributes<HTMLDivElement>, keyof ContentLayoutBaseProps>;
+/**
+ * ContentLayout — the shared page-body primitive. `variant="split"` renders a
+ * sidebar rail beside a content column (with an optional sticky rail and
+ * adjustable ratios); `variant="prose"` renders a single centered reading
+ * column capped to a comfortable measure. Collapses to one column on narrow
+ * viewports. Token-driven; app-specific content composes into `sidebar` and
+ * `children`.
+ */
+declare function ContentLayout({ variant, sidebar, leftRatio, rightRatio, stickyLeft, maxWidth, className, children, ...rest }: ContentLayoutProps): react.JSX.Element;
 
 interface IconProps extends SVGProps<SVGSVGElement> {
     /** Width and height of the icon. Defaults to "1em" so it scales with font size. */
@@ -353,4 +425,4 @@ declare function GarminIcon({ size, "aria-hidden": ariaHidden, ...props }: IconP
 
 declare function MarlinIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, ChevronIcon, CloseIcon, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MarlinIcon, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, ReactIcon, SassIcon, Select, type SelectOption, type SelectProps, SentryIcon, SunIcon, SupabaseIcon, SwiftIcon, THEME_STORAGE_KEY, type TabItem, Tabs, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, TypeScriptIcon, XIcon, applyTheme, getStoredTheme };
+export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, ReactIcon, SassIcon, Select, type SelectOption, type SelectProps, SentryIcon, SunIcon, SupabaseIcon, SwiftIcon, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme };

@@ -1,11 +1,14 @@
-import { useEffect, useState } from "react";
-import type { HTMLAttributes, ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { HTMLAttributes, MouseEvent as ReactMouseEvent, ReactNode } from "react";
 import "./app-bar.css";
 
 export interface AppBarLink {
   label: ReactNode;
   href: string;
+  /** Marks the link as current (sets `aria-current="page"`). */
   active?: boolean;
+  /** Opens in a new tab with safe rel. */
+  external?: boolean;
 }
 
 interface AppBarBaseProps {
@@ -20,12 +23,20 @@ interface AppBarBaseProps {
 export type AppBarProps = AppBarBaseProps &
   Omit<HTMLAttributes<HTMLElement>, keyof AppBarBaseProps>;
 
+const CloseGlyph = (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <line x1="6" y1="6" x2="18" y2="18" />
+    <line x1="18" y1="6" x2="6" y2="18" />
+  </svg>
+);
+
 /**
  * AppBar — the shared sticky header/nav primitive. A composable shell with
  * three zones (brand, links, actions) plus a mobile hamburger that toggles a
- * full-screen overlay. App-specific brand, links and actions come in as props,
- * nothing is hardcoded. Styling is driven entirely by manhart-ui tokens, so it
- * adapts across every theme the host app loads.
+ * full-screen overlay. The overlay locks body scroll, traps focus, and closes
+ * on Escape, backdrop click, or link click. App-specific brand, links and
+ * actions come in as props. Styling is token-driven, so it adapts across every
+ * theme the host app loads.
  */
 export function AppBar({
   brand,
@@ -35,18 +46,55 @@ export function AppBar({
   ...rest
 }: AppBarProps) {
   const [open, setOpen] = useState(false);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
-  // Escape closes the overlay. Listener only lives while open; SSR-guarded.
+  // While the overlay is open: lock body scroll, move focus in, trap Tab, and
+  // close on Escape. All listeners live only while open and are SSR-guarded.
   useEffect(() => {
     if (!open || typeof document === "undefined") return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const focusables = () =>
+      Array.from(
+        overlayRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled])',
+        ) ?? [],
+      );
+    focusables()[0]?.focus();
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [open]);
 
   const classes = ["mui-app-bar", className].filter(Boolean).join(" ");
+  const linkAttrs = (link: AppBarLink) =>
+    link.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
+
+  const closeOnBackdrop = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if (event.target === event.currentTarget) setOpen(false);
+  };
 
   return (
     <header className={classes} {...rest}>
@@ -60,6 +108,7 @@ export function AppBar({
               href={link.href}
               className="mui-app-bar__link"
               aria-current={link.active ? "page" : undefined}
+              {...linkAttrs(link)}
             >
               {link.label}
             </a>
@@ -77,16 +126,7 @@ export function AppBar({
             aria-expanded={open}
             onClick={() => setOpen(true)}
           >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <line x1="4" y1="7" x2="20" y2="7" />
               <line x1="4" y1="12" x2="20" y2="12" />
               <line x1="4" y1="17" x2="20" y2="17" />
@@ -96,7 +136,13 @@ export function AppBar({
       </div>
 
       {open && (
-        <div className="mui-app-bar__overlay" role="dialog" aria-modal="true">
+        <div
+          className="mui-app-bar__overlay"
+          role="dialog"
+          aria-modal="true"
+          ref={overlayRef}
+          onClick={closeOnBackdrop}
+        >
           <div className="mui-app-bar__overlay-top">
             <button
               type="button"
@@ -104,19 +150,7 @@ export function AppBar({
               aria-label="Close menu"
               onClick={() => setOpen(false)}
             >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <line x1="6" y1="6" x2="18" y2="18" />
-                <line x1="18" y1="6" x2="6" y2="18" />
-              </svg>
+              {CloseGlyph}
             </button>
           </div>
           <nav className="mui-app-bar__overlay-links" aria-label="Primary">
@@ -127,6 +161,7 @@ export function AppBar({
                 className="mui-app-bar__link"
                 aria-current={link.active ? "page" : undefined}
                 onClick={() => setOpen(false)}
+                {...linkAttrs(link)}
               >
                 {link.label}
               </a>

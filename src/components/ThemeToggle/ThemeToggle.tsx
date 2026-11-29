@@ -21,6 +21,9 @@ interface ThemeToggleBaseProps {
   onThemeChange?: (theme: string) => void;
   /** Custom label renderer; receives the active theme option. */
   renderLabel?: (theme: ThemeOption) => ReactNode;
+  /** Map of theme name -> glyph. When set, the toggle shows the active theme's
+   *  icon instead of its label. Pass `MANHART_THEME_ICONS` for the default set. */
+  icons?: Record<string, ReactNode>;
 }
 
 export type ThemeToggleProps = ThemeToggleBaseProps &
@@ -43,6 +46,7 @@ export function ThemeToggle({
   storageKey = THEME_STORAGE_KEY,
   onThemeChange,
   renderLabel,
+  icons,
   className = "",
   ...rest
 }: ThemeToggleProps) {
@@ -81,6 +85,8 @@ export function ThemeToggle({
     >
       {renderLabel ? (
         renderLabel(active)
+      ) : icons && icons[active.name] != null ? (
+        <span className="mui-theme-toggle__icon">{icons[active.name]}</span>
       ) : (
         <span className="mui-theme-toggle__label">{active.label}</span>
       )}

@@ -37,3 +37,8 @@
 .mui-theme-toggle__label {
   white-space: nowrap;
 }
+
+.mui-theme-toggle__icon {
+  display: inline-flex;
+  align-items: center;
+}
