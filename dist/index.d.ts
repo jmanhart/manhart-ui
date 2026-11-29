@@ -467,6 +467,61 @@ type LightboxProps = LightboxBaseProps & Omit<ButtonHTMLAttributes<HTMLButtonEle
  */
 declare function Lightbox({ src, alt, zoomSrc, caption, className, ...rest }: LightboxProps): react.JSX.Element;
 
+interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
+    /** Optional text shown beside the control. */
+    label?: ReactNode;
+    /** Renders the native mixed/indeterminate state. */
+    indeterminate?: boolean;
+}
+/**
+ * Checkbox — the shared boolean-input primitive. Styling is driven entirely by
+ * manhart-ui tokens, so it adapts across every theme the host app loads.
+ */
+declare function Checkbox({ label, indeterminate, disabled, className, ...rest }: CheckboxProps): react.JSX.Element;
+
+interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
+    /** Optional text/content rendered beside the control. */
+    label?: ReactNode;
+}
+/**
+ * Radio — the shared single-choice primitive. Styling is driven entirely by
+ * manhart-ui tokens, so it adapts across every theme the host app loads.
+ *
+ * Drop a `<Radio>` inside a `<RadioGroup>` and it wires its `name`, `checked`
+ * and `onChange` to the group automatically; used standalone it behaves as a
+ * plain native radio controllable through its own props.
+ */
+declare function Radio({ label, className, checked, onChange, ...rest }: RadioProps): react.JSX.Element;
+interface RadioGroupProps {
+    /** Shared form name applied to every child Radio. */
+    name: string;
+    /** Controlled selected value. */
+    value?: string;
+    /** Uncontrolled initial selected value. */
+    defaultValue?: string;
+    /** Fired with the newly selected value. */
+    onChange?: (value: string) => void;
+    children?: ReactNode;
+    className?: string;
+}
+/**
+ * RadioGroup — coordinates a set of Radios, handing each child the shared
+ * `name` plus checked/onChange wiring through context. Works controlled (pass
+ * `value`) or uncontrolled (pass `defaultValue`). Styling is driven entirely by
+ * manhart-ui tokens, so it adapts across every theme the host app loads.
+ */
+declare function RadioGroup({ name, value, defaultValue, onChange, children, className, }: RadioGroupProps): react.JSX.Element;
+
+interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
+    /** Optional text rendered beside the toggle. */
+    label?: ReactNode;
+}
+/**
+ * Switch — the shared toggle primitive. Styling is driven entirely by
+ * manhart-ui tokens, so it adapts across every theme the host app loads.
+ */
+declare function Switch({ label, className, ...rest }: SwitchProps): react.JSX.Element;
+
 interface IconProps extends SVGProps<SVGSVGElement> {
     /** Width and height of the icon. Defaults to "1em" so it scales with font size. */
     size?: number | string;
@@ -524,4 +579,4 @@ declare function GarminIcon({ size, "aria-hidden": ariaHidden, ...props }: IconP
 
 declare function MarlinIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, Lightbox, type LightboxProps, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, ReactIcon, SassIcon, Select, type SelectOption, type SelectProps, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, SunIcon, SupabaseIcon, SwiftIcon, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme };
+export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, Lightbox, type LightboxProps, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, ReactIcon, SassIcon, Select, type SelectOption, type SelectProps, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme };

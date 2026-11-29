@@ -1733,6 +1733,142 @@ function Lightbox({
     )
   ] });
 }
+
+// src/components/Checkbox/Checkbox.tsx
+import { useEffect as useEffect8, useRef as useRef7 } from "react";
+import { jsx as jsx49, jsxs as jsxs22 } from "react/jsx-runtime";
+function Checkbox({
+  label,
+  indeterminate = false,
+  disabled,
+  className = "",
+  ...rest
+}) {
+  const inputRef = useRef7(null);
+  useEffect8(() => {
+    if (inputRef.current) {
+      inputRef.current.indeterminate = indeterminate;
+    }
+  }, [indeterminate]);
+  const classes = ["mui-checkbox", disabled && "mui-checkbox--disabled", className].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsxs22("label", { className: classes, children: [
+    /* @__PURE__ */ jsx49(
+      "input",
+      {
+        ref: inputRef,
+        type: "checkbox",
+        className: "mui-checkbox__input",
+        disabled,
+        ...rest
+      }
+    ),
+    /* @__PURE__ */ jsx49("span", { className: "mui-checkbox__box", "aria-hidden": "true", children: /* @__PURE__ */ jsxs22(
+      "svg",
+      {
+        className: "mui-checkbox__check",
+        viewBox: "0 0 16 16",
+        fill: "none",
+        xmlns: "http://www.w3.org/2000/svg",
+        children: [
+          /* @__PURE__ */ jsx49(
+            "path",
+            {
+              className: "mui-checkbox__tick",
+              d: "M3.5 8.5L6.5 11.5L12.5 4.5",
+              stroke: "currentColor",
+              strokeWidth: "2",
+              strokeLinecap: "round",
+              strokeLinejoin: "round"
+            }
+          ),
+          /* @__PURE__ */ jsx49(
+            "path",
+            {
+              className: "mui-checkbox__dash",
+              d: "M4 8H12",
+              stroke: "currentColor",
+              strokeWidth: "2",
+              strokeLinecap: "round"
+            }
+          )
+        ]
+      }
+    ) }),
+    label != null && /* @__PURE__ */ jsx49("span", { className: "mui-checkbox__label", children: label })
+  ] });
+}
+
+// src/components/Radio/Radio.tsx
+import {
+  createContext,
+  useContext,
+  useState as useState8
+} from "react";
+import { jsx as jsx50, jsxs as jsxs23 } from "react/jsx-runtime";
+var RadioGroupContext = createContext(null);
+function Radio({ label, className = "", checked, onChange, ...rest }) {
+  const group = useContext(RadioGroupContext);
+  let resolvedName = rest.name;
+  let resolvedChecked = checked;
+  let resolvedOnChange = onChange;
+  if (group) {
+    resolvedName = group.name;
+    if (rest.value !== void 0) {
+      resolvedChecked = group.value === rest.value;
+    }
+    resolvedOnChange = (event) => {
+      group.onChange(event.target.value);
+      onChange?.(event);
+    };
+  }
+  const classes = ["mui-radio", className].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsxs23("label", { className: classes, children: [
+    /* @__PURE__ */ jsx50(
+      "input",
+      {
+        type: "radio",
+        className: "mui-radio__input",
+        ...rest,
+        name: resolvedName,
+        checked: resolvedChecked,
+        onChange: resolvedOnChange
+      }
+    ),
+    /* @__PURE__ */ jsx50("span", { className: "mui-radio__dot", "aria-hidden": "true" }),
+    label !== void 0 && /* @__PURE__ */ jsx50("span", { className: "mui-radio__label", children: label })
+  ] });
+}
+function RadioGroup({
+  name,
+  value,
+  defaultValue,
+  onChange,
+  children,
+  className = ""
+}) {
+  const isControlled = value !== void 0;
+  const [internalValue, setInternalValue] = useState8(defaultValue);
+  const currentValue = isControlled ? value : internalValue;
+  const handleChange = (next) => {
+    if (!isControlled) {
+      setInternalValue(next);
+    }
+    onChange?.(next);
+  };
+  const classes = ["mui-radio-group", className].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsx50(RadioGroupContext.Provider, { value: { name, value: currentValue, onChange: handleChange }, children: /* @__PURE__ */ jsx50("div", { role: "radiogroup", className: classes, children }) });
+}
+
+// src/components/Switch/Switch.tsx
+import { jsx as jsx51, jsxs as jsxs24 } from "react/jsx-runtime";
+function Switch({ label, className = "", ...rest }) {
+  const classes = ["mui-switch", className].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsxs24("label", { className: classes, children: [
+    /* @__PURE__ */ jsx51("input", { className: "mui-switch__input", type: "checkbox", role: "switch", ...rest }),
+    /* @__PURE__ */ jsx51("span", { className: "mui-switch__track", "aria-hidden": "true", children: /* @__PURE__ */ jsx51("span", { className: "mui-switch__thumb" }) }),
+    label != null && /* @__PURE__ */ jsx51("span", { className: "mui-switch__label", children: label })
+  ] });
+}
 export {
   AndurilIcon,
   AppBar,
@@ -1743,6 +1879,7 @@ export {
   Button,
   Card,
   CheckIcon,
+  Checkbox,
   ChevronIcon,
   CloseIcon,
   ContentLayout,
@@ -1768,6 +1905,8 @@ export {
   NodeIcon,
   OrangeIcon,
   Progress,
+  Radio,
+  RadioGroup,
   ReactIcon,
   SassIcon,
   Select,
@@ -1779,6 +1918,7 @@ export {
   SunIcon,
   SupabaseIcon,
   SwiftIcon,
+  Switch,
   THEME_STORAGE_KEY,
   TableOfContents,
   Tabs,

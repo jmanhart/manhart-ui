@@ -96,4 +96,13 @@ export type { MediaProps, MediaFit } from "./components/Media/Media";
 export { Lightbox } from "./components/Lightbox/Lightbox";
 export type { LightboxProps } from "./components/Lightbox/Lightbox";
 
+export { Checkbox } from "./components/Checkbox/Checkbox";
+export type { CheckboxProps } from "./components/Checkbox/Checkbox";
+
+export { Radio, RadioGroup } from "./components/Radio/Radio";
+export type { RadioProps, RadioGroupProps } from "./components/Radio/Radio";
+
+export { Switch } from "./components/Switch/Switch";
+export type { SwitchProps } from "./components/Switch/Switch";
+
 export * from "./components/icons";
