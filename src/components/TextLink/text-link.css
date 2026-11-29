@@ -1,0 +1,39 @@
+/* TextLink — namespaced (mui-) inline-anchor primitive. Every value comes from
+   manhart-ui tokens, so it adapts across every theme the host app loads. */
+
+.mui-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.mui-text-link:hover {
+  color: var(--link-hover);
+}
+
+.mui-text-link:hover .mui-text-link__label {
+  text-decoration: underline;
+}
+
+.mui-text-link:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.mui-text-link__arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.mui-text-link--arrow-right:hover .mui-text-link__arrow {
+  transform: translateX(var(--space-1));
+}
+
+.mui-text-link--arrow-up-right:hover .mui-text-link__arrow {
+  transform: translate(var(--space-1), calc(var(--space-1) * -1));
+}

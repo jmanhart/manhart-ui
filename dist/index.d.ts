@@ -159,6 +159,26 @@ type ThemeToggleProps = ThemeToggleBaseProps & Omit<ButtonHTMLAttributes<HTMLBut
  */
 declare function ThemeToggle({ themes, defaultTheme, storageKey, onThemeChange, renderLabel, className, ...rest }: ThemeToggleProps): react.JSX.Element;
 
+type ModalSize = "sm" | "md" | "lg";
+interface ModalBaseProps {
+    open: boolean;
+    onClose: () => void;
+    title?: ReactNode;
+    children?: ReactNode;
+    size?: ModalSize;
+    closeOnBackdrop?: boolean;
+    closeOnEscape?: boolean;
+}
+type ModalProps = ModalBaseProps & Omit<HTMLAttributes<HTMLDivElement>, keyof ModalBaseProps>;
+/**
+ * Modal — the shared dialog primitive. Styling is driven entirely by
+ * manhart-ui tokens, so it adapts across every theme the host app loads.
+ * Headless and dependency-free: renders a scrim-backed panel into a portal
+ * on `document.body`, with backdrop-click, Escape, focus and body-scroll
+ * handling built in. App-specific content composes inside via `children`.
+ */
+declare function Modal({ open, onClose, title, size, closeOnBackdrop, closeOnEscape, className, children, ...rest }: ModalProps): react.ReactPortal | null;
+
 interface IconProps extends SVGProps<SVGSVGElement> {
     /** Width and height of the icon. Defaults to "1em" so it scales with font size. */
     size?: number | string;
@@ -178,4 +198,4 @@ declare function GlobeIcon({ size, "aria-hidden": ariaHidden, ...props }: IconPr
 
 declare function LockIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { type ApplyThemeOptions, ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, ChevronIcon, CloseIcon, DEFAULT_THEME, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MenuIcon, THEME_STORAGE_KEY, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, applyTheme, getStoredTheme };
+export { type ApplyThemeOptions, ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, ChevronIcon, CloseIcon, DEFAULT_THEME, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MenuIcon, Modal, type ModalProps, type ModalSize, THEME_STORAGE_KEY, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, applyTheme, getStoredTheme };

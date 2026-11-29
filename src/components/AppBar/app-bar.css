@@ -1,0 +1,120 @@
+/* AppBar — namespaced (mui-) sticky header/nav shell. Every value comes from
+   manhart-ui tokens, so it adapts across every theme the host app loads. */
+
+.mui-app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--surface000);
+  border-bottom: var(--border-width) solid var(--divider);
+  color: var(--text-primary);
+}
+
+.mui-app-bar__brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.mui-app-bar__links {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-right: auto;
+}
+
+.mui-app-bar__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.mui-app-bar__link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  line-height: 1;
+}
+
+.mui-app-bar__link:hover,
+.mui-app-bar__link[aria-current="page"] {
+  color: var(--text-primary);
+}
+
+.mui-app-bar__link:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* ---- Hamburger / close button ---- */
+.mui-app-bar__burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.mui-app-bar__burger:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* ---- Full-screen overlay menu ---- */
+.mui-app-bar__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-4);
+  background-color: var(--surface000);
+}
+
+.mui-app-bar__overlay-top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mui-app-bar__overlay-top .mui-app-bar__burger {
+  display: inline-flex;
+}
+
+.mui-app-bar__overlay-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.mui-app-bar__overlay-links .mui-app-bar__link {
+  font-size: 1.25rem;
+}
+
+.mui-app-bar__overlay-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+/* ---- Responsive: hide links row, show burger on small screens ---- */
+@media (max-width: 640px) {
+  .mui-app-bar__links {
+    display: none;
+  }
+
+  .mui-app-bar__actions > .mui-app-bar__burger {
+    display: inline-flex;
+  }
+}

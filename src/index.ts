@@ -39,4 +39,7 @@ export {
 } from "./components/ThemeToggle/theme";
 export type { ThemeOption, ApplyThemeOptions } from "./components/ThemeToggle/theme";
 
+export { Modal } from "./components/Modal/Modal";
+export type { ModalProps, ModalSize } from "./components/Modal/Modal";
+
 export * from "./components/icons";
