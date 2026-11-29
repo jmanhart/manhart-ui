@@ -1,11 +1,17 @@
 # manhart-tokens
 
-Shared design tokens for the manhart.io ecosystem — **color, typography,
-spacing, sizing, and themes** as plain CSS custom properties. Framework-
-agnostic: works in Astro, React (Vite/Next), or anything that loads CSS.
+**Source of truth for shared UI across the manhart.io ecosystem**
+(manhart.io, work.manhart.io, records.manhart.io, chess.manhart.io).
 
-> The package is **the look** (token values). Behavior — theme switching,
-> applying tokens to elements, decorative textures — stays in each app.
+- **Shipped:** design tokens — **color, typography, spacing, sizing, and
+  themes** as plain CSS custom properties. Framework-agnostic: Astro, React
+  (Vite/Next), or anything that loads CSS.
+- **Next:** shared React components that consume these tokens. Plan + context
+  in [`ROADMAP.md`](./ROADMAP.md). (Rename pending — this repo will likely be
+  renamed as it grows past tokens.)
+
+> Tokens are **the look** (values). Behavior — theme switching, applying
+> tokens to elements, decorative textures — stays in each app.
 
 ## Install (git, no registry)
 
