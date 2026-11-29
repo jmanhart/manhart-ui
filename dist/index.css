@@ -600,3 +600,40 @@ a.mui-card {
 .mui-select__control:disabled + .mui-select__chevron {
   opacity: 0.6;
 }
+
+/* src/components/Tabs/tabs.css */
+.mui-tabs {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  border-bottom: var(--border-width) solid var(--divider);
+}
+.mui-tabs__tab {
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-3);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: calc(var(--border-width) * -1);
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.mui-tabs__tab:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+.mui-tabs__tab--active {
+  color: var(--text-primary);
+  border-bottom-color: var(--link);
+}
+.mui-tabs__tab:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.mui-tabs__tab:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}

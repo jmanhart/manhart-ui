@@ -225,6 +225,28 @@ interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "chi
  */
 declare function Select({ options, placeholder, invalid, className, ...rest }: SelectProps): react.JSX.Element;
 
+interface TabItem {
+    value: string;
+    label: ReactNode;
+    disabled?: boolean;
+}
+interface TabsBaseProps {
+    tabs: TabItem[];
+    /** Controlled active value. When set, the component does not manage its own state. */
+    value?: string;
+    /** Initial active value in uncontrolled mode. Defaults to the first tab. */
+    defaultValue?: string;
+    onChange?: (value: string) => void;
+}
+type TabsProps = TabsBaseProps & Omit<HTMLAttributes<HTMLDivElement>, keyof TabsBaseProps | "onChange">;
+/**
+ * Tabs — the shared tablist primitive. Renders an accessible roving-tabindex
+ * tablist; consumers render content based on the active value (surfaced via
+ * `onChange`). Styling is driven entirely by manhart-ui tokens, so it adapts
+ * across every theme the host app loads.
+ */
+declare function Tabs({ tabs, value, defaultValue, onChange, className, ...rest }: TabsProps): react.JSX.Element;
+
 interface IconProps extends SVGProps<SVGSVGElement> {
     /** Width and height of the icon. Defaults to "1em" so it scales with font size. */
     size?: number | string;
@@ -244,4 +266,4 @@ declare function GlobeIcon({ size, "aria-hidden": ariaHidden, ...props }: IconPr
 
 declare function LockIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { type ApplyThemeOptions, ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, ChevronIcon, CloseIcon, DEFAULT_THEME, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MenuIcon, Modal, type ModalProps, type ModalSize, Select, type SelectOption, type SelectProps, THEME_STORAGE_KEY, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, applyTheme, getStoredTheme };
+export { type ApplyThemeOptions, ArrowIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, ChevronIcon, CloseIcon, DEFAULT_THEME, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, LockIcon, MANHART_THEMES, MenuIcon, Modal, type ModalProps, type ModalSize, Select, type SelectOption, type SelectProps, THEME_STORAGE_KEY, type TabItem, Tabs, type TabsProps, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, applyTheme, getStoredTheme };

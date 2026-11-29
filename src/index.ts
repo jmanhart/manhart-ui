@@ -52,4 +52,7 @@ export type {
 export { Select } from "./components/Select/Select";
 export type { SelectProps, SelectOption } from "./components/Select/Select";
 
+export { Tabs } from "./components/Tabs/Tabs";
+export type { TabsProps, TabItem } from "./components/Tabs/Tabs";
+
 export * from "./components/icons";
