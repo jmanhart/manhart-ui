@@ -3,3 +3,6 @@ node_modules/
 
 # Local-only blog/journey scratchpad — never commit
 blog-notes/
+
+# Colophon showcase build output (deployed, not committed)
+colophon/dist/
