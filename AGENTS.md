@@ -1,0 +1,57 @@
+# manhart-ui — project context
+
+The shared design system (design tokens + React components) for the
+manhart.io ecosystem. **This repo is the library.** Its live docs / showcase
+is a **separate** app — `ui.manhart.io` (sibling dir `../ui.manhart.io`,
+deployed at https://ui.manhart.io) — which consumes this package.
+
+## Dev workflow — live preview while building
+
+The docs app can source-alias this library, so edits here hot-reload there
+with no build / commit / push / publish:
+
+```bash
+pnpm dev:docs   # starts ui.manhart.io's dev:local preview → http://localhost:5173
+```
+
+- Edit any component in `src/components/**` → **instant HMR** in the preview.
+- Components resolve from source. **Tokens** come from the built
+  `dist/tokens.css`; editing SCSS tokens? run `pnpm watch:tokens` (or
+  `pnpm build:tokens` once) to refresh them live.
+- First time only: `pnpm -C ../ui.manhart.io install`.
+
+> **Agent:** when the user starts building in this repo, start `pnpm dev:docs`
+> as a background process and hand them the localhost URL, so they see changes
+> in a live dev link before anything is built or shipped.
+
+## Layout & conventions
+
+- `src/components/<Name>/` — one component per folder: `<Name>.tsx` +
+  co-located `<name>.css`. Classes namespaced `mui-<name>`; every value is a
+  token var; zero runtime deps; SSR / island-safe. Export from `src/index.ts`.
+- `src/tokens/`, `src/themes/` — SCSS tokens; `src/index.scss` compiles to
+  `dist/tokens.css`. Four themes via `data-theme` on `<html>` (light is base).
+- `src/components/icons/` — `currentColor` icon components (IconProps).
+- `dist/` is **committed** (git-installed, no registry).
+- Each component ships as its own commit with a minor version bump.
+
+## Ship workflow
+
+```bash
+pnpm build                            # dist/ — tokens + components + types
+git commit -am "feat: … (#N)" && git push   # library live on main
+
+# then surface it in the docs app:
+pnpm -C ../ui.manhart.io run update:ui       # pull latest manhart-ui into docs
+# add/adjust the doc page + nav entry + route in ../ui.manhart.io,
+# then commit + push there (vercel --prod) to deploy ui.manhart.io
+```
+
+## Adding a component
+
+1. Build it in `src/components/<Name>/`, export from `src/index.ts`, bump version.
+2. Verify live via `pnpm dev:docs`.
+3. In `../ui.manhart.io`: add `src/pages/components/<Name>Doc.tsx`, a `nav.ts`
+   entry, and an `App.tsx` route.
+4. Validation ground is **work.manhart.io** and **chess** (React consumers) —
+   not the Astro main site yet.

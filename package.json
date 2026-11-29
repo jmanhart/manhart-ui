@@ -27,7 +27,8 @@
     "build:components": "tsup",
     "build": "pnpm build:tokens && pnpm build:components",
     "watch:tokens": "sass --watch src/index.scss dist/tokens.css --no-source-map",
-    "dev": "tsup --watch"
+    "dev": "tsup --watch",
+    "dev:docs": "pnpm -C ../ui.manhart.io run dev:local"
   },
   "peerDependencies": {
     "react": ">=18",
