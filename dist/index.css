@@ -1515,16 +1515,16 @@ a.mui-card {
 }
 .mui-suggestion-item:hover,
 .mui-suggestion-item--active {
-  background-color: color-mix(in srgb, var(--red100) 12%, transparent);
+  background-color: var(--surface200);
 }
 .mui-suggestion-item:active {
-  background-color: color-mix(in srgb, var(--red100) 20%, transparent);
+  background-color: var(--surface300);
 }
 .mui-suggestion-item__icon {
   flex-shrink: 0;
   width: 20px;
   height: 20px;
-  color: var(--red100);
+  color: var(--text-secondary);
 }
 .mui-suggestion-item__label {
   flex: 1;
@@ -1626,7 +1626,7 @@ a.mui-card {
   top: 50%;
   transform: translateY(-50%);
   pointer-events: none;
-  color: var(--red100);
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   height: 20px;
