@@ -1,5 +1,5 @@
 import * as react from 'react';
-import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, SelectHTMLAttributes, ElementType, SVGProps } from 'react';
+import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, SelectHTMLAttributes, ElementType, SVGProps, KeyboardEvent } from 'react';
 
 type ButtonVariant = "primary" | "secondary" | "tertiary";
 type ButtonSize = "small" | "medium" | "large";
@@ -638,4 +638,115 @@ declare function GarminIcon({ size, "aria-hidden": ariaHidden, ...props }: IconP
 
 declare function MarlinIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
 
-export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, Lightbox, type LightboxProps, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, ReactIcon, SassIcon, Select, type SelectOption, type SelectProps, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme };
+/**
+ * A single search suggestion. Ported 1:1 from the manhart.io / trad-directory
+ * search: grouped by `type` (artists -> shops -> locations). Builders that turn
+ * domain data into `Suggestion[]` stay in the consuming app; SearchBar only
+ * renders the list.
+ */
+interface Suggestion {
+    label: string;
+    type: "artist" | "shop" | "location";
+    detail?: string;
+    id?: number;
+    /** Artist count shown on location rows. */
+    artistCount?: number;
+}
+
+type SearchBarSize = "small" | "medium" | "large" | "compact";
+interface SearchBarProps {
+    onSearch?: (query: string) => void;
+    suggestions?: Suggestion[];
+    /** Controlled value — when set, SearchBar is a controlled filter input. */
+    value?: string;
+    /** Fired on every keystroke (and on clear/select) — use for live filtering. */
+    onValueChange?: (query: string) => void;
+    onSelectSuggestion?: (suggestion: Suggestion) => void;
+    size?: SearchBarSize;
+    /** Enable debug mode (shows per-row type badges). */
+    debug?: boolean;
+    /** Placeholder text. */
+    placeholder?: string;
+    /** Keep the suggestions dropdown open for styling/testing — prevents auto-close. */
+    keepOpen?: boolean;
+    /** Additional CSS class for parent override. */
+    className?: string;
+}
+/**
+ * Centralized search bar for artists, shops, and locations — ported 1:1 from
+ * manhart.io / trad-directory. Features:
+ * - Four sizes (small / medium / large / compact)
+ * - Controlled (`value` + `onValueChange`) or uncontrolled use
+ * - Grouped, keyboard-navigable suggestions (artists -> shops -> locations)
+ * - Keyboard nav (arrow keys, Enter, Escape), click-outside + touch close
+ * Fully token-driven, so it adapts across every theme the host app loads.
+ */
+declare function SearchBar({ onSearch, suggestions, onSelectSuggestion, value, onValueChange, size, debug, placeholder, keepOpen, className, }: SearchBarProps): react.JSX.Element;
+
+interface SuggestionMenuProps {
+    /** Suggestions to render as options. */
+    items: Suggestion[];
+    /** Index of the keyboard-active row (-1 = none). */
+    activeIndex?: number;
+    /** Called when a row is chosen (click / tap / Enter). */
+    onSelect: (suggestion: Suggestion, index: number) => void;
+    /** id for the <ul role="listbox"> (pair with the input's aria-controls). */
+    id?: string;
+    /** Prefix for per-option ids (pair with aria-activedescendant). */
+    itemIdPrefix?: string;
+    /** Message shown when there are no items; omit to render nothing. */
+    emptyLabel?: string;
+    /** Show the per-row type badge (debug). */
+    showTypeBadge?: boolean;
+    /** Extra class on the <ul> — e.g. positioning when used as a dropdown. */
+    className?: string;
+}
+/**
+ * The accessible suggestions dropdown: a `role="listbox"` of `SuggestionItem`s.
+ * Presentational — the parent owns `activeIndex` and key handling (see
+ * `useSuggestionNav`), so the same menu works under SearchBar and any
+ * autocomplete.
+ */
+declare function SuggestionMenu({ items, activeIndex, onSelect, id, itemIdPrefix, emptyLabel, showTypeBadge, className, }: SuggestionMenuProps): react.JSX.Element | null;
+interface UseSuggestionNavArgs {
+    /** Number of items currently in the menu. */
+    count: number;
+    /** Invoked with the active index when Enter is pressed on a highlighted row. */
+    onSelect: (index: number) => void;
+    /** Invoked on Escape. */
+    onClose?: () => void;
+}
+/**
+ * Keyboard navigation for a combobox input driving a `SuggestionMenu`.
+ * Returns the active index and an `onKeyDown` to attach to the input:
+ * ArrowDown/ArrowUp wrap through rows, Enter selects, Escape closes.
+ */
+declare function useSuggestionNav({ count, onSelect, onClose }: UseSuggestionNavArgs): {
+    activeIndex: number;
+    setActiveIndex: react.Dispatch<react.SetStateAction<number>>;
+    onKeyDown: (e: KeyboardEvent) => void;
+};
+
+interface SuggestionItemProps {
+    /** The suggestion to render. */
+    suggestion: Suggestion;
+    /**
+     * Keyboard-highlighted row (sets aria-selected + the active style). Pointer
+     * hover is handled purely in CSS; the parent menu owns which row is active.
+     */
+    active?: boolean;
+    /** Called when the row is chosen (click / tap). */
+    onSelect?: (suggestion: Suggestion) => void;
+    /** DOM id so the parent listbox can point aria-activedescendant at it. */
+    id?: string;
+    /** Show the small type badge (Artist / Shop / Location). */
+    showTypeBadge?: boolean;
+}
+/**
+ * One row in the search suggestions menu: a typed icon, the label, an optional
+ * detail, and (for locations) an artist count. States — rest, hover (pointer),
+ * active (keyboard up/down), pressed — are all driven from suggestion-item.css.
+ */
+declare function SuggestionItem({ suggestion, active, onSelect, id, showTypeBadge, }: SuggestionItemProps): react.JSX.Element;
+
+export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, Lightbox, type LightboxProps, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, Select, type SelectOption, type SelectProps, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, useSuggestionNav };
