@@ -798,4 +798,35 @@ type ListRowProps = ListRowBaseProps & Omit<HTMLAttributes<HTMLElement>, keyof L
  */
 declare function ListRow({ variant, href, title, description, end, active, className, children, ...rest }: ListRowProps): react.JSX.Element;
 
-export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, Select, type SelectOption, type SelectProps, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, sampleSuggestions, useSuggestionNav };
+type SegmentedControlSize = "small" | "medium" | "large";
+interface SegmentedOption<T extends string = string> {
+    /** The value reported to `onChange` when this segment is picked. */
+    value: T;
+    /** Visible label. */
+    label: ReactNode;
+    /** Optional leading glyph. */
+    icon?: ReactNode;
+}
+interface SegmentedControlProps<T extends string = string> {
+    /** The segments, in order. */
+    options: SegmentedOption<T>[];
+    /** The currently-selected value. */
+    value: T;
+    /** Called with the picked value. */
+    onChange: (value: T) => void;
+    /** Visual size. */
+    size?: SegmentedControlSize;
+    /** Accessible name for the group. */
+    "aria-label"?: string;
+    className?: string;
+}
+/**
+ * SegmentedControl — a single-select control styled as a row of chips (shares
+ * the Badge vocabulary: surfaces, radius, small type). The selected segment
+ * lifts onto `--surface000` with a soft shadow; the rest sit flat on the track.
+ * A `radiogroup` with roving focus + arrow-key nav. Token-driven, so it adapts
+ * across every theme the host app loads.
+ */
+declare function SegmentedControl<T extends string = string>({ options, value, onChange, size, "aria-label": ariaLabel, className, }: SegmentedControlProps<T>): react.JSX.Element;
+
+export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, sampleSuggestions, useSuggestionNav };

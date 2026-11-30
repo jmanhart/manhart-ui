@@ -128,3 +128,10 @@ export { sampleSuggestions } from "./components/SearchBar/sample-data";
 
 export { List, ListRow } from "./components/List/List";
 export type { ListProps, ListRowProps, ListRowVariant } from "./components/List/List";
+
+export { SegmentedControl } from "./components/SegmentedControl/SegmentedControl";
+export type {
+  SegmentedControlProps,
+  SegmentedControlSize,
+  SegmentedOption,
+} from "./components/SegmentedControl/SegmentedControl";

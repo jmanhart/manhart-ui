@@ -2445,6 +2445,74 @@ function ListRow({
   }
   return /* @__PURE__ */ jsx58("div", { className: classes, ...rest, children: inner });
 }
+
+// src/components/SegmentedControl/SegmentedControl.tsx
+import { useRef as useRef10 } from "react";
+import { jsx as jsx59, jsxs as jsxs30 } from "react/jsx-runtime";
+function SegmentedControl({
+  options,
+  value,
+  onChange,
+  size = "medium",
+  "aria-label": ariaLabel,
+  className = ""
+}) {
+  const refs = useRef10([]);
+  const selectedIndex = options.findIndex((o) => o.value === value);
+  function move(to) {
+    const n = options.length;
+    const next = (to % n + n) % n;
+    refs.current[next]?.focus();
+    onChange(options[next].value);
+  }
+  function onKeyDown(e, i) {
+    switch (e.key) {
+      case "ArrowRight":
+      case "ArrowDown":
+        e.preventDefault();
+        move(i + 1);
+        break;
+      case "ArrowLeft":
+      case "ArrowUp":
+        e.preventDefault();
+        move(i - 1);
+        break;
+      case "Home":
+        e.preventDefault();
+        move(0);
+        break;
+      case "End":
+        e.preventDefault();
+        move(options.length - 1);
+        break;
+    }
+  }
+  const classes = ["mui-segmented", `mui-segmented--${size}`, className].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsx59("div", { className: classes, role: "radiogroup", "aria-label": ariaLabel, children: options.map((opt, i) => {
+    const selected = opt.value === value;
+    const tabbable = selected || selectedIndex === -1 && i === 0;
+    return /* @__PURE__ */ jsxs30(
+      "button",
+      {
+        ref: (el) => {
+          refs.current[i] = el;
+        },
+        type: "button",
+        role: "radio",
+        "aria-checked": selected,
+        tabIndex: tabbable ? 0 : -1,
+        className: `mui-segmented__option${selected ? " mui-segmented__option--selected" : ""}`,
+        onClick: () => onChange(opt.value),
+        onKeyDown: (e) => onKeyDown(e, i),
+        children: [
+          opt.icon != null && /* @__PURE__ */ jsx59("span", { className: "mui-segmented__icon", "aria-hidden": "true", children: opt.icon }),
+          /* @__PURE__ */ jsx59("span", { className: "mui-segmented__label", children: opt.label })
+        ]
+      },
+      opt.value
+    );
+  }) });
+}
 export {
   AndurilIcon,
   AppBar,
@@ -2492,6 +2560,7 @@ export {
   SassIcon,
   SearchBar,
   SearchIcon,
+  SegmentedControl,
   Select,
   SentryIcon,
   Sidebar,
