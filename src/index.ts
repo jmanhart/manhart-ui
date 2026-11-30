@@ -125,3 +125,6 @@ export { SuggestionItem } from "./components/SearchBar/SuggestionItem";
 export type { SuggestionItemProps } from "./components/SearchBar/SuggestionItem";
 export type { Suggestion } from "./components/SearchBar/types";
 export { sampleSuggestions } from "./components/SearchBar/sample-data";
+
+export { List, ListRow } from "./components/List/List";
+export type { ListProps, ListRowProps, ListRowVariant } from "./components/List/List";
