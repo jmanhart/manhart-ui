@@ -37,9 +37,6 @@ related: [Input, Dropdown, Select]
 import { SearchBar, type Suggestion, sampleSuggestions } from "manhart-ui";
 ```
 
-Requires the global CSS (`manhart-ui/tokens.css` + `manhart-ui/components.css`).
-Interactive → under a `"use client"` boundary in Next.js RSC.
-
 ## Props — `SearchBarProps`
 
 | Prop | Type | Default | Description |
