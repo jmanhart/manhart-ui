@@ -1433,6 +1433,7 @@ function ContentLayout({
 import { jsx as jsx46, jsxs as jsxs20 } from "react/jsx-runtime";
 function Sidebar({
   header,
+  footer,
   navLabel = "Sidebar",
   className = "",
   children,
@@ -1441,7 +1442,8 @@ function Sidebar({
   const classes = ["mui-sidebar", className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs20("aside", { className: classes, ...rest, children: [
     header != null && /* @__PURE__ */ jsx46("div", { className: "mui-sidebar__header", children: header }),
-    /* @__PURE__ */ jsx46("nav", { className: "mui-sidebar__nav", "aria-label": navLabel, children })
+    /* @__PURE__ */ jsx46("nav", { className: "mui-sidebar__nav", "aria-label": navLabel, children }),
+    footer != null && /* @__PURE__ */ jsx46("div", { className: "mui-sidebar__footer", children: footer })
   ] });
 }
 function SidebarGroup({

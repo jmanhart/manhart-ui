@@ -1,5 +1,6 @@
 /* Sidebar — namespaced (mui-) vertical nav shell. Token-driven, so it adapts
-   across every theme. Positioning (sticky, full height) is the layout's job. */
+   across every theme. Give it a bounded height (the layout's job) and the
+   header + footer pin while the nav scrolls between them. */
 
 .mui-sidebar {
   display: flex;
@@ -12,6 +13,7 @@
 }
 
 .mui-sidebar__header {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -19,9 +21,16 @@
 }
 
 .mui-sidebar__nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+}
+
+.mui-sidebar__footer {
+  flex-shrink: 0;
 }
 
 .mui-sidebar__group {
