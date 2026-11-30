@@ -4,6 +4,8 @@ import "./sidebar.css";
 interface SidebarProps extends HTMLAttributes<HTMLElement> {
   /** Header region pinned at the top (brand, actions, a ThemeToggle). */
   header?: ReactNode;
+  /** Footer region pinned at the bottom (version, links, credits). */
+  footer?: ReactNode;
   /** The grouped nav content — SidebarGroup / SidebarItem. */
   children?: ReactNode;
   /** Accessible name for the nav landmark. */
@@ -12,13 +14,16 @@ interface SidebarProps extends HTMLAttributes<HTMLElement> {
 
 /**
  * Sidebar — the shared vertical navigation shell. A bordered panel with an
- * optional header and a grouped nav body. Routing-agnostic: compose it from
- * SidebarGroup + SidebarItem, where SidebarItem is polymorphic (`as`) so you
- * drop in a router Link or a plain anchor. Positioning (sticky, full height)
- * belongs to the surrounding layout. Token-driven; adapts across every theme.
+ * optional header and footer and a grouped nav body. Routing-agnostic: compose
+ * it from SidebarGroup + SidebarItem, where SidebarItem is polymorphic (`as`)
+ * so you drop in a router Link or a plain anchor. Give it a bounded height (the
+ * layout's job — e.g. `height: 100vh`) and the header + footer pin while the
+ * nav scrolls between them; unbounded, it just grows with its content.
+ * Token-driven; adapts across every theme.
  */
 export function Sidebar({
   header,
+  footer,
   navLabel = "Sidebar",
   className = "",
   children,
@@ -31,6 +36,7 @@ export function Sidebar({
       <nav className="mui-sidebar__nav" aria-label={navLabel}>
         {children}
       </nav>
+      {footer != null && <div className="mui-sidebar__footer">{footer}</div>}
     </aside>
   );
 }

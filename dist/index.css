@@ -962,15 +962,22 @@ a.mui-card {
   border-right: var(--border-width) solid var(--divider);
 }
 .mui-sidebar__header {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
 }
 .mui-sidebar__nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+}
+.mui-sidebar__footer {
+  flex-shrink: 0;
 }
 .mui-sidebar__group {
   display: flex;
