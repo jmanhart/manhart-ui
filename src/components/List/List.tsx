@@ -1,0 +1,106 @@
+import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from "react";
+import "./list.css";
+
+export interface ListProps extends HTMLAttributes<HTMLDivElement> {
+  children?: ReactNode;
+}
+
+/**
+ * List — the shared ruled-row container. A vertical, divider-separated stack of
+ * `ListRow`s. Token-driven, so it adapts across every theme the host app loads.
+ * (Ported from the manhart.io Coding + Words lists.)
+ */
+export function List({ className = "", children, ...rest }: ListProps) {
+  return (
+    <div className={["mui-list", className].filter(Boolean).join(" ")} {...rest}>
+      {children}
+    </div>
+  );
+}
+
+export type ListRowVariant = "compact" | "detailed";
+
+interface ListRowBaseProps {
+  /**
+   * `compact` — a single-line row (title + trailing meta), like the Words list.
+   * `detailed` — title + description + trailing meta, like the Coding list.
+   */
+  variant?: ListRowVariant;
+  /** Render the row as a link. */
+  href?: string;
+  title: ReactNode;
+  /** Secondary line under the title (shown when provided; pairs with `detailed`). */
+  description?: ReactNode;
+  /** Trailing content — badges, a date, stack icons, etc. */
+  end?: ReactNode;
+  /** Marks the row as current: applies the hover treatment + `aria-current`. */
+  active?: boolean;
+  children?: ReactNode;
+}
+
+export type ListRowProps = ListRowBaseProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof ListRowBaseProps> &
+  Pick<AnchorHTMLAttributes<HTMLAnchorElement>, "target" | "rel" | "download">;
+
+/**
+ * ListRow — one row in a `List`. Two variants: `compact` (Words-style, single
+ * line) and `detailed` (Coding-style, with a description). Renders as an `<a>`
+ * when `href` is set, otherwise a `<div>`. Trailing content (badges, a date,
+ * icons) composes into `end`.
+ */
+export function ListRow({
+  variant = "compact",
+  href,
+  title,
+  description,
+  end,
+  active = false,
+  className = "",
+  children,
+  ...rest
+}: ListRowProps) {
+  const classes = [
+    "mui-list-row",
+    `mui-list-row--${variant}`,
+    active && "mui-list-row--active",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const inner = (
+    <>
+      <div className="mui-list-row__text">
+        <span className="mui-list-row__title">{title}</span>
+        {description != null && (
+          <span className="mui-list-row__description">{description}</span>
+        )}
+      </div>
+      {(end != null || children != null) && (
+        <div className="mui-list-row__end">
+          {end}
+          {children}
+        </div>
+      )}
+    </>
+  );
+
+  if (href != null) {
+    return (
+      <a
+        className={classes}
+        href={href}
+        aria-current={active ? "page" : undefined}
+        {...rest}
+      >
+        {inner}
+      </a>
+    );
+  }
+
+  return (
+    <div className={classes} {...rest}>
+      {inner}
+    </div>
+  );
+}
