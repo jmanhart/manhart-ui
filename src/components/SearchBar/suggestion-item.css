@@ -1,7 +1,6 @@
 /* SuggestionItem — namespaced (mui-) search-result row. Token-driven, so it
-   adapts across every theme. Ported from trad-directory's SuggestionItem; the
-   trad red is re-expressed as a translucent tint of --red100 so the row's
-   highlight reads correctly on any theme's surface. */
+   adapts across every theme: a neutral --surface200 highlight and
+   --text-secondary icons that take each theme's colour. */
 
 .mui-suggestion-item {
   display: flex;
@@ -17,22 +16,22 @@
 }
 
 /* Hover (pointer) and active (keyboard up/down) share one highlight so both
-   input methods read identically. */
+   input methods read identically. Theme-native surface, so it adapts. */
 .mui-suggestion-item:hover,
 .mui-suggestion-item--active {
-  background-color: color-mix(in srgb, var(--red100) 12%, transparent);
+  background-color: var(--surface200);
 }
 
 /* Pressed */
 .mui-suggestion-item:active {
-  background-color: color-mix(in srgb, var(--red100) 20%, transparent);
+  background-color: var(--surface300);
 }
 
 .mui-suggestion-item__icon {
   flex-shrink: 0;
   width: 20px;
   height: 20px;
-  color: var(--red100);
+  color: var(--text-secondary);
 }
 
 .mui-suggestion-item__label {

@@ -1,7 +1,7 @@
 /* SearchBar — namespaced (mui-) search field. Token-driven, so it adapts across
    every theme. Ported from trad-directory's SearchBar; trad colour vars are
-   re-expressed as manhart-ui tokens. The magnifier keeps the red accent via
-   --red100; the rest is neutral/accent tokens so it reads on any theme. */
+   re-expressed as manhart-ui tokens (neutral/accent), so the whole field —
+   magnifier, input, results — adopts each theme. */
 
 .mui-search-bar {
   position: relative;
@@ -56,7 +56,7 @@
   top: 50%;
   transform: translateY(-50%);
   pointer-events: none;
-  color: var(--red100);
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   height: 20px;

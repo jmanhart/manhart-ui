@@ -5,6 +5,7 @@ export { MenuIcon } from "./MenuIcon";
 export { CloseIcon } from "./CloseIcon";
 export { GithubIcon } from "./GithubIcon";
 export { GlobeIcon } from "./GlobeIcon";
+export { SearchIcon } from "./SearchIcon";
 export { CheckIcon } from "./CheckIcon";
 export { ReactIcon } from "./ReactIcon";
 export { TypeScriptIcon } from "./TypeScriptIcon";
