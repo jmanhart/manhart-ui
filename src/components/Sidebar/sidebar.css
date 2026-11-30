@@ -5,9 +5,10 @@
 .mui-sidebar {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
   box-sizing: border-box;
-  padding: var(--space-5) var(--space-4);
+  /* Vertical padding on the shell; horizontal padding lives on the children so
+     the footer divider can span edge-to-edge and the nav scrolls to it. */
+  padding: var(--space-5) 0;
   background: var(--surface000);
   border-right: var(--border-width) solid var(--divider);
 }
@@ -18,6 +19,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+  padding: 0 var(--space-4);
+  margin-bottom: var(--space-5);
 }
 
 .mui-sidebar__nav {
@@ -27,10 +30,14 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+  padding: 0 var(--space-4);
 }
 
 .mui-sidebar__footer {
   flex-shrink: 0;
+  /* Full-bleed top divider; the nav scrolls right up to it. */
+  padding: var(--space-4) var(--space-4) 0;
+  border-top: var(--border-width) solid var(--divider);
 }
 
 .mui-sidebar__group {
