@@ -1971,6 +1971,407 @@ function MaskedIcon({
   };
   return /* @__PURE__ */ jsx53("span", { className: classes, style: mergedStyle, ...a11y, ...rest, children: /* @__PURE__ */ jsx53("span", { className: "mui-masked-icon__glyph" }) });
 }
+
+// src/components/SearchBar/SearchBar.tsx
+import { useState as useState11, useEffect as useEffect10, useRef as useRef9, useMemo } from "react";
+
+// src/components/SearchBar/SuggestionMenu.tsx
+import { useState as useState10 } from "react";
+
+// src/components/SearchBar/SuggestionItem.tsx
+import { jsx as jsx54, jsxs as jsxs26 } from "react/jsx-runtime";
+var TYPE_LABEL = {
+  artist: "Artist",
+  shop: "Shop",
+  location: "Location"
+};
+function ArtistsIcon(props) {
+  return /* @__PURE__ */ jsxs26("svg", { viewBox: "0 0 40 40", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: [
+    /* @__PURE__ */ jsxs26("g", { clipPath: "url(#mui-sugg-artist-clip)", children: [
+      /* @__PURE__ */ jsx54("circle", { cx: "20.5", cy: "12.5", r: "9", stroke: "currentColor", strokeWidth: "3" }),
+      /* @__PURE__ */ jsx54(
+        "path",
+        {
+          d: "M8.24856 26.6286L5.04856 34.6286C4.78581 35.2855 5.26957 36 5.97703 36H35.023C35.7304 36 36.2142 35.2855 35.9514 34.6286L32.7514 26.6286C32.5996 26.249 32.2319 26 31.823 26H9.17703C8.76813 26 8.40042 26.249 8.24856 26.6286Z",
+          stroke: "currentColor",
+          strokeWidth: "3",
+          strokeLinejoin: "bevel"
+        }
+      )
+    ] }),
+    /* @__PURE__ */ jsx54("defs", { children: /* @__PURE__ */ jsx54("clipPath", { id: "mui-sugg-artist-clip", children: /* @__PURE__ */ jsx54("rect", { width: "40", height: "40", fill: "white" }) }) })
+  ] });
+}
+function ShopsIcon(props) {
+  return /* @__PURE__ */ jsxs26("svg", { viewBox: "0 0 40 40", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: [
+    /* @__PURE__ */ jsx54("g", { clipPath: "url(#mui-sugg-shop-clip)", children: /* @__PURE__ */ jsx54(
+      "path",
+      {
+        fillRule: "evenodd",
+        clipRule: "evenodd",
+        d: "M4.97 12.7062C4.67762 12.889 4.5 13.2095 4.5 13.5542V35C4.5 35.5523 4.94772 36 5.5 36H14.5C15.0523 36 15.5 35.5523 15.5 35V22C15.5 21.4477 15.9477 21 16.5 21H25C25.5523 21 26 21.4477 26 22V35C26 35.5523 26.4477 36 27 36H35.5C36.0523 36 36.5 35.5523 36.5 35V13.5542C36.5 13.2095 36.3224 12.889 36.03 12.7062L21.03 3.33125C20.7057 3.12858 20.2943 3.12858 19.97 3.33125L4.97 12.7062Z",
+        stroke: "currentColor",
+        strokeWidth: "3",
+        strokeLinejoin: "bevel"
+      }
+    ) }),
+    /* @__PURE__ */ jsx54("defs", { children: /* @__PURE__ */ jsx54("clipPath", { id: "mui-sugg-shop-clip", children: /* @__PURE__ */ jsx54("rect", { width: "40", height: "40", fill: "white" }) }) })
+  ] });
+}
+function LocationIcon(props) {
+  return /* @__PURE__ */ jsx54("svg", { viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: /* @__PURE__ */ jsx54(
+    "path",
+    {
+      d: "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z",
+      fill: "currentColor"
+    }
+  ) });
+}
+function TypeIcon({ type }) {
+  const className = "mui-suggestion-item__icon";
+  if (type === "artist") return /* @__PURE__ */ jsx54(ArtistsIcon, { className, "aria-hidden": "true" });
+  if (type === "shop") return /* @__PURE__ */ jsx54(ShopsIcon, { className, "aria-hidden": "true" });
+  return /* @__PURE__ */ jsx54(LocationIcon, { className, "aria-hidden": "true" });
+}
+function SuggestionItem({
+  suggestion,
+  active = false,
+  onSelect,
+  id,
+  showTypeBadge = false
+}) {
+  const { type, label, detail, artistCount } = suggestion;
+  return /* @__PURE__ */ jsxs26(
+    "li",
+    {
+      id,
+      role: "option",
+      "aria-selected": active,
+      className: `mui-suggestion-item${active ? " mui-suggestion-item--active" : ""}`,
+      "data-suggestion-type": type,
+      onMouseDown: (e) => {
+        e.preventDefault();
+        onSelect?.(suggestion);
+      },
+      onTouchEnd: (e) => {
+        e.preventDefault();
+        onSelect?.(suggestion);
+      },
+      children: [
+        /* @__PURE__ */ jsx54(TypeIcon, { type }),
+        /* @__PURE__ */ jsx54("span", { className: "mui-suggestion-item__label", children: label }),
+        detail && /* @__PURE__ */ jsx54("span", { className: "mui-suggestion-item__detail", children: detail }),
+        type === "location" && artistCount !== void 0 && /* @__PURE__ */ jsxs26("span", { className: "mui-suggestion-item__count", children: [
+          artistCount,
+          " ",
+          artistCount === 1 ? "artist" : "artists"
+        ] }),
+        showTypeBadge && /* @__PURE__ */ jsx54("span", { className: "mui-suggestion-item__badge", children: TYPE_LABEL[type] })
+      ]
+    }
+  );
+}
+
+// src/components/SearchBar/SuggestionMenu.tsx
+import { jsx as jsx55 } from "react/jsx-runtime";
+function SuggestionMenu({
+  items,
+  activeIndex = -1,
+  onSelect,
+  id,
+  itemIdPrefix = "suggestion",
+  emptyLabel,
+  showTypeBadge = false,
+  className
+}) {
+  if (items.length === 0) {
+    return emptyLabel ? /* @__PURE__ */ jsx55("div", { className: "mui-suggestion-menu__empty", role: "status", children: emptyLabel }) : null;
+  }
+  return /* @__PURE__ */ jsx55(
+    "ul",
+    {
+      id,
+      role: "listbox",
+      className: `mui-suggestion-menu${className ? ` ${className}` : ""}`,
+      children: items.map((suggestion, index) => /* @__PURE__ */ jsx55(
+        SuggestionItem,
+        {
+          id: `${itemIdPrefix}-${index}`,
+          suggestion,
+          active: index === activeIndex,
+          onSelect: () => onSelect(suggestion, index),
+          showTypeBadge
+        },
+        `${suggestion.type}-${suggestion.id ?? suggestion.label}-${index}`
+      ))
+    }
+  );
+}
+function useSuggestionNav({ count, onSelect, onClose }) {
+  const [activeIndex, setActiveIndex] = useState10(-1);
+  const onKeyDown = (e) => {
+    if (count === 0) return;
+    switch (e.key) {
+      case "ArrowDown":
+        e.preventDefault();
+        setActiveIndex((i) => (i + 1) % count);
+        break;
+      case "ArrowUp":
+        e.preventDefault();
+        setActiveIndex((i) => i <= 0 ? count - 1 : i - 1);
+        break;
+      case "Enter":
+        if (activeIndex >= 0) {
+          e.preventDefault();
+          onSelect(activeIndex);
+        }
+        break;
+      case "Escape":
+        setActiveIndex(-1);
+        onClose?.();
+        break;
+    }
+  };
+  return { activeIndex, setActiveIndex, onKeyDown };
+}
+
+// src/components/SearchBar/SearchBar.tsx
+import { jsx as jsx56, jsxs as jsxs27 } from "react/jsx-runtime";
+function SearchIcon(props) {
+  return /* @__PURE__ */ jsxs27("svg", { viewBox: "0 0 40 40", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: [
+    /* @__PURE__ */ jsxs27("g", { clipPath: "url(#mui-search-icon-clip)", children: [
+      /* @__PURE__ */ jsx56("circle", { cx: "16.5", cy: "15.5", r: "12", stroke: "currentColor", strokeWidth: "3" }),
+      /* @__PURE__ */ jsx56(
+        "path",
+        {
+          d: "M36.6465 37.3536C37.2322 37.9393 38.182 37.9393 38.7678 37.3536C39.3536 36.7678 39.3536 35.818 38.7678 35.2322L37.7071 36.2929L36.6465 37.3536ZM25.4142 24L24.3536 25.0607L36.6465 37.3536L37.7071 36.2929L38.7678 35.2322L26.4749 22.9393L25.4142 24Z",
+          fill: "currentColor"
+        }
+      )
+    ] }),
+    /* @__PURE__ */ jsx56("defs", { children: /* @__PURE__ */ jsx56("clipPath", { id: "mui-search-icon-clip", children: /* @__PURE__ */ jsx56("rect", { width: "40", height: "40", fill: "white" }) }) })
+  ] });
+}
+function SearchBar({
+  onSearch,
+  suggestions = [],
+  onSelectSuggestion,
+  value,
+  onValueChange,
+  size = "medium",
+  debug = false,
+  placeholder = "Search by artist, shop, city, or country...",
+  keepOpen = false,
+  className
+}) {
+  const [internalQuery, setInternalQuery] = useState11(keepOpen ? "test" : "");
+  const query = value !== void 0 ? value : internalQuery;
+  const setQuery = (next) => {
+    if (value === void 0) setInternalQuery(next);
+    onValueChange?.(next);
+  };
+  const [showSuggestions, setShowSuggestions] = useState11(keepOpen);
+  const [highlightedIndex, setHighlightedIndex] = useState11(-1);
+  const wrapperRef = useRef9(null);
+  const inputRef = useRef9(null);
+  const filteredSuggestions = useMemo(() => {
+    if (keepOpen && !query.trim()) {
+      const allSuggestions = suggestions.slice(0, 20);
+      const grouped2 = { artist: [], shop: [], location: [] };
+      allSuggestions.forEach((suggestion) => {
+        grouped2[suggestion.type]?.push(suggestion);
+      });
+      return [...grouped2.artist, ...grouped2.shop, ...grouped2.location];
+    }
+    if (!query.trim()) return [];
+    const normalizedQuery = query.toLowerCase().trim().replace(/^@/, "");
+    if (!normalizedQuery) return [];
+    const filtered = suggestions.filter((suggestion) => {
+      const labelMatch = suggestion.label.toLowerCase().includes(normalizedQuery);
+      const detailMatch = suggestion.detail?.toLowerCase().includes(normalizedQuery);
+      return labelMatch || detailMatch;
+    });
+    const grouped = { artist: [], shop: [], location: [] };
+    filtered.forEach((suggestion) => {
+      grouped[suggestion.type]?.push(suggestion);
+    });
+    return [...grouped.artist, ...grouped.shop, ...grouped.location];
+  }, [query, suggestions, keepOpen]);
+  useEffect10(() => {
+    if (keepOpen) return;
+    const handleClickOutside = (event) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
+        setShowSuggestions(false);
+        setHighlightedIndex(-1);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
+    };
+  }, [keepOpen]);
+  useEffect10(() => {
+    if (highlightedIndex >= 0) {
+      document.getElementById(`mui-sb-suggestion-${highlightedIndex}`)?.scrollIntoView({ block: "nearest" });
+    }
+  }, [highlightedIndex]);
+  useEffect10(() => {
+    if (query.trim() && filteredSuggestions.length > 0) {
+      setHighlightedIndex(0);
+    } else if (query.trim()) {
+      setHighlightedIndex(-1);
+    }
+  }, [query, filteredSuggestions.length]);
+  const handleInputChange = (e) => {
+    const newQuery = e.target.value;
+    setQuery(newQuery);
+    if (newQuery.trim()) {
+      setShowSuggestions(true);
+    } else if (keepOpen) {
+      setShowSuggestions(true);
+    } else {
+      setShowSuggestions(false);
+      setHighlightedIndex(-1);
+    }
+  };
+  const selectSuggestion = (suggestion) => {
+    setQuery(suggestion.label);
+    if (!keepOpen) {
+      setShowSuggestions(false);
+      setHighlightedIndex(-1);
+    }
+    if (onSelectSuggestion) {
+      onSelectSuggestion(suggestion);
+    } else {
+      onSearch?.(suggestion.label);
+    }
+  };
+  const handleKeyDown = (e) => {
+    if (e.key === "ArrowDown" && showSuggestions && filteredSuggestions.length > 0) {
+      e.preventDefault();
+      setHighlightedIndex(
+        (prev) => prev < filteredSuggestions.length - 1 ? prev + 1 : 0
+      );
+      return;
+    }
+    if (e.key === "ArrowUp" && showSuggestions && filteredSuggestions.length > 0) {
+      e.preventDefault();
+      setHighlightedIndex(
+        (prev) => prev > 0 ? prev - 1 : filteredSuggestions.length - 1
+      );
+      return;
+    }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (showSuggestions && filteredSuggestions.length > 0) {
+        const index = highlightedIndex >= 0 ? highlightedIndex : 0;
+        selectSuggestion(filteredSuggestions[index]);
+      } else if (query.trim() !== "") {
+        onSearch?.(query);
+        setShowSuggestions(false);
+      }
+      return;
+    }
+    if (e.key === "Escape") {
+      if (!keepOpen) {
+        setShowSuggestions(false);
+        setHighlightedIndex(-1);
+        inputRef.current?.blur();
+      }
+    }
+  };
+  const handleInputFocus = () => {
+    if (query.trim() || keepOpen) {
+      setShowSuggestions(true);
+    }
+  };
+  const classes = [
+    "mui-search-bar",
+    `mui-search-bar--${size}`,
+    keepOpen && "mui-search-bar--keep-open",
+    className
+  ].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsx56(
+    "div",
+    {
+      className: classes,
+      ref: wrapperRef,
+      "data-debug": debug ? "true" : void 0,
+      "data-keep-open": keepOpen ? "true" : void 0,
+      "data-testid": "search-bar",
+      children: /* @__PURE__ */ jsxs27("div", { className: "mui-search-bar__wrapper", children: [
+        /* @__PURE__ */ jsx56(
+          "span",
+          {
+            className: `mui-search-bar__icon mui-search-bar__icon--${size}`,
+            "aria-hidden": "true",
+            children: /* @__PURE__ */ jsx56(SearchIcon, {})
+          }
+        ),
+        /* @__PURE__ */ jsx56(
+          "input",
+          {
+            ref: inputRef,
+            type: "text",
+            value: query,
+            onChange: handleInputChange,
+            onKeyDown: handleKeyDown,
+            onFocus: handleInputFocus,
+            placeholder,
+            className: "mui-search-bar__input",
+            "aria-label": "Search",
+            "aria-autocomplete": "list",
+            "aria-expanded": showSuggestions,
+            "aria-controls": "mui-search-suggestions",
+            "data-testid": "search-input"
+          }
+        ),
+        query && /* @__PURE__ */ jsx56(
+          "button",
+          {
+            className: "mui-search-bar__clear",
+            onClick: () => {
+              setQuery("");
+              setShowSuggestions(false);
+              setHighlightedIndex(-1);
+              inputRef.current?.focus();
+            },
+            "aria-label": "Clear search",
+            type: "button",
+            children: /* @__PURE__ */ jsxs27(
+              "svg",
+              {
+                viewBox: "0 0 16 16",
+                fill: "none",
+                stroke: "currentColor",
+                strokeWidth: "1.5",
+                strokeLinecap: "round",
+                children: [
+                  /* @__PURE__ */ jsx56("line", { x1: "4", y1: "4", x2: "12", y2: "12" }),
+                  /* @__PURE__ */ jsx56("line", { x1: "12", y1: "4", x2: "4", y2: "12" })
+                ]
+              }
+            )
+          }
+        ),
+        showSuggestions && filteredSuggestions.length > 0 && /* @__PURE__ */ jsx56(
+          SuggestionMenu,
+          {
+            id: "mui-search-suggestions",
+            className: "mui-search-bar__menu",
+            itemIdPrefix: "mui-sb-suggestion",
+            items: filteredSuggestions,
+            activeIndex: highlightedIndex,
+            onSelect: selectSuggestion,
+            showTypeBadge: debug
+          }
+        )
+      ] })
+    }
+  );
+}
 export {
   AndurilIcon,
   AppBar,
@@ -2014,12 +2415,15 @@ export {
   RadioGroup,
   ReactIcon,
   SassIcon,
+  SearchBar,
   Select,
   SentryIcon,
   Sidebar,
   SidebarGroup,
   SidebarItem,
   Skeleton,
+  SuggestionItem,
+  SuggestionMenu,
   SunIcon,
   SupabaseIcon,
   SwiftIcon,
@@ -2033,5 +2437,6 @@ export {
   TypeScriptIcon,
   XIcon,
   applyTheme,
-  getStoredTheme
+  getStoredTheme,
+  useSuggestionNav
 };

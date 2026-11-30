@@ -116,3 +116,11 @@ export { MaskedIcon } from "./components/MaskedIcon/MaskedIcon";
 export type { MaskedIconProps } from "./components/MaskedIcon/MaskedIcon";
 
 export * from "./components/icons";
+
+export { SearchBar } from "./components/SearchBar/SearchBar";
+export type { SearchBarProps, SearchBarSize } from "./components/SearchBar/SearchBar";
+export { SuggestionMenu, useSuggestionNav } from "./components/SearchBar/SuggestionMenu";
+export type { SuggestionMenuProps } from "./components/SearchBar/SuggestionMenu";
+export { SuggestionItem } from "./components/SearchBar/SuggestionItem";
+export type { SuggestionItemProps } from "./components/SearchBar/SuggestionItem";
+export type { Suggestion } from "./components/SearchBar/types";
