@@ -1802,3 +1802,84 @@ a.mui-card {
     max-height: 50vh;
   }
 }
+
+/* src/components/List/list.css */
+.mui-list {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--border-width) solid var(--divider);
+}
+.mui-list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-2) 0;
+  border-bottom: var(--border-width) solid var(--divider);
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease;
+}
+.mui-list-row__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.mui-list-row__title {
+  color: var(--text-tertiary);
+  transition: color 0.2s ease, font-weight 0.2s ease;
+}
+.mui-list-row__description {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--text-tertiary);
+  transition: color 0.2s ease;
+}
+.mui-list-row__end {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease;
+}
+.mui-list-row--detailed .mui-list-row__title {
+  font-size: var(--h4-size);
+}
+.mui-list-row--compact:hover .mui-list-row__title,
+.mui-list-row--compact.mui-list-row--active .mui-list-row__title {
+  color: var(--link);
+  font-weight: 600;
+}
+.mui-list-row--compact:hover .mui-list-row__end,
+.mui-list-row--compact.mui-list-row--active .mui-list-row__end {
+  color: var(--link);
+}
+.mui-list-row--detailed:hover .mui-list-row__title,
+.mui-list-row--detailed.mui-list-row--active .mui-list-row__title {
+  color: var(--link);
+}
+.mui-list-row--detailed:hover .mui-list-row__description,
+.mui-list-row--detailed.mui-list-row--active .mui-list-row__description {
+  color: var(--text-secondary);
+}
+.mui-list-row--detailed:hover .mui-list-row__end,
+.mui-list-row--detailed.mui-list-row--active .mui-list-row__end {
+  color: var(--text-primary);
+}
+a.mui-list-row:focus-visible {
+  outline: var(--border-width) solid var(--link);
+  outline-offset: calc(var(--space-1) * -1);
+}
+@media (max-width: 768px) {
+  .mui-list-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
