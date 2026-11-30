@@ -1883,3 +1883,67 @@ a.mui-list-row:focus-visible {
     gap: 0.5rem;
   }
 }
+
+/* src/components/SegmentedControl/segmented-control.css */
+.mui-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  box-sizing: border-box;
+  background: var(--surface100);
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-md);
+}
+.mui-segmented__option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.mui-segmented__option:hover {
+  color: var(--text-primary);
+}
+.mui-segmented__option--selected {
+  color: var(--text-primary);
+  background: var(--surface000);
+  box-shadow: var(--card-shadow);
+}
+.mui-segmented__option:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
+}
+.mui-segmented__icon {
+  display: inline-flex;
+  align-items: center;
+}
+.mui-segmented__icon svg {
+  width: 1em;
+  height: 1em;
+}
+.mui-segmented--small .mui-segmented__option {
+  padding: 0.1875rem 0.5rem;
+  font-size: 0.72rem;
+}
+.mui-segmented--medium .mui-segmented__option {
+  padding: 0.3125rem 0.75rem;
+  font-size: 0.8125rem;
+}
+.mui-segmented--large .mui-segmented__option {
+  padding: 0.4375rem 1rem;
+  font-size: 0.9375rem;
+}
