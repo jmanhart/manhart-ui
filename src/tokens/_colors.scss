@@ -1,0 +1,77 @@
+/* ===========================================
+ *  COLOR PALETTE (theme-agnostic)
+ *  A broad, fixed utility palette — one ramp per hue, three steps each
+ *  (100 = strong/saturated, 200 = light, 300 = pale), matching the themed
+ *  `--red*` naming. These are raw colours for composing UI; unlike the
+ *  surfaces/text/red tokens, they do NOT change per theme. A theme may still
+ *  override any of them if it wants a tuned value.
+ * =========================================== */
+:root {
+  --orange100: #ea580c;
+  --orange200: #fb923c;
+  --orange300: #fdba74;
+
+  --amber100: #d97706;
+  --amber200: #fbbf24;
+  --amber300: #fcd34d;
+
+  --yellow100: #ca8a04;
+  --yellow200: #facc15;
+  --yellow300: #fde047;
+
+  --lime100: #65a30d;
+  --lime200: #a3e635;
+  --lime300: #bef264;
+
+  --green100: #16a34a;
+  --green200: #4ade80;
+  --green300: #86efac;
+
+  --emerald100: #059669;
+  --emerald200: #34d399;
+  --emerald300: #6ee7b7;
+
+  --teal100: #0d9488;
+  --teal200: #2dd4bf;
+  --teal300: #5eead4;
+
+  --cyan100: #0891b2;
+  --cyan200: #22d3ee;
+  --cyan300: #67e8f9;
+
+  --sky100: #0284c7;
+  --sky200: #38bdf8;
+  --sky300: #7dd3fc;
+
+  --blue100: #2563eb;
+  --blue200: #60a5fa;
+  --blue300: #93c5fd;
+
+  --indigo100: #4f46e5;
+  --indigo200: #818cf8;
+  --indigo300: #a5b4fc;
+
+  --violet100: #7c3aed;
+  --violet200: #a78bfa;
+  --violet300: #c4b5fd;
+
+  --purple100: #9333ea;
+  --purple200: #c084fc;
+  --purple300: #d8b4fe;
+
+  --fuchsia100: #c026d3;
+  --fuchsia200: #e879f9;
+  --fuchsia300: #f0abfc;
+
+  --pink100: #db2777;
+  --pink200: #f472b6;
+  --pink300: #f9a8d4;
+
+  --rose100: #e11d48;
+  --rose200: #fb7185;
+  --rose300: #fda4af;
+
+  --brown100: #7c4a2d;
+  --brown200: #a9714b;
+  --brown300: #cfa07a;
+}

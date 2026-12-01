@@ -1,6 +1,6 @@
 {
   "name": "manhart-ui",
-  "version": "0.32.0",
+  "version": "0.33.0",
   "description": "Shared design system (tokens + React components) for the manhart.io ecosystem.",
   "license": "MIT",
   "type": "module",
