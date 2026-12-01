@@ -1899,6 +1899,13 @@ a.mui-list-row:focus-visible {
   border: var(--border-width) solid var(--divider);
   border-radius: var(--radius-md);
 }
+.mui-segmented--full {
+  display: flex;
+  width: 100%;
+}
+.mui-segmented--full .mui-segmented__option {
+  flex: 1;
+}
 .mui-segmented__option {
   display: inline-flex;
   align-items: center;

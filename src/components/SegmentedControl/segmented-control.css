@@ -14,6 +14,16 @@
   border-radius: var(--radius-md);
 }
 
+/* Full-width: stretch the track and share the width equally across options. */
+.mui-segmented--full {
+  display: flex;
+  width: 100%;
+}
+
+.mui-segmented--full .mui-segmented__option {
+  flex: 1;
+}
+
 .mui-segmented__option {
   display: inline-flex;
   align-items: center;

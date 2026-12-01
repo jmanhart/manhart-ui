@@ -2455,6 +2455,7 @@ function SegmentedControl({
   onChange,
   size = "medium",
   "aria-label": ariaLabel,
+  fullWidth = false,
   className = ""
 }) {
   const refs = useRef10([]);
@@ -2487,7 +2488,12 @@ function SegmentedControl({
         break;
     }
   }
-  const classes = ["mui-segmented", `mui-segmented--${size}`, className].filter(Boolean).join(" ");
+  const classes = [
+    "mui-segmented",
+    `mui-segmented--${size}`,
+    fullWidth && "mui-segmented--full",
+    className
+  ].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsx59("div", { className: classes, role: "radiogroup", "aria-label": ariaLabel, children: options.map((opt, i) => {
     const selected = opt.value === value;
     const tabbable = selected || selectedIndex === -1 && i === 0;

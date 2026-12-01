@@ -22,6 +22,8 @@ export interface SegmentedControlProps<T extends string = string> {
   onChange: (value: T) => void;
   /** Visual size. */
   size?: SegmentedControlSize;
+  /** Stretch to fill the container; options share the width equally. */
+  fullWidth?: boolean;
   /** Accessible name for the group. */
   "aria-label"?: string;
   className?: string;
@@ -40,6 +42,7 @@ export function SegmentedControl<T extends string = string>({
   onChange,
   size = "medium",
   "aria-label": ariaLabel,
+  fullWidth = false,
   className = "",
 }: SegmentedControlProps<T>) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -75,7 +78,12 @@ export function SegmentedControl<T extends string = string>({
     }
   }
 
-  const classes = ["mui-segmented", `mui-segmented--${size}`, className]
+  const classes = [
+    "mui-segmented",
+    `mui-segmented--${size}`,
+    fullWidth && "mui-segmented--full",
+    className,
+  ]
     .filter(Boolean)
     .join(" ");
 
