@@ -60,6 +60,50 @@
   font-size: var(--h4-size);
 }
 
+/* ---- Dense: a tight, tabular row with a leading slot (data-dense lists) ---- */
+.mui-list-row--dense {
+  gap: var(--space-4);
+  padding: var(--space-1) 0;
+}
+.mui-list-row--dense .mui-list-row__title {
+  font-size: var(--p-size);
+  color: var(--text-primary);
+}
+.mui-list-row--dense .mui-list-row__title,
+.mui-list-row--dense .mui-list-row__description {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Leading slot — a rating, an index, a badge. Tabular + aligned. */
+.mui-list-row__start {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+.mui-list-row--dense .mui-list-row__start {
+  min-width: 3.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Dense hover/active: lead + title -> link, trailing meta -> secondary. */
+.mui-list-row--dense:hover .mui-list-row__start,
+.mui-list-row--dense.mui-list-row--active .mui-list-row__start,
+.mui-list-row--dense:hover .mui-list-row__title,
+.mui-list-row--dense.mui-list-row--active .mui-list-row__title {
+  color: var(--link);
+}
+.mui-list-row--dense:hover .mui-list-row__end,
+.mui-list-row--dense.mui-list-row--active .mui-list-row__end {
+  color: var(--text-secondary);
+}
+
 /* ---- Hover / active ---- */
 /* Compact (Words): title -> link + bold; trailing meta -> link. */
 .mui-list-row--compact:hover .mui-list-row__title,
@@ -97,5 +141,10 @@ a.mui-list-row:focus-visible {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.5rem;
+  }
+  /* Dense stays one tight row (truncates) rather than stacking. */
+  .mui-list-row--dense {
+    flex-direction: row;
+    align-items: center;
   }
 }

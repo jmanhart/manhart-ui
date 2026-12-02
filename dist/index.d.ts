@@ -771,15 +771,18 @@ interface ListProps extends HTMLAttributes<HTMLDivElement> {
  * (Ported from the manhart.io Coding + Words lists.)
  */
 declare function List({ className, children, ...rest }: ListProps): react.JSX.Element;
-type ListRowVariant = "compact" | "detailed";
+type ListRowVariant = "compact" | "detailed" | "dense";
 interface ListRowBaseProps {
     /**
      * `compact` — a single-line row (title + trailing meta), like the Words list.
      * `detailed` — title + description + trailing meta, like the Coding list.
+     * `dense` — a tight, tabular row with a leading `start` slot, for data lists.
      */
     variant?: ListRowVariant;
     /** Render the row as a link. */
     href?: string;
+    /** Leading content before the title — a rating, an index, a badge. */
+    start?: ReactNode;
     title: ReactNode;
     /** Secondary line under the title (shown when provided; pairs with `detailed`). */
     description?: ReactNode;
@@ -796,7 +799,7 @@ type ListRowProps = ListRowBaseProps & Omit<HTMLAttributes<HTMLElement>, keyof L
  * when `href` is set, otherwise a `<div>`. Trailing content (badges, a date,
  * icons) composes into `end`.
  */
-declare function ListRow({ variant, href, title, description, end, active, className, children, ...rest }: ListRowProps): react.JSX.Element;
+declare function ListRow({ variant, href, start, title, description, end, active, className, children, ...rest }: ListRowProps): react.JSX.Element;
 
 type SegmentedControlSize = "small" | "medium" | "large";
 interface SegmentedOption<T extends string = string> {

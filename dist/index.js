@@ -2407,6 +2407,7 @@ function List({ className = "", children, ...rest }) {
 function ListRow({
   variant = "compact",
   href,
+  start,
   title,
   description,
   end,
@@ -2422,6 +2423,7 @@ function ListRow({
     className
   ].filter(Boolean).join(" ");
   const inner = /* @__PURE__ */ jsxs29(Fragment2, { children: [
+    start != null && /* @__PURE__ */ jsx58("div", { className: "mui-list-row__start", children: start }),
     /* @__PURE__ */ jsxs29("div", { className: "mui-list-row__text", children: [
       /* @__PURE__ */ jsx58("span", { className: "mui-list-row__title", children: title }),
       description != null && /* @__PURE__ */ jsx58("span", { className: "mui-list-row__description", children: description })

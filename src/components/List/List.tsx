@@ -18,16 +18,19 @@ export function List({ className = "", children, ...rest }: ListProps) {
   );
 }
 
-export type ListRowVariant = "compact" | "detailed";
+export type ListRowVariant = "compact" | "detailed" | "dense";
 
 interface ListRowBaseProps {
   /**
    * `compact` — a single-line row (title + trailing meta), like the Words list.
    * `detailed` — title + description + trailing meta, like the Coding list.
+   * `dense` — a tight, tabular row with a leading `start` slot, for data lists.
    */
   variant?: ListRowVariant;
   /** Render the row as a link. */
   href?: string;
+  /** Leading content before the title — a rating, an index, a badge. */
+  start?: ReactNode;
   title: ReactNode;
   /** Secondary line under the title (shown when provided; pairs with `detailed`). */
   description?: ReactNode;
@@ -51,6 +54,7 @@ export type ListRowProps = ListRowBaseProps &
 export function ListRow({
   variant = "compact",
   href,
+  start,
   title,
   description,
   end,
@@ -70,6 +74,7 @@ export function ListRow({
 
   const inner = (
     <>
+      {start != null && <div className="mui-list-row__start">{start}</div>}
       <div className="mui-list-row__text">
         <span className="mui-list-row__title">{title}</span>
         {description != null && (
