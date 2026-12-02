@@ -1,0 +1,34 @@
+<!-- GENERATED from Button.md — do not edit. Run `pnpm build:prompts`. -->
+
+Use the `Button` component from manhart-ui (already installed in this project).
+
+The shared action primitive. Three visual weights (primary / secondary / tertiary), three sizes, optional leading/trailing icons, and a built-in loading spinner. Every value is a manhart-ui token, so it adapts to every theme the host app loads.
+
+Import:
+```tsx
+import { Button } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { Button } from "manhart-ui";
+
+function SaveBar({ onSave, saving }: { onSave: () => void; saving: boolean }) {
+  return (
+    <div style={{ display: "flex", gap: "0.75rem" }}>
+      <Button variant="tertiary">Cancel</Button>
+      <Button variant="primary" loading={saving} onClick={onSave}>
+        Save changes
+      </Button>
+    </div>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Interactive → **`"use client"`** in Next.js RSC.
+- **`loading` disables the button** — don't rely on `onClick` firing while loading.
+- **Icon-only buttons need an `aria-label`** — there's no text to name them.
+- It's always a `<button>`. To navigate, use **`TextLink`**, not a Button with an onClick router push.
+- `loading` sets `color: transparent`, so a colored icon inside a loading button still hides — the spinner is the only visible content.
