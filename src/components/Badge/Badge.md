@@ -1,0 +1,158 @@
+---
+name: Badge
+category: Data
+status: stable
+since: 0.1.0
+import: 'import { Badge } from "manhart-ui";'
+exports: [Badge]
+related: [Button, TextLink, Card]
+---
+
+# Badge
+
+> The single chip primitive — it consolidates the old Tag and Pill. One component
+> covers plain chips, stat `label`+`value` pairs, status chips, filter buttons,
+> and links. Fully token-driven, so it adapts to every theme.
+
+## When to use
+
+- A compact label, tag, category, or status chip.
+- A stat pair — a `label` ("Posts") next to a `value` (23).
+- A filter button that toggles a `selected` (filled) state.
+- A linkable tag (`href`) that routes to a filtered view.
+
+## When not to use
+
+- A full action (submit, open a dialog) → use **`Button`**.
+- Standalone navigation text → use **`TextLink`**.
+- A container for arbitrary content → use **`Card`**.
+
+## Import
+
+```tsx
+import { Badge } from "manhart-ui";
+```
+
+## Props — `BadgeProps`
+
+Extends `HTMLAttributes<HTMLElement>`, so `onClick`, `aria-*`, `title`, etc. pass
+through to the rendered element.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `text` | `string` | — | Plain chip text. Alias for `children`. |
+| `label` | `string` | — | Stat label, e.g. `"Posts"` — pair with `value`. |
+| `value` | `string \| number` | — | Stat value, e.g. `23`. |
+| `valueKey` | `string` | — | Sets `data-stat-key` on the value span (live re-count hook). |
+| `icon` | `ReactNode` | — | Leading icon node. |
+| `variant` | `"default" \| "primary" \| "secondary" \| "tertiary"` | `"default"` | Visual weight. |
+| `size` | `"small" \| "medium"` | `"small"` | Visual size. |
+| `interactive` | `boolean` | `true` | When `false`, renders a static, non-hoverable chip (stats, status). |
+| `selected` | `boolean` | `false` | Filled/active state — selected filter or active status. |
+| `href` | `string` | — | Renders the badge as an `<a>`. |
+| `external` | `boolean` | `false` | Open the link in a new tab (adds `target="_blank"` + `rel`). |
+| `as` | `"span" \| "a" \| "button"` | `"span"` | Element override. `href` always wins to `"a"`. |
+| `children` | `ReactNode` | — | Same as `text`. |
+| `className` | `string` | `""` | Extra class on the root. |
+
+## Variants
+
+| `variant` | Look |
+|---|---|
+| `default` *(default)* | `--surface200` fill, `--divider` border, secondary text. |
+| `primary` | `--surface300` fill, primary text. |
+| `secondary` | Transparent fill, `--divider` border. |
+| `tertiary` | `--surface100` fill, borderless, tertiary text. |
+
+## Sizes
+
+| `size` | Padding | Font | Notes |
+|---|---|---|---|
+| `small` *(default)* | `0.25rem 0.5rem` | 11px | plain `text` is UPPERCASED + letter-spaced. |
+| `medium` | `0.375rem 0.75rem` | 12px | |
+
+## Behavior
+
+- **Content resolution:** `content = text ?? children`. The chip renders (in order)
+  `icon`, `label`, `value`, then `content` — any combination is valid.
+- **Element:** `href` → `<a>`; otherwise the `as` value (`span` default). A `button`
+  gets `type="button"`. `external` adds `target="_blank"` + `rel="noopener noreferrer"`.
+- **Hover** only fires on interactive, text-bearing chips. A `--static` or
+  `--icon-only` chip has `cursor: default` and no hover response. `tertiary` lifts
+  `translateY(-1px)`; all variants gain a soft shadow (deeper on dark themes).
+- **`selected`** renders the filled/active look (`--surface200`, bold, primary text).
+- **Icon-only** (no `label` / `value` / text) shrinks the icon and drops hover.
+
+## Accessibility
+
+- Picks the right element: a `span` chip is decorative; use `href`/`as="a"` for a
+  link or `as="button"` for an action, so semantics match behavior.
+- `:focus-visible` draws a 2px `--link` ring (via box-shadow).
+- **Known gap:** a `span` with an `onClick` is **not** keyboard-focusable or
+  operable. For a clickable chip use `as="button"` (or `href`), not a bare `span`.
+- Icon-only chips carry no accessible name — pass `aria-label` or a `title`.
+
+## Theming
+
+Token-driven — adapts across light/dark/orange/metal.
+
+| Part | Token |
+|---|---|
+| Radius / border width | `--radius-sm` / `--border-width` |
+| Default fill / border | `--surface200` / `--divider` |
+| Primary / secondary / tertiary fill | `--surface300` / transparent / `--surface100` |
+| Stat label / value color | `--text-tertiary` / `--text-secondary` |
+| Hover borders | `--text-tertiary` / `--text-secondary` |
+| Selected fill / border | `--surface200` / `--text-secondary` |
+| Focus ring | `--link` |
+
+Dark themes deepen the hover shadow. Change the look via tokens, never by
+overriding `.mui-*` classes.
+
+## Composition
+
+- A single component — internal spans (`mui-badge__icon`, `__label`, `__value`,
+  `__text`) are layout only, not exported.
+- **Four shapes, one component:** plain chip (`text`), stat pair (`label`+`value`),
+  link (`href`), and filter button (`as="button"` + `selected`).
+- `valueKey` sets `data-stat-key` on the value span so an app-level script can live
+  re-count a stat without re-rendering the badge.
+
+## Gotchas
+
+- Interactive (`onClick`, `href` with a client router) → **`"use client"`** in
+  Next.js RSC.
+- **A clickable `span` isn't accessible** — use `as="button"` or `href`, not an
+  `onClick` on the default span.
+- **`href` overrides `as`** — passing both `as="button"` and `href` still renders
+  an `<a>`.
+- `text` and `children` are the same slot (`text` wins); don't pass both.
+- Hover styling is suppressed for `interactive={false}` and for icon-only chips —
+  a static stat badge intentionally won't react to the pointer.
+- Small `text` is auto-UPPERCASED + letter-spaced; pre-formatted casing will be
+  overridden at `size="small"`.
+
+## Example
+
+```tsx
+import { Badge } from "manhart-ui";
+
+function PostCardMeta({ tags, active, onToggle }: {
+  tags: string[]; active: string | null; onToggle: (t: string) => void;
+}) {
+  return (
+    <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+      <Badge label="Posts" value={23} interactive={false} />
+      {tags.map((t) => (
+        <Badge
+          key={t}
+          as="button"
+          text={t}
+          selected={t === active}
+          onClick={() => onToggle(t)}
+        />
+      ))}
+    </div>
+  );
+}
+```
