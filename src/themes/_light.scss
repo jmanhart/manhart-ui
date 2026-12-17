@@ -32,6 +32,11 @@
   --red200: #ff8484;
   --red300: #ffb3b3;
 
+  /* Accent: the one loud color, for the primary call to action
+     (Button variant="accent"). Dark inherits these. */
+  --accent: var(--orange100);
+  --accent-text: #ffffff;
+
   /* Scrollbar (viewport scrollbar belongs to <html>) */
   --sb-track: #f6f6f6;
   --sb-thumb: #c4c4c4;

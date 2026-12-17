@@ -9,12 +9,6 @@ Format: `[status] title — what's needed · seen in (apps) · notes`.
 
 ## Open
 
-- **[decision] Accent / CTA Button variant** — the `Button` variants are all
-  surface/outline-based (`primary` = `--surface300`, quiet by design). There's
-  no high-contrast "primary action" button, so apps hand-roll their CTA.
-  · seen in: chess (Play button) · a design call: does the kit want a louder
-  variant, and what color drives it (an accent token)?
-
 - **[todo] Expose `package.json` in `exports`** — consumers can't
   `require('manhart-ui/package.json')` to read the version (only `.`,
   `./tokens.css`, `./components.css`, `./scss`, `./themes.json` are exported).
@@ -27,6 +21,12 @@ Format: `[status] title — what's needed · seen in (apps) · notes`.
   · to confirm when chess tries to adopt ThemeToggle.
 
 ## Closed
+
+- **[done] Accent / CTA Button variant** — `Button variant="accent"`, driven by
+  new `--accent` / `--accent-text` tokens (light + dark: `--orange100` with
+  white text; orange theme flips to white; metal uses its red). Added in 0.36.0
+  together with a `--font-display` token (Space Grotesk) for hero headlines.
+  · surfaced by chess (Play button) and the Reachy Radio landing page.
 
 - **[done] `SegmentedControl` `fullWidth`** — stretch to fill the container,
   options share width equally. Added in 0.34.0. · surfaced by chess (setup rows).

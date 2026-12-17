@@ -3,6 +3,9 @@
  * =========================================== */
 .orange-theme,
 [data-theme="orange"] {
+  /* The page is already orange: the accent flips to white. */
+  --accent: var(--inverse);
+  --accent-text: var(--surface000);
   --media-filter: sepia(0.5) saturate(3) hue-rotate(350deg) brightness(1.1);
 
   /* Heavier weights read better on the warm field */

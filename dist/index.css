@@ -64,6 +64,18 @@
   color: var(--text-primary);
   transform: scale(0.98);
 }
+.mui-button--accent {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.mui-button--accent:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--accent) 88%, var(--accent-text));
+}
+.mui-button--accent:active:not(:disabled) {
+  background-color: color-mix(in srgb, var(--accent) 80%, var(--accent-text));
+  transform: scale(0.98);
+}
 .mui-button--small {
   padding: 0.625rem 1.25rem;
   font-size: 0.875rem;

@@ -13,6 +13,9 @@
   --font-sans: "Work Sans", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
   --font-heading: var(--font-sans);
+  /* Big, loud headlines (hero, landing pages). Apps load the webfont, e.g.
+     Google Fonts "Space Grotesk" (500-700). */
+  --font-display: "Space Grotesk", var(--font-sans);
   /* Heading + body scale */
   --h1-size: 2.5rem;
   --h1-weight: 400;
@@ -182,6 +185,10 @@ html.theme-transitioning *::after {
   --red100: #c60202;
   --red200: #ff8484;
   --red300: #ffb3b3;
+  /* Accent: the one loud color, for the primary call to action
+     (Button variant="accent"). Dark inherits these. */
+  --accent: var(--orange100);
+  --accent-text: #ffffff;
   /* Scrollbar (viewport scrollbar belongs to <html>) */
   --sb-track: #f6f6f6;
   --sb-thumb: #c4c4c4;
@@ -227,6 +234,9 @@ html.theme-transitioning *::after {
  * =========================================== */
 .orange-theme,
 [data-theme=orange] {
+  /* The page is already orange: the accent flips to white. */
+  --accent: var(--inverse);
+  --accent-text: var(--surface000);
   --media-filter: sepia(0.5) saturate(3) hue-rotate(350deg) brightness(1.1);
   /* Heavier weights read better on the warm field */
   --h1-weight: 500;
@@ -273,6 +283,9 @@ html.theme-transitioning *::after {
 [data-theme=metal] {
   --media-filter: grayscale(100%) contrast(1.3) brightness(0.9);
   --font-heading: "Pirata One", cursive;
+  --font-display: var(--font-heading);
+  --accent: var(--red100);
+  --accent-text: #000000;
   --h1-size: 3.5rem;
   --h1-weight: 600;
   --h2-size: 2.5rem;

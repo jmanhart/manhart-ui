@@ -74,6 +74,21 @@
   transform: scale(0.98);
 }
 
+/* The one loud action on a screen (hover/press blend toward the label color,
+   so it reads right in every theme). */
+.mui-button--accent {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.mui-button--accent:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--accent) 88%, var(--accent-text));
+}
+.mui-button--accent:active:not(:disabled) {
+  background-color: color-mix(in srgb, var(--accent) 80%, var(--accent-text));
+  transform: scale(0.98);
+}
+
 /* ---- Sizes ---- */
 .mui-button--small {
   padding: 0.625rem 1.25rem;
