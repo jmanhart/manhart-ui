@@ -15,6 +15,19 @@
   resize: vertical;
 }
 
+/* Sizes — padding + type match Input at the same size. */
+.mui-textarea--small {
+  padding: var(--space-2) var(--space-3);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.mui-textarea--large {
+  padding: var(--space-4) var(--space-5);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
 .mui-textarea::placeholder {
   color: var(--text-secondary);
   opacity: 0.7;

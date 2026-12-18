@@ -20,9 +20,9 @@ export { Card } from "./components/Card/Card";
 export type { CardProps, CardVariant } from "./components/Card/Card";
 
 export { Input } from "./components/Input/Input";
-export type { InputProps } from "./components/Input/Input";
+export type { InputProps, InputSize } from "./components/Input/Input";
 export { Textarea } from "./components/Textarea/Textarea";
-export type { TextareaProps } from "./components/Textarea/Textarea";
+export type { TextareaProps, TextareaSize } from "./components/Textarea/Textarea";
 export { Label } from "./components/Label/Label";
 export type { LabelProps } from "./components/Label/Label";
 export { FormGroup } from "./components/FormGroup/FormGroup";
@@ -51,7 +51,7 @@ export type {
 } from "./components/Dropdown/Dropdown";
 
 export { Select } from "./components/Select/Select";
-export type { SelectProps, SelectOption } from "./components/Select/Select";
+export type { SelectProps, SelectOption, SelectSize } from "./components/Select/Select";
 
 export { Tabs } from "./components/Tabs/Tabs";
 export type { TabsProps, TabItem, TabsOrientation } from "./components/Tabs/Tabs";

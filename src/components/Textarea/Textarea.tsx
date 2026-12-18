@@ -2,7 +2,11 @@ import type { TextareaHTMLAttributes } from "react";
 import { useFormGroupField } from "../FormGroup/FormGroup";
 import "./textarea.css";
 
+export type TextareaSize = "small" | "medium" | "large";
+
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  /** Visual size; padding and type match Input at the same size. */
+  size?: TextareaSize;
   /** Visual validation state, driving border/background accents. */
   invalid?: boolean;
 }
@@ -14,13 +18,19 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
  */
 export function Textarea({
   rows = 3,
+  size = "medium",
   invalid: invalidProp = false,
   className = "",
   "aria-describedby": describedByProp,
   ...rest
 }: TextareaProps) {
   const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
-  const classes = ["mui-textarea", invalid && "mui-textarea--invalid", className]
+  const classes = [
+    "mui-textarea",
+    `mui-textarea--${size}`,
+    invalid && "mui-textarea--invalid",
+    className,
+  ]
     .filter(Boolean)
     .join(" ");
 

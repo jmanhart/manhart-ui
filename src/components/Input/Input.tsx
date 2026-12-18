@@ -2,7 +2,11 @@ import type { InputHTMLAttributes } from "react";
 import { useFormGroupField } from "../FormGroup/FormGroup";
 import "./input.css";
 
-export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+export type InputSize = "small" | "medium" | "large";
+
+export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
+  /** Visual size: 40 / 52 / 64px tall. */
+  size?: InputSize;
   /** Visual validation state, driving border/background accents. */
   invalid?: boolean;
 }
@@ -13,13 +17,14 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
  */
 export function Input({
   type = "text",
+  size = "medium",
   invalid: invalidProp = false,
   className = "",
   "aria-describedby": describedByProp,
   ...rest
 }: InputProps) {
   const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
-  const classes = ["mui-input", invalid && "mui-input--invalid", className]
+  const classes = ["mui-input", `mui-input--${size}`, invalid && "mui-input--invalid", className]
     .filter(Boolean)
     .join(" ");
 

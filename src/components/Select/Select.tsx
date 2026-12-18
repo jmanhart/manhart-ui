@@ -30,7 +30,11 @@ export interface SelectProps
   required?: boolean;
   /** Visual validation state, driving the border accent. */
   invalid?: boolean;
+  /** Visual size: 40 / 52 / 64px tall, matching Input. */
+  size?: SelectSize;
 }
+
+export type SelectSize = "small" | "medium" | "large";
 
 /**
  * Select — the shared single-choice picker. A field-styled trigger opens a
@@ -47,6 +51,7 @@ export function Select({
   onChange,
   name,
   required,
+  size = "medium",
   invalid: invalidProp = false,
   disabled,
   id,
@@ -183,6 +188,7 @@ export function Select({
 
   const classes = [
     "mui-select",
+    `mui-select--${size}`,
     invalid && "mui-select--invalid",
     open && "mui-select--open",
     className,
