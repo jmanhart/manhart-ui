@@ -97,6 +97,27 @@ export type { MediaProps, MediaFit } from "./components/Media/Media";
 export { Lightbox } from "./components/Lightbox/Lightbox";
 export type { LightboxProps } from "./components/Lightbox/Lightbox";
 
+export {
+  Table,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableHeaderCell,
+  TableCell,
+  DataTable,
+} from "./components/Table/Table";
+export type {
+  TableProps,
+  TableSize,
+  TableCellAlign,
+  TableCellTone,
+  TableRowProps,
+  TableHeaderCellProps,
+  TableCellProps,
+  DataTableColumn,
+  DataTableProps,
+} from "./components/Table/Table";
+
 export { Alert } from "./components/Alert/Alert";
 export type { AlertProps, AlertTone } from "./components/Alert/Alert";
 

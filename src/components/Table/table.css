@@ -1,0 +1,109 @@
+/* Table — namespaced (mui-) data table. Every value comes from manhart-ui
+   tokens. Rows are ruled with --divider (same as List / inputs), header is a
+   small uppercase tertiary label, body text secondary. Sizes scale padding +
+   type; medium matches the docs' props tables. */
+
+.mui-table-scroll {
+  overflow-x: auto;
+}
+
+.mui-table {
+  --mui-table-pad-y: var(--space-2);
+  --mui-table-pad-x: var(--space-3);
+  --mui-table-font: 0.88rem;
+  --mui-table-head-font: 0.72rem;
+  width: 100%;
+  border-collapse: collapse;
+  font-family: inherit;
+  font-size: var(--mui-table-font);
+  line-height: 1.2;
+  color: var(--text-secondary);
+}
+
+.mui-table--small {
+  --mui-table-pad-y: var(--space-1);
+  --mui-table-pad-x: var(--space-2);
+  --mui-table-font: 0.8125rem;
+  --mui-table-head-font: 0.6875rem;
+}
+
+.mui-table--large {
+  --mui-table-pad-y: var(--space-3);
+  --mui-table-pad-x: var(--space-4);
+  --mui-table-font: 1rem;
+  --mui-table-head-font: 0.75rem;
+}
+
+.mui-table__caption {
+  padding-bottom: var(--space-2);
+  caption-side: top;
+  text-align: left;
+  color: var(--text-tertiary);
+  font-size: var(--mui-table-head-font);
+}
+
+.mui-table__th,
+.mui-table__td {
+  padding: var(--mui-table-pad-y) var(--mui-table-pad-x);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: var(--border-width) solid var(--divider);
+}
+
+.mui-table__th {
+  font-size: var(--mui-table-head-font);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-tertiary);
+}
+
+.mui-table--sticky .mui-table__th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--surface000);
+}
+
+/* ---- Cell options ---- */
+.mui-table__cell--center {
+  text-align: center;
+}
+
+.mui-table__cell--end {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.mui-table__cell--strong {
+  color: var(--text-primary);
+}
+
+.mui-table__cell--muted {
+  color: var(--text-tertiary);
+}
+
+.mui-table__cell--mono {
+  font-family: var(--font-mono);
+}
+
+/* ---- Rows ---- */
+.mui-table__row--interactive {
+  cursor: pointer;
+}
+
+.mui-table__body .mui-table__row--interactive:hover,
+.mui-table__row--selected {
+  background-color: var(--surface100);
+}
+
+.mui-table__row--interactive:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: -2px;
+}
+
+.mui-table__empty {
+  padding-block: var(--space-5);
+  text-align: center;
+}
