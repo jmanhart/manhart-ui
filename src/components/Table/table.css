@@ -34,6 +34,7 @@
   font-size: var(--mui-table-font);
   line-height: 1.2;
   color: var(--text-secondary);
+  background-color: var(--surface000);
 }
 
 .mui-table--small {
@@ -73,13 +74,14 @@
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--text-tertiary);
+  /* Opaque, so a sticky header covers the rows scrolling under it. */
+  background-color: var(--surface100);
 }
 
 .mui-table--sticky .mui-table__th {
   position: sticky;
   top: 0;
   z-index: 1;
-  background-color: var(--surface000);
 }
 
 /* ---- Cell options ---- */
@@ -109,15 +111,20 @@
   cursor: pointer;
 }
 
-/* Tints of the text colour, so hover / selected read on any surface the
-   table sits on (page, card, preview) in every theme. */
-.mui-table__body .mui-table__row--interactive:hover {
-  background-color: color-mix(in srgb, var(--text-primary) 4%, transparent);
+/* Row tints are mixes of the text colour, so they read in every theme.
+   Ladder: stripe 3% < hover 6% < selected 10%. The stripe is wrapped in
+   :where() so hover / selected (declared after) always win over it. */
+.mui-table--striped :where(.mui-table__body .mui-table__row:nth-child(even)) {
+  background-color: color-mix(in srgb, var(--text-primary) 3%, transparent);
 }
 
-.mui-table__row--selected,
+.mui-table__body .mui-table__row--interactive:hover {
+  background-color: color-mix(in srgb, var(--text-primary) 6%, transparent);
+}
+
+.mui-table__body .mui-table__row--selected,
 .mui-table__body .mui-table__row--selected:hover {
-  background-color: color-mix(in srgb, var(--text-primary) 9%, transparent);
+  background-color: color-mix(in srgb, var(--text-primary) 10%, transparent);
 }
 
 .mui-table__row--interactive:focus-visible {
