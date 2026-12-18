@@ -100,20 +100,32 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 
 | Token | light (base) | dark | orange | metal |
 |---|---|---|---|---|
-| `--h1-weight` |  |  | `500` | `600` |
-| `--h2-weight` |  |  | `500` | `400` |
-| `--h3-weight` |  |  | `500` |  |
-| `--h4-weight` |  |  | `500` |  |
-| `--h5-weight` |  |  | `500` |  |
-| `--h6-weight` |  |  | `500` |  |
-| `--p-weight` |  |  | `500` |  |
-| `--font-heading` |  |  |  | `"Pirata One", cursive` |
-| `--font-display` |  |  |  | `var(--font-heading)` |
-| `--h1-size` |  |  |  | `3.5rem` |
-| `--h2-size` |  |  |  | `2.5rem` |
-| `--h2-line-height` |  |  |  | `2.75rem` |
-| `--h3-size` |  |  |  | `2em` |
-| `--h4-size` |  |  |  | `1.375rem` |
+| `--font-sans` | `"Work Sans", sans-serif` |  |  |  |
+| `--font-mono` | `ui-monospace, "SFMono-Regular", Menlo, monospace` |  |  |  |
+| `--font-heading` | `var(--font-sans)` |  |  | `"Pirata One", cursive` |
+| `--font-display` | `"Space Grotesk", var(--font-sans)` |  |  | `var(--font-heading)` |
+| `--h1-size` | `2.5rem` |  |  | `3.5rem` |
+| `--h1-weight` | `400` |  | `500` | `600` |
+| `--h2-size` | `2rem` |  |  | `2.5rem` |
+| `--h2-weight` | `400` |  | `500` | `400` |
+| `--h2-line-height` | `2.75rem` |  |  | `2.75rem` |
+| `--h3-size` | `1.5rem` |  |  | `2em` |
+| `--h3-weight` | `400` |  | `500` |  |
+| `--h3-line-height` | `2rem` |  |  |  |
+| `--h4-size` | `1.25rem` |  |  | `1.375rem` |
+| `--h4-weight` | `400` |  | `500` |  |
+| `--h4-line-height` | `2rem` |  |  |  |
+| `--h5-size` | `1rem` |  |  |  |
+| `--h5-weight` | `400` |  | `500` |  |
+| `--h5-line-height` | `2rem` |  |  |  |
+| `--h6-size` | `1rem` |  |  |  |
+| `--h6-weight` | `400` |  | `500` |  |
+| `--h6-line-height` | `2rem` |  |  |  |
+| `--p-size` | `1rem` |  |  |  |
+| `--p-weight` | `400` |  | `500` |  |
+| `--body-line-height` | `1.5` |  |  |  |
+| `--label-size` | `0.75rem` |  |  |  |
+| `--label-tracking` | `0.05em` |  |  |  |
 
 ## Spacing
 

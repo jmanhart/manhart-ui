@@ -17,7 +17,9 @@ const themeNames = themes.map((t) => t.name).filter((n) => n !== "light");
 const base = new Map();
 const perTheme = Object.fromEntries(themeNames.map((n) => [n, new Map()]));
 
-for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+for (const [, rawSelector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+  // Drop any at-rule before the selector (e.g. `@charset "UTF-8";`).
+  const selector = rawSelector.split(";").pop();
   const decls = [...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)];
   if (!decls.length) continue;
   const theme = themeNames.find((n) => new RegExp(`data-theme="?${n}"?\\]`).test(selector));
