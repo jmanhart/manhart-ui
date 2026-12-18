@@ -515,12 +515,14 @@ interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "typ
     label?: ReactNode;
     /** Renders the native mixed/indeterminate state. */
     indeterminate?: boolean;
+    /** Red box + aria-invalid. Automatic inside a FormGroup with `error`. */
+    invalid?: boolean;
 }
 /**
  * Checkbox — the shared boolean-input primitive. Styling is driven entirely by
  * manhart-ui tokens, so it adapts across every theme the host app loads.
  */
-declare function Checkbox({ label, indeterminate, size, disabled, className, ...rest }: CheckboxProps): react.JSX.Element;
+declare function Checkbox({ label, indeterminate, size, invalid: invalidProp, "aria-describedby": describedByProp, disabled, className, ...rest }: CheckboxProps): react.JSX.Element;
 
 type RadioSize = "small" | "medium" | "large";
 interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size"> {
@@ -538,7 +540,7 @@ interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" 
  * plain native radio controllable through its own props.
  */
 declare function Radio({ label, size, className, checked, onChange, ...rest }: RadioProps): react.JSX.Element;
-interface RadioGroupProps {
+interface RadioGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
     /** Shared form name applied to every child Radio. */
     name: string;
     /** Controlled selected value. */
@@ -549,8 +551,8 @@ interface RadioGroupProps {
     onChange?: (value: string) => void;
     /** Size applied to every child Radio (a Radio's own `size` wins). */
     size?: RadioSize;
-    children?: ReactNode;
-    className?: string;
+    /** aria-invalid on the group. Automatic inside a FormGroup with `error`. */
+    invalid?: boolean;
 }
 /**
  * RadioGroup — coordinates a set of Radios, handing each child the shared
@@ -558,7 +560,7 @@ interface RadioGroupProps {
  * `value`) or uncontrolled (pass `defaultValue`). Styling is driven entirely by
  * manhart-ui tokens, so it adapts across every theme the host app loads.
  */
-declare function RadioGroup({ name, value, defaultValue, onChange, size, children, className, }: RadioGroupProps): react.JSX.Element;
+declare function RadioGroup({ name, value, defaultValue, onChange, size, invalid: invalidProp, "aria-describedby": describedByProp, children, className, ...rest }: RadioGroupProps): react.JSX.Element;
 
 type SwitchSize = "small" | "medium" | "large";
 interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size"> {

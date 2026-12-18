@@ -1999,10 +1999,13 @@ function Checkbox({
   label,
   indeterminate = false,
   size = "medium",
+  invalid: invalidProp = false,
+  "aria-describedby": describedByProp,
   disabled,
   className = "",
   ...rest
 }) {
+  const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
   const inputRef = useRef8(null);
   useEffect9(() => {
     if (inputRef.current) {
@@ -2012,6 +2015,7 @@ function Checkbox({
   const classes = [
     "mui-checkbox",
     `mui-checkbox--${size}`,
+    invalid && "mui-checkbox--invalid",
     disabled && "mui-checkbox--disabled",
     className
   ].filter(Boolean).join(" ");
@@ -2023,6 +2027,8 @@ function Checkbox({
         type: "checkbox",
         className: "mui-checkbox__input",
         disabled,
+        "aria-invalid": invalid || void 0,
+        "aria-describedby": describedBy,
         ...rest
       }
     ),
@@ -2109,9 +2115,13 @@ function RadioGroup({
   defaultValue,
   onChange,
   size,
+  invalid: invalidProp = false,
+  "aria-describedby": describedByProp,
   children,
-  className = ""
+  className = "",
+  ...rest
 }) {
+  const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
   const isControlled = value !== void 0;
   const [internalValue, setInternalValue] = useState9(defaultValue);
   const currentValue = isControlled ? value : internalValue;
@@ -2122,7 +2132,17 @@ function RadioGroup({
     onChange?.(next);
   };
   const classes = ["mui-radio-group", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx51(RadioGroupContext.Provider, { value: { name, size, value: currentValue, onChange: handleChange }, children: /* @__PURE__ */ jsx51("div", { role: "radiogroup", className: classes, children }) });
+  return /* @__PURE__ */ jsx51(RadioGroupContext.Provider, { value: { name, size, value: currentValue, onChange: handleChange }, children: /* @__PURE__ */ jsx51(
+    "div",
+    {
+      role: "radiogroup",
+      className: classes,
+      "aria-invalid": invalid || void 0,
+      "aria-describedby": describedBy,
+      ...rest,
+      children
+    }
+  ) });
 }
 
 // src/components/Switch/Switch.tsx

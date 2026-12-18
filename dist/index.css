@@ -1388,6 +1388,9 @@ a.mui-card {
 .mui-checkbox:not(.mui-checkbox--disabled):hover .mui-checkbox__input:not(:checked):not(:indeterminate) + .mui-checkbox__box {
   border-color: var(--surface400);
 }
+.mui-checkbox--invalid .mui-checkbox__input:not(:checked) + .mui-checkbox__box {
+  border-color: var(--red100);
+}
 .mui-checkbox__input:focus-visible + .mui-checkbox__box {
   outline: 2px solid var(--link);
   outline-offset: 2px;
@@ -1479,6 +1482,9 @@ a.mui-card {
 }
 .mui-radio:has(.mui-radio__input:disabled) {
   cursor: not-allowed;
+}
+.mui-radio-group[aria-invalid=true] .mui-radio__input:not(:checked) + .mui-radio__dot {
+  border-color: var(--red100);
 }
 .mui-radio-group {
   display: flex;
