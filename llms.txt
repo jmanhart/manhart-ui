@@ -1,0 +1,1198 @@
+# manhart-ui 0.39.0 — build with this kit
+
+You are building UI with manhart-ui, a token-driven React design system. Use its components and tokens instead of writing your own buttons, fields, menus, cards or colours.
+
+## Setup
+
+```bash
+pnpm add github:jmanhart/manhart-ui
+```
+
+```tsx
+// once, at the app root — BOTH stylesheets are required
+import "manhart-ui/tokens.css";      // design tokens + themes
+import "manhart-ui/components.css";  // component styles (not imported by the JS)
+
+import { FormGroup, Label, Input, Button } from "manhart-ui";
+```
+
+**Themes** are `data-theme` on `<html>`: `"dark"` (the product default — start
+here), `"orange"`, `"metal"`, `"light"`. Don't set it by hand: drop in
+`<ThemeToggle />`, or call `applyTheme(name)` (sets the attribute, persists to
+localStorage) and list choices from `MANHART_THEMES`. Restore on load with
+`applyTheme(getStoredTheme() ?? DEFAULT_THEME)`.
+
+**Fonts** aren't bundled. Add to `<head>`:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Pirata+One&display=swap" rel="stylesheet" />
+```
+
+## Rules
+
+- **Use the components first.** Before writing a button, field, menu or card,
+  check the index below; read its `<Name>.md` spec (props, behavior, gotchas).
+- **Style with tokens, never by overriding `.mui-*` classes.** Layout around
+  components with `var(--space-*)`, colours with `var(--surface*)` /
+  `var(--text-*)`.
+- **Forms:** every field row is `FormGroup` > `Label htmlFor` + field. Hints
+  and errors go in `FormGroup`'s `hint` / `error` props (shown under the field,
+  wired to `aria-describedby`, field turns red). Use one `size`
+  (`"small" | "medium" | "large"`) across a form.
+- **Event vs value:** `Input`, `Textarea`, `Checkbox`, `Switch` `onChange` get
+  a native event; `Select`, `RadioGroup`, `SegmentedControl` `onChange` get the
+  value string.
+- **Validation:** put `noValidate` on the `<form>` and set `FormGroup` `error`
+  from your own checks — otherwise native `required` / `type="email"` popups
+  block submit before your errors render. `Checkbox` and `RadioGroup` inside a
+  `FormGroup` pick up `error` too.
+- **Form-level result** ("Saved", "Couldn't save"): `<Alert tone="success" |
+  "error">`, rendered conditionally. Custom success styling uses `--success`.
+  Token names and values: [`TOKENS.md`](./TOKENS.md).
+- **Labelling a `RadioGroup`:** `<Label id="plan-label">` + `<RadioGroup
+  aria-labelledby="plan-label">` (a `<label>` can't point at a group).
+- Controlled components need `"use client"` in Next.js RSC.
+
+## Components
+
+| Area | Components |
+|---|---|
+| Forms | `FormGroup`, `Label`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` / `RadioGroup`, `Switch`, `SegmentedControl`, `SearchBar` |
+| Actions | `Button`, `Dropdown`, `CopyField` / `CopyButton`, `TextLink` |
+| Layout | `AppBar`, `Sidebar`, `ContentLayout`, `Card`, `List` / `ListRow`, `TableOfContents`, `Tabs` |
+| Feedback | `Alert`, `Badge`, `Progress`, `Skeleton`, `Modal` |
+| Media | `Media`, `Lightbox`, `MaskedIcon`, icons |
+| Theme | `ThemeToggle` |
+
+Token names and per-theme values: `node_modules/manhart-ui/TOKENS.md`. Full per-component specs: `node_modules/manhart-ui/src/components/<Name>/<Name>.md`.
+
+---
+
+Use the `Alert` component from manhart-ui (already installed in this project).
+
+An inline status message: "Settings saved.", "Couldn't save.", a heads-up. The tone colours the icon, border and a faint tint; body text stays `--text-primary` so it reads on every theme. Errors are announced to screen readers immediately, info / success politely.
+
+Import:
+```tsx
+import { Alert } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { Alert } from "manhart-ui";
+
+{status === "saved" && <Alert tone="success">Settings saved.</Alert>}
+{status === "error" && (
+  <Alert tone="error" title="Couldn't save">
+    Check your connection and try again.
+  </Alert>
+)}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Field-level errors go in `<FormGroup error>`; use Alert only for the form-level result.
+- Render it conditionally (`{saved && <Alert …>}`) so screen readers announce it; don't toggle visibility with CSS.
+- No `onClose` / dismiss prop — remove it from your state instead.
+- Use `--success` (not a raw green) for any custom success styling, so it stays readable in every theme.
+
+---
+
+Use the `AppBar` component from manhart-ui (already installed in this project).
+
+The sticky site header. Three zones — `brand` (left), `links` (inline nav), `actions` (right) — plus a hamburger that opens a full-screen overlay menu at ≤768px. Links are passed as data (`links={[{ label, href }]}`), not children. The overlay locks body scroll, traps focus, and closes on Escape, backdrop click, or link click.
+
+Import:
+```tsx
+import { AppBar } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { AppBar, ThemeToggle } from "manhart-ui";
+
+<AppBar
+  brand={<a href="/">manhart</a>}
+  links={[
+    { label: "Coding", href: "/coding", active: true },
+    { label: "Words", href: "/words" },
+    { label: "GitHub", href: "https://github.com/manhart", external: true },
+  ]}
+  actions={<ThemeToggle />}
+/>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Pass nav as `links={[{ label, href }]}`; AppBar takes no `children` for nav.
+- Mark the current page with `active: true`; the bar doesn't read the URL.
+- Links are plain `<a href>` — no router `Link` integration; client-side routing needs a click handler upstream or full navigation.
+- Without `links`, there is no hamburger, so `actions` are the only thing on mobile.
+- `actions` is rendered twice while the overlay is open (bar + overlay); avoid components with unique `id`s or side effects there.
+- Link `href`s are used as React keys; keep them unique.
+- Uses state/effects → `"use client"` in Next.js RSC.
+- Style via tokens; don't override `.mui-app-bar*` classes.
+
+---
+
+Use the `Badge` component from manhart-ui (already installed in this project).
+
+The single chip primitive — it consolidates the old Tag and Pill. One component covers plain chips, stat `label`+`value` pairs, status chips, filter buttons, and links. Fully token-driven, so it adapts to every theme.
+
+Import:
+```tsx
+import { Badge } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { Badge } from "manhart-ui";
+
+function PostCardMeta({ tags, active, onToggle }: {
+  tags: string[]; active: string | null; onToggle: (t: string) => void;
+}) {
+  return (
+    <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+      <Badge label="Posts" value={23} interactive={false} />
+      {tags.map((t) => (
+        <Badge
+          key={t}
+          as="button"
+          text={t}
+          selected={t === active}
+          onClick={() => onToggle(t)}
+        />
+      ))}
+    </div>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Interactive (`onClick`, `href` with a client router) → **`"use client"`** in Next.js RSC.
+- **A clickable `span` isn't accessible** — use `as="button"` or `href`, not an `onClick` on the default span.
+- **`href` overrides `as`** — passing both `as="button"` and `href` still renders an `<a>`.
+- `text` and `children` are the same slot (`text` wins); don't pass both.
+- Hover styling is suppressed for `interactive={false}` and for icon-only chips — a static stat badge intentionally won't react to the pointer.
+- Small `text` is auto-UPPERCASED + letter-spaced; pre-formatted casing will be overridden at `size="small"`.
+
+---
+
+Use the `Button` component from manhart-ui (already installed in this project).
+
+The shared action primitive. Three visual weights (primary / secondary / tertiary), three sizes, optional leading/trailing icons, and a built-in loading spinner. Every value is a manhart-ui token, so it adapts to every theme the host app loads.
+
+Import:
+```tsx
+import { Button } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { Button } from "manhart-ui";
+
+function SaveBar({ onSave, saving }: { onSave: () => void; saving: boolean }) {
+  return (
+    <div style={{ display: "flex", gap: "0.75rem" }}>
+      <Button variant="tertiary">Cancel</Button>
+      <Button variant="primary" loading={saving} onClick={onSave}>
+        Save changes
+      </Button>
+    </div>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- No default `type`: inside a `<form>` a Button submits. Pass `type="button"` for non-submit actions and `type="submit"` explicitly on the submit.
+- Interactive → **`"use client"`** in Next.js RSC.
+- **`loading` disables the button** — don't rely on `onClick` firing while loading.
+- **Icon-only buttons need an `aria-label`** — there's no text to name them.
+- It's always a `<button>`. To navigate, use **`TextLink`**, not a Button with an onClick router push.
+- `loading` sets `color: transparent`, so a colored icon inside a loading button still hides — the spinner is the only visible content.
+
+---
+
+Use the `Card` component from manhart-ui (already installed in this project).
+
+The shared surface primitive — a plain, token-driven container with a background, border, radius and padding. Renders as a `<div>` by default, or an `<a>` when `href` is set. Intentionally generic: titles, tags, imagery and stats compose inside via `children`.
+
+Import:
+```tsx
+import { Card } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { Card, Badge } from "manhart-ui";
+
+// Static panel.
+function StatPanel() {
+  return (
+    <Card>
+      <h3>Monthly visitors</h3>
+      <p className="stat">12,480</p>
+    </Card>
+  );
+}
+
+// Navigational tile — anchor card with hover elevation.
+function ArtistCard({ artist }: { artist: Artist }) {
+  return (
+    <Card href={`/artist/${artist.id}`}>
+      <img src={artist.avatar} alt="" />
+      <h3>{artist.name}</h3>
+      <Badge>{artist.city}</Badge>
+    </Card>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Interactive (`onClick`) → **`"use client"`** in Next.js RSC.
+- A `<div>` card with `onClick` is **not accessible** — no focus, no keyboard, no role. Use `href`, or add `role`/`tabIndex`/key handling.
+- `target` / `rel` / `download` are only forwarded on anchor cards; they're dropped on a `<div>` card.
+- `variant="default"` is ignored when `href` is set — a link card is always interactive.
+- Padding is fixed at `--space-5`. For edge-to-edge media, offset it in your child layout (e.g. negative margins) rather than fighting the class.
+- Card does not clip (`overflow` is visible), so a `Select` / `Dropdown` menu opened inside it overflows the card correctly. Don't add `overflow: hidden` to a card that contains one.
+
+---
+
+Use the `Checkbox` component from manhart-ui (already installed in this project).
+
+A boolean (or mixed) choice with its own label. A visually hidden native `<input type="checkbox">` drives a token-styled box: filled with the accent and a tick when checked. Box size matches the `Switch` knob, so the two line up.
+
+Import:
+```tsx
+import { Checkbox } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { Checkbox, FormGroup } from "manhart-ui";
+
+<FormGroup error={submitted && !terms ? "You must accept the terms." : undefined}>
+  <Checkbox
+    label="I agree to the terms"
+    checked={terms}
+    onChange={(e) => setTerms(e.target.checked)}
+  />
+</FormGroup>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Use the `label` prop for its text, not a `Label`.
+- To show a "must accept" error, wrap it in `<FormGroup error="…">` — the box turns red and the message is wired to it. With your own validation, put `noValidate` on the form instead of relying on native `required`.
+- `onChange` is an event: `onChange={(e) => setTerms(e.target.checked)}`.
+- `indeterminate` is visual; it doesn't change `checked`.
+
+---
+
+Use the `ContentLayout` component from manhart-ui (already installed in this project).
+
+The page-body shell. `variant="split"` (default) puts a `sidebar` rail beside the `children` column with flex ratios (default 1:2) and an optional sticky rail; `variant="prose"` renders one centered column capped to a reading measure. Split collapses to a single column at ≤48rem.
+
+Import:
+```tsx
+import { ContentLayout } from "manhart-ui";
+```
+
+Example:
+```tsx
+import type { CSSProperties } from "react";
+import { ContentLayout, TableOfContents } from "manhart-ui";
+
+<ContentLayout
+  sidebar={<TableOfContents />}
+  stickyLeft
+  leftRatio={1}
+  rightRatio={3}
+  style={{ "--mui-content-sticky-top": "5rem" } as CSSProperties}
+>
+  <article>
+    <h2 id="intro" data-toc-title="Intro">Introduction</h2>
+    <p>…</p>
+  </article>
+</ContentLayout>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Prose width is `maxWidth="narrow|standard|medium|wide"`, not a CSS length.
+- `sidebar` is a prop, not the first child; `children` is always the main column.
+- Ratios are flex-grow numbers (`leftRatio={1} rightRatio={3}`), not percentages.
+- Sticky only works if no ancestor has `overflow: hidden/auto`.
+- No padding is added; provide page gutters yourself.
+- Style via tokens / `--mui-content-sticky-top`; don't override `.mui-content*` classes.
+
+---
+
+Use the `CopyField` component from manhart-ui (already installed in this project).
+
+Copy-to-clipboard primitives. `CopyField` is a bordered read-only text field with a trailing `CopyButton`. `CopyButton` alone copies its `value` and shows "Copied" for 1.5s.
+
+Import:
+```tsx
+import { CopyField, CopyButton } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { CopyButton, CopyField, FormGroup, Label } from "manhart-ui";
+
+<>
+<FormGroup>
+  <Label>API key</Label>
+  <CopyField value={apiKey} label="API key" mono />
+</FormGroup>
+
+<div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+  <code>npm i manhart-ui</code>
+  <CopyButton value="npm i manhart-ui" />
+</div>
+</>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `CopyField` ignores native props (`id`, `onChange`, `style`); only the five listed.
+- `readOnly={false}` with no `onChange` makes React render a frozen controlled input — leave it read-only.
+- `CopyButton` `onClick` gets the click event, not the copied value; there is no success callback.
+- The "Copied" text is hard-coded English; `children` only sets the resting label.
+- Clipboard APIs need a secure context (HTTPS/localhost); failures are silent.
+
+---
+
+Use the `Dropdown` component from manhart-ui (already installed in this project).
+
+A menu primitive: a trigger button toggles an absolutely-positioned popover of selectable items. Dependency-free — open state, outside-click/Escape dismissal and arrow-key navigation are handled internally. Every value is a manhart-ui token, so it adapts to every theme.
+
+Import:
+```tsx
+import { Dropdown } from "manhart-ui";
+```
+
+Example:
+```tsx
+"use client";
+import { useState } from "react";
+import { Dropdown, type DropdownItem } from "manhart-ui";
+
+const items: DropdownItem[] = [
+  { value: "recent", label: "Most recent" },
+  { value: "popular", label: "Most popular" },
+  { value: "az", label: "A → Z" },
+  { value: "archived", label: "Archived", disabled: true },
+];
+
+function SortMenu() {
+  const [sort, setSort] = useState("recent");
+  return (
+    <Dropdown items={items} value={sort} onSelect={setSort} align="end" label="Sort" />
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Interactive → **`"use client"`** in Next.js RSC.
+- **`children` is ignored** — put options in `items`, not between the tags.
+- **Absolutely positioned, not portaled:** the menu lives inside the root, so a clipping ancestor (`overflow: hidden`, a `transform`) can crop it. Use **`Modal`** or give the menu room if that bites.
+- **Single-select semantics only** (`menuitemradio`); there's no multi-select or grouping.
+- Opening does not auto-focus the menu; keyboard users Tab in before arrowing.
+- The trigger label falls back to literal `"Select"` when `trigger`, the active item, and `label` are all absent.
+
+---
+
+Use the `FormGroup` component from manhart-ui (already installed in this project).
+
+The labelled form row. Stacks a `Label`, one field, and an optional hint or error message under the field, with fixed spacing. Passing `error` turns the field red and wires the message to it via `aria-describedby` — no extra props on the field.
+
+Import:
+```tsx
+import { FormGroup } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { FormGroup, Label, Input } from "manhart-ui";
+
+<FormGroup hint="Letters, numbers and dashes." error={usernameTaken ? "That username is taken." : undefined}>
+  <Label htmlFor="username" required>Username</Label>
+  <Input id="username" value={username} onChange={(e) => setUsername(e.target.value)} />
+</FormGroup>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Pass error text via `error`; don't render your own error element and don't also set `invalid` on the field.
+- Exactly one field per `FormGroup`; with two, both get marked invalid and described by the same message.
+- Keep `error` `undefined` when valid — an empty string still counts as an error.
+- Put `noValidate` on the `<form>` when you validate yourself; otherwise the browser's `required` / `type="email"` popups block submit before your `error`s render.
+- Works around `Checkbox` and `RadioGroup` too: `error` marks them invalid and describes them.
+
+---
+
+Use the `Input` component from manhart-ui (already installed in this project).
+
+The shared text-field primitive — a single-line `<input>` with a token-driven border, background and focus treatment ported from manhart.io's form fields. A thin wrapper over the native element: every `<input>` attribute passes through, plus `size` and an `invalid` flag. Put it in a `FormGroup` with a `Label`; the group renders the hint / error below it.
+
+Import:
+```tsx
+import { Input } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { FormGroup, Label, Input } from "manhart-ui";
+
+function EmailField({ value, onChange, error }: EmailFieldProps) {
+  return (
+    <FormGroup hint="We never share it." error={error}>
+      <Label htmlFor="email" required>Email</Label>
+      <Input
+        id="email"
+        type="email"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder="you@example.com"
+      />
+    </FormGroup>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Controlled inputs (`value` + `onChange`) → **`"use client"`** in Next.js RSC.
+- Show errors with **`<FormGroup error="…">`**, not your own `<p>` — the group places it under the field, turns the field red, and wires `aria-describedby`.
+- **`invalid` / `error` are visual + ARIA only** — they don't block submission or validate. Drive them from your own validation state.
+- `size` is the visual size (`"small" | "medium" | "large"`), not the native character-width attribute.
+- Use the same `size` on every field in a form; mixing sizes in one form looks broken.
+- *Filled* styling keys off `:placeholder-shown`, so the "has content" border only shows when a `placeholder` is present.
+
+---
+
+Use the `Label` component from manhart-ui (already installed in this project).
+
+The form-field title — a native `<label>` in the secondary text colour, with an optional required asterisk. Goes first inside a `FormGroup`, above the field.
+
+Import:
+```tsx
+import { Label } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { FormGroup, Label, Input } from "manhart-ui";
+
+<FormGroup>
+  <Label htmlFor="name" required>Name</Label>
+  <Input id="name" required />
+</FormGroup>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Always pair `htmlFor` with the field's `id`, or the field has no accessible name.
+- `required` only draws the asterisk; mark the field itself required too.
+
+---
+
+Use the `Lightbox` component from manhart-ui (already installed in this project).
+
+Click-to-zoom image. Renders a full-width thumbnail button; clicking opens the full image in a dark scrim overlay portalled to `document.body`. Self-contained — open state is internal, no props to control it.
+
+Import:
+```tsx
+import { Lightbox } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { Lightbox } from "manhart-ui";
+
+<div style={{ maxWidth: 480 }}>
+  <Lightbox
+    src="/shots/dashboard-small.png"
+    zoomSrc="/shots/dashboard-full.png"
+    alt="Analytics dashboard with weekly traffic chart"
+    caption="Weekly traffic, broken down by source."
+  />
+</div>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Passing `onClick` or `type` is a type error — the button's click is owned by the component.
+- `caption` is not visible until opened; add your own caption under the thumbnail if needed.
+- Thumbnail is images only; for video use `Media`.
+- Body scroll lock writes inline `overflow` on `<body>`; don't fight it in CSS.
+- Don't override `.mui-lightbox*` classes; theme via tokens.
+- Uses state/portal → client component (`"use client"` in Next.js RSC).
+
+---
+
+Use the `List` component from manhart-ui (already installed in this project).
+
+A ruled vertical stack of rows. `List` is the container (top rule); each `ListRow` adds a bottom rule and lays out `start` · `title` / `description` · `end`. A row renders as `<a>` when `href` is set, otherwise `<div>`. Three variants: `compact` (default), `detailed`, `dense`.
+
+Import:
+```tsx
+import { List, ListRow } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { Badge, List, ListRow } from "manhart-ui";
+
+<List>
+  <ListRow
+    variant="detailed"
+    href="/coding/manhart-ui"
+    title="manhart-ui"
+    description="Token-driven React component kit."
+    end={<Badge>React</Badge>}
+    active
+  />
+  <ListRow href="/words/tokens" title="On design tokens" end="Dec 2026" />
+</List>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `title` is required; content goes in `title`/`description`/`end`, not children (children land in the trailing slot).
+- Rows go inside `List`; without it the top rule is missing.
+- Don't nest links/buttons inside an `href` row — the row is already an `<a>`.
+- External links: pass `target="_blank" rel="noopener noreferrer"` yourself; nothing is added automatically.
+- `onClick` on a non-`href` row gives a clickable `<div>` with no keyboard access; prefer `href`.
+- Resting title is `--text-tertiary` (muted) in `compact`/`detailed`; that's by design.
+- Style via tokens; don't override `.mui-list*` classes.
+
+---
+
+Use the `MaskedIcon` component from manhart-ui (already installed in this project).
+
+Renders any SVG/image **URL** as a CSS mask filled with `currentColor`, so an external icon file tints to the surrounding text color. Optional circular badge.
+
+Import:
+```tsx
+import { MaskedIcon } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { MaskedIcon } from "manhart-ui";
+
+<a href="https://figma.com/@manhart" style={{ color: "var(--text-secondary)" }}>
+  <MaskedIcon src="/icons/figma.svg" size={20} badge label="Figma" />
+</a>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `src` is a URL, not a React component or SVG markup.
+- Cross-origin `src` needs CORS headers or the mask won't render.
+- Always single-color; source colors are discarded.
+- `aria-hidden` is the default — pass `label` for standalone meaningful icons.
+- Don't override `.mui-masked-icon*` classes; tint via `color`, theme via tokens.
+
+---
+
+Use the `Media` component from manhart-ui (already installed in this project).
+
+The image/video primitive. Renders an `<img>` or a muted, looping, controls-free `<video>` inside a fixed-aspect frame with a surface-colored placeholder (no layout shift), fading in once loaded. Videos autoplay only while visible, are capped at 3 concurrent clips page-wide, and respect `prefers-reduced-motion`.
+
+Import:
+```tsx
+import { Media } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { Media } from "manhart-ui";
+
+<Media
+  src="https://cdn.example.com/clips/demo"
+  type="video"
+  poster="/demo-poster.jpg"
+  alt="Dragging a card between columns"
+  aspectRatio="4 / 3"
+  maxWidth="640px"
+  caption="Drag-and-drop reordering"
+/>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Extension-less video URLs render as `<img>` unless you pass `type="video"` or `sources`.
+- `alt` is required even for videos.
+- There are no `controls`, `autoPlay`, or sound props; video is always muted and scheduler-driven.
+- Size via `aspectRatio` / `maxWidth`, not `width`/`height` on the media; `style` goes on the `<figure>`.
+- Don't override `.mui-media*` classes; theme via tokens.
+- Uses effects/refs → client component (`"use client"` in Next.js RSC).
+
+---
+
+Use the `Modal` component from manhart-ui (already installed in this project).
+
+A headless, dependency-free dialog primitive. Renders a scrim-backed panel into a portal on `document.body`, with backdrop-click, Escape, focus and body-scroll handling built in. Every value is a manhart-ui token, so it adapts to every theme. App content composes inside via `children`.
+
+Import:
+```tsx
+import { Modal } from "manhart-ui";
+```
+
+Example:
+```tsx
+"use client";
+import { useState } from "react";
+import { Modal, Button } from "manhart-ui";
+
+function DeleteDialog() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Delete…</Button>
+      <Modal open={open} onClose={() => setOpen(false)} title="Delete project?" size="sm">
+        <p>This can't be undone.</p>
+        <div style={{ display: "flex", gap: "0.5rem", justifyContent: "flex-end" }}>
+          <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
+          <Button variant="danger" onClick={() => setOpen(false)}>Delete</Button>
+        </div>
+      </Modal>
+    </>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Interactive + portal → **`"use client"`** in Next.js RSC.
+- **Controlled, not self-closing:** forgetting to flip `open` to `false` in `onClose` leaves it stuck open.
+- **No focus trap / no focus restore** yet — Tab can leave the panel, and focus doesn't return to the opener on close.
+- A **title-less** modal has no accessible name; add `aria-label` via `...rest`.
+- The close button only exists **when `title` is set** — for a title-less modal, provide your own close affordance (backdrop/Escape still work).
+- The scrim is a hardcoded `rgba(0,0,0,0.6)` and does not retheme.
+
+---
+
+Use the `Progress` component from manhart-ui (already installed in this project).
+
+A slim determinate meter: a pill track with a fill whose width is `value / max` as a percentage. `value` is clamped to `0…max`. No indeterminate mode, no built-in text.
+
+Import:
+```tsx
+import { Progress } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { Progress } from "manhart-ui";
+
+<div>
+  <p>Step {step} of 5</p>
+  <Progress value={step} max={5} label="Onboarding progress" />
+</div>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- No `indeterminate` prop; omitting `value` is a type error, not a spinner.
+- `value` is in units of `max`, not a percentage unless `max` is 100.
+- No visible label; `label` is screen-reader only.
+- Size/color via tokens only; don't override `.mui-progress*` classes.
+
+---
+
+Use the `Radio` component from manhart-ui (already installed in this project).
+
+One choice from a small, always-visible set. `RadioGroup` owns the `name`, the selected value and the `size`, and hands them to each `Radio` child. Selected dots fill with the accent and show the `Switch`'s inset knob.
+
+Import:
+```tsx
+import { Radio, RadioGroup } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { FormGroup, Label, Radio, RadioGroup } from "manhart-ui";
+
+<FormGroup>
+  <Label id="plan-label">Plan</Label>
+  <RadioGroup name="plan" aria-labelledby="plan-label" value={plan} onChange={setPlan}>
+    <Radio value="free" label="Free" />
+    <Radio value="pro" label="Pro" />
+    <Radio value="team" label="Team" />
+  </RadioGroup>
+</FormGroup>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `RadioGroup.onChange` gets the value string (`onChange={setPlan}`); a standalone `Radio`'s `onChange` is a native event.
+- Give every `Radio` in a group a `value`; don't pass `name` or `checked` to them.
+- Label the group with `aria-labelledby` pointing at a `Label`'s `id`, not `Label htmlFor`.
+
+---
+
+Use the `SearchBar` component from manhart-ui (already installed in this project).
+
+A combobox search field with a grouped, keyboard-navigable suggestions menu (artists → shops → locations). Works uncontrolled (typeahead) or controlled (live filter). Ported 1:1 from the manhart.io / trad-directory search; every value is a manhart-ui token, so it adapts to every theme.
+
+Import:
+```tsx
+import { SearchBar } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { useState } from "react";
+import { SearchBar, type Suggestion } from "manhart-ui";
+
+// Typeahead — pass suggestions, react to a pick.
+function HeaderSearch({ suggestions }: { suggestions: Suggestion[] }) {
+  return (
+    <SearchBar
+      size="large"
+      suggestions={suggestions}
+      onSelectSuggestion={(s) => navigate(`/${s.type}/${s.id}`)}
+      onSearch={(q) => navigate(`/search?q=${encodeURIComponent(q)}`)}
+    />
+  );
+}
+
+// Filter mode — controlled value, no suggestions.
+function TableFilter() {
+  const [q, setQ] = useState("");
+  return (
+    <SearchBar size="compact" value={q} onValueChange={setQ} placeholder="Filter…" />
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Interactive → **`"use client"`** in Next.js RSC.
+- **Location rows use `artistCount`, not `detail`.** Giving a location a long `detail` plus a 3-digit count can starve the (ellipsizing) label in a narrow menu — the shipped sample data gives locations `label` + `artistCount` only.
+- A long `label` next to a long `detail` truncates: the label ellipsizes; `detail` does not shrink.
+- The query **strips a leading `@`**, so `@handle` and `handle` match the same.
+- **`keepOpen` is a styling/testing aid, not a production flag** — when uncontrolled it seeds the query with `"test"`.
+- `onSelectSuggestion` **wins over** `onSearch` for selections; `onSearch` still fires for a bare Enter with no highlighted row.
+
+---
+
+Use the `SegmentedControl` component from manhart-ui (already installed in this project).
+
+A single-select control styled as a row of chips. The picked segment lifts onto the lightest surface with a soft shadow; the rest sit flat on the track. It is a `radiogroup` with roving focus and arrow-key nav, and it shares the Badge vocabulary — surfaces, radius, small type — so it reads as part of the same family across every theme.
+
+Import:
+```tsx
+import { SegmentedControl } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { useState } from "react";
+import { SegmentedControl } from "manhart-ui";
+
+type View = "list" | "grid" | "map";
+
+function ViewToggle() {
+  const [view, setView] = useState<View>("list");
+  return (
+    <SegmentedControl<View>
+      aria-label="Results view"
+      value={view}
+      onChange={setView}
+      options={[
+        { value: "list", label: "List" },
+        { value: "grid", label: "Grid" },
+        { value: "map", label: "Map" },
+      ]}
+    />
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Interactive → **`"use client"`** in Next.js RSC.
+- **Fully controlled** — forget to update `value` in `onChange` and the selection won't move.
+- Arrow keys **select as they move**; if you need focus-without-commit semantics, this isn't it (it follows the native radiogroup pattern on purpose).
+- `value` matching no option leaves nothing checked, and the **first** segment becomes the tab stop. Keep `value` inside `options`.
+- Labels don't wrap (`white-space: nowrap`). Long labels without `fullWidth` can overflow a narrow container — keep them short.
+
+---
+
+Use the `Select` component from manhart-ui (already installed in this project).
+
+The single-choice form field. A field that looks exactly like `Input` opens a token-styled listbox (not the OS menu). `onChange` receives the **value string**, not an event. Keyboard and screen-reader behavior follow the ARIA select-only combobox pattern.
+
+Import:
+```tsx
+import { Select } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { FormGroup, Label, Select } from "manhart-ui";
+
+const [role, setRole] = useState("");
+
+<FormGroup error={submitted && !role ? "Pick a role." : undefined}>
+  <Label htmlFor="role" required>Role</Label>
+  <Select
+    id="role"
+    name="role"
+    placeholder="Select a role"
+    value={role}
+    onChange={setRole}
+    options={[
+      { value: "design", label: "Design" },
+      { value: "eng", label: "Engineering" },
+    ]}
+  />
+</FormGroup>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `onChange` gets the value string: `onChange={setRole}` — NOT `(e) => setRole(e.target.value)`.
+- There are no `<option>` children; pass `options={[{ value, label }]}`.
+- `required` is ARIA only; validate yourself and show the message with `<FormGroup error>`.
+- The menu is absolutely positioned; an ancestor with `overflow: hidden` will clip it.
+- Controlled usage → `"use client"` in Next.js RSC.
+
+---
+
+Use the `Sidebar` component from manhart-ui (already installed in this project).
+
+The shared vertical navigation shell. A bordered panel with optional pinned header and footer and a scrolling, grouped nav body. Routing-agnostic: compose it from `SidebarGroup` + `SidebarItem`, where the item is polymorphic (`as`), so you drop in a router `Link` or a plain anchor. Token-driven.
+
+Import:
+```tsx
+import { Sidebar } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { Sidebar, SidebarGroup, SidebarItem } from "manhart-ui";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+function AppNav() {
+  const path = usePathname();
+  return (
+    <Sidebar
+      navLabel="Main"
+      header={<Brand />}
+      footer={<span>v2.4.0</span>}
+      style={{ height: "100vh" }}
+    >
+      <SidebarGroup title="Overview">
+        <SidebarItem as={Link} href="/" active={path === "/"} icon={<HomeIcon />}>
+          Home
+        </SidebarItem>
+        <SidebarItem as={Link} href="/stats" active={path === "/stats"}>
+          Stats
+        </SidebarItem>
+      </SidebarGroup>
+      <SidebarGroup title="Account">
+        <SidebarItem as={Link} href="/settings" active={path === "/settings"}>
+          Settings
+        </SidebarItem>
+      </SidebarGroup>
+    </Sidebar>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Interactive (polymorphic links, router `Link`) → **`"use client"`** in Next.js RSC when the `as` target needs it.
+- **Pinning needs a bounded height.** Without one from your layout, the header and footer don't pin and the whole shell grows — nothing scrolls.
+- **`active` is yours to compute.** Sidebar does no route matching; derive `active` from the current path and pass it per item.
+- **`as` must forward `className`.** The component passes `className` to the rendered element; a custom component that drops it loses all item styling.
+- Give each `<nav>` a distinct `navLabel` when a page has more than one sidebar, so the landmarks are distinguishable.
+
+---
+
+Use the `Skeleton` component from manhart-ui (already installed in this project).
+
+A shimmering placeholder block shown in place of content while it loads. Size it to match the content it stands in for. Always `aria-hidden`.
+
+Import:
+```tsx
+import { Skeleton } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { Skeleton } from "manhart-ui";
+
+<div aria-busy="true" style={{ display: "flex", gap: 12, alignItems: "center" }}>
+  <Skeleton circle width={40} height={40} />
+  <div style={{ flex: 1, display: "grid", gap: 8 }}>
+    <Skeleton height={14} width="60%" />
+    <Skeleton height={14} />
+  </div>
+</div>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Always pass `height` — with no children and no height it is invisible.
+- It's a block `<span>`; don't put it inside inline text expecting inline flow.
+- `circle` needs matching `width` and `height`, otherwise it's an ellipse.
+- Has no children; don't wrap content in it.
+
+---
+
+Use the `Switch` component from manhart-ui (already installed in this project).
+
+An on/off toggle with its own label. A chunky rounded-rect track holds an inset knob that shows × when off and ✓ when on; on, the track fills with the accent. Built on a native checkbox with `role="switch"`.
+
+Import:
+```tsx
+import { Switch } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { Switch } from "manhart-ui";
+
+<Switch
+  label="Email me product updates"
+  checked={notify}
+  onChange={(e) => setNotify(e.target.checked)}
+/>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `onChange` is an event: `onChange={(e) => setOn(e.target.checked)}`.
+- Use `label`, not a separate `Label`, for the toggle's text.
+
+---
+
+Use the `TableOfContents` component from manhart-ui (already installed in this project).
+
+Scroll-spy in-page navigation. Takes explicit `items` or auto-collects elements matching `selector` (default `[data-toc-title]`) that have an `id`, highlights the section in view via IntersectionObserver, and smooth-scrolls on click. Renders `null` when there are no items. Positioning is the layout's job.
+
+Import:
+```tsx
+import { TableOfContents } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { ContentLayout, TableOfContents } from "manhart-ui";
+
+<ContentLayout sidebar={<TableOfContents smooth />} stickyLeft>
+  <h2 id="install" data-toc-title="Install">Installation</h2>
+  <p>…</p>
+  <h2 id="usage" data-toc-title="Usage">Using the kit</h2>
+  <p>…</p>
+</ContentLayout>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Auto-collected targets need an `id`; `data-toc-title` alone is silently skipped.
+- Default selector is `[data-toc-title]`, not `h2`; pass `selector="h2[id]"` to collect plain headings.
+- `items` is read only as initial state; changing it later doesn't update the list — remount with a `key` to refresh.
+- It is not sticky by itself; put it in a sticky container.
+- Sticky header covering targets? Add `scroll-margin-top` to the headings.
+- Uses effects → `"use client"` in Next.js RSC.
+- Style via tokens; don't override `.mui-toc*` classes.
+
+---
+
+Use the `Tabs` component from manhart-ui (already installed in this project).
+
+The shared tablist primitive — an accessible, roving-tabindex row (or column) of tabs. It owns the tablist, not the panels: you render content from the active value surfaced via `onChange`. Horizontal or vertical, controlled or uncontrolled, fully token-driven.
+
+Import:
+```tsx
+import { Tabs } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { useState } from "react";
+import { Tabs } from "manhart-ui";
+
+const tabs = [
+  { value: "overview", label: "Overview" },
+  { value: "activity", label: "Activity" },
+  { value: "files", label: "Files", disabled: true },
+];
+
+function DetailView() {
+  const [tab, setTab] = useState("overview");
+  return (
+    <>
+      <Tabs tabs={tabs} value={tab} onChange={setTab} />
+      <section role="tabpanel">
+        {tab === "overview" && <Overview />}
+        {tab === "activity" && <Activity />}
+      </section>
+    </>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Interactive → **`"use client"`** in Next.js RSC.
+- **Automatic activation:** arrow keys select as they move focus. If a tab does expensive work on selection, debounce in your handler or gate on a commit step.
+- **`value` compares by string.** Duplicate `value`s collide; keep them unique.
+- An all-`disabled` `tabs` array leaves nothing focusable — keyboard nav no-ops.
+- No panel is rendered — forgetting to switch content on `onChange` yields tabs that visibly move but change nothing.
+
+---
+
+Use the `TextLink` component from manhart-ui (already installed in this project).
+
+The shared inline link primitive, matching manhart.io's `.internal-link`: a tertiary-coloured link with an animated underline that thickens and darkens on hover/active while the text shifts tertiary → primary. It's a plain `<a>`, so every native anchor attribute passes straight through.
+
+Import:
+```tsx
+import { TextLink } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { TextLink } from "manhart-ui";
+
+function Nav({ pathname }: { pathname: string }) {
+  return (
+    <nav>
+      <TextLink size="medium" href="/" active={pathname === "/"}>
+        Home
+      </TextLink>
+      <TextLink size="medium" href="/work" active={pathname === "/work"}>
+        Work
+      </TextLink>
+      <TextLink size="medium" href="https://github.com/manhart" target="_blank"
+        rel="noopener" arrow arrowDirection="up-right">
+        GitHub
+      </TextLink>
+    </nav>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Has an `onClick`/interactive surface → **`"use client"`** in Next.js RSC if you attach handlers.
+- **No `href` → not keyboard-focusable.** For a button-like action, prefer **`Button`**; use `TextLink` for real navigation.
+- Omitting `size` inherits the parent font-size **on purpose** — set it only when you want to break from the surrounding scale.
+- The arrow is `aria-hidden`; `arrowDirection="up-right"` is a visual hint, not an accessible "opens in new tab" announcement. Add `rel="noopener"` + context yourself for external links.
+- `active` is cosmetic + `aria-current`; it does not stop navigation or change `href`.
+
+---
+
+Use the `Textarea` component from manhart-ui (already installed in this project).
+
+The multi-line sibling of `Input` — a native `<textarea>` with the same border, focus, invalid and size treatment, so the two sit together in a form without drift. Every `<textarea>` attribute passes through.
+
+Import:
+```tsx
+import { Textarea } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { FormGroup, Label, Textarea } from "manhart-ui";
+
+<FormGroup hint="A sentence or two.">
+  <Label htmlFor="bio">Bio</Label>
+  <Textarea id="bio" rows={4} value={bio} onChange={(e) => setBio(e.target.value)} />
+</FormGroup>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Height comes from `rows` (plus user resize), not `size` — `size` only sets padding and type.
+- Show errors with `<FormGroup error="…">`, not a hand-rolled message.
+- Controlled usage → `"use client"` in Next.js RSC.
+
+---
+
+Use the `ThemeToggle` component from manhart-ui (already installed in this project).
+
+A button that cycles the document through themes by setting `data-theme` on `<html>` and persisting the choice to `localStorage`. Ships with the theme helpers (`applyTheme`, `getStoredTheme`, constants) so apps can apply the stored theme before hydration and avoid a flash.
+
+Import:
+```tsx
+import { ThemeToggle } from "manhart-ui";
+```
+
+Example:
+```tsx
+"use client";
+import { ThemeToggle, MANHART_THEME_ICONS } from "manhart-ui";
+
+export function Header() {
+  return (
+    <header>
+      <ThemeToggle
+        icons={MANHART_THEME_ICONS}
+        onThemeChange={(name) => console.log("theme", name)}
+      />
+    </header>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Without the pre-hydration `applyTheme` call, pages first paint in light (`:root`) then jump to dark — a flash.
+- `DEFAULT_THEME` is `"dark"` but CSS with no `data-theme` is light; don't assume they agree.
+- No `onClick`/`value` props: you can't control the theme from outside; use `applyTheme` for custom UIs.
+- `onThemeChange` receives the theme name string, not an event.
+- If you change `storageKey`/`defaultTheme`, pass the same values to `getStoredTheme`/your head script.
+- `getStoredTheme` may return a stale/unknown name; validate it if your `themes` differ.
+- In Next.js RSC, render it from a `"use client"` boundary.
+
+---
+
+Use the `icons` component from manhart-ui (already installed in this project).
+
+Inline SVG icon components. Every icon shares one contract — `IconProps`: `size` (default `"1em"`, so it scales with font size), color from `currentColor`, decorative (`aria-hidden`) by default. All other SVG props pass through.
+
+Import:
+```tsx
+import { GithubIcon } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { GithubIcon, SearchIcon } from "manhart-ui";
+
+<>
+  <a href="https://github.com/manhart" aria-label="GitHub" style={{ color: "var(--text-secondary)" }}>
+    <GithubIcon size={20} />
+  </a>
+  <span style={{ display: "inline-flex", gap: 8, alignItems: "center" }}>
+    <SearchIcon />
+    Search
+  </span>
+</>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `ArrowIcon` and `ChevronIcon` point **left**; rotate with `style={{ transform: "rotate(180deg)" }}` (etc.) for other directions — there is no `direction` prop.
+- Color via `color`/`currentColor`, not `fill` — overriding `fill` on stroke icons fills their shapes.
+- `size` sets width and height together; don't pass both `width`/`height` unless you want non-square.
+- Icons are `aria-hidden` unless you pass `aria-hidden={false}`; `aria-label` alone is ignored by screen readers.
+- Import from `"manhart-ui"`, not from internal `components/icons` paths.

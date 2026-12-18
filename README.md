@@ -8,6 +8,8 @@
 - **React components** — token-driven, zero runtime deps, SSR-safe. Every
   component has a spec (`src/components/<Name>/<Name>.md`) and a drop-in LLM
   prompt (`<Name>.prompt.md`).
+- **[`llms.txt`](./llms.txt)** — one prompt for the whole kit (setup, rules,
+  every component). Hand it to an LLM before asking it to build anything.
 
 ## Quick start (React)
 

@@ -1,0 +1,59 @@
+// gen-llms — emit llms.txt: ONE drop-in prompt for building with the whole kit.
+// README's setup + rules, the component index, then every component's
+// generated prompt (<Name>.prompt.md). Run after build:prompts (part of
+// `pnpm build`). Generated, never hand-edited.
+
+import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const readme = readFileSync(join(root, "README.md"), "utf8");
+const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+
+// README section body by its `## ` heading text (up to the next `## `).
+function section(heading) {
+  const m = readme.match(new RegExp(`^## ${heading}[^\\n]*\\n`, "m"));
+  if (!m) throw new Error(`README is missing "## ${heading}"`);
+  const rest = readme.slice(m.index + m[0].length);
+  const next = rest.search(/^## /m);
+  return (next === -1 ? rest : rest.slice(0, next)).trim();
+}
+
+const componentsDir = join(root, "src", "components");
+const prompts = readdirSync(componentsDir, { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => join(componentsDir, d.name, `${d.name}.prompt.md`))
+  .filter(existsSync)
+  .map((p) =>
+    readFileSync(p, "utf8")
+      .replace(/^<!--[\s\S]*?-->\s*/, "")
+      // Each prompt opens with "Use the `X` component from manhart-ui (already
+      // installed in this project)." — keep it, it names the section.
+      .trim(),
+  );
+
+const out = [
+  `# manhart-ui ${version} — build with this kit`,
+  "",
+  "You are building UI with manhart-ui, a token-driven React design system. Use its components and tokens instead of writing your own buttons, fields, menus, cards or colours.",
+  "",
+  "## Setup",
+  "",
+  section("Quick start \\(React\\)"),
+  "",
+  "## Rules",
+  "",
+  section("Building with the kit"),
+  "",
+  "## Components",
+  "",
+  section("Components").replace(/\n*Live docs[^\n]*$/, ""),
+  "",
+  "Token names and per-theme values: `node_modules/manhart-ui/TOKENS.md`. Full per-component specs: `node_modules/manhart-ui/src/components/<Name>/<Name>.md`.",
+  "",
+  ...prompts.flatMap((p) => ["---", "", p, ""]),
+];
+
+writeFileSync(join(root, "llms.txt"), out.join("\n"));
+console.log(`llms.txt: ${prompts.length} components`);
