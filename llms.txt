@@ -1,4 +1,4 @@
-# manhart-ui 0.39.0 — build with this kit
+# manhart-ui 0.40.0 — build with this kit
 
 You are building UI with manhart-ui, a token-driven React design system. Use its components and tokens instead of writing your own buttons, fields, menus, cards or colours.
 
@@ -74,7 +74,7 @@ framework; the storage key is `"manhart-theme"`):
   bottom margin, no wrapper gap needed. For that same rhythm, put a bare
   `Checkbox` / `Switch` row in a `FormGroup` too (no `Label` needed).
 - **Sizes:** `Input`, `Select`, `Textarea`, `Checkbox`, `RadioGroup`,
-  `Switch`, `Button` and `SegmentedControl` all take
+  `Switch`, `Button`, `SegmentedControl` and `Table` / `DataTable` all take
   `size="small" | "medium" | "large"` (default `"medium"`). Use one size
   across a form.
 - **Required fields:** show it with `<Label required>` (asterisk) and enforce
@@ -102,6 +102,7 @@ framework; the storage key is `"manhart-theme"`):
 | Forms | `FormGroup`, `Label`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` / `RadioGroup`, `Switch`, `SegmentedControl`, `SearchBar` |
 | Actions | `Button`, `Dropdown`, `CopyField` / `CopyButton`, `TextLink` |
 | Layout | `AppBar`, `Sidebar`, `ContentLayout`, `Card`, `List` / `ListRow`, `TableOfContents`, `Tabs` |
+| Data | `DataTable`, `Table` / `TableHead` / `TableBody` / `TableRow` / `TableHeaderCell` / `TableCell` |
 | Feedback | `Alert`, `Badge`, `Progress`, `Skeleton`, `Modal` |
 | Media | `Media`, `Lightbox`, `MaskedIcon`, icons |
 | Theme | `ThemeToggle` |
@@ -1176,6 +1177,42 @@ Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
 - `onChange` is an event: `onChange={(e) => setOn(e.target.checked)}`.
 - Use `label`, not a separate `Label`, for the toggle's text.
+
+---
+
+Use the `Table` component from manhart-ui (already installed in this project).
+
+Ruled data tables. `DataTable` builds one from typed `columns` + `rows` — start there. The primitives (`Table`, `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell`, `TableCell`) are thin wrappers over the native elements for layouts DataTable doesn't model. Rows are ruled with `--divider`, the header is a small uppercase tertiary label, body text is secondary.
+
+Import:
+```tsx
+import { DataTable, type DataTableColumn } from "manhart-ui";
+```
+
+Example:
+```tsx
+import { Badge, DataTable, type DataTableColumn } from "manhart-ui";
+
+interface Member { id: string; name: string; role: string; seats: number }
+
+const columns: DataTableColumn<Member>[] = [
+  { key: "name", header: "Name", tone: "strong" },
+  { key: "role", header: "Role", cell: (m) => <Badge text={m.role} size="small" /> },
+  { key: "seats", header: "Seats", align: "end" },
+];
+
+<DataTable columns={columns} rows={members} rowKey="id" empty="No members yet." />
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Start with `DataTable`; drop to the primitives only for layouts it can't express (row groups, spans).
+- Pass `rowKey` with a unique field; the index default breaks when rows reorder.
+- `onRowClick` receives the row object, not an event.
+- Don't put a `Select` / `Dropdown` in a cell — the scroll wrapper clips its menu.
+- `stickyHeader` only sticks when the table itself scrolls: set `maxHeight` too. The sticky header background is `--surface000`.
+- Use `variant="flush"` inside a `Card`, or the two borders double up.
+- `TableRow interactive` is visual only; add your own keyboard handling (DataTable's `onRowClick` already does).
 
 ---
 
