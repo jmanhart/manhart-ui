@@ -109,7 +109,6 @@ export {
 export type {
   TableProps,
   TableSize,
-  TableVariant,
   TableCellAlign,
   TableCellTone,
   TableRowProps,

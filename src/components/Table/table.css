@@ -3,24 +3,18 @@
    small uppercase tertiary label, body text secondary. Sizes scale padding +
    type; medium matches the docs' props tables. */
 
+/* The frame — the whole table in a divider-bordered, rounded box that also
+   scrolls (sideways when wide, vertically past `maxHeight`). */
 .mui-table-scroll {
   overflow: auto;
-}
-
-/* Framed (default) — the whole table in a divider-bordered, rounded box.
-   The last row's rule would double the bottom border, so it's dropped. */
-.mui-table-scroll--framed {
   border: var(--border-width) solid var(--divider);
   border-radius: var(--radius-md);
+  background-color: var(--surface000);
 }
 
-.mui-table-scroll--framed .mui-table__body .mui-table__row:last-child > .mui-table__td {
+/* The last row's rule would double the frame's bottom border. */
+.mui-table__body .mui-table__row:last-child > .mui-table__td {
   border-bottom: 0;
-}
-
-/* The caption would sit inside the frame; keep it inside with padding. */
-.mui-table-scroll--framed .mui-table__caption {
-  padding: var(--mui-table-pad-y) var(--mui-table-pad-x) 0;
 }
 
 .mui-table {
@@ -34,7 +28,6 @@
   font-size: var(--mui-table-font);
   line-height: 1.2;
   color: var(--text-secondary);
-  background-color: var(--surface000);
 }
 
 .mui-table--small {
@@ -51,8 +44,9 @@
   --mui-table-head-font: 0.75rem;
 }
 
+/* The caption sits inside the frame; padded like a cell. */
 .mui-table__caption {
-  padding-bottom: var(--space-2);
+  padding: var(--mui-table-pad-y) var(--mui-table-pad-x) var(--space-2);
   caption-side: top;
   text-align: left;
   color: var(--text-tertiary);
