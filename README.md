@@ -3,22 +3,59 @@
 **Source of truth for shared UI across the manhart.io ecosystem**
 (manhart.io, work.manhart.io, records.manhart.io, chess.manhart.io).
 
-- **Shipped:** design tokens — **color, typography, spacing, sizing, and
-  themes** as plain CSS custom properties. Framework-agnostic: Astro, React
-  (Vite/Next), or anything that loads CSS.
-- **Next:** shared React components that consume these tokens. Plan + context
-  in [`ROADMAP.md`](./ROADMAP.md).
+- **Tokens** — color, typography, spacing, sizing and themes as plain CSS
+  custom properties. Framework-agnostic.
+- **React components** — token-driven, zero runtime deps, SSR-safe. Every
+  component has a spec (`src/components/<Name>/<Name>.md`) and a drop-in LLM
+  prompt (`<Name>.prompt.md`).
 
-> Tokens are **the look** (values). Behavior — theme switching, applying
-> tokens to elements, decorative textures — stays in each app.
-
-## Install (git, no registry)
+## Quick start (React)
 
 ```bash
 pnpm add github:jmanhart/manhart-ui
 ```
 
-## Use
+```tsx
+// once, at the app root — BOTH stylesheets are required
+import "manhart-ui/tokens.css";      // design tokens + themes
+import "manhart-ui/components.css";  // component styles (not imported by the JS)
+
+import { FormGroup, Label, Input, Button } from "manhart-ui";
+```
+
+Theme: set `data-theme="dark" | "orange" | "metal"` on `<html>` (no attribute
+= light). Load Work Sans in your `<head>`.
+
+## Building with the kit (humans and LLMs)
+
+- **Use the components first.** Before writing a button, field, menu or card,
+  check the index below; read its `<Name>.md` spec (props, behavior, gotchas).
+- **Style with tokens, never by overriding `.mui-*` classes.** Layout around
+  components with `var(--space-*)`, colours with `var(--surface*)` /
+  `var(--text-*)`.
+- **Forms:** every field row is `FormGroup` > `Label htmlFor` + field. Hints
+  and errors go in `FormGroup`'s `hint` / `error` props (shown under the field,
+  wired to `aria-describedby`, field turns red). Use one `size`
+  (`"small" | "medium" | "large"`) across a form.
+- **Event vs value:** `Input`, `Textarea`, `Checkbox`, `Switch` `onChange` get
+  a native event; `Select`, `RadioGroup`, `SegmentedControl` `onChange` get the
+  value string.
+- Controlled components need `"use client"` in Next.js RSC.
+
+## Components
+
+| Area | Components |
+|---|---|
+| Forms | `FormGroup`, `Label`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` / `RadioGroup`, `Switch`, `SegmentedControl`, `SearchBar` |
+| Actions | `Button`, `Dropdown`, `CopyField` / `CopyButton`, `TextLink` |
+| Layout | `AppBar`, `Sidebar`, `ContentLayout`, `Card`, `List` / `ListRow`, `TableOfContents`, `Tabs` |
+| Feedback | `Badge`, `Progress`, `Skeleton`, `Modal` |
+| Media | `Media`, `Lightbox`, `MaskedIcon`, icons |
+| Theme | `ThemeToggle` |
+
+Live docs and examples: https://ui.manhart.io
+
+## Tokens only (any framework)
 
 Drop-in compiled CSS:
 
