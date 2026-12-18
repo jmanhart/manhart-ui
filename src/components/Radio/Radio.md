@@ -41,6 +41,8 @@ import { Radio, RadioGroup } from "manhart-ui";
 | `defaultValue` | `string` | — | Uncontrolled initial value. |
 | `onChange` | `(value: string) => void` | — | Fires with the picked value. |
 | `size` | `"small" \| "medium" \| "large"` | `"medium"` | Dot 16 / 22 / 28px for every child. |
+| `invalid` | `boolean` | `false` | `aria-invalid` + red dots; automatic inside a `FormGroup` with `error`. |
+| …div attributes | | | `aria-label`, `aria-labelledby`, `id`, `className`… go on the group. |
 
 `RadioProps` (extends input attributes minus `type` / native `size`):
 
@@ -60,8 +62,11 @@ import { Radio, RadioGroup } from "manhart-ui";
 ## Accessibility
 
 - Native radios in a `role="radiogroup"`: arrow keys move the selection.
-- Label the group: put a `Label` above it inside a `FormGroup`, or pass
-  `aria-label` / `aria-labelledby` on the `RadioGroup`'s wrapper.
+- Name the group: `<Label id="plan-label">` + `<RadioGroup
+  aria-labelledby="plan-label">` (a `<label>`'s `htmlFor` can't target a group),
+  or `aria-label` on the `RadioGroup`.
+- Inside a `FormGroup` with `error`, the group gets `aria-invalid`, the
+  message via `aria-describedby`, and unselected dots turn red.
 
 ## Theming
 
@@ -71,9 +76,9 @@ Dot `--surface200` + `--divider`; selected `--link` fill with a
 ## Composition
 
 ```tsx
-<FormGroup>
-  <Label>Plan</Label>
-  <RadioGroup name="plan" value={plan} onChange={setPlan}>…</RadioGroup>
+<FormGroup error={errors.plan}>
+  <Label id="plan-label">Plan</Label>
+  <RadioGroup name="plan" aria-labelledby="plan-label" value={plan} onChange={setPlan}>…</RadioGroup>
 </FormGroup>
 ```
 
@@ -81,7 +86,7 @@ Dot `--surface200` + `--divider`; selected `--link` fill with a
 
 - `RadioGroup.onChange` gets the value string (`onChange={setPlan}`); a standalone `Radio`'s `onChange` is a native event.
 - Give every `Radio` in a group a `value`; don't pass `name` or `checked` to them.
-- `RadioGroup` doesn't accept `aria-*` props directly; label it with a `Label` in a `FormGroup`.
+- Label the group with `aria-labelledby` pointing at a `Label`'s `id`, not `Label htmlFor`.
 
 ## Example
 
@@ -89,8 +94,8 @@ Dot `--surface200` + `--divider`; selected `--link` fill with a
 import { FormGroup, Label, Radio, RadioGroup } from "manhart-ui";
 
 <FormGroup>
-  <Label>Plan</Label>
-  <RadioGroup name="plan" value={plan} onChange={setPlan}>
+  <Label id="plan-label">Plan</Label>
+  <RadioGroup name="plan" aria-labelledby="plan-label" value={plan} onChange={setPlan}>
     <Radio value="free" label="Free" />
     <Radio value="pro" label="Pro" />
     <Radio value="team" label="Team" />

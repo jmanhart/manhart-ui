@@ -23,8 +23,19 @@ import "manhart-ui/components.css";  // component styles (not imported by the JS
 import { FormGroup, Label, Input, Button } from "manhart-ui";
 ```
 
-Theme: set `data-theme="dark" | "orange" | "metal"` on `<html>` (no attribute
-= light). Load Work Sans in your `<head>`.
+**Themes** are `data-theme` on `<html>`: `"dark"` (the product default — start
+here), `"orange"`, `"metal"`, `"light"`. Don't set it by hand: drop in
+`<ThemeToggle />`, or call `applyTheme(name)` (sets the attribute, persists to
+localStorage) and list choices from `MANHART_THEMES`. Restore on load with
+`applyTheme(getStoredTheme() ?? DEFAULT_THEME)`.
+
+**Fonts** aren't bundled. Add to `<head>`:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Pirata+One&display=swap" rel="stylesheet" />
+```
 
 ## Building with the kit (humans and LLMs)
 
@@ -40,6 +51,12 @@ Theme: set `data-theme="dark" | "orange" | "metal"` on `<html>` (no attribute
 - **Event vs value:** `Input`, `Textarea`, `Checkbox`, `Switch` `onChange` get
   a native event; `Select`, `RadioGroup`, `SegmentedControl` `onChange` get the
   value string.
+- **Validation:** put `noValidate` on the `<form>` and set `FormGroup` `error`
+  from your own checks — otherwise native `required` / `type="email"` popups
+  block submit before your errors render. `Checkbox` and `RadioGroup` inside a
+  `FormGroup` pick up `error` too.
+- **Labelling a `RadioGroup`:** `<Label id="plan-label">` + `<RadioGroup
+  aria-labelledby="plan-label">` (a `<label>` can't point at a group).
 - Controlled components need `"use client"` in Next.js RSC.
 
 ## Components
@@ -77,12 +94,10 @@ h1   { font-family: var(--font-heading); font-size: var(--h1-size); }
 .card{ border-radius: var(--radius-lg); padding: var(--space-5); }
 ```
 
-Set the theme by putting the class on `<body>` (and mirroring `data-theme`
-on `<html>` for the scrollbar vars): `dark-theme` / `orange-theme` /
-`metal-theme`; light is the base `:root`.
-
-Fonts are referenced, not bundled — load Work Sans (and Pirata One for
-metal headings) in your app's `<head>`.
+Set the theme with `data-theme="dark" | "orange" | "metal"` on `<html>`
+(light is the base `:root`). The legacy `.dark-theme` / `.orange-theme` /
+`.metal-theme` body classes still work for non-React sites. Load fonts as in
+the quick start.
 
 ## Shared theme registry
 

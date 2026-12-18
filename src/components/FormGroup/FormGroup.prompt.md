@@ -24,3 +24,5 @@ Rules:
 - Pass error text via `error`; don't render your own error element and don't also set `invalid` on the field.
 - Exactly one field per `FormGroup`; with two, both get marked invalid and described by the same message.
 - Keep `error` `undefined` when valid — an empty string still counts as an error.
+- Put `noValidate` on the `<form>` when you validate yourself; otherwise the browser's `required` / `type="email"` popups block submit before your `error`s render.
+- Works around `Checkbox` and `RadioGroup` too: `error` marks them invalid and describes them.

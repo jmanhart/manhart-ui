@@ -11,18 +11,20 @@ import { Checkbox } from "manhart-ui";
 
 Example:
 ```tsx
-import { Checkbox } from "manhart-ui";
+import { Checkbox, FormGroup } from "manhart-ui";
 
-<Checkbox
-  label="I agree to the terms"
-  checked={terms}
-  onChange={(e) => setTerms(e.target.checked)}
-  required
-/>
+<FormGroup error={submitted && !terms ? "You must accept the terms." : undefined}>
+  <Checkbox
+    label="I agree to the terms"
+    checked={terms}
+    onChange={(e) => setTerms(e.target.checked)}
+  />
+</FormGroup>
 ```
 
 Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
-- Use the `label` prop; don't wrap it in `Label` / `FormGroup` for its own text.
+- Use the `label` prop for its text, not a `Label`.
+- To show a "must accept" error, wrap it in `<FormGroup error="…">` — the box turns red and the message is wired to it. With your own validation, put `noValidate` on the form instead of relying on native `required`.
 - `onChange` is an event: `onChange={(e) => setTerms(e.target.checked)}`.
 - `indeterminate` is visual; it doesn't change `checked`.

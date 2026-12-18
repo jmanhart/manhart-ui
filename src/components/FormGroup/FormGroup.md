@@ -21,8 +21,9 @@ related: [Label, Input, Select, Textarea]
 
 ## When not to use
 
-- `Checkbox` / `Radio` / `Switch` rows — they carry their own `label`; place
-  them directly (a `FormGroup` is fine around a `RadioGroup` with a `Label`).
+- Plain `Checkbox` / `Switch` rows with nothing to report — they carry their
+  own `label`; place them directly. Wrap one in a `FormGroup` when it needs a
+  `hint` / `error` (e.g. "You must accept the terms").
 
 ## Import
 
@@ -73,6 +74,8 @@ One field per group — the hint/error wiring targets the fields inside it.
 - Pass error text via `error`; don't render your own error element and don't also set `invalid` on the field.
 - Exactly one field per `FormGroup`; with two, both get marked invalid and described by the same message.
 - Keep `error` `undefined` when valid — an empty string still counts as an error.
+- Put `noValidate` on the `<form>` when you validate yourself; otherwise the browser's `required` / `type="email"` popups block submit before your `error`s render.
+- Works around `Checkbox` and `RadioGroup` too: `error` marks them invalid and describes them.
 
 ## Example
 
