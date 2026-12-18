@@ -40,6 +40,12 @@ Format: `[status] title — what's needed · seen in (apps) · notes`.
     Chevron fixed direction; mixed stroke vs fill drawing styles.
   · seen in: spec review, not yet in an app.
 
+- **[todo] SearchBar can't be labelled** — `SearchBarProps` doesn't extend
+  input attributes, so there's no `id` / `aria-label` / `Label htmlFor`;
+  the field's only accessible name is "Search". Pass through input
+  attributes (or an `aria-label` prop). · surfaced by a blind LLM build
+  (table filter).
+
 - **[next] Table roadmap** — v1 (0.40.0) is primitives + `DataTable` with
   typed columns, sizes, sticky header, empty state, clickable / selected
   rows. Grow `DataTable` (primitives stay as they are):

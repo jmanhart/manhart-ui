@@ -6,12 +6,12 @@ Ruled data tables. `DataTable` builds one from typed `columns` + `rows` — star
 
 Import:
 ```tsx
-import { DataTable, type DataTableColumn } from "manhart-ui";
+import { DataTable, type DataTableColumn, Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from "manhart-ui";
 ```
 
 Props:
 
-Plus `size`, `stickyHeader`, `caption` and `<table>` attributes (passed to `Table`).
+Plus every `TableProps` prop below (`size`, `maxHeight`, `stickyHeader`, `caption`) and `<table>` attributes such as `aria-label` — all passed to `Table`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -21,8 +21,6 @@ Plus `size`, `stickyHeader`, `caption` and `<table>` attributes (passed to `Tabl
 | `empty` | `ReactNode` | `"Nothing to show."` | Shown in one full-width row when `rows` is empty. |
 | `onRowClick` | `(row: T, index: number) => void` | — | Rows become interactive: hover, focusable, Enter / Space / click call it with the **row**. |
 | `isRowSelected` | `(row: T, index: number) => boolean` | — | Highlights matching rows; sets `aria-selected`. |
-
-Plus `maxHeight` (passed to `Table`).
 
 `DataTableColumn<T>`:
 
@@ -41,7 +39,7 @@ Plus `maxHeight` (passed to `Table`).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `size` | `"small" \| "medium" \| "large"` | `"medium"` | Cell padding + type (13 / 14 / 16px). |
-| `maxHeight` | `string \| number` | — | Caps the height (a number is px, e.g. `320` or `"20rem"`); the table scrolls vertically past it. |
+| `maxHeight` | `string \| number` | — | Caps the height: a CSS length (`"20rem"`) or a number of px (`320`). The table scrolls vertically past it. |
 | `stickyHeader` | `boolean` | `false` | Header stays visible while the table scrolls. Needs `maxHeight`. |
 | `caption` | `ReactNode` | — | Visible caption above; names the table. |
 

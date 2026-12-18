@@ -3,7 +3,7 @@ name: Table
 category: Data display
 status: stable
 since: 0.40.0
-import: 'import { DataTable, type DataTableColumn } from "manhart-ui";'
+import: 'import { DataTable, type DataTableColumn, Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from "manhart-ui";'
 exports: [Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell, DataTable, TableProps, TableSize, TableCellAlign, TableCellTone, TableRowProps, TableHeaderCellProps, TableCellProps, DataTableColumn, DataTableProps]
 related: [List, Card, Badge]
 ---
@@ -36,7 +36,7 @@ import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } fro
 
 ## Props — `DataTableProps<T>`
 
-Plus `size`, `stickyHeader`, `caption` and `<table>` attributes (passed to `Table`).
+Plus every `TableProps` prop below (`size`, `maxHeight`, `stickyHeader`, `caption`) and `<table>` attributes such as `aria-label` — all passed to `Table`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -46,8 +46,6 @@ Plus `size`, `stickyHeader`, `caption` and `<table>` attributes (passed to `Tabl
 | `empty` | `ReactNode` | `"Nothing to show."` | Shown in one full-width row when `rows` is empty. |
 | `onRowClick` | `(row: T, index: number) => void` | — | Rows become interactive: hover, focusable, Enter / Space / click call it with the **row**. |
 | `isRowSelected` | `(row: T, index: number) => boolean` | — | Highlights matching rows; sets `aria-selected`. |
-
-Plus `maxHeight` (passed to `Table`).
 
 `DataTableColumn<T>`:
 
@@ -66,7 +64,7 @@ Plus `maxHeight` (passed to `Table`).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `size` | `"small" \| "medium" \| "large"` | `"medium"` | Cell padding + type (13 / 14 / 16px). |
-| `maxHeight` | `string \| number` | — | Caps the height (a number is px, e.g. `320` or `"20rem"`); the table scrolls vertically past it. |
+| `maxHeight` | `string \| number` | — | Caps the height: a CSS length (`"20rem"`) or a number of px (`320`). The table scrolls vertically past it. |
 | `stickyHeader` | `boolean` | `false` | Header stays visible while the table scrolls. Needs `maxHeight`. |
 | `caption` | `ReactNode` | — | Visible caption above; names the table. |
 
@@ -82,6 +80,10 @@ accept their native element's attributes (`colSpan`, `style`, …).
   breaking the layout, and `maxHeight` makes it scroll vertically.
 - Every table has a `--surface000` background and an opaque `--surface100`
   header (so a sticky header covers rows scrolling under it).
+- Wide tables scroll sideways inside the frame at any viewport; the sticky
+  header keeps its opaque `--surface100` background in every theme.
+- Dates: plain columns (default `align`); use `align: "end"` only for
+  numbers you compare (counts, amounts).
 - Cell content is vertically centred; a tall cell grows the row and the
   rest of the row stays centred against it.
 - Hover / selected tint the row with `--text-primary` (6% / 10%), so they
