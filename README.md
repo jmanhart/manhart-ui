@@ -85,7 +85,8 @@ framework; the storage key is `"manhart-theme"`):
 - **Sizes:** `Input`, `Select`, `Textarea`, `Checkbox`, `RadioGroup`,
   `Switch`, `Button`, `SegmentedControl` and `Table` / `DataTable` all take
   `size="small" | "medium" | "large"` (default `"medium"`). Use one size
-  across a form.
+  across a form. `SearchBar` adds `"compact"` for toolbars / filters above a
+  table.
 - **Required fields:** show it with `<Label required>` (asterisk) and enforce
   it in your own validation. Skip native `required` on inputs.
 - **Event vs value:** `Input`, `Textarea`, `Checkbox`, `Switch` `onChange` get

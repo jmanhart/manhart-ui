@@ -66,7 +66,7 @@ Plus `maxHeight` (passed to `Table`).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `size` | `"small" \| "medium" \| "large"` | `"medium"` | Cell padding + type (13 / 14 / 16px). |
-| `maxHeight` | `string \| number` | — | Caps the height; the table scrolls vertically past it. |
+| `maxHeight` | `string \| number` | — | Caps the height (a number is px, e.g. `320` or `"20rem"`); the table scrolls vertically past it. |
 | `stickyHeader` | `boolean` | `false` | Header stays visible while the table scrolls. Needs `maxHeight`. |
 | `caption` | `ReactNode` | — | Visible caption above; names the table. |
 
@@ -111,7 +111,7 @@ focus `--link`.
 
 - Start with `DataTable`; drop to the primitives only for layouts it can't express (row groups, spans).
 - Pass `rowKey` with a unique field; the index default breaks when rows reorder.
-- `onRowClick` receives the row object, not an event.
+- `onRowClick` receives the row object, not an event. There is no `selectedKey`: highlight with `isRowSelected={(row) => row.id === selectedId}`.
 - Don't put a `Select` / `Dropdown` in a cell — the scroll wrapper clips its menu.
 - `stickyHeader` only sticks when the table itself scrolls: set `maxHeight` too.
 - Don't put a Table inside a `Card` — the borders double up.
@@ -120,6 +120,7 @@ focus `--link`.
 ## Example
 
 ```tsx
+import { useState } from "react";
 import { Badge, DataTable, type DataTableColumn } from "manhart-ui";
 
 interface Member { id: string; name: string; role: string; seats: number }
@@ -130,5 +131,16 @@ const columns: DataTableColumn<Member>[] = [
   { key: "seats", header: "Seats", align: "end" },
 ];
 
-<DataTable columns={columns} rows={members} rowKey="id" empty="No members yet." />
+const [selectedId, setSelectedId] = useState<string | null>(null);
+
+<DataTable
+  columns={columns}
+  rows={members}
+  rowKey="id"
+  empty="No members yet."
+  maxHeight="20rem"
+  stickyHeader
+  onRowClick={(m) => setSelectedId(m.id)}
+  isRowSelected={(m) => m.id === selectedId}
+/>
 ```

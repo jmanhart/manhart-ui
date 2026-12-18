@@ -131,6 +131,7 @@ overriding `.mui-*` classes.
   a static stat badge intentionally won't react to the pointer.
 - Small `text` is auto-UPPERCASED + letter-spaced; pre-formatted casing will be
   overridden at `size="small"`.
+- No status colours: there is no `tone` / `status` prop, and `variant` is visual weight only. Map statuses to variants (e.g. primary for the notable one, tertiary for the rest); use `Alert` when the status itself is the message.
 
 ## Example
 
