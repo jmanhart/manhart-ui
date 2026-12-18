@@ -607,8 +607,8 @@ a.mui-card {
   width: 100%;
 }
 .mui-select__control {
-  appearance: none;
-  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
   width: 100%;
   box-sizing: border-box;
   padding: var(--space-3) var(--space-4);
@@ -620,12 +620,23 @@ a.mui-card {
   font-family: inherit;
   font-size: var(--label-size);
   line-height: 1.5;
+  text-align: left;
   cursor: pointer;
+}
+.mui-select__value,
+.mui-select__placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mui-select__placeholder {
+  color: var(--text-secondary);
 }
 .mui-select__control:where(:not(:disabled):hover) {
   border-color: var(--surface300);
 }
-.mui-select__control:focus-visible {
+.mui-select__control:focus-visible,
+.mui-select--open .mui-select__control {
   outline: 2px solid var(--link);
   outline-offset: 2px;
   border-color: var(--link);
@@ -646,9 +657,68 @@ a.mui-card {
   transform: translateY(-50%);
   color: var(--text-secondary);
   pointer-events: none;
+  transition: transform 0.18s ease;
+}
+.mui-select--open .mui-select__chevron {
+  transform: translateY(-50%) rotate(180deg);
 }
 .mui-select__control:disabled + .mui-select__chevron {
   opacity: 0.6;
+}
+.mui-select__menu {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  right: 0;
+  z-index: 100;
+  max-height: 16rem;
+  overflow-y: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  background-color: var(--surface000);
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-200);
+}
+.mui-select__menu[hidden] {
+  display: none;
+}
+.mui-select__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: var(--label-size);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.mui-select__option[aria-selected=true] {
+  background-color: var(--surface200);
+}
+.mui-select__option--active {
+  background-color: var(--surface100);
+}
+.mui-select__option--active[aria-selected=true] {
+  background-color: var(--surface300);
+}
+.mui-select__option[aria-disabled=true] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.mui-select__check {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+.mui-select__option-label {
+  flex: 1 1 auto;
 }
 
 /* src/components/Tabs/tabs.css */

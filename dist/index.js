@@ -1091,29 +1091,165 @@ function Dropdown({
 }
 
 // src/components/Select/Select.tsx
+import { useEffect as useEffect4, useId as useId2, useRef as useRef3, useState as useState3 } from "react";
 import { jsx as jsx39, jsxs as jsxs17 } from "react/jsx-runtime";
 function Select({
   options,
   placeholder,
+  value: valueProp,
+  defaultValue,
+  onChange,
+  name,
+  required,
   invalid: invalidProp = false,
+  disabled,
+  id,
   className = "",
   "aria-describedby": describedByProp,
+  onKeyDown,
+  onBlur,
   ...rest
 }) {
   const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
-  const classes = ["mui-select", invalid && "mui-select--invalid", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs17("div", { className: classes, children: [
-    /* @__PURE__ */ jsxs17(
-      "select",
+  const autoId = useId2();
+  const triggerId = id ?? `${autoId}-trigger`;
+  const listId = `${autoId}-list`;
+  const optionId = (index) => `${autoId}-option-${index}`;
+  const isControlled = valueProp !== void 0;
+  const [internalValue, setInternalValue] = useState3(defaultValue ?? "");
+  const value = isControlled ? valueProp : internalValue;
+  const selectedIndex = options.findIndex((option) => option.value === value);
+  const selected = selectedIndex === -1 ? void 0 : options[selectedIndex];
+  const [open, setOpen] = useState3(false);
+  const [activeIndex, setActiveIndex] = useState3(-1);
+  const rootRef = useRef3(null);
+  const typeahead = useRef3({ text: "", at: 0 });
+  useEffect4(() => {
+    if (!open) return;
+    function handlePointer(event) {
+      if (!rootRef.current?.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener("mousedown", handlePointer);
+    return () => document.removeEventListener("mousedown", handlePointer);
+  }, [open]);
+  useEffect4(() => {
+    if (!open || activeIndex === -1) return;
+    document.getElementById(optionId(activeIndex))?.scrollIntoView({ block: "nearest" });
+  }, [open, activeIndex]);
+  function firstEnabled(from, step) {
+    for (let i = from; i >= 0 && i < options.length; i += step) {
+      if (!options[i].disabled) return i;
+    }
+    return -1;
+  }
+  function openMenu(index = selectedIndex) {
+    setActiveIndex(index !== -1 && !options[index]?.disabled ? index : firstEnabled(0, 1));
+    setOpen(true);
+  }
+  function commit(index) {
+    const option = options[index];
+    if (!option || option.disabled) return;
+    if (!isControlled) setInternalValue(option.value);
+    if (option.value !== value) onChange?.(option.value);
+    setOpen(false);
+  }
+  function move(step) {
+    const next = firstEnabled(activeIndex + step, step);
+    if (next !== -1) setActiveIndex(next);
+  }
+  function matchTypeahead(key) {
+    const now = Date.now();
+    const buffer = now - typeahead.current.at < 500 ? typeahead.current.text + key : key;
+    typeahead.current = { text: buffer, at: now };
+    const query = buffer.toLowerCase();
+    const start = open ? activeIndex : selectedIndex;
+    const ordered = [...options.keys()].map((i) => (start + 1 + i) % options.length);
+    const needle = query.split("").every((c) => c === query[0]) ? query[0] : query;
+    const hit = ordered.find(
+      (i) => !options[i].disabled && options[i].label.toLowerCase().startsWith(needle)
+    );
+    if (hit === void 0) return;
+    if (open) setActiveIndex(hit);
+    else commit(hit);
+  }
+  function handleKeyDown(event) {
+    onKeyDown?.(event);
+    if (event.defaultPrevented) return;
+    const { key } = event;
+    if (!open) {
+      if (key === "ArrowDown" || key === "ArrowUp" || key === "Enter" || key === " ") {
+        event.preventDefault();
+        openMenu();
+      } else if (key.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        matchTypeahead(key);
+      }
+      return;
+    }
+    switch (key) {
+      case "ArrowDown":
+        event.preventDefault();
+        move(1);
+        break;
+      case "ArrowUp":
+        event.preventDefault();
+        move(-1);
+        break;
+      case "Home":
+        event.preventDefault();
+        setActiveIndex(firstEnabled(0, 1));
+        break;
+      case "End":
+        event.preventDefault();
+        setActiveIndex(firstEnabled(options.length - 1, -1));
+        break;
+      case "Enter":
+      case " ":
+        event.preventDefault();
+        commit(activeIndex);
+        break;
+      case "Escape":
+        event.preventDefault();
+        setOpen(false);
+        break;
+      case "Tab":
+        setOpen(false);
+        break;
+      default:
+        if (key.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
+          matchTypeahead(key);
+        }
+    }
+  }
+  const classes = [
+    "mui-select",
+    invalid && "mui-select--invalid",
+    open && "mui-select--open",
+    className
+  ].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsxs17("div", { className: classes, ref: rootRef, children: [
+    /* @__PURE__ */ jsx39(
+      "button",
       {
+        type: "button",
+        id: triggerId,
         className: "mui-select__control",
+        role: "combobox",
+        "aria-haspopup": "listbox",
+        "aria-expanded": open,
+        "aria-controls": listId,
+        "aria-activedescendant": open && activeIndex !== -1 ? optionId(activeIndex) : void 0,
         "aria-invalid": invalid || void 0,
+        "aria-required": required || void 0,
         "aria-describedby": describedBy,
+        disabled,
+        onClick: () => open ? setOpen(false) : openMenu(),
+        onKeyDown: handleKeyDown,
+        onBlur: (event) => {
+          onBlur?.(event);
+          if (!rootRef.current?.contains(event.relatedTarget)) setOpen(false);
+        },
         ...rest,
-        children: [
-          placeholder != null && /* @__PURE__ */ jsx39("option", { value: "", disabled: true, hidden: true, children: placeholder }),
-          options.map((option) => /* @__PURE__ */ jsx39("option", { value: option.value, disabled: option.disabled, children: option.label }, option.value))
-        ]
+        children: /* @__PURE__ */ jsx39("span", { className: selected ? "mui-select__value" : "mui-select__placeholder", children: selected?.label ?? placeholder ?? "\xA0" })
       }
     ),
     /* @__PURE__ */ jsx39(
@@ -1131,12 +1267,56 @@ function Select({
         "aria-hidden": "true",
         children: /* @__PURE__ */ jsx39("path", { d: "M4 6l4 4 4-4" })
       }
+    ),
+    name != null && /* @__PURE__ */ jsx39("input", { type: "hidden", name, value }),
+    /* @__PURE__ */ jsx39(
+      "ul",
+      {
+        id: listId,
+        className: "mui-select__menu",
+        role: "listbox",
+        "aria-labelledby": triggerId,
+        hidden: !open,
+        onMouseDown: (event) => event.preventDefault(),
+        children: options.map((option, index) => {
+          const isSelected = index === selectedIndex;
+          return /* @__PURE__ */ jsxs17(
+            "li",
+            {
+              id: optionId(index),
+              role: "option",
+              "aria-selected": isSelected,
+              "aria-disabled": option.disabled || void 0,
+              className: [
+                "mui-select__option",
+                index === activeIndex && "mui-select__option--active"
+              ].filter(Boolean).join(" "),
+              onMouseMove: () => !option.disabled && setActiveIndex(index),
+              onClick: () => commit(index),
+              children: [
+                /* @__PURE__ */ jsx39("span", { className: "mui-select__check", "aria-hidden": "true", children: isSelected && /* @__PURE__ */ jsx39("svg", { width: "14", height: "14", viewBox: "0 0 14 14", fill: "none", children: /* @__PURE__ */ jsx39(
+                  "path",
+                  {
+                    d: "M2.5 7.5 5.5 10.5 11.5 3.5",
+                    stroke: "currentColor",
+                    strokeWidth: "1.75",
+                    strokeLinecap: "round",
+                    strokeLinejoin: "round"
+                  }
+                ) }) }),
+                /* @__PURE__ */ jsx39("span", { className: "mui-select__option-label", children: option.label })
+              ]
+            },
+            option.value
+          );
+        })
+      }
     )
   ] });
 }
 
 // src/components/Tabs/Tabs.tsx
-import { useRef as useRef3, useState as useState3 } from "react";
+import { useRef as useRef4, useState as useState4 } from "react";
 import { jsx as jsx40 } from "react/jsx-runtime";
 function Tabs({
   tabs,
@@ -1148,11 +1328,11 @@ function Tabs({
   ...rest
 }) {
   const isControlled = value !== void 0;
-  const [internalValue, setInternalValue] = useState3(
+  const [internalValue, setInternalValue] = useState4(
     () => defaultValue ?? tabs[0]?.value
   );
   const activeValue = isControlled ? value : internalValue;
-  const buttonRefs = useRef3([]);
+  const buttonRefs = useRef4([]);
   const select = (next) => {
     if (!isControlled) {
       setInternalValue(next);
@@ -1269,7 +1449,7 @@ function Progress({
 }
 
 // src/components/AppBar/AppBar.tsx
-import { useEffect as useEffect4, useRef as useRef4, useState as useState4 } from "react";
+import { useEffect as useEffect5, useRef as useRef5, useState as useState5 } from "react";
 import { jsx as jsx43, jsxs as jsxs19 } from "react/jsx-runtime";
 var CloseGlyph = /* @__PURE__ */ jsxs19("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
   /* @__PURE__ */ jsx43("line", { x1: "6", y1: "6", x2: "18", y2: "18" }),
@@ -1282,9 +1462,9 @@ function AppBar({
   className = "",
   ...rest
 }) {
-  const [open, setOpen] = useState4(false);
-  const overlayRef = useRef4(null);
-  useEffect4(() => {
+  const [open, setOpen] = useState5(false);
+  const overlayRef = useRef5(null);
+  useEffect5(() => {
     if (!open || typeof document === "undefined") return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -1393,7 +1573,7 @@ function AppBar({
 }
 
 // src/components/TableOfContents/TableOfContents.tsx
-import { useEffect as useEffect5, useRef as useRef5, useState as useState5 } from "react";
+import { useEffect as useEffect6, useRef as useRef6, useState as useState6 } from "react";
 import { jsx as jsx44 } from "react/jsx-runtime";
 function TableOfContents({
   items,
@@ -1404,11 +1584,11 @@ function TableOfContents({
   className = "",
   ...rest
 }) {
-  const [collected, setCollected] = useState5(items ?? []);
-  const [activeId, setActiveId] = useState5(null);
-  const smoothRef = useRef5(smooth);
+  const [collected, setCollected] = useState6(items ?? []);
+  const [activeId, setActiveId] = useState6(null);
+  const smoothRef = useRef6(smooth);
   smoothRef.current = smooth;
-  useEffect5(() => {
+  useEffect6(() => {
     if (items != null || typeof document === "undefined") return;
     const found = [];
     document.querySelectorAll(selector).forEach((el) => {
@@ -1417,7 +1597,7 @@ function TableOfContents({
     });
     setCollected(found);
   }, [items, selector]);
-  useEffect5(() => {
+  useEffect6(() => {
     if (collected.length === 0 || typeof IntersectionObserver === "undefined") return;
     const targets = collected.map((item) => document.getElementById(item.id)).filter((el) => el != null);
     if (targets.length === 0) return;
@@ -1558,7 +1738,7 @@ function Skeleton({
 }
 
 // src/components/Media/Media.tsx
-import { useEffect as useEffect6, useRef as useRef6, useState as useState6 } from "react";
+import { useEffect as useEffect7, useRef as useRef7, useState as useState7 } from "react";
 import { jsx as jsx48, jsxs as jsxs22 } from "react/jsx-runtime";
 var VIDEO_EXT = /\.(mp4|webm|mov|m4v|ogv|ogg)(\?|#|$)/i;
 var MAX_CONCURRENT = 3;
@@ -1635,10 +1815,10 @@ function Media({
   ...rest
 }) {
   const isVideo = type === "video" || type !== "image" && (sources != null && sources.length > 0 || VIDEO_EXT.test(src));
-  const imgRef = useRef6(null);
-  const videoRef = useRef6(null);
-  const [loaded, setLoaded] = useState6(false);
-  useEffect6(() => {
+  const imgRef = useRef7(null);
+  const videoRef = useRef7(null);
+  const [loaded, setLoaded] = useState7(false);
+  useEffect7(() => {
     if (isVideo) return;
     const el = imgRef.current;
     if (!el) return;
@@ -1654,7 +1834,7 @@ function Media({
       el.removeEventListener("error", reveal);
     };
   }, [isVideo, src]);
-  useEffect6(() => {
+  useEffect7(() => {
     if (!isVideo) return;
     const v = videoRef.current;
     if (!v) return;
@@ -1726,7 +1906,7 @@ function Media({
 }
 
 // src/components/Lightbox/Lightbox.tsx
-import { useEffect as useEffect7, useState as useState7 } from "react";
+import { useEffect as useEffect8, useState as useState8 } from "react";
 import { createPortal as createPortal2 } from "react-dom";
 import { Fragment, jsx as jsx49, jsxs as jsxs23 } from "react/jsx-runtime";
 var CloseGlyph2 = /* @__PURE__ */ jsxs23("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
@@ -1741,8 +1921,8 @@ function Lightbox({
   className = "",
   ...rest
 }) {
-  const [open, setOpen] = useState7(false);
-  useEffect7(() => {
+  const [open, setOpen] = useState8(false);
+  useEffect8(() => {
     if (!open || typeof document === "undefined") return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -1804,7 +1984,7 @@ function Lightbox({
 }
 
 // src/components/Checkbox/Checkbox.tsx
-import { useEffect as useEffect8, useRef as useRef7 } from "react";
+import { useEffect as useEffect9, useRef as useRef8 } from "react";
 import { jsx as jsx50, jsxs as jsxs24 } from "react/jsx-runtime";
 function Checkbox({
   label,
@@ -1814,8 +1994,8 @@ function Checkbox({
   className = "",
   ...rest
 }) {
-  const inputRef = useRef7(null);
-  useEffect8(() => {
+  const inputRef = useRef8(null);
+  useEffect9(() => {
     if (inputRef.current) {
       inputRef.current.indeterminate = indeterminate;
     }
@@ -1877,7 +2057,7 @@ function Checkbox({
 import {
   createContext as createContext2,
   useContext as useContext2,
-  useState as useState8
+  useState as useState9
 } from "react";
 import { jsx as jsx51, jsxs as jsxs25 } from "react/jsx-runtime";
 var RadioGroupContext = createContext2(null);
@@ -1924,7 +2104,7 @@ function RadioGroup({
   className = ""
 }) {
   const isControlled = value !== void 0;
-  const [internalValue, setInternalValue] = useState8(defaultValue);
+  const [internalValue, setInternalValue] = useState9(defaultValue);
   const currentValue = isControlled ? value : internalValue;
   const handleChange = (next) => {
     if (!isControlled) {
@@ -1970,7 +2150,7 @@ function Switch({ label, size = "medium", className = "", ...rest }) {
 }
 
 // src/components/CopyField/CopyField.tsx
-import { useCallback as useCallback2, useEffect as useEffect9, useRef as useRef8, useState as useState9 } from "react";
+import { useCallback as useCallback2, useEffect as useEffect10, useRef as useRef9, useState as useState10 } from "react";
 import { jsx as jsx53, jsxs as jsxs27 } from "react/jsx-runtime";
 async function copyToClipboard(value) {
   if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
@@ -2005,9 +2185,9 @@ function CopyButton({
   type = "button",
   ...rest
 }) {
-  const [copied, setCopied] = useState9(false);
-  const timer = useRef8(void 0);
-  useEffect9(
+  const [copied, setCopied] = useState10(false);
+  const timer = useRef9(void 0);
+  useEffect10(
     () => () => clearTimeout(timer.current),
     []
   );
@@ -2083,10 +2263,10 @@ function MaskedIcon({
 }
 
 // src/components/SearchBar/SearchBar.tsx
-import { useState as useState11, useEffect as useEffect10, useRef as useRef9, useMemo } from "react";
+import { useState as useState12, useEffect as useEffect11, useRef as useRef10, useMemo } from "react";
 
 // src/components/SearchBar/SuggestionMenu.tsx
-import { useState as useState10 } from "react";
+import { useState as useState11 } from "react";
 
 // src/components/SearchBar/SuggestionItem.tsx
 import { jsx as jsx55, jsxs as jsxs28 } from "react/jsx-runtime";
@@ -2218,7 +2398,7 @@ function SuggestionMenu({
   );
 }
 function useSuggestionNav({ count, onSelect, onClose }) {
-  const [activeIndex, setActiveIndex] = useState10(-1);
+  const [activeIndex, setActiveIndex] = useState11(-1);
   const onKeyDown = (e) => {
     if (count === 0) return;
     switch (e.key) {
@@ -2259,16 +2439,16 @@ function SearchBar({
   keepOpen = false,
   className
 }) {
-  const [internalQuery, setInternalQuery] = useState11(keepOpen ? "test" : "");
+  const [internalQuery, setInternalQuery] = useState12(keepOpen ? "test" : "");
   const query = value !== void 0 ? value : internalQuery;
   const setQuery = (next) => {
     if (value === void 0) setInternalQuery(next);
     onValueChange?.(next);
   };
-  const [showSuggestions, setShowSuggestions] = useState11(keepOpen);
-  const [highlightedIndex, setHighlightedIndex] = useState11(-1);
-  const wrapperRef = useRef9(null);
-  const inputRef = useRef9(null);
+  const [showSuggestions, setShowSuggestions] = useState12(keepOpen);
+  const [highlightedIndex, setHighlightedIndex] = useState12(-1);
+  const wrapperRef = useRef10(null);
+  const inputRef = useRef10(null);
   const filteredSuggestions = useMemo(() => {
     if (keepOpen && !query.trim()) {
       const allSuggestions = suggestions.slice(0, 20);
@@ -2292,7 +2472,7 @@ function SearchBar({
     });
     return [...grouped.artist, ...grouped.shop, ...grouped.location];
   }, [query, suggestions, keepOpen]);
-  useEffect10(() => {
+  useEffect11(() => {
     if (keepOpen) return;
     const handleClickOutside = (event) => {
       if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
@@ -2307,12 +2487,12 @@ function SearchBar({
       document.removeEventListener("touchstart", handleClickOutside);
     };
   }, [keepOpen]);
-  useEffect10(() => {
+  useEffect11(() => {
     if (highlightedIndex >= 0) {
       document.getElementById(`mui-sb-suggestion-${highlightedIndex}`)?.scrollIntoView({ block: "nearest" });
     }
   }, [highlightedIndex]);
-  useEffect10(() => {
+  useEffect11(() => {
     if (query.trim() && filteredSuggestions.length > 0) {
       setHighlightedIndex(0);
     } else if (query.trim()) {
@@ -2530,7 +2710,7 @@ function ListRow({
 }
 
 // src/components/SegmentedControl/SegmentedControl.tsx
-import { useRef as useRef10 } from "react";
+import { useRef as useRef11 } from "react";
 import { jsx as jsx59, jsxs as jsxs31 } from "react/jsx-runtime";
 function SegmentedControl({
   options,
@@ -2541,7 +2721,7 @@ function SegmentedControl({
   fullWidth = false,
   className = ""
 }) {
-  const refs = useRef10([]);
+  const refs = useRef11([]);
   const selectedIndex = options.findIndex((o) => o.value === value);
   function move(to) {
     const n = options.length;

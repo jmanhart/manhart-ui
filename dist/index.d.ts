@@ -1,5 +1,5 @@
 import * as react from 'react';
-import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, SelectHTMLAttributes, ElementType, SVGProps, KeyboardEvent } from 'react';
+import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, ElementType, SVGProps, KeyboardEvent } from 'react';
 
 type ButtonVariant = "primary" | "secondary" | "tertiary" | "accent";
 type ButtonSize = "small" | "medium" | "large";
@@ -225,19 +225,32 @@ interface SelectOption {
     label: string;
     disabled?: boolean;
 }
-interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "children"> {
-    /** Choices rendered as native `<option>` elements. */
+interface SelectProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "value" | "defaultValue" | "onChange" | "type"> {
+    /** Choices shown in the menu. */
     options: SelectOption[];
-    /** Optional, non-selectable prompt shown first when no value is set. */
+    /** Prompt shown in the field while no value is selected. */
     placeholder?: string;
+    /** Controlled selected value. */
+    value?: string;
+    /** Uncontrolled initial value. */
+    defaultValue?: string;
+    /** Fired with the newly selected value. */
+    onChange?: (value: string) => void;
+    /** Form field name; submits the value through a hidden input. */
+    name?: string;
+    /** Marks the field required for assistive tech (aria-required). */
+    required?: boolean;
     /** Visual validation state, driving the border accent. */
     invalid?: boolean;
 }
 /**
- * Select — the shared native-select primitive. Styling is driven entirely by
- * manhart-ui tokens, so it adapts across every theme the host app loads.
+ * Select — the shared single-choice picker. A field-styled trigger opens a
+ * token-styled listbox (no OS menu), so it adapts across every theme the host
+ * app loads. Follows the ARIA select-only combobox pattern: focus stays on the
+ * trigger; arrows / Home / End / type-ahead move the active option, Enter or
+ * Space picks it, Escape or Tab closes.
  */
-declare function Select({ options, placeholder, invalid: invalidProp, className, "aria-describedby": describedByProp, ...rest }: SelectProps): react.JSX.Element;
+declare function Select({ options, placeholder, value: valueProp, defaultValue, onChange, name, required, invalid: invalidProp, disabled, id, className, "aria-describedby": describedByProp, onKeyDown, onBlur, ...rest }: SelectProps): react.JSX.Element;
 
 interface TabItem {
     value: string;
