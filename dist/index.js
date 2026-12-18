@@ -1891,7 +1891,29 @@ function Switch({ label, size = "medium", className = "", ...rest }) {
   const classes = ["mui-switch", `mui-switch--${size}`, className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs25("label", { className: classes, children: [
     /* @__PURE__ */ jsx52("input", { className: "mui-switch__input", type: "checkbox", role: "switch", ...rest }),
-    /* @__PURE__ */ jsx52("span", { className: "mui-switch__track", "aria-hidden": "true", children: /* @__PURE__ */ jsx52("span", { className: "mui-switch__thumb" }) }),
+    /* @__PURE__ */ jsx52("span", { className: "mui-switch__track", "aria-hidden": "true", children: /* @__PURE__ */ jsx52("span", { className: "mui-switch__thumb", children: /* @__PURE__ */ jsxs25("svg", { className: "mui-switch__icon", viewBox: "0 0 16 16", fill: "none", children: [
+      /* @__PURE__ */ jsx52(
+        "path",
+        {
+          className: "mui-switch__tick",
+          d: "M3.5 8.5L6.5 11.5L12.5 4.5",
+          stroke: "currentColor",
+          strokeWidth: "2",
+          strokeLinecap: "round",
+          strokeLinejoin: "round"
+        }
+      ),
+      /* @__PURE__ */ jsx52(
+        "path",
+        {
+          className: "mui-switch__x",
+          d: "M4.75 4.75L11.25 11.25M11.25 4.75L4.75 11.25",
+          stroke: "currentColor",
+          strokeWidth: "2",
+          strokeLinecap: "round"
+        }
+      )
+    ] }) }) }),
     label != null && /* @__PURE__ */ jsx52("span", { className: "mui-switch__label", children: label })
   ] });
 }
