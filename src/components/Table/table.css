@@ -73,10 +73,14 @@
   background-color: var(--surface100);
 }
 
+/* With border-collapse, a sticky cell leaves its border behind on scroll.
+   Draw the rule as an inset shadow instead, which travels with the cell. */
 .mui-table--sticky .mui-table__th {
   position: sticky;
   top: 0;
   z-index: 1;
+  border-bottom: 0;
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--divider);
 }
 
 /* ---- Cell options ---- */
