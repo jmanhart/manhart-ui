@@ -116,6 +116,9 @@ overriding `.mui-*` classes.
   interactive.
 - Padding is fixed at `--space-5`. For edge-to-edge media, offset it in your
   child layout (e.g. negative margins) rather than fighting the class.
+- Card does not clip (`overflow` is visible), so a `Select` / `Dropdown` menu
+  opened inside it overflows the card correctly. Don't add `overflow: hidden`
+  to a card that contains one.
 
 ## Example
 

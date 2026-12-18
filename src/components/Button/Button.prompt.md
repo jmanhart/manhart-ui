@@ -27,6 +27,7 @@ function SaveBar({ onSave, saving }: { onSave: () => void; saving: boolean }) {
 
 Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
+- No default `type`: inside a `<form>` a Button submits. Pass `type="button"` for non-submit actions and `type="submit"` explicitly on the submit.
 - Interactive → **`"use client"`** in Next.js RSC.
 - **`loading` disables the button** — don't rely on `onClick` firing while loading.
 - **Icon-only buttons need an `aria-label`** — there's no text to name them.

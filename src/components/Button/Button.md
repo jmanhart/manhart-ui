@@ -42,7 +42,7 @@ Extends `ButtonHTMLAttributes<HTMLButtonElement>`, so `onClick`, `type`,
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `"primary" \| "secondary" \| "tertiary"` | `"primary"` | Visual weight. |
+| `variant` | `"primary" \| "secondary" \| "tertiary" \| "accent"` | `"primary"` | Visual weight. |
 | `size` | `"small" \| "medium" \| "large"` | `"medium"` | Visual size. |
 | `iconLeft` | `ReactNode` | — | Node rendered before the label. |
 | `iconRight` | `ReactNode` | — | Node rendered after the label. |
@@ -58,6 +58,7 @@ Extends `ButtonHTMLAttributes<HTMLButtonElement>`, so `onClick`, `type`,
 | `primary` *(default)* | Filled (`--surface300`), bold | The one main action. |
 | `secondary` | Transparent with a 2px border | Supporting actions. |
 | `tertiary` | Borderless, secondary text color | Low-emphasis / inline actions. |
+| `accent` | Filled with the theme's `--accent` (`--accent-text` label), 600 weight | A brand call-to-action that should pop more than `primary` — at most one per view. |
 
 ## Sizes
 
@@ -111,6 +112,7 @@ Change the look by changing tokens — never by overriding `.mui-*` classes.
 
 ## Gotchas
 
+- No default `type`: inside a `<form>` a Button submits. Pass `type="button"` for non-submit actions and `type="submit"` explicitly on the submit.
 - Interactive → **`"use client"`** in Next.js RSC.
 - **`loading` disables the button** — don't rely on `onClick` firing while loading.
 - **Icon-only buttons need an `aria-label`** — there's no text to name them.
