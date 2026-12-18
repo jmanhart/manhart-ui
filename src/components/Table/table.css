@@ -4,7 +4,23 @@
    type; medium matches the docs' props tables. */
 
 .mui-table-scroll {
-  overflow-x: auto;
+  overflow: auto;
+}
+
+/* Framed (default) — the whole table in a divider-bordered, rounded box.
+   The last row's rule would double the bottom border, so it's dropped. */
+.mui-table-scroll--framed {
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-md);
+}
+
+.mui-table-scroll--framed .mui-table__body .mui-table__row:last-child > .mui-table__td {
+  border-bottom: 0;
+}
+
+/* The caption would sit inside the frame; keep it inside with padding. */
+.mui-table-scroll--framed .mui-table__caption {
+  padding: var(--mui-table-pad-y) var(--mui-table-pad-x) 0;
 }
 
 .mui-table {
@@ -93,9 +109,15 @@
   cursor: pointer;
 }
 
-.mui-table__body .mui-table__row--interactive:hover,
-.mui-table__row--selected {
-  background-color: var(--surface100);
+/* Tints of the text colour, so hover / selected read on any surface the
+   table sits on (page, card, preview) in every theme. */
+.mui-table__body .mui-table__row--interactive:hover {
+  background-color: color-mix(in srgb, var(--text-primary) 4%, transparent);
+}
+
+.mui-table__row--selected,
+.mui-table__body .mui-table__row--selected:hover {
+  background-color: color-mix(in srgb, var(--text-primary) 9%, transparent);
 }
 
 .mui-table__row--interactive:focus-visible {

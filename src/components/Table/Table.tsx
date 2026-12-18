@@ -8,6 +8,8 @@ import type {
 import "./table.css";
 
 export type TableSize = "small" | "medium" | "large";
+/** `framed` (default): bordered, rounded box. `flush`: rules only, no outer border. */
+export type TableVariant = "framed" | "flush";
 export type TableCellAlign = "start" | "center" | "end";
 /** Text emphasis inside a cell: `strong` = primary text, `muted` = tertiary. */
 export type TableCellTone = "default" | "strong" | "muted";
@@ -15,7 +17,11 @@ export type TableCellTone = "default" | "strong" | "muted";
 export interface TableProps extends HTMLAttributes<HTMLTableElement> {
   /** Cell padding + type scale. `medium` matches the docs' props tables. */
   size?: TableSize;
-  /** Keep the header row visible while the table's container scrolls. */
+  /** Outer border. Defaults to "framed". */
+  variant?: TableVariant;
+  /** Cap the table's height; it scrolls vertically past this (pair with `stickyHeader`). */
+  maxHeight?: string | number;
+  /** Keep the header row visible while the table scrolls (needs `maxHeight`). */
   stickyHeader?: boolean;
   /** Visible caption above the table; also names it for assistive tech. */
   caption?: ReactNode;
@@ -29,6 +35,8 @@ export interface TableProps extends HTMLAttributes<HTMLTableElement> {
  */
 export function Table({
   size = "medium",
+  variant = "framed",
+  maxHeight,
   stickyHeader = false,
   caption,
   className = "",
@@ -45,7 +53,7 @@ export function Table({
     .join(" ");
 
   return (
-    <div className="mui-table-scroll">
+    <div className={`mui-table-scroll mui-table-scroll--${variant}`} style={{ maxHeight }}>
       <table className={classes} {...rest}>
         {caption != null && <caption className="mui-table__caption">{caption}</caption>}
         {children}
