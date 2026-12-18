@@ -1,4 +1,5 @@
 import type { SelectHTMLAttributes } from "react";
+import { useFormGroupField } from "../FormGroup/FormGroup";
 import "./select.css";
 
 export interface SelectOption {
@@ -24,10 +25,12 @@ export interface SelectProps
 export function Select({
   options,
   placeholder,
-  invalid = false,
+  invalid: invalidProp = false,
   className = "",
+  "aria-describedby": describedByProp,
   ...rest
 }: SelectProps) {
+  const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
   const classes = ["mui-select", invalid && "mui-select--invalid", className]
     .filter(Boolean)
     .join(" ");
@@ -37,6 +40,7 @@ export function Select({
       <select
         className="mui-select__control"
         aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
         {...rest}
       >
         {placeholder != null && (

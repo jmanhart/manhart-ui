@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes } from "react";
+import { useFormGroupField } from "../FormGroup/FormGroup";
 import "./input.css";
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -12,13 +13,23 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
  */
 export function Input({
   type = "text",
-  invalid = false,
+  invalid: invalidProp = false,
   className = "",
+  "aria-describedby": describedByProp,
   ...rest
 }: InputProps) {
+  const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
   const classes = ["mui-input", invalid && "mui-input--invalid", className]
     .filter(Boolean)
     .join(" ");
 
-  return <input type={type} className={classes} aria-invalid={invalid || undefined} {...rest} />;
+  return (
+    <input
+      type={type}
+      className={classes}
+      aria-invalid={invalid || undefined}
+      aria-describedby={describedBy}
+      {...rest}
+    />
+  );
 }

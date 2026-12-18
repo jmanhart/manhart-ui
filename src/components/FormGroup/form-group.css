@@ -7,3 +7,20 @@
   gap: var(--space-2);
   margin-bottom: var(--space-4);
 }
+
+/* Inside a group the gap does the spacing; drop the Label's own margin. */
+.mui-form-group > .mui-label {
+  margin: 0;
+}
+
+/* Hint / error sit tight under the field. */
+.mui-form-group__message {
+  margin: calc(var(--space-1) - var(--space-2)) 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.mui-form-group__message--error {
+  color: var(--red100);
+}

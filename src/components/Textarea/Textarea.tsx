@@ -1,4 +1,5 @@
 import type { TextareaHTMLAttributes } from "react";
+import { useFormGroupField } from "../FormGroup/FormGroup";
 import "./textarea.css";
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -13,13 +14,23 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
  */
 export function Textarea({
   rows = 3,
-  invalid = false,
+  invalid: invalidProp = false,
   className = "",
+  "aria-describedby": describedByProp,
   ...rest
 }: TextareaProps) {
+  const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
   const classes = ["mui-textarea", invalid && "mui-textarea--invalid", className]
     .filter(Boolean)
     .join(" ");
 
-  return <textarea rows={rows} className={classes} aria-invalid={invalid || undefined} {...rest} />;
+  return (
+    <textarea
+      rows={rows}
+      className={classes}
+      aria-invalid={invalid || undefined}
+      aria-describedby={describedBy}
+      {...rest}
+    />
+  );
 }
