@@ -262,6 +262,26 @@ a.mui-card {
   outline-offset: calc(var(--space-1) * -1);
 }
 
+/* src/components/FormGroup/form-group.css */
+.mui-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.mui-form-group > .mui-label {
+  margin: 0;
+}
+.mui-form-group__message {
+  margin: calc(var(--space-1) - var(--space-2)) 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+.mui-form-group__message--error {
+  color: var(--red100);
+}
+
 /* src/components/Input/input.css */
 .mui-input {
   width: 100%;
@@ -279,10 +299,10 @@ a.mui-card {
   color: var(--text-secondary);
   opacity: 0.7;
 }
-.mui-input:not(:placeholder-shown) {
+.mui-input:where(:not(:placeholder-shown)) {
   border-color: var(--surface300);
 }
-.mui-input:not(:disabled):hover {
+.mui-input:where(:not(:disabled):hover) {
   border-color: var(--surface300);
 }
 .mui-input:focus {
@@ -326,10 +346,10 @@ a.mui-card {
   color: var(--text-secondary);
   opacity: 0.7;
 }
-.mui-textarea:not(:placeholder-shown) {
+.mui-textarea:where(:not(:placeholder-shown)) {
   border-color: var(--surface300);
 }
-.mui-textarea:not(:disabled):hover {
+.mui-textarea:where(:not(:disabled):hover) {
   border-color: var(--surface300);
 }
 .mui-textarea:focus {
@@ -367,14 +387,6 @@ a.mui-card {
 .mui-label--required::after {
   content: " *";
   color: var(--red200);
-}
-
-/* src/components/FormGroup/form-group.css */
-.mui-form-group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin-bottom: var(--space-4);
 }
 
 /* src/components/ThemeToggle/theme-toggle.css */
@@ -610,7 +622,7 @@ a.mui-card {
   line-height: 1.5;
   cursor: pointer;
 }
-.mui-select__control:not(:disabled):hover {
+.mui-select__control:where(:not(:disabled):hover) {
   border-color: var(--surface300);
 }
 .mui-select__control:focus-visible {

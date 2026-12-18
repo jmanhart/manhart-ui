@@ -87,32 +87,87 @@ function Card({
   return /* @__PURE__ */ jsx3("div", { className: classes, ...rest, children });
 }
 
+// src/components/FormGroup/FormGroup.tsx
+import { createContext, useContext, useId } from "react";
+import { jsx as jsx4, jsxs as jsxs3 } from "react/jsx-runtime";
+var FormGroupContext = createContext(null);
+function useFormGroupField(invalid, describedBy) {
+  const group = useContext(FormGroupContext);
+  return {
+    invalid: invalid || Boolean(group?.invalid),
+    describedBy: [describedBy, group?.messageId].filter(Boolean).join(" ") || void 0
+  };
+}
+function FormGroup({ hint, error, className = "", children, ...rest }) {
+  const id = useId();
+  const message = error ?? hint;
+  const hasError = error != null;
+  const messageId = message != null ? `${id}-message` : void 0;
+  const classes = ["mui-form-group", className].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsx4(FormGroupContext.Provider, { value: { messageId, invalid: hasError }, children: /* @__PURE__ */ jsxs3("div", { className: classes, ...rest, children: [
+    children,
+    message != null && /* @__PURE__ */ jsx4(
+      "div",
+      {
+        id: messageId,
+        className: [
+          "mui-form-group__message",
+          hasError && "mui-form-group__message--error"
+        ].filter(Boolean).join(" "),
+        children: message
+      }
+    )
+  ] }) });
+}
+
 // src/components/Input/Input.tsx
-import { jsx as jsx4 } from "react/jsx-runtime";
+import { jsx as jsx5 } from "react/jsx-runtime";
 function Input({
   type = "text",
-  invalid = false,
+  invalid: invalidProp = false,
   className = "",
+  "aria-describedby": describedByProp,
   ...rest
 }) {
+  const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
   const classes = ["mui-input", invalid && "mui-input--invalid", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx4("input", { type, className: classes, "aria-invalid": invalid || void 0, ...rest });
+  return /* @__PURE__ */ jsx5(
+    "input",
+    {
+      type,
+      className: classes,
+      "aria-invalid": invalid || void 0,
+      "aria-describedby": describedBy,
+      ...rest
+    }
+  );
 }
 
 // src/components/Textarea/Textarea.tsx
-import { jsx as jsx5 } from "react/jsx-runtime";
+import { jsx as jsx6 } from "react/jsx-runtime";
 function Textarea({
   rows = 3,
-  invalid = false,
+  invalid: invalidProp = false,
   className = "",
+  "aria-describedby": describedByProp,
   ...rest
 }) {
+  const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
   const classes = ["mui-textarea", invalid && "mui-textarea--invalid", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx5("textarea", { rows, className: classes, "aria-invalid": invalid || void 0, ...rest });
+  return /* @__PURE__ */ jsx6(
+    "textarea",
+    {
+      rows,
+      className: classes,
+      "aria-invalid": invalid || void 0,
+      "aria-describedby": describedBy,
+      ...rest
+    }
+  );
 }
 
 // src/components/Label/Label.tsx
-import { jsx as jsx6 } from "react/jsx-runtime";
+import { jsx as jsx7 } from "react/jsx-runtime";
 function Label({
   required = false,
   className = "",
@@ -120,14 +175,7 @@ function Label({
   ...rest
 }) {
   const classes = ["mui-label", required && "mui-label--required", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx6("label", { className: classes, ...rest, children });
-}
-
-// src/components/FormGroup/FormGroup.tsx
-import { jsx as jsx7 } from "react/jsx-runtime";
-function FormGroup({ className = "", children, ...rest }) {
-  const classes = ["mui-form-group", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx7("div", { className: classes, ...rest, children });
+  return /* @__PURE__ */ jsx7("label", { className: classes, ...rest, children });
 }
 
 // src/components/ThemeToggle/ThemeToggle.tsx
@@ -215,9 +263,9 @@ function ThemeToggle({
 }
 
 // src/components/icons/ArrowIcon.tsx
-import { jsx as jsx9, jsxs as jsxs3 } from "react/jsx-runtime";
+import { jsx as jsx9, jsxs as jsxs4 } from "react/jsx-runtime";
 function ArrowIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
-  return /* @__PURE__ */ jsxs3(
+  return /* @__PURE__ */ jsxs4(
     "svg",
     {
       xmlns: "http://www.w3.org/2000/svg",
@@ -258,9 +306,9 @@ function ChevronIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props 
 }
 
 // src/components/icons/MenuIcon.tsx
-import { jsx as jsx11, jsxs as jsxs4 } from "react/jsx-runtime";
+import { jsx as jsx11, jsxs as jsxs5 } from "react/jsx-runtime";
 function MenuIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
-  return /* @__PURE__ */ jsxs4(
+  return /* @__PURE__ */ jsxs5(
     "svg",
     {
       xmlns: "http://www.w3.org/2000/svg",
@@ -280,9 +328,9 @@ function MenuIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) 
 }
 
 // src/components/icons/CloseIcon.tsx
-import { jsx as jsx12, jsxs as jsxs5 } from "react/jsx-runtime";
+import { jsx as jsx12, jsxs as jsxs6 } from "react/jsx-runtime";
 function CloseIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
-  return /* @__PURE__ */ jsxs5(
+  return /* @__PURE__ */ jsxs6(
     "svg",
     {
       xmlns: "http://www.w3.org/2000/svg",
@@ -327,9 +375,9 @@ function GithubIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }
 }
 
 // src/components/icons/GlobeIcon.tsx
-import { jsx as jsx14, jsxs as jsxs6 } from "react/jsx-runtime";
+import { jsx as jsx14, jsxs as jsxs7 } from "react/jsx-runtime";
 function GlobeIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
-  return /* @__PURE__ */ jsxs6(
+  return /* @__PURE__ */ jsxs7(
     "svg",
     {
       xmlns: "http://www.w3.org/2000/svg",
@@ -353,9 +401,9 @@ function GlobeIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
 }
 
 // src/components/icons/SearchIcon.tsx
-import { jsx as jsx15, jsxs as jsxs7 } from "react/jsx-runtime";
+import { jsx as jsx15, jsxs as jsxs8 } from "react/jsx-runtime";
 function SearchIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
-  return /* @__PURE__ */ jsxs7(
+  return /* @__PURE__ */ jsxs8(
     "svg",
     {
       xmlns: "http://www.w3.org/2000/svg",
@@ -584,9 +632,9 @@ function XIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
 }
 
 // src/components/icons/LockIcon.tsx
-import { jsx as jsx27, jsxs as jsxs8 } from "react/jsx-runtime";
+import { jsx as jsx27, jsxs as jsxs9 } from "react/jsx-runtime";
 function LockIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
-  return /* @__PURE__ */ jsxs8(
+  return /* @__PURE__ */ jsxs9(
     "svg",
     {
       xmlns: "http://www.w3.org/2000/svg",
@@ -609,9 +657,9 @@ function LockIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) 
 }
 
 // src/components/icons/SunIcon.tsx
-import { jsx as jsx28, jsxs as jsxs9 } from "react/jsx-runtime";
+import { jsx as jsx28, jsxs as jsxs10 } from "react/jsx-runtime";
 function SunIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
-  return /* @__PURE__ */ jsxs9(
+  return /* @__PURE__ */ jsxs10(
     "svg",
     {
       xmlns: "http://www.w3.org/2000/svg",
@@ -658,9 +706,9 @@ function MoonIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) 
 }
 
 // src/components/icons/MetalIcon.tsx
-import { jsx as jsx30, jsxs as jsxs10 } from "react/jsx-runtime";
+import { jsx as jsx30, jsxs as jsxs11 } from "react/jsx-runtime";
 function MetalIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
-  return /* @__PURE__ */ jsxs10(
+  return /* @__PURE__ */ jsxs11(
     "svg",
     {
       xmlns: "http://www.w3.org/2000/svg",
@@ -679,9 +727,9 @@ function MetalIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
 }
 
 // src/components/icons/OrangeIcon.tsx
-import { jsx as jsx31, jsxs as jsxs11 } from "react/jsx-runtime";
+import { jsx as jsx31, jsxs as jsxs12 } from "react/jsx-runtime";
 function OrangeIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
-  return /* @__PURE__ */ jsxs11(
+  return /* @__PURE__ */ jsxs12(
     "svg",
     {
       xmlns: "http://www.w3.org/2000/svg",
@@ -743,9 +791,9 @@ function AndurilIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props 
 }
 
 // src/components/icons/GarminIcon.tsx
-import { jsx as jsx34, jsxs as jsxs12 } from "react/jsx-runtime";
+import { jsx as jsx34, jsxs as jsxs13 } from "react/jsx-runtime";
 function GarminIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
-  return /* @__PURE__ */ jsxs12(
+  return /* @__PURE__ */ jsxs13(
     "svg",
     {
       xmlns: "http://www.w3.org/2000/svg",
@@ -764,9 +812,9 @@ function GarminIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }
 }
 
 // src/components/icons/MarlinIcon.tsx
-import { jsx as jsx35, jsxs as jsxs13 } from "react/jsx-runtime";
+import { jsx as jsx35, jsxs as jsxs14 } from "react/jsx-runtime";
 function MarlinIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
-  return /* @__PURE__ */ jsxs13(
+  return /* @__PURE__ */ jsxs14(
     "svg",
     {
       xmlns: "http://www.w3.org/2000/svg",
@@ -796,7 +844,7 @@ var MANHART_THEME_ICONS = {
 // src/components/Modal/Modal.tsx
 import { useEffect as useEffect2, useRef } from "react";
 import { createPortal } from "react-dom";
-import { jsx as jsx37, jsxs as jsxs14 } from "react/jsx-runtime";
+import { jsx as jsx37, jsxs as jsxs15 } from "react/jsx-runtime";
 var labelCounter = 0;
 function Modal({
   open,
@@ -845,7 +893,7 @@ function Modal({
   }
   const classes = ["mui-modal__panel", `mui-modal__panel--${size}`, className].filter(Boolean).join(" ");
   return createPortal(
-    /* @__PURE__ */ jsx37("div", { className: "mui-modal__backdrop", onClick: handleBackdropClick, children: /* @__PURE__ */ jsxs14(
+    /* @__PURE__ */ jsx37("div", { className: "mui-modal__backdrop", onClick: handleBackdropClick, children: /* @__PURE__ */ jsxs15(
       "div",
       {
         ref: panelRef,
@@ -857,7 +905,7 @@ function Modal({
         onClick: handlePanelClick,
         ...rest,
         children: [
-          title != null && /* @__PURE__ */ jsxs14("div", { className: "mui-modal__header", children: [
+          title != null && /* @__PURE__ */ jsxs15("div", { className: "mui-modal__header", children: [
             /* @__PURE__ */ jsx37("div", { className: "mui-modal__title", id: labelIdRef.current, children: title }),
             /* @__PURE__ */ jsx37(
               "button",
@@ -866,7 +914,7 @@ function Modal({
                 className: "mui-modal__close",
                 "aria-label": "Close",
                 onClick: onClose,
-                children: /* @__PURE__ */ jsxs14(
+                children: /* @__PURE__ */ jsxs15(
                   "svg",
                   {
                     className: "mui-modal__close-icon",
@@ -896,7 +944,7 @@ function Modal({
 
 // src/components/Dropdown/Dropdown.tsx
 import { useEffect as useEffect3, useRef as useRef2, useState as useState2 } from "react";
-import { jsx as jsx38, jsxs as jsxs15 } from "react/jsx-runtime";
+import { jsx as jsx38, jsxs as jsxs16 } from "react/jsx-runtime";
 function Dropdown({
   items,
   value,
@@ -966,8 +1014,8 @@ function Dropdown({
     "mui-dropdown__menu",
     `mui-dropdown__menu--${align}`
   ].join(" ");
-  return /* @__PURE__ */ jsxs15("div", { className: classes, ref: rootRef, ...rest, children: [
-    /* @__PURE__ */ jsxs15(
+  return /* @__PURE__ */ jsxs16("div", { className: classes, ref: rootRef, ...rest, children: [
+    /* @__PURE__ */ jsxs16(
       "button",
       {
         type: "button",
@@ -1003,7 +1051,7 @@ function Dropdown({
     ),
     open && /* @__PURE__ */ jsx38("div", { className: menuClasses, role: "menu", ref: menuRef, children: items.map((item, index) => {
       const checked = item.value === value;
-      return /* @__PURE__ */ jsxs15(
+      return /* @__PURE__ */ jsxs16(
         "button",
         {
           type: "button",
@@ -1043,21 +1091,24 @@ function Dropdown({
 }
 
 // src/components/Select/Select.tsx
-import { jsx as jsx39, jsxs as jsxs16 } from "react/jsx-runtime";
+import { jsx as jsx39, jsxs as jsxs17 } from "react/jsx-runtime";
 function Select({
   options,
   placeholder,
-  invalid = false,
+  invalid: invalidProp = false,
   className = "",
+  "aria-describedby": describedByProp,
   ...rest
 }) {
+  const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
   const classes = ["mui-select", invalid && "mui-select--invalid", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs16("div", { className: classes, children: [
-    /* @__PURE__ */ jsxs16(
+  return /* @__PURE__ */ jsxs17("div", { className: classes, children: [
+    /* @__PURE__ */ jsxs17(
       "select",
       {
         className: "mui-select__control",
         "aria-invalid": invalid || void 0,
+        "aria-describedby": describedBy,
         ...rest,
         children: [
           placeholder != null && /* @__PURE__ */ jsx39("option", { value: "", disabled: true, hidden: true, children: placeholder }),
@@ -1167,7 +1218,7 @@ function Tabs({
 }
 
 // src/components/TextLink/TextLink.tsx
-import { jsx as jsx41, jsxs as jsxs17 } from "react/jsx-runtime";
+import { jsx as jsx41, jsxs as jsxs18 } from "react/jsx-runtime";
 function TextLink({
   active = false,
   size,
@@ -1184,7 +1235,7 @@ function TextLink({
     arrow && `mui-text-link--arrow-${arrowDirection}`,
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs17("a", { className: classes, "aria-current": active ? "page" : void 0, ...rest, children: [
+  return /* @__PURE__ */ jsxs18("a", { className: classes, "aria-current": active ? "page" : void 0, ...rest, children: [
     children,
     arrow && /* @__PURE__ */ jsx41("span", { className: "mui-text-link__arrow", "aria-hidden": "true", children: arrowDirection === "up-right" ? "\u2197" : "\u2192" })
   ] });
@@ -1219,8 +1270,8 @@ function Progress({
 
 // src/components/AppBar/AppBar.tsx
 import { useEffect as useEffect4, useRef as useRef4, useState as useState4 } from "react";
-import { jsx as jsx43, jsxs as jsxs18 } from "react/jsx-runtime";
-var CloseGlyph = /* @__PURE__ */ jsxs18("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
+import { jsx as jsx43, jsxs as jsxs19 } from "react/jsx-runtime";
+var CloseGlyph = /* @__PURE__ */ jsxs19("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
   /* @__PURE__ */ jsx43("line", { x1: "6", y1: "6", x2: "18", y2: "18" }),
   /* @__PURE__ */ jsx43("line", { x1: "18", y1: "6", x2: "6", y2: "18" })
 ] });
@@ -1272,7 +1323,7 @@ function AppBar({
   const closeOnBackdrop = (event) => {
     if (event.target === event.currentTarget) setOpen(false);
   };
-  return /* @__PURE__ */ jsxs18("header", { className: classes, ...rest, children: [
+  return /* @__PURE__ */ jsxs19("header", { className: classes, ...rest, children: [
     brand != null && /* @__PURE__ */ jsx43("div", { className: "mui-app-bar__brand", children: brand }),
     links.length > 0 && /* @__PURE__ */ jsx43("nav", { className: "mui-app-bar__links", "aria-label": "Primary", children: links.map((link) => /* @__PURE__ */ jsx43(
       "a",
@@ -1285,7 +1336,7 @@ function AppBar({
       },
       link.href
     )) }),
-    /* @__PURE__ */ jsxs18("div", { className: "mui-app-bar__actions", children: [
+    /* @__PURE__ */ jsxs19("div", { className: "mui-app-bar__actions", children: [
       actions,
       links.length > 0 && /* @__PURE__ */ jsx43(
         "button",
@@ -1295,7 +1346,7 @@ function AppBar({
           "aria-label": "Open menu",
           "aria-expanded": open,
           onClick: () => setOpen(true),
-          children: /* @__PURE__ */ jsxs18("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
+          children: /* @__PURE__ */ jsxs19("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
             /* @__PURE__ */ jsx43("line", { x1: "4", y1: "7", x2: "20", y2: "7" }),
             /* @__PURE__ */ jsx43("line", { x1: "4", y1: "12", x2: "20", y2: "12" }),
             /* @__PURE__ */ jsx43("line", { x1: "4", y1: "17", x2: "20", y2: "17" })
@@ -1303,7 +1354,7 @@ function AppBar({
         }
       )
     ] }),
-    open && /* @__PURE__ */ jsxs18(
+    open && /* @__PURE__ */ jsxs19(
       "div",
       {
         className: "mui-app-bar__overlay",
@@ -1405,7 +1456,7 @@ function TableOfContents({
 }
 
 // src/components/ContentLayout/ContentLayout.tsx
-import { jsx as jsx45, jsxs as jsxs19 } from "react/jsx-runtime";
+import { jsx as jsx45, jsxs as jsxs20 } from "react/jsx-runtime";
 function ContentLayout({
   variant = "split",
   sidebar,
@@ -1423,14 +1474,14 @@ function ContentLayout({
   }
   const classes = ["mui-content", "mui-content--split", className].filter(Boolean).join(" ");
   const sideClasses = "mui-content__side" + (stickyLeft ? " mui-content__side--sticky" : "");
-  return /* @__PURE__ */ jsxs19("div", { className: classes, ...rest, children: [
+  return /* @__PURE__ */ jsxs20("div", { className: classes, ...rest, children: [
     /* @__PURE__ */ jsx45("aside", { className: sideClasses, style: { flex: `${leftRatio} 1 0` }, children: sidebar }),
     /* @__PURE__ */ jsx45("div", { className: "mui-content__main", style: { flex: `${rightRatio} 1 0` }, children })
   ] });
 }
 
 // src/components/Sidebar/Sidebar.tsx
-import { jsx as jsx46, jsxs as jsxs20 } from "react/jsx-runtime";
+import { jsx as jsx46, jsxs as jsxs21 } from "react/jsx-runtime";
 function Sidebar({
   header,
   footer,
@@ -1440,7 +1491,7 @@ function Sidebar({
   ...rest
 }) {
   const classes = ["mui-sidebar", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs20("aside", { className: classes, ...rest, children: [
+  return /* @__PURE__ */ jsxs21("aside", { className: classes, ...rest, children: [
     header != null && /* @__PURE__ */ jsx46("div", { className: "mui-sidebar__header", children: header }),
     /* @__PURE__ */ jsx46("nav", { className: "mui-sidebar__nav", "aria-label": navLabel, children }),
     footer != null && /* @__PURE__ */ jsx46("div", { className: "mui-sidebar__footer", children: footer })
@@ -1453,7 +1504,7 @@ function SidebarGroup({
   ...rest
 }) {
   const classes = ["mui-sidebar__group", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs20("div", { className: classes, ...rest, children: [
+  return /* @__PURE__ */ jsxs21("div", { className: classes, ...rest, children: [
     title != null && /* @__PURE__ */ jsx46("p", { className: "mui-sidebar__group-title", children: title }),
     children
   ] });
@@ -1472,7 +1523,7 @@ function SidebarItem({
     active && "mui-sidebar__link--active",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs20(
+  return /* @__PURE__ */ jsxs21(
     Component,
     {
       className: classes,
@@ -1508,7 +1559,7 @@ function Skeleton({
 
 // src/components/Media/Media.tsx
 import { useEffect as useEffect6, useRef as useRef6, useState as useState6 } from "react";
-import { jsx as jsx48, jsxs as jsxs21 } from "react/jsx-runtime";
+import { jsx as jsx48, jsxs as jsxs22 } from "react/jsx-runtime";
 var VIDEO_EXT = /\.(mp4|webm|mov|m4v|ogv|ogg)(\?|#|$)/i;
 var MAX_CONCURRENT = 3;
 var ratios = /* @__PURE__ */ new Map();
@@ -1639,8 +1690,8 @@ function Media({
     ...style
   };
   const elClass = "mui-media__el" + (loaded ? " is-loaded" : "");
-  return /* @__PURE__ */ jsxs21("figure", { className: classes, style: frameStyle, ...rest, children: [
-    /* @__PURE__ */ jsxs21("div", { className: "mui-media__frame", children: [
+  return /* @__PURE__ */ jsxs22("figure", { className: classes, style: frameStyle, ...rest, children: [
+    /* @__PURE__ */ jsxs22("div", { className: "mui-media__frame", children: [
       /* @__PURE__ */ jsx48("span", { className: "mui-media__skeleton" + (loaded ? " is-loaded" : ""), "aria-hidden": "true" }),
       isVideo ? /* @__PURE__ */ jsx48(
         "video",
@@ -1677,8 +1728,8 @@ function Media({
 // src/components/Lightbox/Lightbox.tsx
 import { useEffect as useEffect7, useState as useState7 } from "react";
 import { createPortal as createPortal2 } from "react-dom";
-import { Fragment, jsx as jsx49, jsxs as jsxs22 } from "react/jsx-runtime";
-var CloseGlyph2 = /* @__PURE__ */ jsxs22("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
+import { Fragment, jsx as jsx49, jsxs as jsxs23 } from "react/jsx-runtime";
+var CloseGlyph2 = /* @__PURE__ */ jsxs23("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
   /* @__PURE__ */ jsx49("line", { x1: "6", y1: "6", x2: "18", y2: "18" }),
   /* @__PURE__ */ jsx49("line", { x1: "18", y1: "6", x2: "6", y2: "18" })
 ] });
@@ -1708,7 +1759,7 @@ function Lightbox({
   const closeOnBackdrop = (event) => {
     if (event.target === event.currentTarget) setOpen(false);
   };
-  return /* @__PURE__ */ jsxs22(Fragment, { children: [
+  return /* @__PURE__ */ jsxs23(Fragment, { children: [
     /* @__PURE__ */ jsx49(
       "button",
       {
@@ -1721,7 +1772,7 @@ function Lightbox({
       }
     ),
     open && typeof document !== "undefined" && createPortal2(
-      /* @__PURE__ */ jsxs22(
+      /* @__PURE__ */ jsxs23(
         "div",
         {
           className: "mui-lightbox__overlay",
@@ -1740,7 +1791,7 @@ function Lightbox({
                 children: CloseGlyph2
               }
             ),
-            /* @__PURE__ */ jsxs22("figure", { className: "mui-lightbox__figure", children: [
+            /* @__PURE__ */ jsxs23("figure", { className: "mui-lightbox__figure", children: [
               /* @__PURE__ */ jsx49("img", { className: "mui-lightbox__img", src: zoomSrc ?? src, alt }),
               caption != null && /* @__PURE__ */ jsx49("figcaption", { className: "mui-lightbox__caption", children: caption })
             ] })
@@ -1754,7 +1805,7 @@ function Lightbox({
 
 // src/components/Checkbox/Checkbox.tsx
 import { useEffect as useEffect8, useRef as useRef7 } from "react";
-import { jsx as jsx50, jsxs as jsxs23 } from "react/jsx-runtime";
+import { jsx as jsx50, jsxs as jsxs24 } from "react/jsx-runtime";
 function Checkbox({
   label,
   indeterminate = false,
@@ -1775,7 +1826,7 @@ function Checkbox({
     disabled && "mui-checkbox--disabled",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs23("label", { className: classes, children: [
+  return /* @__PURE__ */ jsxs24("label", { className: classes, children: [
     /* @__PURE__ */ jsx50(
       "input",
       {
@@ -1786,7 +1837,7 @@ function Checkbox({
         ...rest
       }
     ),
-    /* @__PURE__ */ jsx50("span", { className: "mui-checkbox__box", "aria-hidden": "true", children: /* @__PURE__ */ jsxs23(
+    /* @__PURE__ */ jsx50("span", { className: "mui-checkbox__box", "aria-hidden": "true", children: /* @__PURE__ */ jsxs24(
       "svg",
       {
         className: "mui-checkbox__check",
@@ -1824,14 +1875,14 @@ function Checkbox({
 
 // src/components/Radio/Radio.tsx
 import {
-  createContext,
-  useContext,
+  createContext as createContext2,
+  useContext as useContext2,
   useState as useState8
 } from "react";
-import { jsx as jsx51, jsxs as jsxs24 } from "react/jsx-runtime";
-var RadioGroupContext = createContext(null);
+import { jsx as jsx51, jsxs as jsxs25 } from "react/jsx-runtime";
+var RadioGroupContext = createContext2(null);
 function Radio({ label, size, className = "", checked, onChange, ...rest }) {
-  const group = useContext(RadioGroupContext);
+  const group = useContext2(RadioGroupContext);
   let resolvedName = rest.name;
   let resolvedChecked = checked;
   let resolvedOnChange = onChange;
@@ -1847,7 +1898,7 @@ function Radio({ label, size, className = "", checked, onChange, ...rest }) {
   }
   const resolvedSize = size ?? group?.size ?? "medium";
   const classes = ["mui-radio", `mui-radio--${resolvedSize}`, className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs24("label", { className: classes, children: [
+  return /* @__PURE__ */ jsxs25("label", { className: classes, children: [
     /* @__PURE__ */ jsx51(
       "input",
       {
@@ -1886,12 +1937,12 @@ function RadioGroup({
 }
 
 // src/components/Switch/Switch.tsx
-import { jsx as jsx52, jsxs as jsxs25 } from "react/jsx-runtime";
+import { jsx as jsx52, jsxs as jsxs26 } from "react/jsx-runtime";
 function Switch({ label, size = "medium", className = "", ...rest }) {
   const classes = ["mui-switch", `mui-switch--${size}`, className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs25("label", { className: classes, children: [
+  return /* @__PURE__ */ jsxs26("label", { className: classes, children: [
     /* @__PURE__ */ jsx52("input", { className: "mui-switch__input", type: "checkbox", role: "switch", ...rest }),
-    /* @__PURE__ */ jsx52("span", { className: "mui-switch__track", "aria-hidden": "true", children: /* @__PURE__ */ jsx52("span", { className: "mui-switch__thumb", children: /* @__PURE__ */ jsxs25("svg", { className: "mui-switch__icon", viewBox: "0 0 16 16", fill: "none", children: [
+    /* @__PURE__ */ jsx52("span", { className: "mui-switch__track", "aria-hidden": "true", children: /* @__PURE__ */ jsx52("span", { className: "mui-switch__thumb", children: /* @__PURE__ */ jsxs26("svg", { className: "mui-switch__icon", viewBox: "0 0 16 16", fill: "none", children: [
       /* @__PURE__ */ jsx52(
         "path",
         {
@@ -1920,7 +1971,7 @@ function Switch({ label, size = "medium", className = "", ...rest }) {
 
 // src/components/CopyField/CopyField.tsx
 import { useCallback as useCallback2, useEffect as useEffect9, useRef as useRef8, useState as useState9 } from "react";
-import { jsx as jsx53, jsxs as jsxs26 } from "react/jsx-runtime";
+import { jsx as jsx53, jsxs as jsxs27 } from "react/jsx-runtime";
 async function copyToClipboard(value) {
   if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
     try {
@@ -1993,7 +2044,7 @@ function CopyField({
   className = ""
 }) {
   const classes = ["mui-copy-field", mono && "mui-copy-field--mono", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs26("div", { className: classes, children: [
+  return /* @__PURE__ */ jsxs27("div", { className: classes, children: [
     /* @__PURE__ */ jsx53(
       "input",
       {
@@ -2038,15 +2089,15 @@ import { useState as useState11, useEffect as useEffect10, useRef as useRef9, us
 import { useState as useState10 } from "react";
 
 // src/components/SearchBar/SuggestionItem.tsx
-import { jsx as jsx55, jsxs as jsxs27 } from "react/jsx-runtime";
+import { jsx as jsx55, jsxs as jsxs28 } from "react/jsx-runtime";
 var TYPE_LABEL = {
   artist: "Artist",
   shop: "Shop",
   location: "Location"
 };
 function ArtistsIcon(props) {
-  return /* @__PURE__ */ jsxs27("svg", { viewBox: "0 0 40 40", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: [
-    /* @__PURE__ */ jsxs27("g", { clipPath: "url(#mui-sugg-artist-clip)", children: [
+  return /* @__PURE__ */ jsxs28("svg", { viewBox: "0 0 40 40", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: [
+    /* @__PURE__ */ jsxs28("g", { clipPath: "url(#mui-sugg-artist-clip)", children: [
       /* @__PURE__ */ jsx55("circle", { cx: "20.5", cy: "12.5", r: "9", stroke: "currentColor", strokeWidth: "3" }),
       /* @__PURE__ */ jsx55(
         "path",
@@ -2062,7 +2113,7 @@ function ArtistsIcon(props) {
   ] });
 }
 function ShopsIcon(props) {
-  return /* @__PURE__ */ jsxs27("svg", { viewBox: "0 0 40 40", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: [
+  return /* @__PURE__ */ jsxs28("svg", { viewBox: "0 0 40 40", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: [
     /* @__PURE__ */ jsx55("g", { clipPath: "url(#mui-sugg-shop-clip)", children: /* @__PURE__ */ jsx55(
       "path",
       {
@@ -2100,7 +2151,7 @@ function SuggestionItem({
   showTypeBadge = false
 }) {
   const { type, label, detail, artistCount } = suggestion;
-  return /* @__PURE__ */ jsxs27(
+  return /* @__PURE__ */ jsxs28(
     "li",
     {
       id,
@@ -2120,7 +2171,7 @@ function SuggestionItem({
         /* @__PURE__ */ jsx55(TypeIcon, { type }),
         /* @__PURE__ */ jsx55("span", { className: "mui-suggestion-item__label", children: label }),
         detail && /* @__PURE__ */ jsx55("span", { className: "mui-suggestion-item__detail", children: detail }),
-        type === "location" && artistCount !== void 0 && /* @__PURE__ */ jsxs27("span", { className: "mui-suggestion-item__count", children: [
+        type === "location" && artistCount !== void 0 && /* @__PURE__ */ jsxs28("span", { className: "mui-suggestion-item__count", children: [
           artistCount,
           " ",
           artistCount === 1 ? "artist" : "artists"
@@ -2195,7 +2246,7 @@ function useSuggestionNav({ count, onSelect, onClose }) {
 }
 
 // src/components/SearchBar/SearchBar.tsx
-import { jsx as jsx57, jsxs as jsxs28 } from "react/jsx-runtime";
+import { jsx as jsx57, jsxs as jsxs29 } from "react/jsx-runtime";
 function SearchBar({
   onSearch,
   suggestions = [],
@@ -2345,7 +2396,7 @@ function SearchBar({
       "data-debug": debug ? "true" : void 0,
       "data-keep-open": keepOpen ? "true" : void 0,
       "data-testid": "search-bar",
-      children: /* @__PURE__ */ jsxs28("div", { className: "mui-search-bar__wrapper", children: [
+      children: /* @__PURE__ */ jsxs29("div", { className: "mui-search-bar__wrapper", children: [
         /* @__PURE__ */ jsx57(
           "span",
           {
@@ -2384,7 +2435,7 @@ function SearchBar({
             },
             "aria-label": "Clear search",
             type: "button",
-            children: /* @__PURE__ */ jsxs28(
+            children: /* @__PURE__ */ jsxs29(
               "svg",
               {
                 viewBox: "0 0 16 16",
@@ -2430,7 +2481,7 @@ var sampleSuggestions = [
 ];
 
 // src/components/List/List.tsx
-import { Fragment as Fragment2, jsx as jsx58, jsxs as jsxs29 } from "react/jsx-runtime";
+import { Fragment as Fragment2, jsx as jsx58, jsxs as jsxs30 } from "react/jsx-runtime";
 function List({ className = "", children, ...rest }) {
   return /* @__PURE__ */ jsx58("div", { className: ["mui-list", className].filter(Boolean).join(" "), ...rest, children });
 }
@@ -2452,13 +2503,13 @@ function ListRow({
     active && "mui-list-row--active",
     className
   ].filter(Boolean).join(" ");
-  const inner = /* @__PURE__ */ jsxs29(Fragment2, { children: [
+  const inner = /* @__PURE__ */ jsxs30(Fragment2, { children: [
     start != null && /* @__PURE__ */ jsx58("div", { className: "mui-list-row__start", children: start }),
-    /* @__PURE__ */ jsxs29("div", { className: "mui-list-row__text", children: [
+    /* @__PURE__ */ jsxs30("div", { className: "mui-list-row__text", children: [
       /* @__PURE__ */ jsx58("span", { className: "mui-list-row__title", children: title }),
       description != null && /* @__PURE__ */ jsx58("span", { className: "mui-list-row__description", children: description })
     ] }),
-    (end != null || children != null) && /* @__PURE__ */ jsxs29("div", { className: "mui-list-row__end", children: [
+    (end != null || children != null) && /* @__PURE__ */ jsxs30("div", { className: "mui-list-row__end", children: [
       end,
       children
     ] })
@@ -2480,7 +2531,7 @@ function ListRow({
 
 // src/components/SegmentedControl/SegmentedControl.tsx
 import { useRef as useRef10 } from "react";
-import { jsx as jsx59, jsxs as jsxs30 } from "react/jsx-runtime";
+import { jsx as jsx59, jsxs as jsxs31 } from "react/jsx-runtime";
 function SegmentedControl({
   options,
   value,
@@ -2529,7 +2580,7 @@ function SegmentedControl({
   return /* @__PURE__ */ jsx59("div", { className: classes, role: "radiogroup", "aria-label": ariaLabel, children: options.map((opt, i) => {
     const selected = opt.value === value;
     const tabbable = selected || selectedIndex === -1 && i === 0;
-    return /* @__PURE__ */ jsxs30(
+    return /* @__PURE__ */ jsxs31(
       "button",
       {
         ref: (el) => {

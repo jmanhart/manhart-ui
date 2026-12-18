@@ -74,7 +74,7 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
  * Input — the shared text-field primitive. Styling is driven entirely by
  * manhart-ui tokens, so it adapts across every theme the host app loads.
  */
-declare function Input({ type, invalid, className, ...rest }: InputProps): react.JSX.Element;
+declare function Input({ type, invalid: invalidProp, className, "aria-describedby": describedByProp, ...rest }: InputProps): react.JSX.Element;
 
 interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
     /** Visual validation state, driving border/background accents. */
@@ -85,7 +85,7 @@ interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
  * entirely by manhart-ui tokens, so it adapts across every theme the host
  * app loads.
  */
-declare function Textarea({ rows, invalid, className, ...rest }: TextareaProps): react.JSX.Element;
+declare function Textarea({ rows, invalid: invalidProp, className, "aria-describedby": describedByProp, ...rest }: TextareaProps): react.JSX.Element;
 
 interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
     /** Append a required-field indicator after the label text. */
@@ -98,13 +98,17 @@ interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
 declare function Label({ required, className, children, ...rest }: LabelProps): react.JSX.Element;
 
 interface FormGroupProps extends HTMLAttributes<HTMLDivElement> {
+    /** Helper text shown below the field. Replaced by `error` when set. */
+    hint?: ReactNode;
+    /** Error text shown below the field; also marks the field invalid. */
+    error?: ReactNode;
 }
 /**
- * FormGroup — layout wrapper that vertically stacks a label, field and any
- * optional help or error text. Styling is driven entirely by manhart-ui
- * tokens, so it adapts across every theme the host app loads.
+ * FormGroup — layout wrapper that vertically stacks a label, field and an
+ * optional hint or error message below the field. Styling is driven entirely
+ * by manhart-ui tokens, so it adapts across every theme the host app loads.
  */
-declare function FormGroup({ className, children, ...rest }: FormGroupProps): react.JSX.Element;
+declare function FormGroup({ hint, error, className, children, ...rest }: FormGroupProps): react.JSX.Element;
 
 interface ThemeOption {
     /** Value written to `data-theme` on <html> and persisted to storage. */
@@ -233,7 +237,7 @@ interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "chi
  * Select — the shared native-select primitive. Styling is driven entirely by
  * manhart-ui tokens, so it adapts across every theme the host app loads.
  */
-declare function Select({ options, placeholder, invalid, className, ...rest }: SelectProps): react.JSX.Element;
+declare function Select({ options, placeholder, invalid: invalidProp, className, "aria-describedby": describedByProp, ...rest }: SelectProps): react.JSX.Element;
 
 interface TabItem {
     value: string;
