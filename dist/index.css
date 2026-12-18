@@ -1191,6 +1191,8 @@ a.mui-card {
 
 /* src/components/Checkbox/checkbox.css */
 .mui-checkbox {
+  --mui-checkbox-size: 1.375rem;
+  --mui-checkbox-radius: var(--radius-md);
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -1199,6 +1201,15 @@ a.mui-card {
   font-size: var(--label-size);
   line-height: 1.5;
   cursor: pointer;
+}
+.mui-checkbox--small {
+  --mui-checkbox-size: 1rem;
+  --mui-checkbox-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+}
+.mui-checkbox--large {
+  --mui-checkbox-size: 1.75rem;
+  font-size: 1rem;
 }
 .mui-checkbox__input {
   position: absolute;
@@ -1218,12 +1229,14 @@ a.mui-card {
   justify-content: center;
   flex: 0 0 auto;
   box-sizing: border-box;
-  width: 1.1em;
-  height: 1.1em;
+  width: var(--mui-checkbox-size);
+  height: var(--mui-checkbox-size);
+  padding: calc(var(--mui-checkbox-size) * 0.15);
   border: var(--border-width) solid var(--divider);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface000);
+  border-radius: var(--mui-checkbox-radius);
+  background-color: var(--surface200);
   color: var(--surface000);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 .mui-checkbox__check {
   width: 100%;
@@ -1232,17 +1245,15 @@ a.mui-card {
 .mui-checkbox__tick,
 .mui-checkbox__dash {
   opacity: 0;
+  transition: opacity 0.18s ease;
 }
-.mui-checkbox__input:checked + .mui-checkbox__box {
+.mui-checkbox__input:checked + .mui-checkbox__box,
+.mui-checkbox__input:indeterminate + .mui-checkbox__box {
   border-color: var(--link);
   background-color: var(--link);
 }
 .mui-checkbox__input:checked + .mui-checkbox__box .mui-checkbox__tick {
   opacity: 1;
-}
-.mui-checkbox__input:indeterminate + .mui-checkbox__box {
-  border-color: var(--link);
-  background-color: var(--link);
 }
 .mui-checkbox__input:indeterminate + .mui-checkbox__box .mui-checkbox__tick {
   opacity: 0;
@@ -1250,7 +1261,7 @@ a.mui-card {
 .mui-checkbox__input:indeterminate + .mui-checkbox__box .mui-checkbox__dash {
   opacity: 1;
 }
-.mui-checkbox:not(.mui-checkbox--disabled):hover .mui-checkbox__box {
+.mui-checkbox:not(.mui-checkbox--disabled):hover .mui-checkbox__input:not(:checked):not(:indeterminate) + .mui-checkbox__box {
   border-color: var(--surface400);
 }
 .mui-checkbox__input:focus-visible + .mui-checkbox__box {
@@ -1271,6 +1282,7 @@ a.mui-card {
 
 /* src/components/Radio/radio.css */
 .mui-radio {
+  --mui-radio-size: 1.375rem;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -1279,6 +1291,14 @@ a.mui-card {
   font-size: var(--label-size);
   line-height: 1.5;
   cursor: pointer;
+}
+.mui-radio--small {
+  --mui-radio-size: 1rem;
+  font-size: 0.8125rem;
+}
+.mui-radio--large {
+  --mui-radio-size: 1.75rem;
+  font-size: 1rem;
 }
 .mui-radio__input {
   position: absolute;
@@ -1294,31 +1314,37 @@ a.mui-card {
 .mui-radio__dot {
   box-sizing: border-box;
   flex: 0 0 auto;
-  width: var(--icon-md);
-  height: var(--icon-md);
+  width: var(--mui-radio-size);
+  height: var(--mui-radio-size);
   border: var(--border-width) solid var(--divider);
   border-radius: var(--radius-pill);
-  background-color: var(--surface000);
+  background-color: var(--surface200);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 .mui-radio__dot::after {
   content: "";
-  width: var(--space-2);
-  height: var(--space-2);
+  box-sizing: border-box;
+  width: 50%;
+  height: 50%;
+  border: var(--border-width) solid var(--divider);
   border-radius: var(--radius-pill);
-  background-color: var(--link);
+  background-color: var(--surface000);
+  box-shadow: var(--shadow-100);
   transform: scale(0);
+  transition: transform 0.18s ease;
 }
 .mui-radio__input:checked + .mui-radio__dot {
   border-color: var(--link);
+  background-color: var(--link);
 }
 .mui-radio__input:checked + .mui-radio__dot::after {
   transform: scale(1);
 }
-.mui-radio__input:not(:disabled):hover + .mui-radio__dot {
-  border-color: var(--surface300);
+.mui-radio__input:not(:disabled):not(:checked):hover + .mui-radio__dot {
+  border-color: var(--surface400);
 }
 .mui-radio__input:focus-visible + .mui-radio__dot {
   outline: 2px solid var(--link);
@@ -1338,6 +1364,8 @@ a.mui-card {
 
 /* src/components/Switch/switch.css */
 .mui-switch {
+  --mui-switch-knob: 1.375rem;
+  --mui-switch-pad: 3px;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -1345,6 +1373,14 @@ a.mui-card {
   font-family: inherit;
   font-size: var(--label-size);
   color: var(--text-primary);
+}
+.mui-switch--small {
+  --mui-switch-knob: 1rem;
+  font-size: 0.8125rem;
+}
+.mui-switch--large {
+  --mui-switch-knob: 1.75rem;
+  font-size: 1rem;
 }
 .mui-switch__input {
   position: absolute;
@@ -1363,27 +1399,38 @@ a.mui-card {
   display: inline-flex;
   flex: none;
   align-items: center;
-  width: 2.25rem;
-  height: 1.25rem;
-  padding: var(--space-1);
+  width: calc(2 * var(--mui-switch-knob) + 2 * var(--mui-switch-pad) + 2 * var(--border-width));
+  height: calc(var(--mui-switch-knob) + 2 * var(--mui-switch-pad) + 2 * var(--border-width));
+  padding: var(--mui-switch-pad);
   box-sizing: border-box;
-  border-radius: var(--radius-pill);
-  background-color: var(--surface300);
-  transition: background-color 0.18s ease;
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-md);
+  background-color: var(--surface200);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 .mui-switch__thumb {
-  width: 1rem;
-  height: 1rem;
-  border-radius: var(--radius-pill);
+  width: var(--mui-switch-knob);
+  height: var(--mui-switch-knob);
+  box-sizing: border-box;
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-sm);
   background-color: var(--surface000);
+  box-shadow: var(--shadow-100);
   transition: transform 0.18s ease;
   transform: translateX(0);
 }
 .mui-switch__input:checked + .mui-switch__track {
   background-color: var(--link);
+  border-color: var(--link);
 }
 .mui-switch__input:checked + .mui-switch__track .mui-switch__thumb {
-  transform: translateX(1rem);
+  transform: translateX(var(--mui-switch-knob));
+}
+.mui-switch__input:not(:disabled):hover + .mui-switch__track {
+  border-color: var(--surface400);
+}
+.mui-switch__input:not(:disabled):checked:hover + .mui-switch__track {
+  border-color: var(--link);
 }
 .mui-switch__input:focus-visible + .mui-switch__track {
   outline: 2px solid var(--link);

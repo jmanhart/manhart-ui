@@ -481,7 +481,10 @@ type LightboxProps = LightboxBaseProps & Omit<ButtonHTMLAttributes<HTMLButtonEle
  */
 declare function Lightbox({ src, alt, zoomSrc, caption, className, ...rest }: LightboxProps): react.JSX.Element;
 
-interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
+type CheckboxSize = "small" | "medium" | "large";
+interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size"> {
+    /** Visual size. */
+    size?: CheckboxSize;
     /** Optional text shown beside the control. */
     label?: ReactNode;
     /** Renders the native mixed/indeterminate state. */
@@ -491,11 +494,14 @@ interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "typ
  * Checkbox — the shared boolean-input primitive. Styling is driven entirely by
  * manhart-ui tokens, so it adapts across every theme the host app loads.
  */
-declare function Checkbox({ label, indeterminate, disabled, className, ...rest }: CheckboxProps): react.JSX.Element;
+declare function Checkbox({ label, indeterminate, size, disabled, className, ...rest }: CheckboxProps): react.JSX.Element;
 
-interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
+type RadioSize = "small" | "medium" | "large";
+interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size"> {
     /** Optional text/content rendered beside the control. */
     label?: ReactNode;
+    /** Visual size. Defaults to the RadioGroup's size, else "medium". */
+    size?: RadioSize;
 }
 /**
  * Radio — the shared single-choice primitive. Styling is driven entirely by
@@ -505,7 +511,7 @@ interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type">
  * and `onChange` to the group automatically; used standalone it behaves as a
  * plain native radio controllable through its own props.
  */
-declare function Radio({ label, className, checked, onChange, ...rest }: RadioProps): react.JSX.Element;
+declare function Radio({ label, size, className, checked, onChange, ...rest }: RadioProps): react.JSX.Element;
 interface RadioGroupProps {
     /** Shared form name applied to every child Radio. */
     name: string;
@@ -515,6 +521,8 @@ interface RadioGroupProps {
     defaultValue?: string;
     /** Fired with the newly selected value. */
     onChange?: (value: string) => void;
+    /** Size applied to every child Radio (a Radio's own `size` wins). */
+    size?: RadioSize;
     children?: ReactNode;
     className?: string;
 }
@@ -524,17 +532,20 @@ interface RadioGroupProps {
  * `value`) or uncontrolled (pass `defaultValue`). Styling is driven entirely by
  * manhart-ui tokens, so it adapts across every theme the host app loads.
  */
-declare function RadioGroup({ name, value, defaultValue, onChange, children, className, }: RadioGroupProps): react.JSX.Element;
+declare function RadioGroup({ name, value, defaultValue, onChange, size, children, className, }: RadioGroupProps): react.JSX.Element;
 
-interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
+type SwitchSize = "small" | "medium" | "large";
+interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size"> {
     /** Optional text rendered beside the toggle. */
     label?: ReactNode;
+    /** Visual size. */
+    size?: SwitchSize;
 }
 /**
  * Switch — the shared toggle primitive. Styling is driven entirely by
  * manhart-ui tokens, so it adapts across every theme the host app loads.
  */
-declare function Switch({ label, className, ...rest }: SwitchProps): react.JSX.Element;
+declare function Switch({ label, size, className, ...rest }: SwitchProps): react.JSX.Element;
 
 interface CopyButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     /** Text copied to the clipboard when the button is pressed. */
@@ -834,4 +845,4 @@ interface SegmentedControlProps<T extends string = string> {
  */
 declare function SegmentedControl<T extends string = string>({ options, value, onChange, size, "aria-label": ariaLabel, fullWidth, className, }: SegmentedControlProps<T>): react.JSX.Element;
 
-export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, sampleSuggestions, useSuggestionNav };
+export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, sampleSuggestions, useSuggestionNav };

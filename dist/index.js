@@ -1758,6 +1758,7 @@ import { jsx as jsx50, jsxs as jsxs23 } from "react/jsx-runtime";
 function Checkbox({
   label,
   indeterminate = false,
+  size = "medium",
   disabled,
   className = "",
   ...rest
@@ -1768,7 +1769,12 @@ function Checkbox({
       inputRef.current.indeterminate = indeterminate;
     }
   }, [indeterminate]);
-  const classes = ["mui-checkbox", disabled && "mui-checkbox--disabled", className].filter(Boolean).join(" ");
+  const classes = [
+    "mui-checkbox",
+    `mui-checkbox--${size}`,
+    disabled && "mui-checkbox--disabled",
+    className
+  ].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs23("label", { className: classes, children: [
     /* @__PURE__ */ jsx50(
       "input",
@@ -1824,7 +1830,7 @@ import {
 } from "react";
 import { jsx as jsx51, jsxs as jsxs24 } from "react/jsx-runtime";
 var RadioGroupContext = createContext(null);
-function Radio({ label, className = "", checked, onChange, ...rest }) {
+function Radio({ label, size, className = "", checked, onChange, ...rest }) {
   const group = useContext(RadioGroupContext);
   let resolvedName = rest.name;
   let resolvedChecked = checked;
@@ -1839,7 +1845,8 @@ function Radio({ label, className = "", checked, onChange, ...rest }) {
       onChange?.(event);
     };
   }
-  const classes = ["mui-radio", className].filter(Boolean).join(" ");
+  const resolvedSize = size ?? group?.size ?? "medium";
+  const classes = ["mui-radio", `mui-radio--${resolvedSize}`, className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs24("label", { className: classes, children: [
     /* @__PURE__ */ jsx51(
       "input",
@@ -1861,6 +1868,7 @@ function RadioGroup({
   value,
   defaultValue,
   onChange,
+  size,
   children,
   className = ""
 }) {
@@ -1874,13 +1882,13 @@ function RadioGroup({
     onChange?.(next);
   };
   const classes = ["mui-radio-group", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx51(RadioGroupContext.Provider, { value: { name, value: currentValue, onChange: handleChange }, children: /* @__PURE__ */ jsx51("div", { role: "radiogroup", className: classes, children }) });
+  return /* @__PURE__ */ jsx51(RadioGroupContext.Provider, { value: { name, size, value: currentValue, onChange: handleChange }, children: /* @__PURE__ */ jsx51("div", { role: "radiogroup", className: classes, children }) });
 }
 
 // src/components/Switch/Switch.tsx
 import { jsx as jsx52, jsxs as jsxs25 } from "react/jsx-runtime";
-function Switch({ label, className = "", ...rest }) {
-  const classes = ["mui-switch", className].filter(Boolean).join(" ");
+function Switch({ label, size = "medium", className = "", ...rest }) {
+  const classes = ["mui-switch", `mui-switch--${size}`, className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs25("label", { className: classes, children: [
     /* @__PURE__ */ jsx52("input", { className: "mui-switch__input", type: "checkbox", role: "switch", ...rest }),
     /* @__PURE__ */ jsx52("span", { className: "mui-switch__track", "aria-hidden": "true", children: /* @__PURE__ */ jsx52("span", { className: "mui-switch__thumb" }) }),
