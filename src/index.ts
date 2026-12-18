@@ -97,6 +97,9 @@ export type { MediaProps, MediaFit } from "./components/Media/Media";
 export { Lightbox } from "./components/Lightbox/Lightbox";
 export type { LightboxProps } from "./components/Lightbox/Lightbox";
 
+export { Alert } from "./components/Alert/Alert";
+export type { AlertProps, AlertTone } from "./components/Alert/Alert";
+
 export { Checkbox } from "./components/Checkbox/Checkbox";
 export type { CheckboxProps, CheckboxSize } from "./components/Checkbox/Checkbox";
 

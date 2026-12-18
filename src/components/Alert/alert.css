@@ -1,0 +1,44 @@
+/* Alert — namespaced (mui-) inline status message. Every value comes from
+   manhart-ui tokens; the tone colour drives the icon, border and a faint tint,
+   while body text stays --text-primary so it reads on every theme. */
+
+.mui-alert {
+  --mui-alert-tone: var(--link);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid color-mix(in srgb, var(--mui-alert-tone) 45%, transparent);
+  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--mui-alert-tone) 10%, var(--surface000));
+  color: var(--text-primary);
+  font-size: var(--label-size);
+  line-height: 1.5;
+}
+
+.mui-alert--success {
+  --mui-alert-tone: var(--success);
+}
+
+.mui-alert--error {
+  --mui-alert-tone: var(--red100);
+}
+
+/* Icon sits on the first text line: 1.5 line-height → centre on that line. */
+.mui-alert__icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: calc((1.5em - 1.25rem) / 2);
+  color: var(--mui-alert-tone);
+}
+
+.mui-alert__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mui-alert__title {
+  font-weight: 600;
+}
