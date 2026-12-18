@@ -141,7 +141,7 @@ function DeleteDialog() {
         <p>This can't be undone.</p>
         <div style={{ display: "flex", gap: "0.5rem", justifyContent: "flex-end" }}>
           <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
-          <Button variant="danger" onClick={() => setOpen(false)}>Delete</Button>
+          <Button variant="primary" onClick={() => setOpen(false)}>Delete</Button>
         </div>
       </Modal>
     </>
