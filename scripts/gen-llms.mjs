@@ -20,6 +20,20 @@ function section(heading) {
   return (next === -1 ? rest : rest.slice(0, next)).trim();
 }
 
+// Token cheat sheet: every token name with its base (light) value, grouped —
+// so the prompt is self-contained and an LLM never guesses a name. Read from
+// the generated TOKENS.md (first value column = base).
+const tokenRef = readFileSync(join(root, "TOKENS.md"), "utf8");
+const cheatSheet = [];
+for (const block of tokenRef.split(/^## /m).slice(1)) {
+  const [title, ...rows] = block.split("\n");
+  const pairs = rows
+    .map((r) => r.match(/^\| `(--[\w-]+)` \| `?([^|`]*)`? \|/))
+    .filter(Boolean)
+    .map(([, name, value]) => `${name}: ${value.trim()}`);
+  if (pairs.length) cheatSheet.push(`**${title.trim()}** — ${pairs.join(" · ")}`);
+}
+
 const componentsDir = join(root, "src", "components");
 const prompts = readdirSync(componentsDir, { withFileTypes: true })
   .filter((d) => d.isDirectory())
@@ -50,7 +64,12 @@ const out = [
   "",
   section("Components").replace(/\n*Live docs[^\n]*$/, ""),
   "",
-  "Token names and per-theme values: `node_modules/manhart-ui/TOKENS.md`. Full per-component specs: `node_modules/manhart-ui/src/components/<Name>/<Name>.md`.",
+  "## Token cheat sheet",
+  "",
+  "Every token that exists (base = light value; themes override colours). Use only these names.",
+  "",
+  ...cheatSheet.flatMap((line) => [line, ""]),
+  "Per-theme values: `node_modules/manhart-ui/TOKENS.md`. Full per-component specs: `node_modules/manhart-ui/src/components/<Name>/<Name>.md`.",
   "",
   ...prompts.flatMap((p) => ["---", "", p, ""]),
 ];

@@ -25,11 +25,29 @@ import "manhart-ui/components.css";  // component styles (not imported by the JS
 import { FormGroup, Label, Input, Button } from "manhart-ui";
 ```
 
+The kit doesn't style `body`. Give the page its base once:
+
+```css
+body {
+  margin: 0;
+  background: var(--surface000);   /* page background — the lowest surface */
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+```
+
 **Themes** are `data-theme` on `<html>`: `"dark"` (the product default — start
 here), `"orange"`, `"metal"`, `"light"`. Don't set it by hand: drop in
 `<ThemeToggle />`, or call `applyTheme(name)` (sets the attribute, persists to
-localStorage) and list choices from `MANHART_THEMES`. Restore on load with
-`applyTheme(getStoredTheme() ?? DEFAULT_THEME)`.
+localStorage) and list choices from `MANHART_THEMES` — an array of
+`{ name, label }` (e.g. for a picker:
+`options={MANHART_THEMES.map((t) => ({ value: t.name, label: t.label }))}`).
+Restore before first paint with this inline script in `<head>` (any
+framework; the storage key is `"manhart-theme"`):
+
+```html
+<script>document.documentElement.dataset.theme = localStorage.getItem("manhart-theme") || "dark";</script>
+```
 
 **Fonts** aren't bundled. Add to `<head>`:
 
@@ -44,22 +62,35 @@ localStorage) and list choices from `MANHART_THEMES`. Restore on load with
 - **Use the components first.** Before writing a button, field, menu or card,
   check the index below; read its `<Name>.md` spec (props, behavior, gotchas).
 - **Style with tokens, never by overriding `.mui-*` classes.** Layout around
-  components with `var(--space-*)`, colours with `var(--surface*)` /
-  `var(--text-*)`.
-- **Forms:** every field row is `FormGroup` > `Label htmlFor` + field. Hints
-  and errors go in `FormGroup`'s `hint` / `error` props (shown under the field,
-  wired to `aria-describedby`, field turns red). Use one `size`
-  (`"small" | "medium" | "large"`) across a form.
+  components with the spacing scale (`--space-1` 4px … `--space-6` 32px),
+  colours with the numbered surfaces (`--surface000` page → `--surface500`
+  strongest) and `--text-primary` / `--text-secondary`. Every token name is
+  real and listed in the token cheat sheet; there is no bare `--surface` or
+  `--space` — an unknown `var()` fails silently.
+- **Forms:** each text field (`Input`, `Select`, `Textarea`) is a
+  `FormGroup` > `Label htmlFor` + field. `Checkbox` / `Switch` use their own
+  `label` prop; wrap them in a `FormGroup` only when they need a hint / error.
+  A `RadioGroup` goes in a `FormGroup` under `<Label id>` with
+  `aria-labelledby`. Hints and errors are `FormGroup`'s `hint` / `error` (shown
+  under the field, wired to `aria-describedby`, field turns red; `error`
+  replaces `hint` while set). Stack `FormGroup`s directly — each has a 16px
+  bottom margin, no wrapper gap needed.
+- **Sizes:** `Input`, `Select`, `Textarea`, `Checkbox`, `RadioGroup`,
+  `Switch`, `Button` and `SegmentedControl` all take
+  `size="small" | "medium" | "large"` (default `"medium"`). Use one size
+  across a form.
+- **Required fields:** show it with `<Label required>` (asterisk) and enforce
+  it in your own validation. Skip native `required` on inputs.
 - **Event vs value:** `Input`, `Textarea`, `Checkbox`, `Switch` `onChange` get
   a native event; `Select`, `RadioGroup`, `SegmentedControl` `onChange` get the
   value string.
 - **Validation:** put `noValidate` on the `<form>` and set `FormGroup` `error`
-  from your own checks — otherwise native `required` / `type="email"` popups
-  block submit before your errors render. `Checkbox` and `RadioGroup` inside a
-  `FormGroup` pick up `error` too.
+  from your own checks — otherwise native `type="email"` popups block submit
+  before your errors render. `Checkbox` and `RadioGroup` inside a `FormGroup`
+  pick up `error` too.
 - **Form-level result** ("Saved", "Couldn't save"): `<Alert tone="success" |
-  "error">`, rendered conditionally. Custom success styling uses `--success`.
-  Token names and values: [`TOKENS.md`](./TOKENS.md).
+  "error">` at the top of the form, rendered conditionally. Custom success
+  styling uses `--success`. Full per-theme values: [`TOKENS.md`](./TOKENS.md).
 - **Labelling a `RadioGroup`:** `<Label id="plan-label">` + `<RadioGroup
   aria-labelledby="plan-label">` (a `<label>` can't point at a group).
 - Controlled components need `"use client"` in Next.js RSC.
