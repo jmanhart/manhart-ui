@@ -46,7 +46,7 @@ Extends `LabelHTMLAttributes<HTMLLabelElement>` (`htmlFor`, `id`, …).
 ## Accessibility
 
 - Always set `htmlFor` to the field's `id` — that's what names the field.
-- `required` is visual; also set `required` / `aria-required` on the field.
+- `required` is visual; enforce it in your own validation (see FormGroup).
 
 ## Theming
 
@@ -59,7 +59,7 @@ Extends `LabelHTMLAttributes<HTMLLabelElement>` (`htmlFor`, `id`, …).
 ## Gotchas
 
 - Always pair `htmlFor` with the field's `id`, or the field has no accessible name.
-- `required` only draws the asterisk; mark the field itself required too.
+- `required` only draws the asterisk; validate the field yourself and show the message with `<FormGroup error>` (no native `required` on inputs).
 
 ## Example
 
@@ -68,6 +68,6 @@ import { FormGroup, Label, Input } from "manhart-ui";
 
 <FormGroup>
   <Label htmlFor="name" required>Name</Label>
-  <Input id="name" required />
+  <Input id="name" />
 </FormGroup>
 ```

@@ -15,11 +15,11 @@ import { FormGroup, Label, Input } from "manhart-ui";
 
 <FormGroup>
   <Label htmlFor="name" required>Name</Label>
-  <Input id="name" required />
+  <Input id="name" />
 </FormGroup>
 ```
 
 Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
 - Always pair `htmlFor` with the field's `id`, or the field has no accessible name.
-- `required` only draws the asterisk; mark the field itself required too.
+- `required` only draws the asterisk; validate the field yourself and show the message with `<FormGroup error>` (no native `required` on inputs).

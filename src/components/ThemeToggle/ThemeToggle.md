@@ -104,7 +104,7 @@ Extends `ButtonHTMLAttributes<HTMLButtonElement>` minus `onClick` and `type`
 
 ## Gotchas
 
-- Without the pre-hydration `applyTheme` call, pages first paint in light (`:root`) then jump to dark — a flash.
+- Without the inline `<head>` theme script (README quick start), pages first paint in light (`:root`) then jump to the stored theme — a flash.
 - `DEFAULT_THEME` is `"dark"` but CSS with no `data-theme` is light; don't assume they agree.
 - No `onClick`/`value` props: you can't control the theme from outside; use `applyTheme` for custom UIs.
 - `onThemeChange` receives the theme name string, not an event.
