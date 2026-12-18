@@ -92,6 +92,11 @@
   cursor: not-allowed;
 }
 
+/* Invalid group — unselected dots get the red border (matches Input). */
+.mui-radio-group[aria-invalid="true"] .mui-radio__input:not(:checked) + .mui-radio__dot {
+  border-color: var(--red100);
+}
+
 .mui-radio-group {
   display: flex;
   flex-direction: column;

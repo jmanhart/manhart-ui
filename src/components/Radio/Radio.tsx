@@ -3,9 +3,11 @@ import {
   useContext,
   useState,
   type ChangeEvent,
+  type HTMLAttributes,
   type InputHTMLAttributes,
   type ReactNode,
 } from "react";
+import { useFormGroupField } from "../FormGroup/FormGroup";
 import "./radio.css";
 
 export type RadioSize = "small" | "medium" | "large";
@@ -71,7 +73,8 @@ export function Radio({ label, size, className = "", checked, onChange, ...rest 
   );
 }
 
-export interface RadioGroupProps {
+export interface RadioGroupProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
   /** Shared form name applied to every child Radio. */
   name: string;
   /** Controlled selected value. */
@@ -82,8 +85,8 @@ export interface RadioGroupProps {
   onChange?: (value: string) => void;
   /** Size applied to every child Radio (a Radio's own `size` wins). */
   size?: RadioSize;
-  children?: ReactNode;
-  className?: string;
+  /** aria-invalid on the group. Automatic inside a FormGroup with `error`. */
+  invalid?: boolean;
 }
 
 /**
@@ -98,9 +101,13 @@ export function RadioGroup({
   defaultValue,
   onChange,
   size,
+  invalid: invalidProp = false,
+  "aria-describedby": describedByProp,
   children,
   className = "",
+  ...rest
 }: RadioGroupProps) {
+  const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState<string | undefined>(defaultValue);
   const currentValue = isControlled ? value : internalValue;
@@ -116,7 +123,13 @@ export function RadioGroup({
 
   return (
     <RadioGroupContext.Provider value={{ name, size, value: currentValue, onChange: handleChange }}>
-      <div role="radiogroup" className={classes}>
+      <div
+        role="radiogroup"
+        className={classes}
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
+        {...rest}
+      >
         {children}
       </div>
     </RadioGroupContext.Provider>
