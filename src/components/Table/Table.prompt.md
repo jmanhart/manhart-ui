@@ -30,6 +30,6 @@ Rules:
 - Pass `rowKey` with a unique field; the index default breaks when rows reorder.
 - `onRowClick` receives the row object, not an event.
 - Don't put a `Select` / `Dropdown` in a cell — the scroll wrapper clips its menu.
-- `stickyHeader` only sticks when the table itself scrolls: set `maxHeight` too. The sticky header background is `--surface000`.
+- `stickyHeader` only sticks when the table itself scrolls: set `maxHeight` too.
 - Use `variant="flush"` inside a `Card`, or the two borders double up.
 - `TableRow interactive` is visual only; add your own keyboard handling (DataTable's `onRowClick` already does).

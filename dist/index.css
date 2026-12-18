@@ -1338,6 +1338,7 @@ a.mui-card {
   font-size: var(--mui-table-font);
   line-height: 1.2;
   color: var(--text-secondary);
+  background-color: var(--surface000);
 }
 .mui-table--small {
   --mui-table-pad-y: var(--space-1);
@@ -1372,12 +1373,12 @@ a.mui-card {
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--text-tertiary);
+  background-color: var(--surface100);
 }
 .mui-table--sticky .mui-table__th {
   position: sticky;
   top: 0;
   z-index: 1;
-  background-color: var(--surface000);
 }
 .mui-table__cell--center {
   text-align: center;
@@ -1398,12 +1399,15 @@ a.mui-card {
 .mui-table__row--interactive {
   cursor: pointer;
 }
-.mui-table__body .mui-table__row--interactive:hover {
-  background-color: color-mix(in srgb, var(--text-primary) 4%, transparent);
+.mui-table--striped :where(.mui-table__body .mui-table__row:nth-child(even)) {
+  background-color: color-mix(in srgb, var(--text-primary) 3%, transparent);
 }
-.mui-table__row--selected,
+.mui-table__body .mui-table__row--interactive:hover {
+  background-color: color-mix(in srgb, var(--text-primary) 6%, transparent);
+}
+.mui-table__body .mui-table__row--selected,
 .mui-table__body .mui-table__row--selected:hover {
-  background-color: color-mix(in srgb, var(--text-primary) 9%, transparent);
+  background-color: color-mix(in srgb, var(--text-primary) 10%, transparent);
 }
 .mui-table__row--interactive:focus-visible {
   outline: 2px solid var(--link);

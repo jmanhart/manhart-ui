@@ -47,7 +47,7 @@ Plus `size`, `stickyHeader`, `caption` and `<table>` attributes (passed to `Tabl
 | `onRowClick` | `(row: T, index: number) => void` | — | Rows become interactive: hover, focusable, Enter / Space / click call it with the **row**. |
 | `isRowSelected` | `(row: T, index: number) => boolean` | — | Highlights matching rows; sets `aria-selected`. |
 
-Plus `variant` and `maxHeight` (passed to `Table`).
+Plus `variant`, `striped` and `maxHeight` (passed to `Table`).
 
 `DataTableColumn<T>`:
 
@@ -67,6 +67,7 @@ Plus `variant` and `maxHeight` (passed to `Table`).
 |---|---|---|---|
 | `size` | `"small" \| "medium" \| "large"` | `"medium"` | Cell padding + type (13 / 14 / 16px). |
 | `variant` | `"framed" \| "flush"` | `"framed"` | `framed`: `--divider` border + `--radius-md` around the table. `flush`: row rules only. |
+| `striped` | `boolean` | `true` | Tints every other body row (3% of `--text-primary`). |
 | `maxHeight` | `string \| number` | — | Caps the height; the table scrolls vertically past it. |
 | `stickyHeader` | `boolean` | `false` | Header stays visible while the table scrolls. Needs `maxHeight`. |
 | `caption` | `ReactNode` | — | Visible caption above; names the table. |
@@ -81,8 +82,10 @@ accept their native element's attributes (`colSpan`, `style`, …).
   whole table; the last row's rule is dropped so the bottom edge isn't doubled.
 - The table sits in a scroll wrapper; wide tables scroll sideways instead of
   breaking the layout, and `maxHeight` makes it scroll vertically.
-- Hover / selected tint the row with `--text-primary` (4% / 9%), so they read
-  on any surface — page, `Card`, preview.
+- Every table has a `--surface000` background and an opaque `--surface100`
+  header (so a sticky header covers rows scrolling under it).
+- Row tints are mixes of `--text-primary`, so they read in every theme:
+  stripe 3% < hover 6% < selected 10%.
 
 ## Accessibility
 
@@ -94,7 +97,9 @@ accept their native element's attributes (`colSpan`, `style`, …).
 
 Frame + rules `--divider`, frame radius `--radius-md`; header `--text-tertiary`, uppercase, 700; body
 `--text-secondary`; `strong` `--text-primary`; `muted` `--text-tertiary`;
-mono `--font-mono`; sticky header background `--surface000`; focus `--link`.
+mono `--font-mono`; table background `--surface000`; header background
+`--surface100`; stripe / hover / selected = `--text-primary` at 3 / 6 / 10%;
+focus `--link`.
 
 ## Composition
 
@@ -108,7 +113,7 @@ mono `--font-mono`; sticky header background `--surface000`; focus `--link`.
 - Pass `rowKey` with a unique field; the index default breaks when rows reorder.
 - `onRowClick` receives the row object, not an event.
 - Don't put a `Select` / `Dropdown` in a cell — the scroll wrapper clips its menu.
-- `stickyHeader` only sticks when the table itself scrolls: set `maxHeight` too. The sticky header background is `--surface000`.
+- `stickyHeader` only sticks when the table itself scrolls: set `maxHeight` too.
 - Use `variant="flush"` inside a `Card`, or the two borders double up.
 - `TableRow interactive` is visual only; add your own keyboard handling (DataTable's `onRowClick` already does).
 
