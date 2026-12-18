@@ -50,7 +50,7 @@
   box-sizing: border-box;
   width: var(--mui-checkbox-size);
   height: var(--mui-checkbox-size);
-  padding: 15%;
+  padding: calc(var(--mui-checkbox-size) * 0.15);
   border: var(--border-width) solid var(--divider);
   border-radius: var(--mui-checkbox-radius);
   background-color: var(--surface200);
