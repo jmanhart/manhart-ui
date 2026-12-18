@@ -30,8 +30,8 @@ for (const block of tokenRef.split(/^## /m).slice(1)) {
   const pairs = rows
     .map((r) => r.match(/^\| `(--[\w-]+)` \| `?([^|`]*)`? \|/))
     .filter(Boolean)
-    .map(([, name, value]) => `${name}: ${value.trim()}`);
-  if (pairs.length) cheatSheet.push(`**${title.trim()}** — ${pairs.join(" · ")}`);
+    .map(([, name, value]) => `- \`${name}\`: ${value.trim() || "(theme-only; no light value)"}`);
+  if (pairs.length) cheatSheet.push(`### ${title.trim()}\n\n${pairs.join("\n")}`);
 }
 
 const componentsDir = join(root, "src", "components");
@@ -58,7 +58,11 @@ const out = [
   "",
   "## Rules",
   "",
-  section("Building with the kit"),
+  // In the single-file prompt, "its spec" is its section below.
+  section("Building with the kit").replace(
+    "read its `<Name>.md` spec (props, behavior, gotchas)",
+    "read its section below (props, behavior, rules)",
+  ),
   "",
   "## Components",
   "",
@@ -69,7 +73,7 @@ const out = [
   "Every token that exists (base = light value; themes override colours). Use only these names.",
   "",
   ...cheatSheet.flatMap((line) => [line, ""]),
-  "Per-theme values: `node_modules/manhart-ui/TOKENS.md`. Full per-component specs: `node_modules/manhart-ui/src/components/<Name>/<Name>.md`.",
+  "Optional, if you can read files: per-theme values in `node_modules/manhart-ui/TOKENS.md`; full per-component specs in `node_modules/manhart-ui/src/components/<Name>/<Name>.md`. Everything needed to build is in this file.",
   "",
   ...prompts.flatMap((p) => ["---", "", p, ""]),
 ];

@@ -33,15 +33,21 @@ body {
   background: var(--surface000);   /* page background — the lowest surface */
   color: var(--text-primary);
   font-family: var(--font-sans);
+  line-height: var(--body-line-height);
 }
 ```
+
+Headings (`h1`–`h6`) aren't styled by the kit either; use the `--h*-size` /
+`--h*-weight` / `--font-heading` tokens for them.
 
 **Themes** are `data-theme` on `<html>`: `"dark"` (the product default — start
 here), `"orange"`, `"metal"`, `"light"`. Don't set it by hand: drop in
 `<ThemeToggle />`, or call `applyTheme(name)` (sets the attribute, persists to
 localStorage) and list choices from `MANHART_THEMES` — an array of
-`{ name, label }` (e.g. for a picker:
-`options={MANHART_THEMES.map((t) => ({ value: t.name, label: t.label }))}`).
+`{ name, label }`. A picker is a `SegmentedControl` (or `Select`) with
+`options={MANHART_THEMES.map((t) => ({ value: t.name, label: t.label }))}`,
+`value` starting at `getStoredTheme() ?? DEFAULT_THEME` (`getStoredTheme():
+string | null`) and `onChange={(name) => { applyTheme(name); setTheme(name); }}`.
 Restore before first paint with this inline script in `<head>` (any
 framework; the storage key is `"manhart-theme"`):
 
@@ -74,7 +80,8 @@ framework; the storage key is `"manhart-theme"`):
   `aria-labelledby`. Hints and errors are `FormGroup`'s `hint` / `error` (shown
   under the field, wired to `aria-describedby`, field turns red; `error`
   replaces `hint` while set). Stack `FormGroup`s directly — each has a 16px
-  bottom margin, no wrapper gap needed.
+  bottom margin, no wrapper gap needed. For that same rhythm, put a bare
+  `Checkbox` / `Switch` row in a `FormGroup` too (no `Label` needed).
 - **Sizes:** `Input`, `Select`, `Textarea`, `Checkbox`, `RadioGroup`,
   `Switch`, `Button` and `SegmentedControl` all take
   `size="small" | "medium" | "large"` (default `"medium"`). Use one size
@@ -89,8 +96,10 @@ framework; the storage key is `"manhart-theme"`):
   before your errors render. `Checkbox` and `RadioGroup` inside a `FormGroup`
   pick up `error` too.
 - **Form-level result** ("Saved", "Couldn't save"): `<Alert tone="success" |
-  "error">` at the top of the form, rendered conditionally. Custom success
-  styling uses `--success`. Full per-theme values: [`TOKENS.md`](./TOKENS.md).
+  "error">` at the top of the form, rendered conditionally. It has no outer
+  margin — give it `style={{ marginBottom: "var(--space-4)" }}` (it takes
+  `className` / `style`). Validation-failure copy: "Fix the highlighted
+  fields, then save again." Custom success styling uses `--success`.
 - **Labelling a `RadioGroup`:** `<Label id="plan-label">` + `<RadioGroup
   aria-labelledby="plan-label">` (a `<label>` can't point at a group).
 - Controlled components need `"use client"` in Next.js RSC.
