@@ -91,6 +91,9 @@ framework; the storage key is `"manhart-theme"`):
   margin — give it `style={{ marginBottom: "var(--space-4)" }}` (it takes
   `className` / `style`). Validation-failure copy: "Fix the highlighted
   fields, then save again." Custom success styling uses `--success`.
+- **Tabular data:** `DataTable` with typed `columns` + `rows` — never a
+  hand-written `<table>`. It's framed, themed and has hover / selected /
+  empty states built in; `onRowClick` gets the row object.
 - **Labelling a `RadioGroup`:** `<Label id="plan-label">` + `<RadioGroup
   aria-labelledby="plan-label">` (a `<label>` can't point at a group).
 - Controlled components need `"use client"` in Next.js RSC.
