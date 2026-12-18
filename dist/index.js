@@ -1996,7 +1996,6 @@ function Lightbox({
 import { jsx as jsx50, jsxs as jsxs24 } from "react/jsx-runtime";
 function Table({
   size = "medium",
-  variant = "framed",
   maxHeight,
   stickyHeader = false,
   caption,
@@ -2010,7 +2009,7 @@ function Table({
     stickyHeader && "mui-table--sticky",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx50("div", { className: `mui-table-scroll mui-table-scroll--${variant}`, style: { maxHeight }, children: /* @__PURE__ */ jsxs24("table", { className: classes, ...rest, children: [
+  return /* @__PURE__ */ jsx50("div", { className: "mui-table-scroll", style: { maxHeight }, children: /* @__PURE__ */ jsxs24("table", { className: classes, ...rest, children: [
     caption != null && /* @__PURE__ */ jsx50("caption", { className: "mui-table__caption", children: caption }),
     children
   ] }) });

@@ -31,5 +31,5 @@ Rules:
 - `onRowClick` receives the row object, not an event.
 - Don't put a `Select` / `Dropdown` in a cell — the scroll wrapper clips its menu.
 - `stickyHeader` only sticks when the table itself scrolls: set `maxHeight` too.
-- Use `variant="flush"` inside a `Card`, or the two borders double up.
+- Don't put a Table inside a `Card` — the borders double up.
 - `TableRow interactive` is visual only; add your own keyboard handling (DataTable's `onRowClick` already does).

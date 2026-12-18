@@ -47,7 +47,7 @@ Plus `size`, `stickyHeader`, `caption` and `<table>` attributes (passed to `Tabl
 | `onRowClick` | `(row: T, index: number) => void` | — | Rows become interactive: hover, focusable, Enter / Space / click call it with the **row**. |
 | `isRowSelected` | `(row: T, index: number) => boolean` | — | Highlights matching rows; sets `aria-selected`. |
 
-Plus `variant` and `maxHeight` (passed to `Table`).
+Plus `maxHeight` (passed to `Table`).
 
 `DataTableColumn<T>`:
 
@@ -66,7 +66,6 @@ Plus `variant` and `maxHeight` (passed to `Table`).
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `size` | `"small" \| "medium" \| "large"` | `"medium"` | Cell padding + type (13 / 14 / 16px). |
-| `variant` | `"framed" \| "flush"` | `"framed"` | `framed`: `--divider` border + `--radius-md` around the table. `flush`: row rules only. |
 | `maxHeight` | `string \| number` | — | Caps the height; the table scrolls vertically past it. |
 | `stickyHeader` | `boolean` | `false` | Header stays visible while the table scrolls. Needs `maxHeight`. |
 | `caption` | `ReactNode` | — | Visible caption above; names the table. |
@@ -77,7 +76,7 @@ accept their native element's attributes (`colSpan`, `style`, …).
 
 ## Behavior
 
-- Framed by default: one `--divider` border with rounded corners around the
+- Always framed: one `--divider` border with rounded corners around the
   whole table; the last row's rule is dropped so the bottom edge isn't doubled.
 - The table sits in a scroll wrapper; wide tables scroll sideways instead of
   breaking the layout, and `maxHeight` makes it scroll vertically.
@@ -104,7 +103,7 @@ focus `--link`.
 
 ## Composition
 
-- Framed (default) on the page or in a section; `variant="flush"` inside a `Card` (the card is already the frame).
+- On the page or in a section. The table brings its own frame, so don't wrap it in a `Card`.
 - Cells take any component: `Badge` for status, `TextLink` for links,
   `Button size="small"` for row actions.
 
@@ -115,7 +114,7 @@ focus `--link`.
 - `onRowClick` receives the row object, not an event.
 - Don't put a `Select` / `Dropdown` in a cell — the scroll wrapper clips its menu.
 - `stickyHeader` only sticks when the table itself scrolls: set `maxHeight` too.
-- Use `variant="flush"` inside a `Card`, or the two borders double up.
+- Don't put a Table inside a `Card` — the borders double up.
 - `TableRow interactive` is visual only; add your own keyboard handling (DataTable's `onRowClick` already does).
 
 ## Example

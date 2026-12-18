@@ -1316,16 +1316,12 @@ a.mui-card {
 /* src/components/Table/table.css */
 .mui-table-scroll {
   overflow: auto;
-}
-.mui-table-scroll--framed {
   border: var(--border-width) solid var(--divider);
   border-radius: var(--radius-md);
+  background-color: var(--surface000);
 }
-.mui-table-scroll--framed .mui-table__body .mui-table__row:last-child > .mui-table__td {
+.mui-table__body .mui-table__row:last-child > .mui-table__td {
   border-bottom: 0;
-}
-.mui-table-scroll--framed .mui-table__caption {
-  padding: var(--mui-table-pad-y) var(--mui-table-pad-x) 0;
 }
 .mui-table {
   --mui-table-pad-y: var(--space-2);
@@ -1338,7 +1334,6 @@ a.mui-card {
   font-size: var(--mui-table-font);
   line-height: 1.2;
   color: var(--text-secondary);
-  background-color: var(--surface000);
 }
 .mui-table--small {
   --mui-table-pad-y: var(--space-1);
@@ -1353,7 +1348,7 @@ a.mui-card {
   --mui-table-head-font: 0.75rem;
 }
 .mui-table__caption {
-  padding-bottom: var(--space-2);
+  padding: var(--mui-table-pad-y) var(--mui-table-pad-x) var(--space-2);
   caption-side: top;
   text-align: left;
   color: var(--text-tertiary);
