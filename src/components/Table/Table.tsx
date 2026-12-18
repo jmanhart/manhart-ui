@@ -19,8 +19,6 @@ export interface TableProps extends HTMLAttributes<HTMLTableElement> {
   size?: TableSize;
   /** Outer border. Defaults to "framed". */
   variant?: TableVariant;
-  /** Tint every other body row. Defaults to true. */
-  striped?: boolean;
   /** Cap the table's height; it scrolls vertically past this (pair with `stickyHeader`). */
   maxHeight?: string | number;
   /** Keep the header row visible while the table scrolls (needs `maxHeight`). */
@@ -38,7 +36,6 @@ export interface TableProps extends HTMLAttributes<HTMLTableElement> {
 export function Table({
   size = "medium",
   variant = "framed",
-  striped = true,
   maxHeight,
   stickyHeader = false,
   caption,
@@ -49,7 +46,6 @@ export function Table({
   const classes = [
     "mui-table",
     `mui-table--${size}`,
-    striped && "mui-table--striped",
     stickyHeader && "mui-table--sticky",
     className,
   ]

@@ -63,7 +63,8 @@
 .mui-table__td {
   padding: var(--mui-table-pad-y) var(--mui-table-pad-x);
   text-align: left;
-  vertical-align: top;
+  /* Content stays centred in the row however tall the row's tallest cell makes it. */
+  vertical-align: middle;
   border-bottom: var(--border-width) solid var(--divider);
 }
 
@@ -111,13 +112,8 @@
   cursor: pointer;
 }
 
-/* Row tints are mixes of the text colour, so they read in every theme.
-   Ladder: stripe 3% < hover 6% < selected 10%. The stripe is wrapped in
-   :where() so hover / selected (declared after) always win over it. */
-.mui-table--striped :where(.mui-table__body .mui-table__row:nth-child(even)) {
-  background-color: color-mix(in srgb, var(--text-primary) 3%, transparent);
-}
-
+/* Row tints are mixes of the text colour, so they read on any surface in
+   every theme: hover 6% < selected 10%. */
 .mui-table__body .mui-table__row--interactive:hover {
   background-color: color-mix(in srgb, var(--text-primary) 6%, transparent);
 }
