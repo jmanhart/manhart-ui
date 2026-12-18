@@ -20,7 +20,31 @@ Format: `[status] title — what's needed · seen in (apps) · notes`.
   toggle exposing `themes` + `storageKey` (or the consumer aligning to the kit).
   · to confirm when chess tries to adopt ThemeToggle.
 
+- **[todo] Component bugs surfaced while writing LLM specs (0.39.0)** — each
+  is also called out in that component's `.md` Gotchas:
+  - *Lightbox*: no focus move / trap / restore despite `aria-modal`; thumbnail
+    `aria-label` hides the image alt.
+  - *AppBar*: focus not returned to the hamburger on close; `actions`
+    rendered twice while the overlay is open; no hamburger when `links` is empty.
+  - *TableOfContents*: `items` only read on mount; headings collected once;
+    active section never clears.
+  - *Media*: failed loads still fade in; reduced-motion still plays on hover;
+    videos never autoplay without `IntersectionObserver`.
+  - *CopyField*: no `id` / native props (Label can't target it); "Copied"
+    likely not announced (aria-label overrides text); `readOnly={false}` is a
+    frozen controlled input.
+  - *Skeleton*: 0px tall without `height`. *Progress*: no indeterminate mode.
+  - *ThemeToggle*: not controllable; `getStoredTheme` doesn't validate names.
+  - *List*: no `role="list"`; non-link rows get hover styles.
+  - *icons*: `aria-label` alone ignored (always `aria-hidden`); Arrow /
+    Chevron fixed direction; mixed stroke vs fill drawing styles.
+  · seen in: spec review, not yet in an app.
+
 ## Closed
+
+- **[done] Success colour + status message** — `--success` token per theme
+  and `Alert` (info / success / error). Added in 0.39.0. · surfaced by a blind
+  LLM build (no way to show "Saved").
 
 - **[done] Accent / CTA Button variant** — `Button variant="accent"`, driven by
   new `--accent` / `--accent-text` tokens (light + dark: `--orange100` with
