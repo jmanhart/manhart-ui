@@ -55,6 +55,9 @@ localStorage) and list choices from `MANHART_THEMES`. Restore on load with
   from your own checks — otherwise native `required` / `type="email"` popups
   block submit before your errors render. `Checkbox` and `RadioGroup` inside a
   `FormGroup` pick up `error` too.
+- **Form-level result** ("Saved", "Couldn't save"): `<Alert tone="success" |
+  "error">`, rendered conditionally. Custom success styling uses `--success`.
+  Token names and values: [`TOKENS.md`](./TOKENS.md).
 - **Labelling a `RadioGroup`:** `<Label id="plan-label">` + `<RadioGroup
   aria-labelledby="plan-label">` (a `<label>` can't point at a group).
 - Controlled components need `"use client"` in Next.js RSC.
@@ -66,7 +69,7 @@ localStorage) and list choices from `MANHART_THEMES`. Restore on load with
 | Forms | `FormGroup`, `Label`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` / `RadioGroup`, `Switch`, `SegmentedControl`, `SearchBar` |
 | Actions | `Button`, `Dropdown`, `CopyField` / `CopyButton`, `TextLink` |
 | Layout | `AppBar`, `Sidebar`, `ContentLayout`, `Card`, `List` / `ListRow`, `TableOfContents`, `Tabs` |
-| Feedback | `Badge`, `Progress`, `Skeleton`, `Modal` |
+| Feedback | `Alert`, `Badge`, `Progress`, `Skeleton`, `Modal` |
 | Media | `Media`, `Lightbox`, `MaskedIcon`, icons |
 | Theme | `ThemeToggle` |
 
@@ -103,6 +106,11 @@ the quick start.
 
 `themes.json` lists `{ name, label, className }` so app theme-togglers can
 stay in sync with the package instead of hardcoding the list.
+
+## Token reference
+
+Every token with its value in every theme: **[`TOKENS.md`](./TOKENS.md)**
+(generated from `dist/tokens.css` on build).
 
 ## Token categories
 

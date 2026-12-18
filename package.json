@@ -20,13 +20,15 @@
   "files": [
     "dist",
     "src",
-    "themes.json"
+    "themes.json",
+    "TOKENS.md"
   ],
   "scripts": {
     "build:tokens": "sass src/index.scss dist/tokens.css --no-source-map --style=expanded",
     "build:components": "tsup",
     "build:prompts": "node scripts/gen-prompts.mjs",
-    "build": "pnpm build:tokens && pnpm build:prompts && pnpm build:components",
+    "build:token-ref": "node scripts/gen-token-reference.mjs",
+    "build": "pnpm build:tokens && pnpm build:token-ref && pnpm build:prompts && pnpm build:components",
     "watch:tokens": "sass --watch src/index.scss dist/tokens.css --no-source-map",
     "dev": "tsup --watch",
     "dev:docs": "pnpm -C ../ui.manhart.io run dev:local"
