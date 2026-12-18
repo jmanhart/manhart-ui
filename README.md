@@ -83,7 +83,7 @@ framework; the storage key is `"manhart-theme"`):
   bottom margin, no wrapper gap needed. For that same rhythm, put a bare
   `Checkbox` / `Switch` row in a `FormGroup` too (no `Label` needed).
 - **Sizes:** `Input`, `Select`, `Textarea`, `Checkbox`, `RadioGroup`,
-  `Switch`, `Button` and `SegmentedControl` all take
+  `Switch`, `Button`, `SegmentedControl` and `Table` / `DataTable` all take
   `size="small" | "medium" | "large"` (default `"medium"`). Use one size
   across a form.
 - **Required fields:** show it with `<Label required>` (asterisk) and enforce
@@ -111,6 +111,7 @@ framework; the storage key is `"manhart-theme"`):
 | Forms | `FormGroup`, `Label`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` / `RadioGroup`, `Switch`, `SegmentedControl`, `SearchBar` |
 | Actions | `Button`, `Dropdown`, `CopyField` / `CopyButton`, `TextLink` |
 | Layout | `AppBar`, `Sidebar`, `ContentLayout`, `Card`, `List` / `ListRow`, `TableOfContents`, `Tabs` |
+| Data | `DataTable`, `Table` / `TableHead` / `TableBody` / `TableRow` / `TableHeaderCell` / `TableCell` |
 | Feedback | `Alert`, `Badge`, `Progress`, `Skeleton`, `Modal` |
 | Media | `Media`, `Lightbox`, `MaskedIcon`, icons |
 | Theme | `ThemeToggle` |

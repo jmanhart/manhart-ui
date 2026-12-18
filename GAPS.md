@@ -40,6 +40,21 @@ Format: `[status] title — what's needed · seen in (apps) · notes`.
     Chevron fixed direction; mixed stroke vs fill drawing styles.
   · seen in: spec review, not yet in an app.
 
+- **[next] Table roadmap** — v1 (0.40.0) is primitives + `DataTable` with
+  typed columns, sizes, sticky header, empty state, clickable / selected
+  rows. Grow `DataTable` (primitives stay as they are):
+  - *Sorting*: `sortable` per column + `sort` / `onSortChange` (controlled),
+    header button with `aria-sort`; `key` is already the sort key.
+  - *Row selection*: checkbox column via `selection` / `onSelectionChange`,
+    reusing `Checkbox` (incl. indeterminate header).
+  - *Density / zebra*: `striped` modifier if a data-heavy app asks for it.
+  - *Loading*: `loading` → `Skeleton` rows. *Pagination*: a separate
+    `Pagination` component composed under the table, not baked in.
+  - *Responsive*: stacked-card layout below a breakpoint (opt-in).
+  - *Cell menus*: the scroll wrapper clips `Select` / `Dropdown` menus; needs
+    a portal-rendered menu before in-cell pickers work.
+  · first consumer: ui.manhart.io PropsTable (every Props section).
+
 ## Closed
 
 - **[done] Success colour + status message** — `--success` token per theme
