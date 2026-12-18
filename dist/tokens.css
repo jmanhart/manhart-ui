@@ -185,6 +185,7 @@ html.theme-transitioning *::after {
   --red100: #c60202;
   --red200: #ff8484;
   --red300: #ffb3b3;
+  --success: var(--green100);
   /* Accent: the one loud color, for the primary call to action
      (Button variant="accent"). Dark inherits these. */
   --accent: var(--orange100);
@@ -224,6 +225,7 @@ html.theme-transitioning *::after {
   --red100: #c60202;
   --red200: #ff8484;
   --red300: #ffb3b3;
+  --success: var(--green200);
   --sb-track: #171717;
   --sb-thumb: #4e3f58;
   --sb-hover: #d1d1d1;
@@ -269,6 +271,7 @@ html.theme-transitioning *::after {
   --red100: #c60202;
   --red200: #ff8484;
   --red300: #ffb3b3;
+  --success: #0b5d2a;
   --sb-track: #ff8a5f;
   --sb-thumb: #aa3300;
   --sb-hover: #8f2900;
@@ -315,6 +318,7 @@ html.theme-transitioning *::after {
   --red100: #ff0000;
   --red200: #ff3333;
   --red300: #ff6666;
+  --success: var(--text-primary);
   --sb-track: #1a0000;
   --sb-thumb: #5c0000;
   --sb-hover: #ff3333;
