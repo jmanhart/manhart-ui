@@ -9,6 +9,20 @@ Import:
 import { AppBar } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLElement>` (`id`, `className`, `style`, `aria-*`, …);
+spread onto the root `<header>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `brand` | `ReactNode` | — | Logo / wordmark, left side. Not rendered when `null`/`undefined`. |
+| `links` | `AppBarLink[]` | `[]` | `{ label: ReactNode; href: string; active?: boolean; external?: boolean }[]`. Rendered in the desktop row and the mobile overlay. |
+| `actions` | `ReactNode` | — | Trailing content (e.g. `ThemeToggle`). Also rendered at the bottom of the mobile overlay. |
+
+`AppBarLink`: `active` sets `aria-current="page"` (highlighted); `external`
+adds `target="_blank" rel="noopener noreferrer"`.
+
 Example:
 ```tsx
 import { AppBar, ThemeToggle } from "manhart-ui";

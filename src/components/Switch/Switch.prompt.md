@@ -9,6 +9,16 @@ Import:
 import { Switch } from "manhart-ui";
 ```
 
+Props:
+
+Extends `InputHTMLAttributes<HTMLInputElement>` (minus `type` and native
+`size`): `checked`, `defaultChecked`, `onChange`, `disabled`, `name`…
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | — | Text beside the toggle (whole row clickable). |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Knob 16 / 22 / 28px; track 40×24 / 52×30 / 64×36. |
+
 Example:
 ```tsx
 import { Switch } from "manhart-ui";

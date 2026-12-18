@@ -9,6 +9,28 @@ Import:
 import { Radio, RadioGroup } from "manhart-ui";
 ```
 
+Props:
+
+`RadioGroupProps`:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `name` | `string` | — | Shared input name (required). |
+| `value` | `string` | — | Controlled selected value. |
+| `defaultValue` | `string` | — | Uncontrolled initial value. |
+| `onChange` | `(value: string) => void` | — | Fires with the picked value. |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Dot 16 / 22 / 28px for every child. |
+| `invalid` | `boolean` | `false` | `aria-invalid` + red dots; automatic inside a `FormGroup` with `error`. |
+| …div attributes | | | `aria-label`, `aria-labelledby`, `id`, `className`… go on the group. |
+
+`RadioProps` (extends input attributes minus `type` / native `size`):
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `string` | — | This option's value. |
+| `label` | `ReactNode` | — | Text beside the dot. |
+| `size` | `"small" \| "medium" \| "large"` | group's | Overrides the group size. |
+
 Example:
 ```tsx
 import { FormGroup, Label, Radio, RadioGroup } from "manhart-ui";

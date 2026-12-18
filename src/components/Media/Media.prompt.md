@@ -9,6 +9,24 @@ Import:
 import { Media } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLElement>` (minus the props below); `className`,
+`style`, `id`, `data-*`, handlers go to the outer `<figure>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `src` | `string` | — | Required. Image or video URL. Ignored for video when `sources` is non-empty. |
+| `alt` | `string` | — | Required. `<img alt>`; for video becomes `aria-label`. |
+| `type` | `"image" \| "video"` | auto | Force the element kind. Auto: video if `sources` non-empty or `src` ends in `.mp4/.webm/.mov/.m4v/.ogv/.ogg` (query/hash allowed). |
+| `sources` | `{ src: string; type?: string }[]` | — | Video `<source>` list (for extension-less CDN URLs). Non-empty ⇒ video. |
+| `poster` | `string` | — | Video poster frame. Ignored for images. |
+| `aspectRatio` | `string \| number` | `"16 / 9"` | CSS `aspect-ratio` of the frame, e.g. `"4 / 3"`, `1`. |
+| `maxWidth` | `string` | `"100%"` | CSS `max-width` of the figure. |
+| `fit` | `MediaFit` = `"cover" \| "contain"` | `"cover"` | `object-fit` of the media inside the frame. |
+| `rounded` | `boolean` | `true` | `--radius-sm` frame corners. |
+| `caption` | `ReactNode` | — | Renders a centered `<figcaption>` below the frame. |
+
 Example:
 ```tsx
 import { Media } from "manhart-ui";

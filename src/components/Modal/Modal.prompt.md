@@ -9,6 +9,22 @@ Import:
 import { Modal } from "manhart-ui";
 ```
 
+Props:
+
+`ModalProps` also spreads the remaining `HTMLAttributes<HTMLDivElement>` onto the
+panel (the `role="dialog"` element), so `id`, `data-*`, `style`, etc. pass through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `open` | `boolean` | — | Controls visibility. When `false`, the component renders `null`. |
+| `onClose` | `() => void` | — | Called on backdrop click, Escape, and the header close button. You own `open`. |
+| `title` | `ReactNode` | — | Optional header title. When set, a header row + close button render and the panel is `aria-labelledby` it. |
+| `children` | `ReactNode` | — | Panel body content. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Max-width of the panel. |
+| `closeOnBackdrop` | `boolean` | `true` | Whether clicking the scrim calls `onClose`. |
+| `closeOnEscape` | `boolean` | `true` | Whether pressing Escape calls `onClose`. |
+| `className` | `string` | — | Extra class on the panel for parent overrides. |
+
 Example:
 ```tsx
 "use client";

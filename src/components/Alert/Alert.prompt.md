@@ -9,6 +9,17 @@ Import:
 import { Alert } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>` (minus `title`): `id`, `className`,
+`aria-*`… pass through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `tone` | `"info" \| "success" \| "error"` | `"info"` | Colour, icon (ⓘ / ✓ / ×) and ARIA role. |
+| `title` | `ReactNode` | — | Optional bold first line. |
+| `children` | `ReactNode` | — | The message. |
+
 Example:
 ```tsx
 import { Alert } from "manhart-ui";

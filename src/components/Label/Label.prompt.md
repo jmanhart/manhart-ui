@@ -9,6 +9,14 @@ Import:
 import { Label } from "manhart-ui";
 ```
 
+Props:
+
+Extends `LabelHTMLAttributes<HTMLLabelElement>` (`htmlFor`, `id`, …).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `required` | `boolean` | `false` | Appends a red ` *`. Visual only. |
+
 Example:
 ```tsx
 import { FormGroup, Label, Input } from "manhart-ui";

@@ -9,6 +9,19 @@ Import:
 import { Checkbox } from "manhart-ui";
 ```
 
+Props:
+
+Extends `InputHTMLAttributes<HTMLInputElement>` (minus `type` and native
+`size`): `checked`, `defaultChecked`, `onChange`, `disabled`, `required`,
+`name`, `value`… pass to the input.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | — | Text beside the box (the whole row is clickable). |
+| `indeterminate` | `boolean` | `false` | Mixed state — shows a dash. |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Box 16 / 22 / 28px. |
+| `invalid` | `boolean` | `false` | Red box + `aria-invalid`; automatic inside a `FormGroup` with `error`. |
+
 Example:
 ```tsx
 import { Checkbox, FormGroup } from "manhart-ui";

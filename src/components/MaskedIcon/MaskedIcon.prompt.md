@@ -9,6 +9,17 @@ Import:
 import { MaskedIcon } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLSpanElement>`; rest props go to the outer `<span>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `src` | `string` | — | Required. URL used as `mask-image`. |
+| `size` | `number \| string` | `24` | Glyph width/height; a number means px, a string is any CSS length. |
+| `badge` | `boolean` | `false` | Wrap the glyph in a bordered pill/circle; badge grows around the `size` glyph. |
+| `label` | `string` | — | Accessible name. Set ⇒ `role="img"` + `aria-label`; unset ⇒ `aria-hidden`. |
+
 Example:
 ```tsx
 import { MaskedIcon } from "manhart-ui";

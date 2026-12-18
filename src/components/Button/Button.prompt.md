@@ -9,6 +9,22 @@ Import:
 import { Button } from "manhart-ui";
 ```
 
+Props:
+
+Extends `ButtonHTMLAttributes<HTMLButtonElement>`, so `onClick`, `type`,
+`aria-*`, `form`, and every native button attribute pass straight through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `"primary" \| "secondary" \| "tertiary" \| "accent"` | `"primary"` | Visual weight. |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Visual size. |
+| `iconLeft` | `ReactNode` | — | Node rendered before the label. |
+| `iconRight` | `ReactNode` | — | Node rendered after the label. |
+| `loading` | `boolean` | `false` | Hide the label, show a spinner, and disable the button. |
+| `disabled` | `boolean` | `false` | Native disabled state (also set implicitly by `loading`). |
+| `children` | `ReactNode` | — | The label. Optional — an icon-only button is valid. |
+| `className` | `string` | `""` | Extra class on the root for parent overrides. |
+
 Example:
 ```tsx
 import { Button } from "manhart-ui";

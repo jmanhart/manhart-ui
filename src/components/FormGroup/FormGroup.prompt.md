@@ -9,6 +9,15 @@ Import:
 import { FormGroup } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `hint` | `ReactNode` | — | Helper text under the field. |
+| `error` | `ReactNode` | — | Error text under the field; replaces `hint` and marks the field invalid. |
+
 Example:
 ```tsx
 import { FormGroup, Label, Input } from "manhart-ui";

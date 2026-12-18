@@ -9,6 +9,19 @@ Import:
 import { Progress } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>`; extra props (`id`, `style`,
+`aria-*`, …) go to the outer `role="progressbar"` `<div>` and are spread last,
+so they can override the ARIA attributes below.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `number` | — | Required. Current amount, clamped to `[0, max]`. |
+| `max` | `number` | `100` | Upper bound. `max <= 0` renders an empty fill. |
+| `label` | `string` | — | Becomes `aria-label`. |
+| `className` | `string` | `""` | Appended to `mui-progress`. |
+
 Example:
 ```tsx
 import { Progress } from "manhart-ui";

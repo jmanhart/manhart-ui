@@ -9,6 +9,20 @@ Import:
 import { TextLink } from "manhart-ui";
 ```
 
+Props:
+
+Extends `AnchorHTMLAttributes<HTMLAnchorElement>` — `href`, `target`, `rel`,
+`onClick`, `aria-*`, etc. all pass through to the underlying `<a>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `active` | `boolean` | `false` | Marks the current/selected link — applies the hover treatment and sets `aria-current="page"`. |
+| `size` | `"small" \| "medium" \| "large"` | — | Type-scale size. Omit to inherit the surrounding font-size. |
+| `arrow` | `boolean` | `false` | Add a trailing arrow glyph that slides on hover. |
+| `arrowDirection` | `"right" \| "up-right"` | `"right"` | Which arrow — `→` (same page) or `↗` (external / new context). |
+| `className` | `string` | — | Extra class on the anchor for parent overrides. |
+| `children` | `ReactNode` | — | Link text. |
+
 Example:
 ```tsx
 import { TextLink } from "manhart-ui";

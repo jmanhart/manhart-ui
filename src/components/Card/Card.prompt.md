@@ -9,6 +9,20 @@ Import:
 import { Card } from "manhart-ui";
 ```
 
+Props:
+
+`CardProps` extends the native element attributes, so any `HTMLAttributes`
+(`onClick`, `style`, `id`, `aria-*`) pass straight through. When `href` is set,
+`target` / `rel` / `download` are also accepted.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `"default" \| "interactive"` | `"default"` | `interactive` adds hover elevation. Implied whenever `href` is set. |
+| `href` | `string` | — | When set, the card renders as an `<a>` (and becomes interactive). |
+| `children` | `ReactNode` | — | Card content — composed by you. |
+| `className` | `string` | — | Extra class on the root for parent overrides. |
+| `target` / `rel` / `download` | anchor attrs | — | Forwarded only when `href` is set. |
+
 Example:
 ```tsx
 import { Card, Badge } from "manhart-ui";

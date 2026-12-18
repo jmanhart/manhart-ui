@@ -9,6 +9,19 @@ Import:
 import { Lightbox } from "manhart-ui";
 ```
 
+Props:
+
+Extends `ButtonHTMLAttributes<HTMLButtonElement>` minus `onClick` and `type`;
+remaining props (`className`, `style`, `disabled`, `aria-*`…) go to the
+thumbnail `<button>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `src` | `string` | — | Required. Thumbnail image URL. |
+| `alt` | `string` | — | Required. Alt text for both images; also builds the thumbnail `aria-label` and dialog `aria-label`. |
+| `zoomSrc` | `string` | `src` | Larger image shown in the overlay. |
+| `caption` | `ReactNode` | — | Shown under the zoomed image only (not under the thumbnail). |
+
 Example:
 ```tsx
 import { Lightbox } from "manhart-ui";

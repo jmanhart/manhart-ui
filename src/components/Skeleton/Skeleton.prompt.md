@@ -9,6 +9,19 @@ Import:
 import { Skeleton } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLSpanElement>` (minus the props below); rest is
+spread on the `<span>`. `style` is merged after the sizing styles, so it wins.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `width` | `number \| string` | — | Inline `width` (numbers = px). Unset → fills the line (it's `display: block`). |
+| `height` | `number \| string` | — | Inline `height`. Unset → **0 tall**; set it. |
+| `radius` | `number \| string` | — | Inline `border-radius`; else `--radius-sm`. Ignored when `circle`. |
+| `circle` | `boolean` | `false` | `border-radius: 50%`. Give equal `width`/`height`. |
+| `className` | `string` | `""` | Appended to `mui-skeleton`. |
+
 Example:
 ```tsx
 import { Skeleton } from "manhart-ui";

@@ -9,6 +9,20 @@ Import:
 import { ContentLayout } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>`; spread onto the root `<div>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `"split" \| "prose"` | `"split"` | Sidebar + content, or a single centered column. |
+| `sidebar` | `ReactNode` | — | Left-rail content. Split only. |
+| `leftRatio` | `number` | `1` | Sidebar flex-grow (`flex: <n> 1 0`). Split only. |
+| `rightRatio` | `number` | `2` | Content flex-grow. Split only. |
+| `stickyLeft` | `boolean` | `false` | Sidebar sticks while content scrolls. Split only. |
+| `maxWidth` | `"narrow" \| "standard" \| "medium" \| "wide"` (`ProseWidth`) | `"standard"` | Prose column cap: 48ch / 68ch / 90ch / `--container-lg`. Prose only. |
+| `children` | `ReactNode` | — | Main content. |
+
 Example:
 ```tsx
 import type { CSSProperties } from "react";

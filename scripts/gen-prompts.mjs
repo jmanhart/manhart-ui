@@ -85,6 +85,10 @@ function bullets(section) {
 
 function buildPrompt(name, { fm, body }) {
   const lead = extractLead(body);
+  // The full props tables (incl. sub-type tables like DataTableColumn), so an
+  // LLM never has to guess a prop name — the blind tests showed it otherwise
+  // probes the compiler for "Did you mean".
+  const props = extractSection(body, "Props");
   const example = firstCodeFence(extractSection(body, "Example"));
   const rules = [UNIVERSAL_RULE, ...bullets(extractSection(body, "Gotchas"))];
 
@@ -101,6 +105,7 @@ function buildPrompt(name, { fm, body }) {
     fm.import || `import { ${name} } from "manhart-ui";`,
     "```",
   );
+  if (props) lines.push("", "Props:", "", props);
   if (example) lines.push("", "Example:", "```tsx", example, "```");
   if (rules.length) {
     lines.push("", "Rules:");

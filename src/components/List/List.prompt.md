@@ -9,6 +9,14 @@ Import:
 import { List, ListRow } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>`; spread onto the root `<div>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | `ListRow`s. |
+
 Example:
 ```tsx
 import { Badge, List, ListRow } from "manhart-ui";

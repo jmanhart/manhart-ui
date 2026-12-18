@@ -9,6 +9,20 @@ Import:
 import { Input } from "manhart-ui";
 ```
 
+Props:
+
+`InputProps` extends `InputHTMLAttributes<HTMLInputElement>` (minus the native
+numeric `size`), so every native input prop (`value`, `onChange`,
+`placeholder`, `disabled`, `readOnly`, `required`, `name`, `type`, `min`,
+`max`, `pattern`, `ref`…) passes straight through. Additions:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | 40 / 52 / 64px tall (14 / 16 / 18px type). Matches `Select` and `Textarea` at the same size. |
+| `invalid` | `boolean` | `false` | Red border + faint red tint; sets `aria-invalid`. Automatic inside a `FormGroup` with `error`. |
+| `type` | `string` | `"text"` | Native input type. Defaulted to `"text"`. |
+| `className` | `string` | — | Extra class on the input for parent overrides. |
+
 Example:
 ```tsx
 import { FormGroup, Label, Input } from "manhart-ui";

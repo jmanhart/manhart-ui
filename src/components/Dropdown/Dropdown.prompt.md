@@ -9,6 +9,30 @@ Import:
 import { Dropdown } from "manhart-ui";
 ```
 
+Props:
+
+`DropdownProps` also spreads the remaining `HTMLAttributes<HTMLDivElement>` onto
+the root `<div>`, so `id`, `data-*`, `style`, etc. pass through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `DropdownItem[]` | — | The menu options. |
+| `value` | `string` | — | The selected item's `value`. Marks the matching row checked and seeds the default trigger label. |
+| `onSelect` | `(value: string) => void` | — | Fired when a (non-disabled) item is chosen; the menu then closes. |
+| `trigger` | `ReactNode` | — | Custom trigger content. Overrides the derived label. |
+| `label` | `ReactNode` | — | Fallback trigger label when no item is active and no `trigger` is given. |
+| `align` | `"start" \| "end"` | `"start"` | Which edge the menu aligns to (left vs. right). |
+| `children` | `ReactNode` | — | Accepted by the prop type but **not rendered** — menu content comes from `items`. |
+| `className` | `string` | — | Extra class on the root for parent overrides. |
+
+### `DropdownItem`
+
+| Field | Type | Notes |
+|---|---|---|
+| `value` | `string` | Unique key + the value passed to `onSelect`. |
+| `label` | `ReactNode` | Row content; also used as the trigger label when active. |
+| `disabled` | `boolean?` | Non-selectable, skipped by keyboard nav. |
+
 Example:
 ```tsx
 "use client";

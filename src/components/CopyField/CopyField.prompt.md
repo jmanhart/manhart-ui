@@ -9,6 +9,19 @@ Import:
 import { CopyField, CopyButton } from "manhart-ui";
 ```
 
+Props:
+
+Does **not** extend native attributes; only these props are accepted (no
+`id`, `name`, `onChange`, `style`).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `string` | — | Required. Shown in the input and copied. |
+| `label` | `string` | — | `aria-label` of the input; button gets `"Copy <label>"` (else `"Copy"`). |
+| `readOnly` | `boolean` | `true` | Input `readOnly`. |
+| `mono` | `boolean` | `false` | Monospace font (Monaco/Menlo/Ubuntu Mono). |
+| `className` | `string` | `""` | Appended to the wrapper `mui-copy-field`. |
+
 Example:
 ```tsx
 import { CopyButton, CopyField, FormGroup, Label } from "manhart-ui";

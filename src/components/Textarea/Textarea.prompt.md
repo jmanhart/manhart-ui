@@ -9,6 +9,17 @@ Import:
 import { Textarea } from "manhart-ui";
 ```
 
+Props:
+
+Extends `TextareaHTMLAttributes<HTMLTextAreaElement>` — `value`, `onChange`,
+`placeholder`, `maxLength`, `name`, `ref`… pass through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `rows` | `number` | `3` | Visible text rows (initial height). |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Padding + type matching `Input` at the same size. |
+| `invalid` | `boolean` | `false` | Red border + tint; sets `aria-invalid`. Automatic inside a `FormGroup` with `error`. |
+
 Example:
 ```tsx
 import { FormGroup, Label, Textarea } from "manhart-ui";

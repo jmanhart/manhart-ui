@@ -9,6 +9,31 @@ Import:
 import { SearchBar } from "manhart-ui";
 ```
 
+Props:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `suggestions` | `Suggestion[]` | `[]` | List to filter + group. Build these in your app. |
+| `onSearch` | `(query: string) => void` | — | Fired on Enter with no selected row, or on a selection when `onSelectSuggestion` is unset. |
+| `onSelectSuggestion` | `(s: Suggestion) => void` | — | Fired when a suggestion row is chosen. Takes precedence over `onSearch` for selections. |
+| `value` | `string` | — | Controlled value. When set, the field is a controlled filter input. |
+| `onValueChange` | `(query: string) => void` | — | Fires on every keystroke, and on clear/select. Use for live filtering. |
+| `size` | `"small" \| "medium" \| "large" \| "compact"` | `"medium"` | Visual size. |
+| `placeholder` | `string` | `"Search by artist, shop, city, or country…"` | Input placeholder. |
+| `debug` | `boolean` | `false` | Show the per-row type badge (Artist / Shop / Location). |
+| `keepOpen` | `boolean` | `false` | Keep the menu open for styling/testing; disables auto-close. Not for production. |
+| `className` | `string` | — | Extra class on the root for parent overrides. |
+
+### `Suggestion`
+
+| Field | Type | Notes |
+|---|---|---|
+| `label` | `string` | The row's main text; matched against the query. |
+| `type` | `"artist" \| "shop" \| "location"` | Drives the row icon + grouping order. |
+| `detail` | `string?` | Secondary text (e.g. an @handle or city); also matched against the query. |
+| `id` | `number?` | Stable key. |
+| `artistCount` | `number?` | Rendered on `location` rows as "N artists". |
+
 Example:
 ```tsx
 import { useState } from "react";

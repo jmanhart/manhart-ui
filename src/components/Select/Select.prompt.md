@@ -9,6 +9,23 @@ Import:
 import { Select } from "manhart-ui";
 ```
 
+Props:
+
+Other props (`id`, `disabled`, `aria-*`, `onBlur`, …) go to the trigger
+`<button>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `options` | `SelectOption[]` | — | `{ value: string; label: string; disabled?: boolean }[]`. |
+| `value` | `string` | — | Controlled value. Use `""` for "nothing selected". |
+| `defaultValue` | `string` | — | Uncontrolled initial value. |
+| `onChange` | `(value: string) => void` | — | Fires with the picked option's `value` (only when it changes). |
+| `placeholder` | `string` | — | Shown (dimmed) while no option matches `value`. |
+| `name` | `string` | — | Submits the value with a `<form>` via a hidden input. |
+| `required` | `boolean` | — | Sets `aria-required`. Does **not** block native form submit. |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | 40 / 52 / 64px, matching `Input`. |
+| `invalid` | `boolean` | `false` | Red border; automatic inside a `FormGroup` with `error`. |
+
 Example:
 ```tsx
 import { FormGroup, Label, Select } from "manhart-ui";

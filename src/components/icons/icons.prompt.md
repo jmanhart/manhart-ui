@@ -9,6 +9,17 @@ Import:
 import { GithubIcon } from "manhart-ui";
 ```
 
+Props:
+
+Extends `SVGProps<SVGSVGElement>`; everything else (`className`, `style`,
+`color`, `strokeWidth`, `aria-label`, `role`, …) is spread onto the `<svg>`
+last and overrides defaults.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `number \| string` | `"1em"` | Sets both `width` and `height`. Number = px. |
+| `aria-hidden` | `boolean \| "true" \| "false"` | `true` | Pass `false` (plus `aria-label` + `role="img"`) for a meaningful standalone icon. |
+
 Example:
 ```tsx
 import { GithubIcon, SearchIcon } from "manhart-ui";

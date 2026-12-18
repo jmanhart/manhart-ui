@@ -9,6 +9,28 @@ Import:
 import { Tabs } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>` (minus the keys below and `onChange`);
+extra props spread onto the root `role="tablist"` div.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `tabs` | `TabItem[]` | — | The tabs to render, in order. Required. |
+| `value` | `string` | — | Controlled active value. When set, the component does not manage its own state. |
+| `defaultValue` | `string` | first tab's `value` | Initial active value in uncontrolled mode. |
+| `onChange` | `(value: string) => void` | — | Fired whenever a tab is selected (click or keyboard). |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Lays the tablist out as a row or a column; also swaps the arrow-key axis. |
+| `className` | `string` | `""` | Extra class on the root for parent overrides. |
+
+### `TabItem`
+
+| Field | Type | Notes |
+|---|---|---|
+| `value` | `string` | Stable identity; the string passed to `onChange` and compared against `value` / `defaultValue`. |
+| `label` | `ReactNode` | The tab's visible content (text, or text + icon). |
+| `disabled` | `boolean?` | Renders the tab non-interactive and skips it in arrow-key navigation. |
+
 Example:
 ```tsx
 import { useState } from "react";

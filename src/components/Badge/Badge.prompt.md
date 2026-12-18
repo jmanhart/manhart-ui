@@ -9,6 +9,28 @@ Import:
 import { Badge } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLElement>`, so `onClick`, `aria-*`, `title`, etc. pass
+through to the rendered element.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `text` | `string` | — | Plain chip text. Alias for `children`. |
+| `label` | `string` | — | Stat label, e.g. `"Posts"` — pair with `value`. |
+| `value` | `string \| number` | — | Stat value, e.g. `23`. |
+| `valueKey` | `string` | — | Sets `data-stat-key` on the value span (live re-count hook). |
+| `icon` | `ReactNode` | — | Leading icon node. |
+| `variant` | `"default" \| "primary" \| "secondary" \| "tertiary"` | `"default"` | Visual weight. |
+| `size` | `"small" \| "medium"` | `"small"` | Visual size. |
+| `interactive` | `boolean` | `true` | When `false`, renders a static, non-hoverable chip (stats, status). |
+| `selected` | `boolean` | `false` | Filled/active state — selected filter or active status. |
+| `href` | `string` | — | Renders the badge as an `<a>`. |
+| `external` | `boolean` | `false` | Open the link in a new tab (adds `target="_blank"` + `rel`). |
+| `as` | `"span" \| "a" \| "button"` | `"span"` | Element override. `href` always wins to `"a"`. |
+| `children` | `ReactNode` | — | Same as `text`. |
+| `className` | `string` | `""` | Extra class on the root. |
+
 Example:
 ```tsx
 import { Badge } from "manhart-ui";
@@ -41,3 +63,4 @@ Rules:
 - `text` and `children` are the same slot (`text` wins); don't pass both.
 - Hover styling is suppressed for `interactive={false}` and for icon-only chips — a static stat badge intentionally won't react to the pointer.
 - Small `text` is auto-UPPERCASED + letter-spaced; pre-formatted casing will be overridden at `size="small"`.
+- No status colours: there is no `tone` / `status` prop, and `variant` is visual weight only. Map statuses to variants (e.g. primary for the notable one, tertiary for the rest); use `Alert` when the status itself is the message.

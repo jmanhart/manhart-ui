@@ -9,6 +9,18 @@ Import:
 import { TableOfContents } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLElement>`; spread onto the root `<nav>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `TocItem[]` | — | `{ id: string; label: string }[]`. Omit to auto-collect from the DOM. |
+| `selector` | `string` | `"[data-toc-title]"` | CSS selector for auto-collection (only when `items` is omitted). |
+| `rootMargin` | `string` | `"-20% 0px -60% 0px"` | IntersectionObserver `rootMargin` for active-section detection. |
+| `smooth` | `boolean` | `true` | Smooth vs instant scroll on click. |
+| `ariaLabel` | `string` | `"Table of contents"` | `aria-label` of the `<nav>`. |
+
 Example:
 ```tsx
 import { ContentLayout, TableOfContents } from "manhart-ui";

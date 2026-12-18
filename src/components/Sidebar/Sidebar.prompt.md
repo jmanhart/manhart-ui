@@ -9,6 +9,42 @@ Import:
 import { Sidebar } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLElement>`; extra props spread onto the root
+`<aside>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `header` | `ReactNode` | — | Region pinned at the top (brand, actions, a ThemeToggle). Omitted entirely when nullish. |
+| `footer` | `ReactNode` | — | Region pinned at the bottom (version, links, credits), above a full-bleed top divider. Omitted when nullish. |
+| `navLabel` | `string` | `"Sidebar"` | Accessible name for the `<nav>` landmark. |
+| `children` | `ReactNode` | — | The grouped nav content — `SidebarGroup` / `SidebarItem`. |
+| `className` | `string` | `""` | Extra class on the root `<aside>`. |
+
+### `SidebarGroupProps`
+
+Extends `HTMLAttributes<HTMLDivElement>` (minus `title`).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `ReactNode` | — | Optional uppercase section label, rendered above the items. |
+| `children` | `ReactNode` | — | The group's `SidebarItem`s. |
+| `className` | `string` | `""` | Extra class on the group. |
+
+### `SidebarItemProps`
+
+Also accepts arbitrary extra props (`Record<string, unknown>`) — `href`, `to`,
+`onClick`, etc. — spread onto the rendered element.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `as` | `ElementType` | `"a"` | Element/component to render. Pass a router `Link` here. |
+| `active` | `boolean` | `false` | Marks the item current — active highlight + `aria-current="page"`. |
+| `icon` | `ReactNode` | — | Optional leading glyph. |
+| `children` | `ReactNode` | — | The item's label. |
+| `className` | `string` | `""` | Extra class on the item. |
+
 Example:
 ```tsx
 import { Sidebar, SidebarGroup, SidebarItem } from "manhart-ui";

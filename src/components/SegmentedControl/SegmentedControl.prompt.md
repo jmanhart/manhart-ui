@@ -9,6 +9,26 @@ Import:
 import { SegmentedControl } from "manhart-ui";
 ```
 
+Props:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `options` | `SegmentedOption<T>[]` | — | The segments, in order. |
+| `value` | `T` | — | The currently-selected value. Controlled — always pass it. |
+| `onChange` | `(value: T) => void` | — | Called with the picked value. |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Visual size. |
+| `fullWidth` | `boolean` | `false` | Stretch to fill the container; options share the width equally. |
+| `aria-label` | `string` | — | Accessible name for the group. |
+| `className` | `string` | — | Extra class on the root for parent overrides. |
+
+### `SegmentedOption<T>`
+
+| Field | Type | Notes |
+|---|---|---|
+| `value` | `T` | Reported to `onChange` when this segment is picked; also the React key. |
+| `label` | `ReactNode` | Visible label. |
+| `icon` | `ReactNode?` | Optional leading glyph. |
+
 Example:
 ```tsx
 import { useState } from "react";

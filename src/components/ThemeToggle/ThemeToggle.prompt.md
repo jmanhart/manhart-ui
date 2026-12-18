@@ -9,6 +9,22 @@ Import:
 import { ThemeToggle } from "manhart-ui";
 ```
 
+Props:
+
+Extends `ButtonHTMLAttributes<HTMLButtonElement>` minus `onClick` and `type`
+(always `type="button"`, click always cycles). Rest is spread on the
+`<button>` after `aria-label`, so `aria-label` is overridable.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `themes` | `ThemeOption[]` | `MANHART_THEMES` | Cycle order. `{ name, label }[]`. |
+| `defaultTheme` | `string` | `DEFAULT_THEME` (`"dark"`) | Used when nothing valid is stored; also the SSR/first-render theme. |
+| `storageKey` | `string` | `THEME_STORAGE_KEY` (`"manhart-theme"`) | localStorage key. |
+| `onThemeChange` | `(theme: string) => void` | — | Receives the new theme **name** (not an event) after each click. |
+| `renderLabel` | `(theme: ThemeOption) => ReactNode` | — | Custom content for the active theme; wins over `icons`. |
+| `icons` | `Record<string, ReactNode>` | — | Theme name → glyph; shows the active icon instead of the label. Pass `MANHART_THEME_ICONS` for the default set. |
+| `className` | `string` | `""` | Appended to `mui-theme-toggle`. |
+
 Example:
 ```tsx
 "use client";
