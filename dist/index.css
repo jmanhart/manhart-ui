@@ -295,6 +295,16 @@ a.mui-card {
   font-size: 1rem;
   line-height: 1.5;
 }
+.mui-input--small {
+  padding: var(--space-2) var(--space-3);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.mui-input--large {
+  padding: var(--space-4) var(--space-5);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
 .mui-input::placeholder {
   color: var(--text-secondary);
   opacity: 0.7;
@@ -341,6 +351,16 @@ a.mui-card {
   font-size: 1rem;
   line-height: 1.5;
   resize: vertical;
+}
+.mui-textarea--small {
+  padding: var(--space-2) var(--space-3);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.mui-textarea--large {
+  padding: var(--space-4) var(--space-5);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
 }
 .mui-textarea::placeholder {
   color: var(--text-secondary);
@@ -623,6 +643,21 @@ a.mui-card {
   text-align: left;
   cursor: pointer;
 }
+.mui-select--small .mui-select__control {
+  padding: var(--space-2) var(--space-3);
+  padding-right: var(--space-7);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.mui-select--large .mui-select__control {
+  padding: var(--space-4) var(--space-5);
+  padding-right: var(--space-8);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+.mui-select--large .mui-select__chevron {
+  right: var(--space-4);
+}
 .mui-select__value,
 .mui-select__placeholder {
   overflow: hidden;
@@ -696,6 +731,12 @@ a.mui-card {
   font-size: 1rem;
   line-height: 1.5;
   cursor: pointer;
+}
+.mui-select--small .mui-select__option {
+  font-size: 0.875rem;
+}
+.mui-select--large .mui-select__option {
+  font-size: 1.125rem;
 }
 .mui-select__option[aria-selected=true] {
   background-color: var(--surface200);

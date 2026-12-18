@@ -124,13 +124,14 @@ function FormGroup({ hint, error, className = "", children, ...rest }) {
 import { jsx as jsx5 } from "react/jsx-runtime";
 function Input({
   type = "text",
+  size = "medium",
   invalid: invalidProp = false,
   className = "",
   "aria-describedby": describedByProp,
   ...rest
 }) {
   const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
-  const classes = ["mui-input", invalid && "mui-input--invalid", className].filter(Boolean).join(" ");
+  const classes = ["mui-input", `mui-input--${size}`, invalid && "mui-input--invalid", className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsx5(
     "input",
     {
@@ -147,13 +148,19 @@ function Input({
 import { jsx as jsx6 } from "react/jsx-runtime";
 function Textarea({
   rows = 3,
+  size = "medium",
   invalid: invalidProp = false,
   className = "",
   "aria-describedby": describedByProp,
   ...rest
 }) {
   const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
-  const classes = ["mui-textarea", invalid && "mui-textarea--invalid", className].filter(Boolean).join(" ");
+  const classes = [
+    "mui-textarea",
+    `mui-textarea--${size}`,
+    invalid && "mui-textarea--invalid",
+    className
+  ].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsx6(
     "textarea",
     {
@@ -1101,6 +1108,7 @@ function Select({
   onChange,
   name,
   required,
+  size = "medium",
   invalid: invalidProp = false,
   disabled,
   id,
@@ -1222,6 +1230,7 @@ function Select({
   }
   const classes = [
     "mui-select",
+    `mui-select--${size}`,
     invalid && "mui-select--invalid",
     open && "mui-select--open",
     className

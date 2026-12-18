@@ -66,7 +66,10 @@ type CardProps = CardBaseProps & Omit<HTMLAttributes<HTMLElement>, keyof CardBas
  */
 declare function Card({ variant, href, className, children, ...rest }: CardProps): react.JSX.Element;
 
-interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+type InputSize = "small" | "medium" | "large";
+interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
+    /** Visual size: 40 / 52 / 64px tall. */
+    size?: InputSize;
     /** Visual validation state, driving border/background accents. */
     invalid?: boolean;
 }
@@ -74,9 +77,12 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
  * Input — the shared text-field primitive. Styling is driven entirely by
  * manhart-ui tokens, so it adapts across every theme the host app loads.
  */
-declare function Input({ type, invalid: invalidProp, className, "aria-describedby": describedByProp, ...rest }: InputProps): react.JSX.Element;
+declare function Input({ type, size, invalid: invalidProp, className, "aria-describedby": describedByProp, ...rest }: InputProps): react.JSX.Element;
 
+type TextareaSize = "small" | "medium" | "large";
 interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+    /** Visual size; padding and type match Input at the same size. */
+    size?: TextareaSize;
     /** Visual validation state, driving border/background accents. */
     invalid?: boolean;
 }
@@ -85,7 +91,7 @@ interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
  * entirely by manhart-ui tokens, so it adapts across every theme the host
  * app loads.
  */
-declare function Textarea({ rows, invalid: invalidProp, className, "aria-describedby": describedByProp, ...rest }: TextareaProps): react.JSX.Element;
+declare function Textarea({ rows, size, invalid: invalidProp, className, "aria-describedby": describedByProp, ...rest }: TextareaProps): react.JSX.Element;
 
 interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
     /** Append a required-field indicator after the label text. */
@@ -242,7 +248,10 @@ interface SelectProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "chi
     required?: boolean;
     /** Visual validation state, driving the border accent. */
     invalid?: boolean;
+    /** Visual size: 40 / 52 / 64px tall, matching Input. */
+    size?: SelectSize;
 }
+type SelectSize = "small" | "medium" | "large";
 /**
  * Select — the shared single-choice picker. A field-styled trigger opens a
  * token-styled listbox (no OS menu), so it adapts across every theme the host
@@ -250,7 +259,7 @@ interface SelectProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "chi
  * trigger; arrows / Home / End / type-ahead move the active option, Enter or
  * Space picks it, Escape or Tab closes.
  */
-declare function Select({ options, placeholder, value: valueProp, defaultValue, onChange, name, required, invalid: invalidProp, disabled, id, className, "aria-describedby": describedByProp, onKeyDown, onBlur, ...rest }: SelectProps): react.JSX.Element;
+declare function Select({ options, placeholder, value: valueProp, defaultValue, onChange, name, required, size, invalid: invalidProp, disabled, id, className, "aria-describedby": describedByProp, onKeyDown, onBlur, ...rest }: SelectProps): react.JSX.Element;
 
 interface TabItem {
     value: string;
@@ -862,4 +871,4 @@ interface SegmentedControlProps<T extends string = string> {
  */
 declare function SegmentedControl<T extends string = string>({ options, value, onChange, size, "aria-label": ariaLabel, fullWidth, className, }: SegmentedControlProps<T>): react.JSX.Element;
 
-export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, sampleSuggestions, useSuggestionNav };
+export { AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, TableOfContents, type TableOfContentsProps, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, sampleSuggestions, useSuggestionNav };
