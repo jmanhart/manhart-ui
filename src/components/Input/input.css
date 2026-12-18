@@ -20,11 +20,12 @@
 }
 
 /* Filled — a field with content darkens its border, matching manhart.io. */
-.mui-input:not(:placeholder-shown) {
+/* :where() keeps these at class specificity so --invalid (declared later) wins. */
+.mui-input:where(:not(:placeholder-shown)) {
   border-color: var(--surface300);
 }
 
-.mui-input:not(:disabled):hover {
+.mui-input:where(:not(:disabled):hover) {
   border-color: var(--surface300);
 }
 

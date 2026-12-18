@@ -20,11 +20,12 @@
   opacity: 0.7;
 }
 
-.mui-textarea:not(:placeholder-shown) {
+/* :where() keeps these at class specificity so --invalid (declared later) wins. */
+.mui-textarea:where(:not(:placeholder-shown)) {
   border-color: var(--surface300);
 }
 
-.mui-textarea:not(:disabled):hover {
+.mui-textarea:where(:not(:disabled):hover) {
   border-color: var(--surface300);
 }
 

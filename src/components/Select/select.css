@@ -24,7 +24,8 @@
   cursor: pointer;
 }
 
-.mui-select__control:not(:disabled):hover {
+/* :where() keeps this at class specificity so --invalid (declared later) wins. */
+.mui-select__control:where(:not(:disabled):hover) {
   border-color: var(--surface300);
 }
 
