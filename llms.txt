@@ -76,7 +76,8 @@ framework; the storage key is `"manhart-theme"`):
 - **Sizes:** `Input`, `Select`, `Textarea`, `Checkbox`, `RadioGroup`,
   `Switch`, `Button`, `SegmentedControl` and `Table` / `DataTable` all take
   `size="small" | "medium" | "large"` (default `"medium"`). Use one size
-  across a form.
+  across a form. `SearchBar` adds `"compact"` for toolbars / filters above a
+  table.
 - **Required fields:** show it with `<Label required>` (asterisk) and enforce
   it in your own validation. Skip native `required` on inputs.
 - **Event vs value:** `Input`, `Textarea`, `Checkbox`, `Switch` `onChange` get
@@ -280,6 +281,17 @@ Import:
 import { Alert } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>` (minus `title`): `id`, `className`,
+`aria-*`… pass through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `tone` | `"info" \| "success" \| "error"` | `"info"` | Colour, icon (ⓘ / ✓ / ×) and ARIA role. |
+| `title` | `ReactNode` | — | Optional bold first line. |
+| `children` | `ReactNode` | — | The message. |
+
 Example:
 ```tsx
 import { Alert } from "manhart-ui";
@@ -309,6 +321,20 @@ Import:
 ```tsx
 import { AppBar } from "manhart-ui";
 ```
+
+Props:
+
+Extends `HTMLAttributes<HTMLElement>` (`id`, `className`, `style`, `aria-*`, …);
+spread onto the root `<header>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `brand` | `ReactNode` | — | Logo / wordmark, left side. Not rendered when `null`/`undefined`. |
+| `links` | `AppBarLink[]` | `[]` | `{ label: ReactNode; href: string; active?: boolean; external?: boolean }[]`. Rendered in the desktop row and the mobile overlay. |
+| `actions` | `ReactNode` | — | Trailing content (e.g. `ThemeToggle`). Also rendered at the bottom of the mobile overlay. |
+
+`AppBarLink`: `active` sets `aria-current="page"` (highlighted); `external`
+adds `target="_blank" rel="noopener noreferrer"`.
 
 Example:
 ```tsx
@@ -347,6 +373,28 @@ Import:
 import { Badge } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLElement>`, so `onClick`, `aria-*`, `title`, etc. pass
+through to the rendered element.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `text` | `string` | — | Plain chip text. Alias for `children`. |
+| `label` | `string` | — | Stat label, e.g. `"Posts"` — pair with `value`. |
+| `value` | `string \| number` | — | Stat value, e.g. `23`. |
+| `valueKey` | `string` | — | Sets `data-stat-key` on the value span (live re-count hook). |
+| `icon` | `ReactNode` | — | Leading icon node. |
+| `variant` | `"default" \| "primary" \| "secondary" \| "tertiary"` | `"default"` | Visual weight. |
+| `size` | `"small" \| "medium"` | `"small"` | Visual size. |
+| `interactive` | `boolean` | `true` | When `false`, renders a static, non-hoverable chip (stats, status). |
+| `selected` | `boolean` | `false` | Filled/active state — selected filter or active status. |
+| `href` | `string` | — | Renders the badge as an `<a>`. |
+| `external` | `boolean` | `false` | Open the link in a new tab (adds `target="_blank"` + `rel`). |
+| `as` | `"span" \| "a" \| "button"` | `"span"` | Element override. `href` always wins to `"a"`. |
+| `children` | `ReactNode` | — | Same as `text`. |
+| `className` | `string` | `""` | Extra class on the root. |
+
 Example:
 ```tsx
 import { Badge } from "manhart-ui";
@@ -379,6 +427,7 @@ Rules:
 - `text` and `children` are the same slot (`text` wins); don't pass both.
 - Hover styling is suppressed for `interactive={false}` and for icon-only chips — a static stat badge intentionally won't react to the pointer.
 - Small `text` is auto-UPPERCASED + letter-spaced; pre-formatted casing will be overridden at `size="small"`.
+- No status colours: there is no `tone` / `status` prop, and `variant` is visual weight only. Map statuses to variants (e.g. primary for the notable one, tertiary for the rest); use `Alert` when the status itself is the message.
 
 ---
 
@@ -390,6 +439,22 @@ Import:
 ```tsx
 import { Button } from "manhart-ui";
 ```
+
+Props:
+
+Extends `ButtonHTMLAttributes<HTMLButtonElement>`, so `onClick`, `type`,
+`aria-*`, `form`, and every native button attribute pass straight through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `"primary" \| "secondary" \| "tertiary" \| "accent"` | `"primary"` | Visual weight. |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Visual size. |
+| `iconLeft` | `ReactNode` | — | Node rendered before the label. |
+| `iconRight` | `ReactNode` | — | Node rendered after the label. |
+| `loading` | `boolean` | `false` | Hide the label, show a spinner, and disable the button. |
+| `disabled` | `boolean` | `false` | Native disabled state (also set implicitly by `loading`). |
+| `children` | `ReactNode` | — | The label. Optional — an icon-only button is valid. |
+| `className` | `string` | `""` | Extra class on the root for parent overrides. |
 
 Example:
 ```tsx
@@ -426,6 +491,20 @@ Import:
 ```tsx
 import { Card } from "manhart-ui";
 ```
+
+Props:
+
+`CardProps` extends the native element attributes, so any `HTMLAttributes`
+(`onClick`, `style`, `id`, `aria-*`) pass straight through. When `href` is set,
+`target` / `rel` / `download` are also accepted.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `"default" \| "interactive"` | `"default"` | `interactive` adds hover elevation. Implied whenever `href` is set. |
+| `href` | `string` | — | When set, the card renders as an `<a>` (and becomes interactive). |
+| `children` | `ReactNode` | — | Card content — composed by you. |
+| `className` | `string` | — | Extra class on the root for parent overrides. |
+| `target` / `rel` / `download` | anchor attrs | — | Forwarded only when `href` is set. |
 
 Example:
 ```tsx
@@ -473,6 +552,19 @@ Import:
 import { Checkbox } from "manhart-ui";
 ```
 
+Props:
+
+Extends `InputHTMLAttributes<HTMLInputElement>` (minus `type` and native
+`size`): `checked`, `defaultChecked`, `onChange`, `disabled`, `required`,
+`name`, `value`… pass to the input.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | — | Text beside the box (the whole row is clickable). |
+| `indeterminate` | `boolean` | `false` | Mixed state — shows a dash. |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Box 16 / 22 / 28px. |
+| `invalid` | `boolean` | `false` | Red box + `aria-invalid`; automatic inside a `FormGroup` with `error`. |
+
 Example:
 ```tsx
 import { Checkbox, FormGroup } from "manhart-ui";
@@ -503,6 +595,20 @@ Import:
 ```tsx
 import { ContentLayout } from "manhart-ui";
 ```
+
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>`; spread onto the root `<div>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `"split" \| "prose"` | `"split"` | Sidebar + content, or a single centered column. |
+| `sidebar` | `ReactNode` | — | Left-rail content. Split only. |
+| `leftRatio` | `number` | `1` | Sidebar flex-grow (`flex: <n> 1 0`). Split only. |
+| `rightRatio` | `number` | `2` | Content flex-grow. Split only. |
+| `stickyLeft` | `boolean` | `false` | Sidebar sticks while content scrolls. Split only. |
+| `maxWidth` | `"narrow" \| "standard" \| "medium" \| "wide"` (`ProseWidth`) | `"standard"` | Prose column cap: 48ch / 68ch / 90ch / `--container-lg`. Prose only. |
+| `children` | `ReactNode` | — | Main content. |
 
 Example:
 ```tsx
@@ -543,6 +649,19 @@ Import:
 import { CopyField, CopyButton } from "manhart-ui";
 ```
 
+Props:
+
+Does **not** extend native attributes; only these props are accepted (no
+`id`, `name`, `onChange`, `style`).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `string` | — | Required. Shown in the input and copied. |
+| `label` | `string` | — | `aria-label` of the input; button gets `"Copy <label>"` (else `"Copy"`). |
+| `readOnly` | `boolean` | `true` | Input `readOnly`. |
+| `mono` | `boolean` | `false` | Monospace font (Monaco/Menlo/Ubuntu Mono). |
+| `className` | `string` | `""` | Appended to the wrapper `mui-copy-field`. |
+
 Example:
 ```tsx
 import { CopyButton, CopyField, FormGroup, Label } from "manhart-ui";
@@ -578,6 +697,30 @@ Import:
 ```tsx
 import { Dropdown } from "manhart-ui";
 ```
+
+Props:
+
+`DropdownProps` also spreads the remaining `HTMLAttributes<HTMLDivElement>` onto
+the root `<div>`, so `id`, `data-*`, `style`, etc. pass through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `DropdownItem[]` | — | The menu options. |
+| `value` | `string` | — | The selected item's `value`. Marks the matching row checked and seeds the default trigger label. |
+| `onSelect` | `(value: string) => void` | — | Fired when a (non-disabled) item is chosen; the menu then closes. |
+| `trigger` | `ReactNode` | — | Custom trigger content. Overrides the derived label. |
+| `label` | `ReactNode` | — | Fallback trigger label when no item is active and no `trigger` is given. |
+| `align` | `"start" \| "end"` | `"start"` | Which edge the menu aligns to (left vs. right). |
+| `children` | `ReactNode` | — | Accepted by the prop type but **not rendered** — menu content comes from `items`. |
+| `className` | `string` | — | Extra class on the root for parent overrides. |
+
+### `DropdownItem`
+
+| Field | Type | Notes |
+|---|---|---|
+| `value` | `string` | Unique key + the value passed to `onSelect`. |
+| `label` | `ReactNode` | Row content; also used as the trigger label when active. |
+| `disabled` | `boolean?` | Non-selectable, skipped by keyboard nav. |
 
 Example:
 ```tsx
@@ -620,6 +763,15 @@ Import:
 import { FormGroup } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `hint` | `ReactNode` | — | Helper text under the field. |
+| `error` | `ReactNode` | — | Error text under the field; replaces `hint` and marks the field invalid. |
+
 Example:
 ```tsx
 import { FormGroup, Label, Input } from "manhart-ui";
@@ -648,6 +800,20 @@ Import:
 ```tsx
 import { Input } from "manhart-ui";
 ```
+
+Props:
+
+`InputProps` extends `InputHTMLAttributes<HTMLInputElement>` (minus the native
+numeric `size`), so every native input prop (`value`, `onChange`,
+`placeholder`, `disabled`, `readOnly`, `required`, `name`, `type`, `min`,
+`max`, `pattern`, `ref`…) passes straight through. Additions:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | 40 / 52 / 64px tall (14 / 16 / 18px type). Matches `Select` and `Textarea` at the same size. |
+| `invalid` | `boolean` | `false` | Red border + faint red tint; sets `aria-invalid`. Automatic inside a `FormGroup` with `error`. |
+| `type` | `string` | `"text"` | Native input type. Defaulted to `"text"`. |
+| `className` | `string` | — | Extra class on the input for parent overrides. |
 
 Example:
 ```tsx
@@ -689,6 +855,14 @@ Import:
 import { Label } from "manhart-ui";
 ```
 
+Props:
+
+Extends `LabelHTMLAttributes<HTMLLabelElement>` (`htmlFor`, `id`, …).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `required` | `boolean` | `false` | Appends a red ` *`. Visual only. |
+
 Example:
 ```tsx
 import { FormGroup, Label, Input } from "manhart-ui";
@@ -714,6 +888,19 @@ Import:
 ```tsx
 import { Lightbox } from "manhart-ui";
 ```
+
+Props:
+
+Extends `ButtonHTMLAttributes<HTMLButtonElement>` minus `onClick` and `type`;
+remaining props (`className`, `style`, `disabled`, `aria-*`…) go to the
+thumbnail `<button>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `src` | `string` | — | Required. Thumbnail image URL. |
+| `alt` | `string` | — | Required. Alt text for both images; also builds the thumbnail `aria-label` and dialog `aria-label`. |
+| `zoomSrc` | `string` | `src` | Larger image shown in the overlay. |
+| `caption` | `ReactNode` | — | Shown under the zoomed image only (not under the thumbnail). |
 
 Example:
 ```tsx
@@ -748,6 +935,14 @@ Import:
 ```tsx
 import { List, ListRow } from "manhart-ui";
 ```
+
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>`; spread onto the root `<div>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | `ListRow`s. |
 
 Example:
 ```tsx
@@ -787,6 +982,17 @@ Import:
 import { MaskedIcon } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLSpanElement>`; rest props go to the outer `<span>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `src` | `string` | — | Required. URL used as `mask-image`. |
+| `size` | `number \| string` | `24` | Glyph width/height; a number means px, a string is any CSS length. |
+| `badge` | `boolean` | `false` | Wrap the glyph in a bordered pill/circle; badge grows around the `size` glyph. |
+| `label` | `string` | — | Accessible name. Set ⇒ `role="img"` + `aria-label`; unset ⇒ `aria-hidden`. |
+
 Example:
 ```tsx
 import { MaskedIcon } from "manhart-ui";
@@ -814,6 +1020,24 @@ Import:
 ```tsx
 import { Media } from "manhart-ui";
 ```
+
+Props:
+
+Extends `HTMLAttributes<HTMLElement>` (minus the props below); `className`,
+`style`, `id`, `data-*`, handlers go to the outer `<figure>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `src` | `string` | — | Required. Image or video URL. Ignored for video when `sources` is non-empty. |
+| `alt` | `string` | — | Required. `<img alt>`; for video becomes `aria-label`. |
+| `type` | `"image" \| "video"` | auto | Force the element kind. Auto: video if `sources` non-empty or `src` ends in `.mp4/.webm/.mov/.m4v/.ogv/.ogg` (query/hash allowed). |
+| `sources` | `{ src: string; type?: string }[]` | — | Video `<source>` list (for extension-less CDN URLs). Non-empty ⇒ video. |
+| `poster` | `string` | — | Video poster frame. Ignored for images. |
+| `aspectRatio` | `string \| number` | `"16 / 9"` | CSS `aspect-ratio` of the frame, e.g. `"4 / 3"`, `1`. |
+| `maxWidth` | `string` | `"100%"` | CSS `max-width` of the figure. |
+| `fit` | `MediaFit` = `"cover" \| "contain"` | `"cover"` | `object-fit` of the media inside the frame. |
+| `rounded` | `boolean` | `true` | `--radius-sm` frame corners. |
+| `caption` | `ReactNode` | — | Renders a centered `<figcaption>` below the frame. |
 
 Example:
 ```tsx
@@ -849,6 +1073,22 @@ Import:
 ```tsx
 import { Modal } from "manhart-ui";
 ```
+
+Props:
+
+`ModalProps` also spreads the remaining `HTMLAttributes<HTMLDivElement>` onto the
+panel (the `role="dialog"` element), so `id`, `data-*`, `style`, etc. pass through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `open` | `boolean` | — | Controls visibility. When `false`, the component renders `null`. |
+| `onClose` | `() => void` | — | Called on backdrop click, Escape, and the header close button. You own `open`. |
+| `title` | `ReactNode` | — | Optional header title. When set, a header row + close button render and the panel is `aria-labelledby` it. |
+| `children` | `ReactNode` | — | Panel body content. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Max-width of the panel. |
+| `closeOnBackdrop` | `boolean` | `true` | Whether clicking the scrim calls `onClose`. |
+| `closeOnEscape` | `boolean` | `true` | Whether pressing Escape calls `onClose`. |
+| `className` | `string` | — | Extra class on the panel for parent overrides. |
 
 Example:
 ```tsx
@@ -893,6 +1133,19 @@ Import:
 import { Progress } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>`; extra props (`id`, `style`,
+`aria-*`, …) go to the outer `role="progressbar"` `<div>` and are spread last,
+so they can override the ARIA attributes below.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `number` | — | Required. Current amount, clamped to `[0, max]`. |
+| `max` | `number` | `100` | Upper bound. `max <= 0` renders an empty fill. |
+| `label` | `string` | — | Becomes `aria-label`. |
+| `className` | `string` | `""` | Appended to `mui-progress`. |
+
 Example:
 ```tsx
 import { Progress } from "manhart-ui";
@@ -920,6 +1173,28 @@ Import:
 ```tsx
 import { Radio, RadioGroup } from "manhart-ui";
 ```
+
+Props:
+
+`RadioGroupProps`:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `name` | `string` | — | Shared input name (required). |
+| `value` | `string` | — | Controlled selected value. |
+| `defaultValue` | `string` | — | Uncontrolled initial value. |
+| `onChange` | `(value: string) => void` | — | Fires with the picked value. |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Dot 16 / 22 / 28px for every child. |
+| `invalid` | `boolean` | `false` | `aria-invalid` + red dots; automatic inside a `FormGroup` with `error`. |
+| …div attributes | | | `aria-label`, `aria-labelledby`, `id`, `className`… go on the group. |
+
+`RadioProps` (extends input attributes minus `type` / native `size`):
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `string` | — | This option's value. |
+| `label` | `ReactNode` | — | Text beside the dot. |
+| `size` | `"small" \| "medium" \| "large"` | group's | Overrides the group size. |
 
 Example:
 ```tsx
@@ -951,6 +1226,31 @@ Import:
 ```tsx
 import { SearchBar } from "manhart-ui";
 ```
+
+Props:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `suggestions` | `Suggestion[]` | `[]` | List to filter + group. Build these in your app. |
+| `onSearch` | `(query: string) => void` | — | Fired on Enter with no selected row, or on a selection when `onSelectSuggestion` is unset. |
+| `onSelectSuggestion` | `(s: Suggestion) => void` | — | Fired when a suggestion row is chosen. Takes precedence over `onSearch` for selections. |
+| `value` | `string` | — | Controlled value. When set, the field is a controlled filter input. |
+| `onValueChange` | `(query: string) => void` | — | Fires on every keystroke, and on clear/select. Use for live filtering. |
+| `size` | `"small" \| "medium" \| "large" \| "compact"` | `"medium"` | Visual size. |
+| `placeholder` | `string` | `"Search by artist, shop, city, or country…"` | Input placeholder. |
+| `debug` | `boolean` | `false` | Show the per-row type badge (Artist / Shop / Location). |
+| `keepOpen` | `boolean` | `false` | Keep the menu open for styling/testing; disables auto-close. Not for production. |
+| `className` | `string` | — | Extra class on the root for parent overrides. |
+
+### `Suggestion`
+
+| Field | Type | Notes |
+|---|---|---|
+| `label` | `string` | The row's main text; matched against the query. |
+| `type` | `"artist" \| "shop" \| "location"` | Drives the row icon + grouping order. |
+| `detail` | `string?` | Secondary text (e.g. an @handle or city); also matched against the query. |
+| `id` | `number?` | Stable key. |
+| `artistCount` | `number?` | Rendered on `location` rows as "N artists". |
 
 Example:
 ```tsx
@@ -998,6 +1298,26 @@ Import:
 import { SegmentedControl } from "manhart-ui";
 ```
 
+Props:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `options` | `SegmentedOption<T>[]` | — | The segments, in order. |
+| `value` | `T` | — | The currently-selected value. Controlled — always pass it. |
+| `onChange` | `(value: T) => void` | — | Called with the picked value. |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Visual size. |
+| `fullWidth` | `boolean` | `false` | Stretch to fill the container; options share the width equally. |
+| `aria-label` | `string` | — | Accessible name for the group. |
+| `className` | `string` | — | Extra class on the root for parent overrides. |
+
+### `SegmentedOption<T>`
+
+| Field | Type | Notes |
+|---|---|---|
+| `value` | `T` | Reported to `onChange` when this segment is picked; also the React key. |
+| `label` | `ReactNode` | Visible label. |
+| `icon` | `ReactNode?` | Optional leading glyph. |
+
 Example:
 ```tsx
 import { useState } from "react";
@@ -1041,6 +1361,23 @@ Import:
 import { Select } from "manhart-ui";
 ```
 
+Props:
+
+Other props (`id`, `disabled`, `aria-*`, `onBlur`, …) go to the trigger
+`<button>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `options` | `SelectOption[]` | — | `{ value: string; label: string; disabled?: boolean }[]`. |
+| `value` | `string` | — | Controlled value. Use `""` for "nothing selected". |
+| `defaultValue` | `string` | — | Uncontrolled initial value. |
+| `onChange` | `(value: string) => void` | — | Fires with the picked option's `value` (only when it changes). |
+| `placeholder` | `string` | — | Shown (dimmed) while no option matches `value`. |
+| `name` | `string` | — | Submits the value with a `<form>` via a hidden input. |
+| `required` | `boolean` | — | Sets `aria-required`. Does **not** block native form submit. |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | 40 / 52 / 64px, matching `Input`. |
+| `invalid` | `boolean` | `false` | Red border; automatic inside a `FormGroup` with `error`. |
+
 Example:
 ```tsx
 import { FormGroup, Label, Select } from "manhart-ui";
@@ -1081,6 +1418,42 @@ Import:
 ```tsx
 import { Sidebar } from "manhart-ui";
 ```
+
+Props:
+
+Extends `HTMLAttributes<HTMLElement>`; extra props spread onto the root
+`<aside>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `header` | `ReactNode` | — | Region pinned at the top (brand, actions, a ThemeToggle). Omitted entirely when nullish. |
+| `footer` | `ReactNode` | — | Region pinned at the bottom (version, links, credits), above a full-bleed top divider. Omitted when nullish. |
+| `navLabel` | `string` | `"Sidebar"` | Accessible name for the `<nav>` landmark. |
+| `children` | `ReactNode` | — | The grouped nav content — `SidebarGroup` / `SidebarItem`. |
+| `className` | `string` | `""` | Extra class on the root `<aside>`. |
+
+### `SidebarGroupProps`
+
+Extends `HTMLAttributes<HTMLDivElement>` (minus `title`).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `ReactNode` | — | Optional uppercase section label, rendered above the items. |
+| `children` | `ReactNode` | — | The group's `SidebarItem`s. |
+| `className` | `string` | `""` | Extra class on the group. |
+
+### `SidebarItemProps`
+
+Also accepts arbitrary extra props (`Record<string, unknown>`) — `href`, `to`,
+`onClick`, etc. — spread onto the rendered element.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `as` | `ElementType` | `"a"` | Element/component to render. Pass a router `Link` here. |
+| `active` | `boolean` | `false` | Marks the item current — active highlight + `aria-current="page"`. |
+| `icon` | `ReactNode` | — | Optional leading glyph. |
+| `children` | `ReactNode` | — | The item's label. |
+| `className` | `string` | `""` | Extra class on the item. |
 
 Example:
 ```tsx
@@ -1134,6 +1507,19 @@ Import:
 import { Skeleton } from "manhart-ui";
 ```
 
+Props:
+
+Extends `HTMLAttributes<HTMLSpanElement>` (minus the props below); rest is
+spread on the `<span>`. `style` is merged after the sizing styles, so it wins.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `width` | `number \| string` | — | Inline `width` (numbers = px). Unset → fills the line (it's `display: block`). |
+| `height` | `number \| string` | — | Inline `height`. Unset → **0 tall**; set it. |
+| `radius` | `number \| string` | — | Inline `border-radius`; else `--radius-sm`. Ignored when `circle`. |
+| `circle` | `boolean` | `false` | `border-radius: 50%`. Give equal `width`/`height`. |
+| `className` | `string` | `""` | Appended to `mui-skeleton`. |
+
 Example:
 ```tsx
 import { Skeleton } from "manhart-ui";
@@ -1165,6 +1551,16 @@ Import:
 import { Switch } from "manhart-ui";
 ```
 
+Props:
+
+Extends `InputHTMLAttributes<HTMLInputElement>` (minus `type` and native
+`size`): `checked`, `defaultChecked`, `onChange`, `disabled`, `name`…
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | — | Text beside the toggle (whole row clickable). |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Knob 16 / 22 / 28px; track 40×24 / 52×30 / 64×36. |
+
 Example:
 ```tsx
 import { Switch } from "manhart-ui";
@@ -1192,8 +1588,49 @@ Import:
 import { DataTable, type DataTableColumn } from "manhart-ui";
 ```
 
+Props:
+
+Plus `size`, `stickyHeader`, `caption` and `<table>` attributes (passed to `Table`).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `columns` | `DataTableColumn<T>[]` | — | Column definitions (below). |
+| `rows` | `T[]` | — | The data. |
+| `rowKey` | `keyof T \| (row, index) => Key` | index | Row identity — pass a unique field. |
+| `empty` | `ReactNode` | `"Nothing to show."` | Shown in one full-width row when `rows` is empty. |
+| `onRowClick` | `(row: T, index: number) => void` | — | Rows become interactive: hover, focusable, Enter / Space / click call it with the **row**. |
+| `isRowSelected` | `(row: T, index: number) => boolean` | — | Highlights matching rows; sets `aria-selected`. |
+
+Plus `maxHeight` (passed to `Table`).
+
+`DataTableColumn<T>`:
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `key` | `string` | — | Column id; also the field read when there's no `cell`. |
+| `header` | `ReactNode` | — | Header content. |
+| `cell` | `(row: T, index: number) => ReactNode` | `row[key]` | Custom cell content. |
+| `width` | `string \| number` | — | Column width (on the header cell). |
+| `align` | `"start" \| "center" \| "end"` | `"start"` | `end` for numbers (also tabular figures). |
+| `tone` | `"default" \| "strong" \| "muted"` | `"default"` | `strong` = primary text (identifiers), `muted` = tertiary. |
+| `mono` | `boolean` | `false` | Monospace — code, ids, versions. |
+
+`TableProps` (extends `<table>` attributes):
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Cell padding + type (13 / 14 / 16px). |
+| `maxHeight` | `string \| number` | — | Caps the height (a number is px, e.g. `320` or `"20rem"`); the table scrolls vertically past it. |
+| `stickyHeader` | `boolean` | `false` | Header stays visible while the table scrolls. Needs `maxHeight`. |
+| `caption` | `ReactNode` | — | Visible caption above; names the table. |
+
+`TableRow`: `selected`, `interactive` (hover + pointer only). `TableHeaderCell`:
+`align` (`scope="col"` by default). `TableCell`: `align`, `tone`, `mono`. All
+accept their native element's attributes (`colSpan`, `style`, …).
+
 Example:
 ```tsx
+import { useState } from "react";
 import { Badge, DataTable, type DataTableColumn } from "manhart-ui";
 
 interface Member { id: string; name: string; role: string; seats: number }
@@ -1204,14 +1641,25 @@ const columns: DataTableColumn<Member>[] = [
   { key: "seats", header: "Seats", align: "end" },
 ];
 
-<DataTable columns={columns} rows={members} rowKey="id" empty="No members yet." />
+const [selectedId, setSelectedId] = useState<string | null>(null);
+
+<DataTable
+  columns={columns}
+  rows={members}
+  rowKey="id"
+  empty="No members yet."
+  maxHeight="20rem"
+  stickyHeader
+  onRowClick={(m) => setSelectedId(m.id)}
+  isRowSelected={(m) => m.id === selectedId}
+/>
 ```
 
 Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
 - Start with `DataTable`; drop to the primitives only for layouts it can't express (row groups, spans).
 - Pass `rowKey` with a unique field; the index default breaks when rows reorder.
-- `onRowClick` receives the row object, not an event.
+- `onRowClick` receives the row object, not an event. There is no `selectedKey`: highlight with `isRowSelected={(row) => row.id === selectedId}`.
 - Don't put a `Select` / `Dropdown` in a cell — the scroll wrapper clips its menu.
 - `stickyHeader` only sticks when the table itself scrolls: set `maxHeight` too.
 - Don't put a Table inside a `Card` — the borders double up.
@@ -1227,6 +1675,18 @@ Import:
 ```tsx
 import { TableOfContents } from "manhart-ui";
 ```
+
+Props:
+
+Extends `HTMLAttributes<HTMLElement>`; spread onto the root `<nav>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `TocItem[]` | — | `{ id: string; label: string }[]`. Omit to auto-collect from the DOM. |
+| `selector` | `string` | `"[data-toc-title]"` | CSS selector for auto-collection (only when `items` is omitted). |
+| `rootMargin` | `string` | `"-20% 0px -60% 0px"` | IntersectionObserver `rootMargin` for active-section detection. |
+| `smooth` | `boolean` | `true` | Smooth vs instant scroll on click. |
+| `ariaLabel` | `string` | `"Table of contents"` | `aria-label` of the `<nav>`. |
 
 Example:
 ```tsx
@@ -1260,6 +1720,28 @@ Import:
 ```tsx
 import { Tabs } from "manhart-ui";
 ```
+
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>` (minus the keys below and `onChange`);
+extra props spread onto the root `role="tablist"` div.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `tabs` | `TabItem[]` | — | The tabs to render, in order. Required. |
+| `value` | `string` | — | Controlled active value. When set, the component does not manage its own state. |
+| `defaultValue` | `string` | first tab's `value` | Initial active value in uncontrolled mode. |
+| `onChange` | `(value: string) => void` | — | Fired whenever a tab is selected (click or keyboard). |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Lays the tablist out as a row or a column; also swaps the arrow-key axis. |
+| `className` | `string` | `""` | Extra class on the root for parent overrides. |
+
+### `TabItem`
+
+| Field | Type | Notes |
+|---|---|---|
+| `value` | `string` | Stable identity; the string passed to `onChange` and compared against `value` / `defaultValue`. |
+| `label` | `ReactNode` | The tab's visible content (text, or text + icon). |
+| `disabled` | `boolean?` | Renders the tab non-interactive and skips it in arrow-key navigation. |
 
 Example:
 ```tsx
@@ -1305,6 +1787,20 @@ Import:
 import { TextLink } from "manhart-ui";
 ```
 
+Props:
+
+Extends `AnchorHTMLAttributes<HTMLAnchorElement>` — `href`, `target`, `rel`,
+`onClick`, `aria-*`, etc. all pass through to the underlying `<a>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `active` | `boolean` | `false` | Marks the current/selected link — applies the hover treatment and sets `aria-current="page"`. |
+| `size` | `"small" \| "medium" \| "large"` | — | Type-scale size. Omit to inherit the surrounding font-size. |
+| `arrow` | `boolean` | `false` | Add a trailing arrow glyph that slides on hover. |
+| `arrowDirection` | `"right" \| "up-right"` | `"right"` | Which arrow — `→` (same page) or `↗` (external / new context). |
+| `className` | `string` | — | Extra class on the anchor for parent overrides. |
+| `children` | `ReactNode` | — | Link text. |
+
 Example:
 ```tsx
 import { TextLink } from "manhart-ui";
@@ -1346,6 +1842,17 @@ Import:
 import { Textarea } from "manhart-ui";
 ```
 
+Props:
+
+Extends `TextareaHTMLAttributes<HTMLTextAreaElement>` — `value`, `onChange`,
+`placeholder`, `maxLength`, `name`, `ref`… pass through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `rows` | `number` | `3` | Visible text rows (initial height). |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Padding + type matching `Input` at the same size. |
+| `invalid` | `boolean` | `false` | Red border + tint; sets `aria-invalid`. Automatic inside a `FormGroup` with `error`. |
+
 Example:
 ```tsx
 import { FormGroup, Label, Textarea } from "manhart-ui";
@@ -1372,6 +1879,22 @@ Import:
 ```tsx
 import { ThemeToggle } from "manhart-ui";
 ```
+
+Props:
+
+Extends `ButtonHTMLAttributes<HTMLButtonElement>` minus `onClick` and `type`
+(always `type="button"`, click always cycles). Rest is spread on the
+`<button>` after `aria-label`, so `aria-label` is overridable.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `themes` | `ThemeOption[]` | `MANHART_THEMES` | Cycle order. `{ name, label }[]`. |
+| `defaultTheme` | `string` | `DEFAULT_THEME` (`"dark"`) | Used when nothing valid is stored; also the SSR/first-render theme. |
+| `storageKey` | `string` | `THEME_STORAGE_KEY` (`"manhart-theme"`) | localStorage key. |
+| `onThemeChange` | `(theme: string) => void` | — | Receives the new theme **name** (not an event) after each click. |
+| `renderLabel` | `(theme: ThemeOption) => ReactNode` | — | Custom content for the active theme; wins over `icons`. |
+| `icons` | `Record<string, ReactNode>` | — | Theme name → glyph; shows the active icon instead of the label. Pass `MANHART_THEME_ICONS` for the default set. |
+| `className` | `string` | `""` | Appended to `mui-theme-toggle`. |
 
 Example:
 ```tsx
@@ -1410,6 +1933,17 @@ Import:
 ```tsx
 import { GithubIcon } from "manhart-ui";
 ```
+
+Props:
+
+Extends `SVGProps<SVGSVGElement>`; everything else (`className`, `style`,
+`color`, `strokeWidth`, `aria-label`, `role`, …) is spread onto the `<svg>`
+last and overrides defaults.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `number \| string` | `"1em"` | Sets both `width` and `height`. Number = px. |
+| `aria-hidden` | `boolean \| "true" \| "false"` | `true` | Pass `false` (plus `aria-label` + `role="img"`) for a meaningful standalone icon. |
 
 Example:
 ```tsx
