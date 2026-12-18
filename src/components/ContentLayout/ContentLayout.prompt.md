@@ -1,0 +1,38 @@
+<!-- GENERATED from ContentLayout.md — do not edit. Run `pnpm build:prompts`. -->
+
+Use the `ContentLayout` component from manhart-ui (already installed in this project).
+
+The page-body shell. `variant="split"` (default) puts a `sidebar` rail beside the `children` column with flex ratios (default 1:2) and an optional sticky rail; `variant="prose"` renders one centered column capped to a reading measure. Split collapses to a single column at ≤48rem.
+
+Import:
+```tsx
+import { ContentLayout } from "manhart-ui";
+```
+
+Example:
+```tsx
+import type { CSSProperties } from "react";
+import { ContentLayout, TableOfContents } from "manhart-ui";
+
+<ContentLayout
+  sidebar={<TableOfContents />}
+  stickyLeft
+  leftRatio={1}
+  rightRatio={3}
+  style={{ "--mui-content-sticky-top": "5rem" } as CSSProperties}
+>
+  <article>
+    <h2 id="intro" data-toc-title="Intro">Introduction</h2>
+    <p>…</p>
+  </article>
+</ContentLayout>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Prose width is `maxWidth="narrow|standard|medium|wide"`, not a CSS length.
+- `sidebar` is a prop, not the first child; `children` is always the main column.
+- Ratios are flex-grow numbers (`leftRatio={1} rightRatio={3}`), not percentages.
+- Sticky only works if no ancestor has `overflow: hidden/auto`.
+- No padding is added; provide page gutters yourself.
+- Style via tokens / `--mui-content-sticky-top`; don't override `.mui-content*` classes.
