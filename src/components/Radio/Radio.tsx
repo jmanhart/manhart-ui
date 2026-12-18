@@ -8,17 +8,22 @@ import {
 } from "react";
 import "./radio.css";
 
+export type RadioSize = "small" | "medium" | "large";
+
 interface RadioGroupContextValue {
   name: string;
+  size: RadioSize | undefined;
   value: string | undefined;
   onChange: (value: string) => void;
 }
 
 const RadioGroupContext = createContext<RadioGroupContextValue | null>(null);
 
-export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
+export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size"> {
   /** Optional text/content rendered beside the control. */
   label?: ReactNode;
+  /** Visual size. Defaults to the RadioGroup's size, else "medium". */
+  size?: RadioSize;
 }
 
 /**
@@ -29,7 +34,7 @@ export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
  * and `onChange` to the group automatically; used standalone it behaves as a
  * plain native radio controllable through its own props.
  */
-export function Radio({ label, className = "", checked, onChange, ...rest }: RadioProps) {
+export function Radio({ label, size, className = "", checked, onChange, ...rest }: RadioProps) {
   const group = useContext(RadioGroupContext);
 
   let resolvedName = rest.name;
@@ -47,7 +52,8 @@ export function Radio({ label, className = "", checked, onChange, ...rest }: Rad
     };
   }
 
-  const classes = ["mui-radio", className].filter(Boolean).join(" ");
+  const resolvedSize = size ?? group?.size ?? "medium";
+  const classes = ["mui-radio", `mui-radio--${resolvedSize}`, className].filter(Boolean).join(" ");
 
   return (
     <label className={classes}>
@@ -74,6 +80,8 @@ export interface RadioGroupProps {
   defaultValue?: string;
   /** Fired with the newly selected value. */
   onChange?: (value: string) => void;
+  /** Size applied to every child Radio (a Radio's own `size` wins). */
+  size?: RadioSize;
   children?: ReactNode;
   className?: string;
 }
@@ -89,6 +97,7 @@ export function RadioGroup({
   value,
   defaultValue,
   onChange,
+  size,
   children,
   className = "",
 }: RadioGroupProps) {
@@ -106,7 +115,7 @@ export function RadioGroup({
   const classes = ["mui-radio-group", className].filter(Boolean).join(" ");
 
   return (
-    <RadioGroupContext.Provider value={{ name, value: currentValue, onChange: handleChange }}>
+    <RadioGroupContext.Provider value={{ name, size, value: currentValue, onChange: handleChange }}>
       <div role="radiogroup" className={classes}>
         {children}
       </div>
