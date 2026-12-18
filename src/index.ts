@@ -98,13 +98,13 @@ export { Lightbox } from "./components/Lightbox/Lightbox";
 export type { LightboxProps } from "./components/Lightbox/Lightbox";
 
 export { Checkbox } from "./components/Checkbox/Checkbox";
-export type { CheckboxProps } from "./components/Checkbox/Checkbox";
+export type { CheckboxProps, CheckboxSize } from "./components/Checkbox/Checkbox";
 
 export { Radio, RadioGroup } from "./components/Radio/Radio";
-export type { RadioProps, RadioGroupProps } from "./components/Radio/Radio";
+export type { RadioProps, RadioGroupProps, RadioSize } from "./components/Radio/Radio";
 
 export { Switch } from "./components/Switch/Switch";
-export type { SwitchProps } from "./components/Switch/Switch";
+export type { SwitchProps, SwitchSize } from "./components/Switch/Switch";
 
 export { CopyField, CopyButton } from "./components/CopyField/CopyField";
 export type {
