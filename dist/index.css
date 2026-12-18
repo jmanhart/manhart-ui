@@ -1363,7 +1363,7 @@ a.mui-card {
 .mui-table__td {
   padding: var(--mui-table-pad-y) var(--mui-table-pad-x);
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
   border-bottom: var(--border-width) solid var(--divider);
 }
 .mui-table__th {
@@ -1398,9 +1398,6 @@ a.mui-card {
 }
 .mui-table__row--interactive {
   cursor: pointer;
-}
-.mui-table--striped :where(.mui-table__body .mui-table__row:nth-child(even)) {
-  background-color: color-mix(in srgb, var(--text-primary) 3%, transparent);
 }
 .mui-table__body .mui-table__row--interactive:hover {
   background-color: color-mix(in srgb, var(--text-primary) 6%, transparent);

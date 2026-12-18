@@ -1997,7 +1997,6 @@ import { jsx as jsx50, jsxs as jsxs24 } from "react/jsx-runtime";
 function Table({
   size = "medium",
   variant = "framed",
-  striped = true,
   maxHeight,
   stickyHeader = false,
   caption,
@@ -2008,7 +2007,6 @@ function Table({
   const classes = [
     "mui-table",
     `mui-table--${size}`,
-    striped && "mui-table--striped",
     stickyHeader && "mui-table--sticky",
     className
   ].filter(Boolean).join(" ");
