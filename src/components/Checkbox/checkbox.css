@@ -1,8 +1,12 @@
 /* Checkbox — namespaced (mui-) so it never collides with host styles.
    The native input is visually hidden but still drives state, focus and a11y;
-   the custom box reacts to it via sibling selectors. Every value is a token. */
+   the custom box reacts to it via sibling selectors. Every value is a token.
+   Shares the Switch's look: surface200 well + divider border, accent fill on.
+   Box sizes match the Switch knob at each size (16/22/28px). */
 
 .mui-checkbox {
+  --mui-checkbox-size: 1.375rem;
+  --mui-checkbox-radius: var(--radius-md);
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -11,6 +15,17 @@
   font-size: var(--label-size);
   line-height: 1.5;
   cursor: pointer;
+}
+
+.mui-checkbox--small {
+  --mui-checkbox-size: 1rem;
+  --mui-checkbox-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+}
+
+.mui-checkbox--large {
+  --mui-checkbox-size: 1.75rem;
+  font-size: 1rem;
 }
 
 /* Visually-hidden native input (kept in flow and interactive). */
@@ -33,12 +48,14 @@
   justify-content: center;
   flex: 0 0 auto;
   box-sizing: border-box;
-  width: 1.1em;
-  height: 1.1em;
+  width: var(--mui-checkbox-size);
+  height: var(--mui-checkbox-size);
+  padding: 15%;
   border: var(--border-width) solid var(--divider);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface000);
+  border-radius: var(--mui-checkbox-radius);
+  background-color: var(--surface200);
   color: var(--surface000);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .mui-checkbox__check {
@@ -49,10 +66,12 @@
 .mui-checkbox__tick,
 .mui-checkbox__dash {
   opacity: 0;
+  transition: opacity 0.18s ease;
 }
 
-/* Checked: fill with accent, reveal the tick. */
-.mui-checkbox__input:checked + .mui-checkbox__box {
+/* Checked / indeterminate: fill with accent like the Switch's on track. */
+.mui-checkbox__input:checked + .mui-checkbox__box,
+.mui-checkbox__input:indeterminate + .mui-checkbox__box {
   border-color: var(--link);
   background-color: var(--link);
 }
@@ -61,12 +80,7 @@
   opacity: 1;
 }
 
-/* Indeterminate: fill with accent, reveal the dash (takes precedence). */
-.mui-checkbox__input:indeterminate + .mui-checkbox__box {
-  border-color: var(--link);
-  background-color: var(--link);
-}
-
+/* Indeterminate reveals the dash (takes precedence over the tick). */
 .mui-checkbox__input:indeterminate + .mui-checkbox__box .mui-checkbox__tick {
   opacity: 0;
 }
@@ -75,8 +89,10 @@
   opacity: 1;
 }
 
-/* Hover (enabled only). */
-.mui-checkbox:not(.mui-checkbox--disabled):hover .mui-checkbox__box {
+/* Hover (enabled, unchecked only). */
+.mui-checkbox:not(.mui-checkbox--disabled):hover
+  .mui-checkbox__input:not(:checked):not(:indeterminate)
+  + .mui-checkbox__box {
   border-color: var(--surface400);
 }
 

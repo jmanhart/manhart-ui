@@ -2,7 +2,11 @@ import { useEffect, useRef } from "react";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import "./checkbox.css";
 
-export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
+export type CheckboxSize = "small" | "medium" | "large";
+
+export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size"> {
+  /** Visual size. */
+  size?: CheckboxSize;
   /** Optional text shown beside the control. */
   label?: ReactNode;
   /** Renders the native mixed/indeterminate state. */
@@ -16,6 +20,7 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
 export function Checkbox({
   label,
   indeterminate = false,
+  size = "medium",
   disabled,
   className = "",
   ...rest
@@ -28,7 +33,12 @@ export function Checkbox({
     }
   }, [indeterminate]);
 
-  const classes = ["mui-checkbox", disabled && "mui-checkbox--disabled", className]
+  const classes = [
+    "mui-checkbox",
+    `mui-checkbox--${size}`,
+    disabled && "mui-checkbox--disabled",
+    className,
+  ]
     .filter(Boolean)
     .join(" ");
 
