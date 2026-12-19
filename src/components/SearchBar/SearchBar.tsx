@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef, useMemo } from "react";
-import type { ChangeEvent, KeyboardEvent } from "react";
+import { useState, useEffect, useRef, useMemo, useId } from "react";
+import type { ChangeEvent, InputHTMLAttributes, KeyboardEvent } from "react";
 import { SuggestionMenu } from "./SuggestionMenu";
 import { SearchIcon } from "../icons/SearchIcon";
 import type { Suggestion } from "./types";
@@ -7,7 +7,20 @@ import "./search-bar.css";
 
 export type SearchBarSize = "small" | "medium" | "large" | "compact";
 
-export interface SearchBarProps {
+/** Input attributes the SearchBar owns; everything else (`id`, `name`,
+ *  `aria-label`, `aria-labelledby`, `autoFocus`, …) passes to the `<input>`. */
+type OwnedInputProps =
+  | "value"
+  | "defaultValue"
+  | "onChange"
+  | "onKeyDown"
+  | "onFocus"
+  | "size"
+  | "type"
+  | "className"
+  | "placeholder";
+
+export interface SearchBarProps extends Omit<InputHTMLAttributes<HTMLInputElement>, OwnedInputProps> {
   onSearch?: (query: string) => void;
   suggestions?: Suggestion[];
   /** Controlled value — when set, SearchBar is a controlled filter input. */
@@ -46,7 +59,12 @@ export function SearchBar({
   placeholder = "Search by artist, shop, city, or country...",
   keepOpen = false,
   className,
+  ...inputProps
 }: SearchBarProps) {
+  const menuId = `mui-search-suggestions-${useId().replace(/:/g, "")}`;
+  // "Search" is only the fallback name: an `id` (for <Label htmlFor>),
+  // `aria-label` or `aria-labelledby` from the caller wins.
+  const named = inputProps.id || inputProps["aria-label"] || inputProps["aria-labelledby"];
   const [internalQuery, setInternalQuery] = useState(keepOpen ? "test" : "");
   const query = value !== undefined ? value : internalQuery;
   const setQuery = (next: string) => {
@@ -113,10 +131,10 @@ export function SearchBar({
   useEffect(() => {
     if (highlightedIndex >= 0) {
       document
-        .getElementById(`mui-sb-suggestion-${highlightedIndex}`)
+        .getElementById(`${menuId}-${highlightedIndex}`)
         ?.scrollIntoView({ block: "nearest" });
     }
-  }, [highlightedIndex]);
+  }, [highlightedIndex, menuId]);
 
   // Reset highlight when the filtered list changes
   useEffect(() => {
@@ -225,6 +243,8 @@ export function SearchBar({
           <SearchIcon />
         </span>
         <input
+          aria-label={named ? undefined : "Search"}
+          {...inputProps}
           ref={inputRef}
           type="text"
           value={query}
@@ -233,10 +253,14 @@ export function SearchBar({
           onFocus={handleInputFocus}
           placeholder={placeholder}
           className="mui-search-bar__input"
-          aria-label="Search"
           aria-autocomplete="list"
           aria-expanded={showSuggestions}
-          aria-controls="mui-search-suggestions"
+          aria-controls={menuId}
+          aria-activedescendant={
+            showSuggestions && highlightedIndex >= 0 && highlightedIndex < filteredSuggestions.length
+              ? `${menuId}-${highlightedIndex}`
+              : undefined
+          }
           data-testid="search-input"
         />
 
@@ -267,9 +291,9 @@ export function SearchBar({
 
         {showSuggestions && filteredSuggestions.length > 0 && (
           <SuggestionMenu
-            id="mui-search-suggestions"
+            id={menuId}
             className="mui-search-bar__menu"
-            itemIdPrefix="mui-sb-suggestion"
+            itemIdPrefix={menuId}
             items={filteredSuggestions}
             activeIndex={highlightedIndex}
             onSelect={selectSuggestion}

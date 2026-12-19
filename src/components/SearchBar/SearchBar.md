@@ -51,6 +51,7 @@ import { SearchBar, type Suggestion, sampleSuggestions } from "manhart-ui";
 | `debug` | `boolean` | `false` | Show the per-row type badge (Artist / Shop / Location). |
 | `keepOpen` | `boolean` | `false` | Keep the menu open for styling/testing; disables auto-close. Not for production. |
 | `className` | `string` | — | Extra class on the root for parent overrides. |
+| `id`, `aria-label`, `aria-labelledby`, `name`, … | input attributes | — | Passed to the `<input>`. Give it an `id` + `<Label htmlFor>` or an `aria-label`; otherwise its accessible name falls back to "Search". |
 
 ### `Suggestion`
 
@@ -112,13 +113,14 @@ On select, the input is set to the suggestion's `label`, the menu closes (unless
 
 ## Accessibility
 
-- Input: `aria-label="Search"`, `aria-autocomplete="list"`, `aria-expanded`
-  reflects the menu state, `aria-controls` points at the listbox.
-- Menu: `<ul role="listbox">`; rows: `<li role="option" aria-selected>`.
+- Input: named by your `id` + `<Label htmlFor>`, `aria-label` or
+  `aria-labelledby`; falls back to `aria-label="Search"` when none is given.
+  `aria-autocomplete="list"`, `aria-expanded` reflects the menu state,
+  `aria-controls` points at the listbox, and `aria-activedescendant` tracks the
+  highlighted row so screen readers announce it.
+- Menu: `<ul role="listbox">`; rows: `<li role="option" aria-selected>`. Menu
+  and row ids are unique per instance, so several SearchBars can share a page.
 - Clear button: `aria-label="Clear search"`.
-- **Known gap:** the active row is tracked visually and scrolled into view, but
-  `aria-activedescendant` is **not** wired onto the input yet, so a screen reader
-  won't announce the highlighted row. Flagged for a future a11y pass.
 
 ## Theming
 
@@ -180,11 +182,17 @@ function HeaderSearch({ suggestions }: { suggestions: Suggestion[] }) {
   );
 }
 
-// Filter mode — controlled value, no suggestions.
+// Filter mode — controlled value, no suggestions, named for screen readers.
 function TableFilter() {
   const [q, setQ] = useState("");
   return (
-    <SearchBar size="compact" value={q} onValueChange={setQ} placeholder="Filter…" />
+    <SearchBar
+      size="compact"
+      value={q}
+      onValueChange={setQ}
+      placeholder="Filter…"
+      aria-label="Filter releases"
+    />
   );
 }
 ```
