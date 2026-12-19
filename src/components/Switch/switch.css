@@ -89,6 +89,11 @@
   color: var(--link);
 }
 
+/* Orange: --link is dark brown on an orange knob; match the off-state white ×. */
+:is(.orange-theme, [data-theme="orange"]) .mui-switch__input:checked + .mui-switch__track .mui-switch__thumb {
+  color: var(--inverse);
+}
+
 .mui-switch__input:checked + .mui-switch__track .mui-switch__tick {
   opacity: 1;
 }

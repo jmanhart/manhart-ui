@@ -1726,6 +1726,9 @@ a.mui-card {
 .mui-switch__input:checked + .mui-switch__track .mui-switch__thumb {
   color: var(--link);
 }
+:is(.orange-theme, [data-theme=orange]) .mui-switch__input:checked + .mui-switch__track .mui-switch__thumb {
+  color: var(--inverse);
+}
 .mui-switch__input:checked + .mui-switch__track .mui-switch__tick {
   opacity: 1;
 }
