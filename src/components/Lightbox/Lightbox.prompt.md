@@ -18,7 +18,7 @@ thumbnail `<button>`.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `src` | `string` | — | Required. Thumbnail image URL. |
-| `alt` | `string` | — | Required. Alt text for both images; also builds the thumbnail `aria-label` and dialog `aria-label`. |
+| `alt` | `string` | — | Required. Alt text for both images (it names the thumbnail button) and the dialog `aria-label`. |
 | `zoomSrc` | `string` | `src` | Larger image shown in the overlay. |
 | `caption` | `ReactNode` | — | Shown under the zoomed image only (not under the thumbnail). |
 

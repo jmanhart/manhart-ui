@@ -1,4 +1,4 @@
-# manhart-ui 0.40.0 — build with this kit
+# manhart-ui 0.41.0 — build with this kit
 
 You are building UI with manhart-ui, a token-driven React design system. Use its components and tokens instead of writing your own buttons, fields, menus, cards or colours.
 
@@ -91,7 +91,10 @@ framework; the storage key is `"manhart-theme"`):
   "error">` at the top of the form, rendered conditionally. It has no outer
   margin — give it `style={{ marginBottom: "var(--space-4)" }}` (it takes
   `className` / `style`). Validation-failure copy: "Fix the highlighted
-  fields, then save again." Custom success styling uses `--success`.
+  fields, then save again." Custom status styling uses `--success` /
+  `--warning` / `--red100`.
+- **Status chips** (Shipped / Pending / Failed): `<Badge tone="success" |
+  "warning" | "error">`, never a hand-coloured span.
 - **Tabular data:** `DataTable` with typed `columns` + `rows` — never a
   hand-written `<table>`. It's framed, themed and has hover / selected /
   empty states built in; `onRowClick` gets the row object.
@@ -142,6 +145,7 @@ Every token that exists (base = light value; themes override colours). Use only 
 - `--red200`: #ff8484
 - `--red300`: #ffb3b3
 - `--success`: var(--green100)
+- `--warning`: var(--amber100)
 - `--accent`: var(--orange100)
 - `--accent-text`: #ffffff
 
@@ -288,7 +292,7 @@ Extends `HTMLAttributes<HTMLDivElement>` (minus `title`): `id`, `className`,
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `tone` | `"info" \| "success" \| "error"` | `"info"` | Colour, icon (ⓘ / ✓ / ×) and ARIA role. |
+| `tone` | `"info" \| "success" \| "warning" \| "error"` | `"info"` | Colour, icon (ⓘ / ✓ / ⚠ / ×) and ARIA role. |
 | `title` | `ReactNode` | — | Optional bold first line. |
 | `children` | `ReactNode` | — | The message. |
 
@@ -386,6 +390,7 @@ through to the rendered element.
 | `valueKey` | `string` | — | Sets `data-stat-key` on the value span (live re-count hook). |
 | `icon` | `ReactNode` | — | Leading icon node. |
 | `variant` | `"default" \| "primary" \| "secondary" \| "tertiary"` | `"default"` | Visual weight. |
+| `tone` | `"neutral" \| "success" \| "warning" \| "error"` | `"neutral"` | Status colour (Shipped / Pending / Failed), the same tokens as `Alert`. Overrides the variant's colours; tone chips don't hover-restyle. |
 | `size` | `"small" \| "medium"` | `"small"` | Visual size. |
 | `interactive` | `boolean` | `true` | When `false`, renders a static, non-hoverable chip (stats, status). |
 | `selected` | `boolean` | `false` | Filled/active state — selected filter or active status. |
@@ -405,6 +410,7 @@ function PostCardMeta({ tags, active, onToggle }: {
   return (
     <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
       <Badge label="Posts" value={23} interactive={false} />
+      <Badge tone="success" interactive={false}>Published</Badge>
       {tags.map((t) => (
         <Badge
           key={t}
@@ -427,7 +433,7 @@ Rules:
 - `text` and `children` are the same slot (`text` wins); don't pass both.
 - Hover styling is suppressed for `interactive={false}` and for icon-only chips — a static stat badge intentionally won't react to the pointer.
 - Small `text` is auto-UPPERCASED + letter-spaced; pre-formatted casing will be overridden at `size="small"`.
-- No status colours: there is no `tone` / `status` prop, and `variant` is visual weight only. Map statuses to variants (e.g. primary for the notable one, tertiary for the rest); use `Alert` when the status itself is the message.
+- Status colour is `tone`, not `variant` (`variant` is visual weight only). Pair a tone with readable text: colour alone doesn't carry meaning, and the metal theme renders every tone in its single red. Use `Alert` when the status itself is the message.
 
 ---
 
@@ -651,14 +657,15 @@ import { CopyField, CopyButton } from "manhart-ui";
 
 Props:
 
-Does **not** extend native attributes; only these props are accepted (no
-`id`, `name`, `onChange`, `style`).
+Extends the input's native attributes (minus `type` / `value` / `className`):
+`id`, `name`, `onChange`, `style`, `aria-*`, … pass to the `<input>`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `value` | `string` | — | Required. Shown in the input and copied. |
 | `label` | `string` | — | `aria-label` of the input; button gets `"Copy <label>"` (else `"Copy"`). |
-| `readOnly` | `boolean` | `true` | Input `readOnly`. |
+| `readOnly` | `boolean` | `true` | Input `readOnly`. With `false`, also pass `onChange` and update `value`. |
+| `id` | `string` | — | Input id, so `<Label htmlFor>` can name it (then `label` is optional). |
 | `mono` | `boolean` | `false` | Monospace font (Monaco/Menlo/Ubuntu Mono). |
 | `className` | `string` | `""` | Appended to the wrapper `mui-copy-field`. |
 
@@ -668,8 +675,8 @@ import { CopyButton, CopyField, FormGroup, Label } from "manhart-ui";
 
 <>
 <FormGroup>
-  <Label>API key</Label>
-  <CopyField value={apiKey} label="API key" mono />
+  <Label htmlFor="api-key">API key</Label>
+  <CopyField id="api-key" value={apiKey} mono />
 </FormGroup>
 
 <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
@@ -681,8 +688,7 @@ import { CopyButton, CopyField, FormGroup, Label } from "manhart-ui";
 
 Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
-- `CopyField` ignores native props (`id`, `onChange`, `style`); only the five listed.
-- `readOnly={false}` with no `onChange` makes React render a frozen controlled input — leave it read-only.
+- `readOnly={false}` with no `onChange` is a frozen controlled input — pass `onChange` too, or leave it read-only.
 - `CopyButton` `onClick` gets the click event, not the copied value; there is no success callback.
 - The "Copied" text is hard-coded English; `children` only sets the resting label.
 - Clipboard APIs need a secure context (HTTPS/localhost); failures are silent.
@@ -898,7 +904,7 @@ thumbnail `<button>`.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `src` | `string` | — | Required. Thumbnail image URL. |
-| `alt` | `string` | — | Required. Alt text for both images; also builds the thumbnail `aria-label` and dialog `aria-label`. |
+| `alt` | `string` | — | Required. Alt text for both images (it names the thumbnail button) and the dialog `aria-label`. |
 | `zoomSrc` | `string` | `src` | Larger image shown in the overlay. |
 | `caption` | `ReactNode` | — | Shown under the zoomed image only (not under the thumbnail). |
 
@@ -1241,6 +1247,7 @@ Props:
 | `debug` | `boolean` | `false` | Show the per-row type badge (Artist / Shop / Location). |
 | `keepOpen` | `boolean` | `false` | Keep the menu open for styling/testing; disables auto-close. Not for production. |
 | `className` | `string` | — | Extra class on the root for parent overrides. |
+| `id`, `aria-label`, `aria-labelledby`, `name`, … | input attributes | — | Passed to the `<input>`. Give it an `id` + `<Label htmlFor>` or an `aria-label`; otherwise its accessible name falls back to "Search". |
 
 ### `Suggestion`
 
@@ -1269,11 +1276,17 @@ function HeaderSearch({ suggestions }: { suggestions: Suggestion[] }) {
   );
 }
 
-// Filter mode — controlled value, no suggestions.
+// Filter mode — controlled value, no suggestions, named for screen readers.
 function TableFilter() {
   const [q, setQ] = useState("");
   return (
-    <SearchBar size="compact" value={q} onValueChange={setQ} placeholder="Filter…" />
+    <SearchBar
+      size="compact"
+      value={q}
+      onValueChange={setQ}
+      placeholder="Filter…"
+      aria-label="Filter releases"
+    />
   );
 }
 ```

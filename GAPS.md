@@ -22,29 +22,18 @@ Format: `[status] title — what's needed · seen in (apps) · notes`.
 
 - **[todo] Component bugs surfaced while writing LLM specs (0.39.0)** — each
   is also called out in that component's `.md` Gotchas:
-  - *Lightbox*: no focus move / trap / restore despite `aria-modal`; thumbnail
-    `aria-label` hides the image alt.
   - *AppBar*: focus not returned to the hamburger on close; `actions`
     rendered twice while the overlay is open; no hamburger when `links` is empty.
   - *TableOfContents*: `items` only read on mount; headings collected once;
     active section never clears.
   - *Media*: failed loads still fade in; reduced-motion still plays on hover;
     videos never autoplay without `IntersectionObserver`.
-  - *CopyField*: no `id` / native props (Label can't target it); "Copied"
-    likely not announced (aria-label overrides text); `readOnly={false}` is a
-    frozen controlled input.
   - *Skeleton*: 0px tall without `height`. *Progress*: no indeterminate mode.
   - *ThemeToggle*: not controllable; `getStoredTheme` doesn't validate names.
   - *List*: no `role="list"`; non-link rows get hover styles.
   - *icons*: `aria-label` alone ignored (always `aria-hidden`); Arrow /
     Chevron fixed direction; mixed stroke vs fill drawing styles.
   · seen in: spec review, not yet in an app.
-
-- **[todo] SearchBar can't be labelled** — `SearchBarProps` doesn't extend
-  input attributes, so there's no `id` / `aria-label` / `Label htmlFor`;
-  the field's only accessible name is "Search". Pass through input
-  attributes (or an `aria-label` prop). · surfaced by a blind LLM build
-  (table filter).
 
 - **[next] Table roadmap** — v1 (0.40.0) is primitives + `DataTable` with
   typed columns, sizes, sticky header, empty state, clickable / selected
@@ -62,6 +51,13 @@ Format: `[status] title — what's needed · seen in (apps) · notes`.
   · first consumer: ui.manhart.io PropsTable (every Props section).
 
 ## Closed
+
+- **[done] SearchBar label, CopyField native props, Lightbox focus, Badge
+  status tones** — SearchBar passes input attributes through (`id` /
+  `aria-label`, unique menu ids, `aria-activedescendant`); CopyField takes
+  native input props and announces "Copied"; Lightbox moves / traps /
+  restores focus; `Badge tone` (success / warning / error) on a new
+  `--warning` token, and `Alert tone="warning"`. Fixed in 0.41.0.
 
 - **[done] Success colour + status message** — `--success` token per theme
   and `Alert` (info / success / error). Added in 0.39.0. · surfaced by a blind

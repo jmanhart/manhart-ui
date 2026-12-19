@@ -23,6 +23,7 @@ Props:
 | `debug` | `boolean` | `false` | Show the per-row type badge (Artist / Shop / Location). |
 | `keepOpen` | `boolean` | `false` | Keep the menu open for styling/testing; disables auto-close. Not for production. |
 | `className` | `string` | — | Extra class on the root for parent overrides. |
+| `id`, `aria-label`, `aria-labelledby`, `name`, … | input attributes | — | Passed to the `<input>`. Give it an `id` + `<Label htmlFor>` or an `aria-label`; otherwise its accessible name falls back to "Search". |
 
 ### `Suggestion`
 
@@ -51,11 +52,17 @@ function HeaderSearch({ suggestions }: { suggestions: Suggestion[] }) {
   );
 }
 
-// Filter mode — controlled value, no suggestions.
+// Filter mode — controlled value, no suggestions, named for screen readers.
 function TableFilter() {
   const [q, setQ] = useState("");
   return (
-    <SearchBar size="compact" value={q} onValueChange={setQ} placeholder="Filter…" />
+    <SearchBar
+      size="compact"
+      value={q}
+      onValueChange={setQ}
+      placeholder="Filter…"
+      aria-label="Filter releases"
+    />
   );
 }
 ```

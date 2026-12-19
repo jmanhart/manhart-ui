@@ -11,14 +11,15 @@ import { CopyField, CopyButton } from "manhart-ui";
 
 Props:
 
-Does **not** extend native attributes; only these props are accepted (no
-`id`, `name`, `onChange`, `style`).
+Extends the input's native attributes (minus `type` / `value` / `className`):
+`id`, `name`, `onChange`, `style`, `aria-*`, … pass to the `<input>`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `value` | `string` | — | Required. Shown in the input and copied. |
 | `label` | `string` | — | `aria-label` of the input; button gets `"Copy <label>"` (else `"Copy"`). |
-| `readOnly` | `boolean` | `true` | Input `readOnly`. |
+| `readOnly` | `boolean` | `true` | Input `readOnly`. With `false`, also pass `onChange` and update `value`. |
+| `id` | `string` | — | Input id, so `<Label htmlFor>` can name it (then `label` is optional). |
 | `mono` | `boolean` | `false` | Monospace font (Monaco/Menlo/Ubuntu Mono). |
 | `className` | `string` | `""` | Appended to the wrapper `mui-copy-field`. |
 
@@ -28,8 +29,8 @@ import { CopyButton, CopyField, FormGroup, Label } from "manhart-ui";
 
 <>
 <FormGroup>
-  <Label>API key</Label>
-  <CopyField value={apiKey} label="API key" mono />
+  <Label htmlFor="api-key">API key</Label>
+  <CopyField id="api-key" value={apiKey} mono />
 </FormGroup>
 
 <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
@@ -41,8 +42,7 @@ import { CopyButton, CopyField, FormGroup, Label } from "manhart-ui";
 
 Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
-- `CopyField` ignores native props (`id`, `onChange`, `style`); only the five listed.
-- `readOnly={false}` with no `onChange` makes React render a frozen controlled input — leave it read-only.
+- `readOnly={false}` with no `onChange` is a frozen controlled input — pass `onChange` too, or leave it read-only.
 - `CopyButton` `onClick` gets the click event, not the copied value; there is no success callback.
 - The "Copied" text is hard-coded English; `children` only sets the resting label.
 - Clipboard APIs need a secure context (HTTPS/localhost); failures are silent.

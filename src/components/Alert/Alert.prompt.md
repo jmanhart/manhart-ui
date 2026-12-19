@@ -16,7 +16,7 @@ Extends `HTMLAttributes<HTMLDivElement>` (minus `title`): `id`, `className`,
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `tone` | `"info" \| "success" \| "error"` | `"info"` | Colour, icon (ⓘ / ✓ / ×) and ARIA role. |
+| `tone` | `"info" \| "success" \| "warning" \| "error"` | `"info"` | Colour, icon (ⓘ / ✓ / ⚠ / ×) and ARIA role. |
 | `title` | `ReactNode` | — | Optional bold first line. |
 | `children` | `ReactNode` | — | The message. |
 

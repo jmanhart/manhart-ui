@@ -37,6 +37,7 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--red200` | `#ff8484` | `#ff8484` | `#ff8484` | `#ff3333` |
 | `--red300` | `#ffb3b3` | `#ffb3b3` | `#ffb3b3` | `#ff6666` |
 | `--success` | `var(--green100)` | `var(--green200)` | `#0b5d2a` | `var(--text-primary)` |
+| `--warning` | `var(--amber100)` | `var(--amber200)` | `#6b3d00` | `var(--text-primary)` |
 | `--accent` | `var(--orange100)` |  | `var(--inverse)` | `var(--red100)` |
 | `--accent-text` | `#ffffff` |  | `var(--surface000)` | `#000000` |
 

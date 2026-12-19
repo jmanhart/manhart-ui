@@ -18,6 +18,8 @@ declare function Button({ variant, size, iconLeft, iconRight, loading, disabled,
 
 type BadgeVariant = "default" | "primary" | "secondary" | "tertiary";
 type BadgeSize = "small" | "medium";
+/** Status colour, the same tokens Alert uses. `neutral` keeps the variant's colours. */
+type BadgeTone = "neutral" | "success" | "warning" | "error";
 interface BadgeProps extends HTMLAttributes<HTMLElement> {
     /** Plain chip text (alias: children). */
     text?: string;
@@ -31,6 +33,8 @@ interface BadgeProps extends HTMLAttributes<HTMLElement> {
     icon?: ReactNode;
     variant?: BadgeVariant;
     size?: BadgeSize;
+    /** Status colour (Shipped / Pending / Failed). Overrides the variant's colours. */
+    tone?: BadgeTone;
     /** When false, renders a static, non-hoverable badge (stats, status chips). */
     interactive?: boolean;
     /** Filled/active state — selected filter or active status. */
@@ -47,7 +51,7 @@ interface BadgeProps extends HTMLAttributes<HTMLElement> {
  * Covers plain chips, stat label+value pairs, status chips, filter buttons,
  * and links. Fully token-driven, so it adapts to every theme.
  */
-declare function Badge({ text, label, value, valueKey, icon, variant, size, interactive, selected, href, external, as, className, children, ...rest }: BadgeProps): react.JSX.Element;
+declare function Badge({ text, label, value, valueKey, icon, variant, size, tone, interactive, selected, href, external, as, className, children, ...rest }: BadgeProps): react.JSX.Element;
 
 type CardVariant = "default" | "interactive";
 interface CardBaseProps {
@@ -582,7 +586,7 @@ interface DataTableProps<T> extends Omit<TableProps, "children"> {
  */
 declare function DataTable<T>({ columns, rows, rowKey, empty, onRowClick, isRowSelected, ...tableProps }: DataTableProps<T>): react.JSX.Element;
 
-type AlertTone = "info" | "success" | "error";
+type AlertTone = "info" | "success" | "warning" | "error";
 interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
     /** Colour + icon + ARIA role. Defaults to "info". */
     tone?: AlertTone;
@@ -677,13 +681,13 @@ interface CopyButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
  * entirely by manhart-ui tokens, so it adapts across every theme the host app
  * loads. Copies its `value`, then shows transient "Copied" feedback.
  */
-declare function CopyButton({ value, children, className, onClick, type, ...rest }: CopyButtonProps): react.JSX.Element;
-interface CopyFieldProps {
+declare function CopyButton({ value, children, className, onClick, type, "aria-label": ariaLabel, ...rest }: CopyButtonProps): react.JSX.Element;
+interface CopyFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "type" | "className"> {
     /** Value shown in the field and copied to the clipboard. */
     value: string;
-    /** Accessible label for the read-only field. */
+    /** Accessible label for the field (skip it when a `<Label htmlFor>` names the `id`). */
     label?: string;
-    /** Whether the field is read-only. Defaults to true. */
+    /** Whether the field is read-only. Defaults to true; pass `onChange` with `false`. */
     readOnly?: boolean;
     /** Render the value in a monospace font. Defaults to false. */
     mono?: boolean;
@@ -695,7 +699,7 @@ interface CopyFieldProps {
  * paired with a trailing CopyButton. Styling is driven entirely by manhart-ui
  * tokens, so it adapts across every theme the host app loads.
  */
-declare function CopyField({ value, label, readOnly, mono, className, }: CopyFieldProps): react.JSX.Element;
+declare function CopyField({ value, label, readOnly, mono, className, onFocus, ...inputProps }: CopyFieldProps): react.JSX.Element;
 
 interface MaskedIconProps extends HTMLAttributes<HTMLSpanElement> {
     /** URL of the SVG (or any image) to render as a mask. */
@@ -790,7 +794,10 @@ interface Suggestion {
 }
 
 type SearchBarSize = "small" | "medium" | "large" | "compact";
-interface SearchBarProps {
+/** Input attributes the SearchBar owns; everything else (`id`, `name`,
+ *  `aria-label`, `aria-labelledby`, `autoFocus`, …) passes to the `<input>`. */
+type OwnedInputProps = "value" | "defaultValue" | "onChange" | "onKeyDown" | "onFocus" | "size" | "type" | "className" | "placeholder";
+interface SearchBarProps extends Omit<InputHTMLAttributes<HTMLInputElement>, OwnedInputProps> {
     onSearch?: (query: string) => void;
     suggestions?: Suggestion[];
     /** Controlled value — when set, SearchBar is a controlled filter input. */
@@ -817,7 +824,7 @@ interface SearchBarProps {
  * - Keyboard nav (arrow keys, Enter, Escape), click-outside + touch close
  * Fully token-driven, so it adapts across every theme the host app loads.
  */
-declare function SearchBar({ onSearch, suggestions, onSelectSuggestion, value, onValueChange, size, debug, placeholder, keepOpen, className, }: SearchBarProps): react.JSX.Element;
+declare function SearchBar({ onSearch, suggestions, onSelectSuggestion, value, onValueChange, size, debug, placeholder, keepOpen, className, ...inputProps }: SearchBarProps): react.JSX.Element;
 
 interface SuggestionMenuProps {
     /** Suggestions to render as options. */
@@ -964,4 +971,4 @@ interface SegmentedControlProps<T extends string = string> {
  */
 declare function SegmentedControl<T extends string = string>({ options, value, onChange, size, "aria-label": ariaLabel, fullWidth, className, }: SegmentedControlProps<T>): react.JSX.Element;
 
-export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, sampleSuggestions, useSuggestionNav };
+export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeTone, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, sampleSuggestions, useSuggestionNav };

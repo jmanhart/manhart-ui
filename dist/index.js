@@ -35,6 +35,7 @@ function Badge({
   icon,
   variant = "default",
   size = "small",
+  tone = "neutral",
   interactive = true,
   selected = false,
   href,
@@ -51,6 +52,7 @@ function Badge({
     "mui-badge",
     `mui-badge--${variant}`,
     `mui-badge--${size}`,
+    tone !== "neutral" && `mui-badge--tone mui-badge--tone-${tone}`,
     !interactive && "mui-badge--static",
     selected && "mui-badge--selected",
     !hasText && "mui-badge--icon-only",
@@ -1915,7 +1917,7 @@ function Media({
 }
 
 // src/components/Lightbox/Lightbox.tsx
-import { useEffect as useEffect8, useState as useState8 } from "react";
+import { useEffect as useEffect8, useRef as useRef8, useState as useState8 } from "react";
 import { createPortal as createPortal2 } from "react-dom";
 import { Fragment, jsx as jsx49, jsxs as jsxs23 } from "react/jsx-runtime";
 var CloseGlyph2 = /* @__PURE__ */ jsxs23("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
@@ -1931,17 +1933,26 @@ function Lightbox({
   ...rest
 }) {
   const [open, setOpen] = useState8(false);
+  const thumbRef = useRef8(null);
+  const closeRef = useRef8(null);
   useEffect8(() => {
     if (!open || typeof document === "undefined") return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
     const onKeyDown = (event) => {
       if (event.key === "Escape") setOpen(false);
+      if (event.key === "Tab") {
+        event.preventDefault();
+        closeRef.current?.focus();
+      }
     };
     document.addEventListener("keydown", onKeyDown);
+    const thumb = thumbRef.current;
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = prevOverflow;
+      thumb?.focus();
     };
   }, [open]);
   const thumbClasses = ["mui-lightbox__thumb", className].filter(Boolean).join(" ");
@@ -1952,10 +1963,11 @@ function Lightbox({
     /* @__PURE__ */ jsx49(
       "button",
       {
+        ref: thumbRef,
         type: "button",
         className: thumbClasses,
         onClick: () => setOpen(true),
-        "aria-label": `Zoom: ${alt}`,
+        "aria-haspopup": "dialog",
         ...rest,
         children: /* @__PURE__ */ jsx49("img", { src, alt, loading: "lazy", decoding: "async" })
       }
@@ -1973,6 +1985,7 @@ function Lightbox({
             /* @__PURE__ */ jsx49(
               "button",
               {
+                ref: closeRef,
                 type: "button",
                 className: "mui-lightbox__close",
                 "aria-label": "Close",
@@ -2107,6 +2120,11 @@ var ICONS = {
     /* @__PURE__ */ jsx51("circle", { cx: "8", cy: "8", r: "6.25" }),
     /* @__PURE__ */ jsx51("path", { d: "M5.25 8.25 7.1 10.1 10.75 6" })
   ] }),
+  warning: /* @__PURE__ */ jsxs25(Fragment2, { children: [
+    /* @__PURE__ */ jsx51("path", { d: "M8 2.25 14.25 13.25H1.75Z" }),
+    /* @__PURE__ */ jsx51("path", { d: "M8 6.5v3" }),
+    /* @__PURE__ */ jsx51("path", { d: "M8 11.4v.1" })
+  ] }),
   error: /* @__PURE__ */ jsxs25(Fragment2, { children: [
     /* @__PURE__ */ jsx51("circle", { cx: "8", cy: "8", r: "6.25" }),
     /* @__PURE__ */ jsx51("path", { d: "M5.9 5.9l4.2 4.2M10.1 5.9l-4.2 4.2" })
@@ -2137,7 +2155,7 @@ function Alert({ tone = "info", title, className = "", children, ...rest }) {
 }
 
 // src/components/Checkbox/Checkbox.tsx
-import { useEffect as useEffect9, useRef as useRef8 } from "react";
+import { useEffect as useEffect9, useRef as useRef9 } from "react";
 import { jsx as jsx52, jsxs as jsxs26 } from "react/jsx-runtime";
 function Checkbox({
   label,
@@ -2150,7 +2168,7 @@ function Checkbox({
   ...rest
 }) {
   const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
-  const inputRef = useRef8(null);
+  const inputRef = useRef9(null);
   useEffect9(() => {
     if (inputRef.current) {
       inputRef.current.indeterminate = indeterminate;
@@ -2323,7 +2341,7 @@ function Switch({ label, size = "medium", className = "", ...rest }) {
 }
 
 // src/components/CopyField/CopyField.tsx
-import { useCallback as useCallback2, useEffect as useEffect10, useRef as useRef9, useState as useState10 } from "react";
+import { useCallback as useCallback2, useEffect as useEffect10, useRef as useRef10, useState as useState10 } from "react";
 import { jsx as jsx55, jsxs as jsxs29 } from "react/jsx-runtime";
 async function copyToClipboard(value) {
   if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
@@ -2356,10 +2374,11 @@ function CopyButton({
   className = "",
   onClick,
   type = "button",
+  "aria-label": ariaLabel,
   ...rest
 }) {
   const [copied, setCopied] = useState10(false);
-  const timer = useRef9(void 0);
+  const timer = useRef10(void 0);
   useEffect10(
     () => () => clearTimeout(timer.current),
     []
@@ -2385,6 +2404,7 @@ function CopyButton({
       onClick: handleClick,
       "aria-live": "polite",
       ...rest,
+      "aria-label": ariaLabel && (copied ? "Copied" : ariaLabel),
       children: copied ? "Copied" : children
     }
   );
@@ -2394,19 +2414,25 @@ function CopyField({
   label,
   readOnly = true,
   mono = false,
-  className = ""
+  className = "",
+  onFocus,
+  ...inputProps
 }) {
   const classes = ["mui-copy-field", mono && "mui-copy-field--mono", className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs29("div", { className: classes, children: [
     /* @__PURE__ */ jsx55(
       "input",
       {
+        "aria-label": label,
+        ...inputProps,
         type: "text",
         className: "mui-copy-field__input",
         value,
         readOnly,
-        "aria-label": label,
-        onFocus: (event) => event.currentTarget.select()
+        onFocus: (event) => {
+          event.currentTarget.select();
+          onFocus?.(event);
+        }
       }
     ),
     /* @__PURE__ */ jsx55(CopyButton, { value, "aria-label": label ? `Copy ${label}` : "Copy" })
@@ -2436,7 +2462,7 @@ function MaskedIcon({
 }
 
 // src/components/SearchBar/SearchBar.tsx
-import { useState as useState12, useEffect as useEffect11, useRef as useRef10, useMemo } from "react";
+import { useState as useState12, useEffect as useEffect11, useRef as useRef11, useMemo, useId as useId3 } from "react";
 
 // src/components/SearchBar/SuggestionMenu.tsx
 import { useState as useState11 } from "react";
@@ -2610,8 +2636,11 @@ function SearchBar({
   debug = false,
   placeholder = "Search by artist, shop, city, or country...",
   keepOpen = false,
-  className
+  className,
+  ...inputProps
 }) {
+  const menuId = `mui-search-suggestions-${useId3().replace(/:/g, "")}`;
+  const named = inputProps.id || inputProps["aria-label"] || inputProps["aria-labelledby"];
   const [internalQuery, setInternalQuery] = useState12(keepOpen ? "test" : "");
   const query = value !== void 0 ? value : internalQuery;
   const setQuery = (next) => {
@@ -2620,8 +2649,8 @@ function SearchBar({
   };
   const [showSuggestions, setShowSuggestions] = useState12(keepOpen);
   const [highlightedIndex, setHighlightedIndex] = useState12(-1);
-  const wrapperRef = useRef10(null);
-  const inputRef = useRef10(null);
+  const wrapperRef = useRef11(null);
+  const inputRef = useRef11(null);
   const filteredSuggestions = useMemo(() => {
     if (keepOpen && !query.trim()) {
       const allSuggestions = suggestions.slice(0, 20);
@@ -2662,9 +2691,9 @@ function SearchBar({
   }, [keepOpen]);
   useEffect11(() => {
     if (highlightedIndex >= 0) {
-      document.getElementById(`mui-sb-suggestion-${highlightedIndex}`)?.scrollIntoView({ block: "nearest" });
+      document.getElementById(`${menuId}-${highlightedIndex}`)?.scrollIntoView({ block: "nearest" });
     }
-  }, [highlightedIndex]);
+  }, [highlightedIndex, menuId]);
   useEffect11(() => {
     if (query.trim() && filteredSuggestions.length > 0) {
       setHighlightedIndex(0);
@@ -2761,6 +2790,8 @@ function SearchBar({
         /* @__PURE__ */ jsx59(
           "input",
           {
+            "aria-label": named ? void 0 : "Search",
+            ...inputProps,
             ref: inputRef,
             type: "text",
             value: query,
@@ -2769,10 +2800,10 @@ function SearchBar({
             onFocus: handleInputFocus,
             placeholder,
             className: "mui-search-bar__input",
-            "aria-label": "Search",
             "aria-autocomplete": "list",
             "aria-expanded": showSuggestions,
-            "aria-controls": "mui-search-suggestions",
+            "aria-controls": menuId,
+            "aria-activedescendant": showSuggestions && highlightedIndex >= 0 && highlightedIndex < filteredSuggestions.length ? `${menuId}-${highlightedIndex}` : void 0,
             "data-testid": "search-input"
           }
         ),
@@ -2807,9 +2838,9 @@ function SearchBar({
         showSuggestions && filteredSuggestions.length > 0 && /* @__PURE__ */ jsx59(
           SuggestionMenu,
           {
-            id: "mui-search-suggestions",
+            id: menuId,
             className: "mui-search-bar__menu",
-            itemIdPrefix: "mui-sb-suggestion",
+            itemIdPrefix: menuId,
             items: filteredSuggestions,
             activeIndex: highlightedIndex,
             onSelect: selectSuggestion,
@@ -2883,7 +2914,7 @@ function ListRow({
 }
 
 // src/components/SegmentedControl/SegmentedControl.tsx
-import { useRef as useRef11 } from "react";
+import { useRef as useRef12 } from "react";
 import { jsx as jsx61, jsxs as jsxs33 } from "react/jsx-runtime";
 function SegmentedControl({
   options,
@@ -2894,7 +2925,7 @@ function SegmentedControl({
   fullWidth = false,
   className = ""
 }) {
-  const refs = useRef11([]);
+  const refs = useRef12([]);
   const selectedIndex = options.findIndex((o) => o.value === value);
   function move(to) {
     const n = options.length;
