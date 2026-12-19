@@ -39,7 +39,7 @@ thumbnail `<button>`.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `src` | `string` | — | Required. Thumbnail image URL. |
-| `alt` | `string` | — | Required. Alt text for both images; also builds the thumbnail `aria-label` and dialog `aria-label`. |
+| `alt` | `string` | — | Required. Alt text for both images (it names the thumbnail button) and the dialog `aria-label`. |
 | `zoomSrc` | `string` | `src` | Larger image shown in the overlay. |
 | `caption` | `ReactNode` | — | Shown under the zoomed image only (not under the thumbnail). |
 
@@ -53,8 +53,8 @@ thumbnail `<button>`.
 
 ## Accessibility
 
-- Thumbnail `aria-label="Zoom: {alt}"`; overlay is `role="dialog"` `aria-modal="true"` `aria-label={alt}`; close button `aria-label="Close"`.
-- Focus is **not** moved into the dialog, trapped, or restored on close.
+- Thumbnail is named by the image's `alt` and has `aria-haspopup="dialog"`; overlay is `role="dialog"` `aria-modal="true"` `aria-label={alt}`; close button `aria-label="Close"`.
+- Opening moves focus to Close; Tab and Shift+Tab stay inside the dialog; closing returns focus to the thumbnail.
 - Focus ring: 2px `--link` on the thumbnail, 2px white on the close button.
 
 ## Theming

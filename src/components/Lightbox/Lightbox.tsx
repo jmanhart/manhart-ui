@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ButtonHTMLAttributes, MouseEvent as ReactMouseEvent, ReactNode } from "react";
 import { createPortal } from "react-dom";
 import "./lightbox.css";
@@ -37,18 +37,30 @@ export function Lightbox({
   ...rest
 }: LightboxProps) {
   const [open, setOpen] = useState(false);
+  const thumbRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open || typeof document === "undefined") return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // Modal focus: move to Close on open, keep it there (Close is the only
+    // control in the dialog, so Tab / Shift+Tab stay put), and hand it back
+    // to the thumbnail on close.
+    closeRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
+      if (event.key === "Tab") {
+        event.preventDefault();
+        closeRef.current?.focus();
+      }
     };
     document.addEventListener("keydown", onKeyDown);
+    const thumb = thumbRef.current;
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = prevOverflow;
+      thumb?.focus();
     };
   }, [open]);
 
@@ -61,10 +73,11 @@ export function Lightbox({
   return (
     <>
       <button
+        ref={thumbRef}
         type="button"
         className={thumbClasses}
         onClick={() => setOpen(true)}
-        aria-label={`Zoom: ${alt}`}
+        aria-haspopup="dialog"
         {...rest}
       >
         <img src={src} alt={alt} loading="lazy" decoding="async" />
@@ -81,6 +94,7 @@ export function Lightbox({
             onClick={closeOnBackdrop}
           >
             <button
+              ref={closeRef}
               type="button"
               className="mui-lightbox__close"
               aria-label="Close"
