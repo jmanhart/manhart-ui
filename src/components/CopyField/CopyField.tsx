@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
 import "./copy-field.css";
 
 /** Copy a string to the clipboard, falling back to execCommand for older
@@ -51,6 +51,7 @@ export function CopyButton({
   className = "",
   onClick,
   type = "button",
+  "aria-label": ariaLabel,
   ...rest
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
@@ -85,18 +86,22 @@ export function CopyButton({
       onClick={handleClick}
       aria-live="polite"
       {...rest}
+      // An aria-label hides the visible text, so it must flip with it or
+      // "Copied" is never announced.
+      aria-label={ariaLabel && (copied ? "Copied" : ariaLabel)}
     >
       {copied ? "Copied" : children}
     </button>
   );
 }
 
-export interface CopyFieldProps {
+export interface CopyFieldProps
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "type" | "className"> {
   /** Value shown in the field and copied to the clipboard. */
   value: string;
-  /** Accessible label for the read-only field. */
+  /** Accessible label for the field (skip it when a `<Label htmlFor>` names the `id`). */
   label?: string;
-  /** Whether the field is read-only. Defaults to true. */
+  /** Whether the field is read-only. Defaults to true; pass `onChange` with `false`. */
   readOnly?: boolean;
   /** Render the value in a monospace font. Defaults to false. */
   mono?: boolean;
@@ -115,6 +120,8 @@ export function CopyField({
   readOnly = true,
   mono = false,
   className = "",
+  onFocus,
+  ...inputProps
 }: CopyFieldProps) {
   const classes = ["mui-copy-field", mono && "mui-copy-field--mono", className]
     .filter(Boolean)
@@ -123,12 +130,16 @@ export function CopyField({
   return (
     <div className={classes}>
       <input
+        aria-label={label}
+        {...inputProps}
         type="text"
         className="mui-copy-field__input"
         value={value}
         readOnly={readOnly}
-        aria-label={label}
-        onFocus={(event) => event.currentTarget.select()}
+        onFocus={(event) => {
+          event.currentTarget.select();
+          onFocus?.(event);
+        }}
       />
       <CopyButton value={value} aria-label={label ? `Copy ${label}` : "Copy"} />
     </div>
