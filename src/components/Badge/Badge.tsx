@@ -3,6 +3,8 @@ import "./badge.css";
 
 export type BadgeVariant = "default" | "primary" | "secondary" | "tertiary";
 export type BadgeSize = "small" | "medium";
+/** Status colour, the same tokens Alert uses. `neutral` keeps the variant's colours. */
+export type BadgeTone = "neutral" | "success" | "warning" | "error";
 
 export interface BadgeProps extends HTMLAttributes<HTMLElement> {
   /** Plain chip text (alias: children). */
@@ -17,6 +19,8 @@ export interface BadgeProps extends HTMLAttributes<HTMLElement> {
   icon?: ReactNode;
   variant?: BadgeVariant;
   size?: BadgeSize;
+  /** Status colour (Shipped / Pending / Failed). Overrides the variant's colours. */
+  tone?: BadgeTone;
   /** When false, renders a static, non-hoverable badge (stats, status chips). */
   interactive?: boolean;
   /** Filled/active state — selected filter or active status. */
@@ -42,6 +46,7 @@ export function Badge({
   icon,
   variant = "default",
   size = "small",
+  tone = "neutral",
   interactive = true,
   selected = false,
   href,
@@ -59,6 +64,7 @@ export function Badge({
     "mui-badge",
     `mui-badge--${variant}`,
     `mui-badge--${size}`,
+    tone !== "neutral" && `mui-badge--tone mui-badge--tone-${tone}`,
     !interactive && "mui-badge--static",
     selected && "mui-badge--selected",
     !hasText && "mui-badge--icon-only",

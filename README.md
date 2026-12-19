@@ -100,7 +100,10 @@ framework; the storage key is `"manhart-theme"`):
   "error">` at the top of the form, rendered conditionally. It has no outer
   margin — give it `style={{ marginBottom: "var(--space-4)" }}` (it takes
   `className` / `style`). Validation-failure copy: "Fix the highlighted
-  fields, then save again." Custom success styling uses `--success`.
+  fields, then save again." Custom status styling uses `--success` /
+  `--warning` / `--red100`.
+- **Status chips** (Shipped / Pending / Failed): `<Badge tone="success" |
+  "warning" | "error">`, never a hand-coloured span.
 - **Tabular data:** `DataTable` with typed `columns` + `rows` — never a
   hand-written `<table>`. It's framed, themed and has hover / selected /
   empty states built in; `onRowClick` gets the row object.

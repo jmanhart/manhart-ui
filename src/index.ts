@@ -14,6 +14,7 @@ export type {
   BadgeProps,
   BadgeVariant,
   BadgeSize,
+  BadgeTone,
 } from "./components/Badge/Badge";
 
 export { Card } from "./components/Card/Card";

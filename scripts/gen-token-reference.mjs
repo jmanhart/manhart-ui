@@ -30,7 +30,7 @@ for (const [, rawSelector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
 
 const GROUPS = [
   ["Surfaces & text", /^--(surface|text|divider|link|inverse|card|media)/],
-  ["Accent & status", /^--(accent|success|red\d)/],
+  ["Accent & status", /^--(accent|success|warning|red\d)/],
   ["Utility palette (theme-agnostic)", /^--(orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone|brown)\d/],
   ["Typography", /^--(font|h\d|p-|label|body)/],
   ["Spacing", /^--space-/],

@@ -21,6 +21,10 @@
   --mui-alert-tone: var(--success);
 }
 
+.mui-alert--warning {
+  --mui-alert-tone: var(--warning);
+}
+
 .mui-alert--error {
   --mui-alert-tone: var(--red100);
 }

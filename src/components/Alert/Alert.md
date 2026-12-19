@@ -39,7 +39,7 @@ Extends `HTMLAttributes<HTMLDivElement>` (minus `title`): `id`, `className`,
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `tone` | `"info" \| "success" \| "error"` | `"info"` | Colour, icon (ⓘ / ✓ / ×) and ARIA role. |
+| `tone` | `"info" \| "success" \| "warning" \| "error"` | `"info"` | Colour, icon (ⓘ / ✓ / ⚠ / ×) and ARIA role. |
 | `title` | `ReactNode` | — | Optional bold first line. |
 | `children` | `ReactNode` | — | The message. |
 
@@ -51,14 +51,15 @@ Extends `HTMLAttributes<HTMLDivElement>` (minus `title`): `id`, `className`,
 
 ## Accessibility
 
-- `tone="error"` → `role="alert"` (interrupts). `info` / `success` →
-  `role="status"` (polite).
+- `tone="error"` → `role="alert"` (interrupts). `info` / `success` /
+  `warning` → `role="status"` (polite).
 - Live regions announce **changes**: mount the Alert (or change its text) when
   the event happens — don't render it hidden then reveal it with CSS.
 
 ## Theming
 
-Tone colour: info `--link`, success `--success`, error `--red100`. Border =
+Tone colour: info `--link`, success `--success`, warning `--warning`, error
+`--red100`. Border =
 tone at 45%, background = tone at 10% over `--surface000`, text
 `--text-primary`, `--radius-md`.
 

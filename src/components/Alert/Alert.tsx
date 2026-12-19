@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import "./alert.css";
 
-export type AlertTone = "info" | "success" | "error";
+export type AlertTone = "info" | "success" | "warning" | "error";
 
 export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   /** Colour + icon + ARIA role. Defaults to "info". */
@@ -24,6 +24,13 @@ const ICONS: Record<AlertTone, ReactNode> = {
     <>
       <circle cx="8" cy="8" r="6.25" />
       <path d="M5.25 8.25 7.1 10.1 10.75 6" />
+    </>
+  ),
+  warning: (
+    <>
+      <path d="M8 2.25 14.25 13.25H1.75Z" />
+      <path d="M8 6.5v3" />
+      <path d="M8 11.4v.1" />
     </>
   ),
   error: (
