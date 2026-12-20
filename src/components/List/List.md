@@ -13,7 +13,8 @@ related: [Pill, Card, TextLink, ContentLayout]
 > A ruled vertical stack of rows. `List` is the container (top rule);
 > each `ListRow` adds a bottom rule and lays out `start` · `title` /
 > `description` · `end`. A row renders as `<a>` when `href` is set, otherwise
-> `<div>`. Three variants: `compact` (default), `detailed`, `dense`.
+> `<div>`. Three variants: `compact` (default), `detailed`, `dense`. Exposed
+> as a list (`role="list"` / `listitem`).
 
 ## When to use
 
@@ -42,7 +43,8 @@ Extends `HTMLAttributes<HTMLDivElement>`; spread onto the root `<div>`.
 ## Props — `ListRowProps`
 
 Extends `HTMLAttributes<HTMLElement>` plus anchor `target`, `rel`,
-`download`; spread onto the `<a>` or `<div>`.
+`download`; spread onto the `<a>` or `<div>` (for link rows, the `<a>`, not
+its `listitem` wrapper).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -57,6 +59,7 @@ Extends `HTMLAttributes<HTMLElement>` plus anchor `target`, `rel`,
 
 ## Behavior
 
+- `List` is `<div role="list">`. A plain row is `<div role="listitem" class="mui-list-row">`; a link row is `<div role="listitem"><a class="mui-list-row">` (a link can't also carry the `listitem` role).
 - Row: flex, `space-between`, `--space-6` gap, `--space-2` vertical padding, bottom `--divider` rule.
 - `start`/`end` wrappers render only when given; `end` and `children` share one trailing wrapper (nowrap, tabular numerals, 0.875rem).
 - Hover/active: `compact` → title `--link` + bold 600, end `--link`; `detailed` → title `--link`, description `--text-secondary`, end `--text-primary`; `dense` → start + title `--link`, end `--text-secondary`.
@@ -66,7 +69,7 @@ Extends `HTMLAttributes<HTMLElement>` plus anchor `target`, `rel`,
 
 ## Accessibility
 
-- `List` is a plain `<div>` — no `role="list"`. Add `role="list"` / `role="listitem"` yourself if list semantics matter.
+- `role="list"` on `List`, `role="listitem"` on every row, so screen readers announce "list, N items".
 - Link rows: whole row is the link; focus-visible outline `--link`, inset.
 - `active` sets `aria-current="page"` only on link rows.
 
@@ -84,7 +87,8 @@ Extends `HTMLAttributes<HTMLElement>` plus anchor `target`, `rel`,
 ## Gotchas
 
 - `title` is required; content goes in `title`/`description`/`end`, not children (children land in the trailing slot).
-- Rows go inside `List`; without it the top rule is missing.
+- Rows go inside `List`; without it the top rule is missing and each row is an orphan `listitem`.
+- Don't pass `role` to `ListRow`: on link rows it lands on the `<a>`, on plain rows it replaces `listitem`.
 - Don't nest links/buttons inside an `href` row — the row is already an `<a>`.
 - External links: pass `target="_blank" rel="noopener noreferrer"` yourself; nothing is added automatically.
 - `onClick` on a non-`href` row gives a clickable `<div>` with no keyboard access; prefer `href`.

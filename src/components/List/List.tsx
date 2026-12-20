@@ -7,12 +7,13 @@ export interface ListProps extends HTMLAttributes<HTMLDivElement> {
 
 /**
  * List — the shared ruled-row container. A vertical, divider-separated stack of
- * `ListRow`s. Token-driven, so it adapts across every theme the host app loads.
+ * `ListRow`s with list semantics (`role="list"`; each row is a `listitem`).
+ * Token-driven, so it adapts across every theme the host app loads.
  * (Ported from the manhart.io Coding + Words lists.)
  */
 export function List({ className = "", children, ...rest }: ListProps) {
   return (
-    <div className={["mui-list", className].filter(Boolean).join(" ")} {...rest}>
+    <div role="list" className={["mui-list", className].filter(Boolean).join(" ")} {...rest}>
       {children}
     </div>
   );
@@ -48,8 +49,9 @@ export type ListRowProps = ListRowBaseProps &
 /**
  * ListRow — one row in a `List`. Two variants: `compact` (Words-style, single
  * line) and `detailed` (Coding-style, with a description). Renders as an `<a>`
- * when `href` is set, otherwise a `<div>`. Trailing content (pills, a date,
- * icons) composes into `end`.
+ * when `href` is set (wrapped in a `listitem` div, since a link can't also be
+ * a list item), otherwise a `<div role="listitem">`. Trailing content (pills,
+ * a date, icons) composes into `end`.
  */
 export function ListRow({
   variant = "compact",
@@ -92,19 +94,21 @@ export function ListRow({
 
   if (href != null) {
     return (
-      <a
-        className={classes}
-        href={href}
-        aria-current={active ? "page" : undefined}
-        {...rest}
-      >
-        {inner}
-      </a>
+      <div role="listitem">
+        <a
+          className={classes}
+          href={href}
+          aria-current={active ? "page" : undefined}
+          {...rest}
+        >
+          {inner}
+        </a>
+      </div>
     );
   }
 
   return (
-    <div className={classes} {...rest}>
+    <div role="listitem" className={classes} {...rest}>
       {inner}
     </div>
   );
