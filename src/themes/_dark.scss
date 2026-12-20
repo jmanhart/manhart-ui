@@ -30,6 +30,12 @@
   --shadow-200: 0 3px 8px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
   --shadow-300: 0 6px 18px rgba(0, 0, 0, 0.65), 0 2px 5px rgba(0, 0, 0, 0.45);
 
+  /* Switch / Slider: raised knob lighter than its track, so it stands out on a dark page. */
+  --knob-surface: var(--surface400);
+  --knob-track: var(--surface300);
+  --knob-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45);
+  --knob-border-hover: var(--surface500);
+
   --red100: #c60202;
   --red200: #ff8484;
   --red300: #ffb3b3;
