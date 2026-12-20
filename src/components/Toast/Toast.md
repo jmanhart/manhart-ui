@@ -1,7 +1,7 @@
 ---
 name: Toast
 category: Feedback
-status: beta
+status: stable
 since: 0.53.0
 import: 'import { Toaster, toast } from "manhart-ui";'
 exports: [Toaster, toast, ToasterProps, ToastOptions, ToastTone, ToastPosition, ToastAction, ToastLink, ToastDismissReason]
@@ -113,7 +113,6 @@ screen edges), `--mui-toast-width` (max width, default 22.5rem).
 - Mount **one** `<Toaster />`; two would render every toast twice.
 - `toast()` before the Toaster mounts is kept and shown once it does.
 - Module state + portal → the Toaster is a client component (**`"use client"`** in Next.js RSC). `toast()` itself can be imported anywhere.
-- `status: beta`: swipe to dismiss and `toast.promise` may come later.
 
 ## Example
 

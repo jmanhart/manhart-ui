@@ -2196,7 +2196,6 @@ Rules:
 - Mount **one** `<Toaster />`; two would render every toast twice.
 - `toast()` before the Toaster mounts is kept and shown once it does.
 - Module state + portal → the Toaster is a client component (**`"use client"`** in Next.js RSC). `toast()` itself can be imported anywhere.
-- `status: beta`: swipe to dismiss and `toast.promise` may come later.
 
 ---
 
