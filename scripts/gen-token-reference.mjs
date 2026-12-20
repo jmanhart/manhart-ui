@@ -8,7 +8,11 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const css = readFileSync(join(root, "dist", "tokens.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+// Drop comments and @media blocks (e.g. the reduced-motion overrides) so only
+// base and per-theme values are listed.
+const css = readFileSync(join(root, "dist", "tokens.css"), "utf8")
+  .replace(/\/\*[\s\S]*?\*\//g, "")
+  .replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, "");
 const { themes } = JSON.parse(readFileSync(join(root, "themes.json"), "utf8"));
 const themeNames = themes.map((t) => t.name).filter((n) => n !== "light");
 
@@ -29,13 +33,14 @@ for (const [, rawSelector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
 }
 
 const GROUPS = [
-  ["Surfaces & text", /^--(surface|text|divider|link|inverse|card|media)/],
+  ["Surfaces & text", /^--(surface|text|divider|link|inverse|card|media|knob)/],
   ["Accent & status", /^--(accent|success|warning|red\d)/],
   ["Utility palette (theme-agnostic)", /^--(orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone|brown)\d/],
   ["Typography", /^--(font|h\d|p-|label|body)/],
   ["Spacing", /^--space-/],
   ["Radius, borders, shadows", /^--(radius|border|shadow)/],
   ["Sizing", /^--(icon|container)/],
+  ["Motion (durations drop to 0ms under prefers-reduced-motion)", /^--(duration|ease)-/],
   ["Scrollbar", /^--sb-/],
 ];
 
