@@ -46,7 +46,6 @@ themes, a11y), each its own minor release.
   - *Media*: failed loads still fade in; reduced-motion still plays on hover;
     videos never autoplay without `IntersectionObserver`.
   - *ThemeToggle*: not controllable; `getStoredTheme` doesn't validate names.
-  - *List*: non-link rows get hover styles.
   - *icons*: Arrow / Chevron fixed direction; mixed stroke vs fill drawing styles.
   · seen in: spec review, not yet in an app.
 
@@ -63,6 +62,10 @@ themes, a11y), each its own minor release.
   · first consumer: ui.manhart.io PropsTable (every Props section).
 
 ## Closed
+
+- **[done] List non-link rows no longer hover** — hover styles apply only to
+  `href` rows (`<a>`); `<div>` rows stay static, `active` still highlights.
+  Fixed in 0.63.0. · seen in: spec review.
 
 - **[done] Reliability debt (Road to 1.0, step 3)** — AppBar returns focus to
   the hamburger on close; TableOfContents re-collects headings live

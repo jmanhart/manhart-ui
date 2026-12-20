@@ -93,39 +93,39 @@
 }
 
 /* Dense hover/active: lead + title -> link, trailing meta -> secondary. */
-.mui-list-row--dense:hover .mui-list-row__start,
+a.mui-list-row--dense:hover .mui-list-row__start,
 .mui-list-row--dense.mui-list-row--active .mui-list-row__start,
-.mui-list-row--dense:hover .mui-list-row__title,
+a.mui-list-row--dense:hover .mui-list-row__title,
 .mui-list-row--dense.mui-list-row--active .mui-list-row__title {
   color: var(--link);
 }
-.mui-list-row--dense:hover .mui-list-row__end,
+a.mui-list-row--dense:hover .mui-list-row__end,
 .mui-list-row--dense.mui-list-row--active .mui-list-row__end {
   color: var(--text-secondary);
 }
 
 /* ---- Hover / active ---- */
 /* Compact (Words): title -> link + bold; trailing meta -> link. */
-.mui-list-row--compact:hover .mui-list-row__title,
+a.mui-list-row--compact:hover .mui-list-row__title,
 .mui-list-row--compact.mui-list-row--active .mui-list-row__title {
   color: var(--link);
   font-weight: 600;
 }
-.mui-list-row--compact:hover .mui-list-row__end,
+a.mui-list-row--compact:hover .mui-list-row__end,
 .mui-list-row--compact.mui-list-row--active .mui-list-row__end {
   color: var(--link);
 }
 
 /* Detailed (Coding): title -> link; description -> secondary; meta -> primary. */
-.mui-list-row--detailed:hover .mui-list-row__title,
+a.mui-list-row--detailed:hover .mui-list-row__title,
 .mui-list-row--detailed.mui-list-row--active .mui-list-row__title {
   color: var(--link);
 }
-.mui-list-row--detailed:hover .mui-list-row__description,
+a.mui-list-row--detailed:hover .mui-list-row__description,
 .mui-list-row--detailed.mui-list-row--active .mui-list-row__description {
   color: var(--text-secondary);
 }
-.mui-list-row--detailed:hover .mui-list-row__end,
+a.mui-list-row--detailed:hover .mui-list-row__end,
 .mui-list-row--detailed.mui-list-row--active .mui-list-row__end {
   color: var(--text-primary);
 }

@@ -62,10 +62,9 @@ its `listitem` wrapper).
 - `List` is `<div role="list">`. A plain row is `<div role="listitem" class="mui-list-row">`; a link row is `<div role="listitem"><a class="mui-list-row">` (a link can't also carry the `listitem` role).
 - Row: flex, `space-between`, `--space-6` gap, `--space-2` vertical padding, bottom `--divider` rule.
 - `start`/`end` wrappers render only when given; `end` and `children` share one trailing wrapper (nowrap, tabular numerals, 0.875rem).
-- Hover/active: `compact` → title `--link` + bold 600, end `--link`; `detailed` → title `--link`, description `--text-secondary`, end `--text-primary`; `dense` → start + title `--link`, end `--text-secondary`.
+- Hover (link rows only) / active: `compact` → title `--link` + bold 600, end `--link`; `detailed` → title `--link`, description `--text-secondary`, end `--text-primary`; `dense` → start + title `--link`, end `--text-secondary`.
 - `detailed` title uses `--h4-size`. `dense`: `--space-1` padding, `--p-size` title in `--text-primary`, start min-width 3.25rem bold, title/description truncate with ellipsis.
 - ≤768px: rows stack vertically (start / text / end); `dense` stays a single truncating row.
-- Hover styles apply to `<div>` rows too, though they aren't interactive.
 
 ## Accessibility
 
