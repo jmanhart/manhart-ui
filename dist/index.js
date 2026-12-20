@@ -4801,12 +4801,98 @@ function Breadcrumbs({
     }
   );
 }
+
+// src/components/Avatar/Avatar.tsx
+import { Children as Children3, cloneElement as cloneElement3, isValidElement as isValidElement3, useEffect as useEffect20, useState as useState21 } from "react";
+import { jsx as jsx73, jsxs as jsxs44 } from "react/jsx-runtime";
+var STATUS_LABEL = { online: "online", away: "away", busy: "busy", offline: "offline" };
+function avatarInitials(name) {
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "?";
+  const first = Array.from(words[0])[0] ?? "";
+  const last = words.length > 1 ? Array.from(words[words.length - 1])[0] ?? "" : "";
+  return (first + last).toUpperCase();
+}
+function hueOf(name) {
+  let hash = 0;
+  for (const char of name.trim().toLowerCase()) hash = hash * 31 + (char.codePointAt(0) ?? 0) >>> 0;
+  return hash % 6 + 1;
+}
+function Avatar({
+  name,
+  src,
+  size = "md",
+  shape = "circle",
+  status,
+  tooltip = false,
+  className = "",
+  ...rest
+}) {
+  const [failed, setFailed] = useState21(false);
+  useEffect20(() => setFailed(false), [src]);
+  const showImage = src != null && src !== "" && !failed;
+  const initials = avatarInitials(name);
+  const avatar = /* @__PURE__ */ jsxs44(
+    "span",
+    {
+      role: "img",
+      "aria-label": status ? `${name} (${STATUS_LABEL[status]})` : name,
+      className: [
+        "mui-avatar",
+        `mui-avatar--${size}`,
+        `mui-avatar--${shape}`,
+        !showImage && "mui-avatar--initials",
+        className
+      ].filter(Boolean).join(" "),
+      "data-hue": showImage ? void 0 : hueOf(name),
+      ...rest,
+      children: [
+        showImage ? /* @__PURE__ */ jsx73("img", { className: "mui-avatar__image", src, alt: "", draggable: false, onError: () => setFailed(true) }) : /* @__PURE__ */ jsx73("span", { className: "mui-avatar__initials", "aria-hidden": "true", children: size === "xs" ? initials.slice(0, 1) : initials }),
+        status && /* @__PURE__ */ jsx73("span", { className: `mui-avatar__status mui-avatar__status--${status}`, "aria-hidden": "true" })
+      ]
+    }
+  );
+  return tooltip ? /* @__PURE__ */ jsx73(Tooltip, { content: name, children: avatar }) : avatar;
+}
+function AvatarGroup({ max = 4, size = "md", className = "", children, ...rest }) {
+  const avatars = Children3.toArray(children).filter(isValidElement3);
+  const overflow = avatars.length > max;
+  const visible = overflow ? avatars.slice(0, Math.max(1, max - 1)) : avatars;
+  const hidden = overflow ? avatars.slice(visible.length) : [];
+  return /* @__PURE__ */ jsxs44(
+    "div",
+    {
+      role: "group",
+      "aria-label": `${avatars.length} people`,
+      className: ["mui-avatar-group", `mui-avatar-group--${size}`, className].filter(Boolean).join(" "),
+      ...rest,
+      children: [
+        visible.map((avatar, i) => cloneElement3(avatar, { key: avatar.key ?? i, size })),
+        overflow && /* @__PURE__ */ jsx73(Tooltip, { content: hidden.map((a) => a.props.name).join(", "), children: /* @__PURE__ */ jsx73(
+          "span",
+          {
+            role: "img",
+            tabIndex: 0,
+            "aria-label": `${hidden.length} more: ${hidden.map((a) => a.props.name).join(", ")}`,
+            className: `mui-avatar mui-avatar--${size} mui-avatar--circle mui-avatar--more`,
+            children: /* @__PURE__ */ jsxs44("span", { className: "mui-avatar__initials", "aria-hidden": "true", children: [
+              "+",
+              hidden.length
+            ] })
+          }
+        ) })
+      ]
+    }
+  );
+}
 export {
   Alert,
   AndurilIcon,
   AppBar,
   ArrowIcon,
   AstroIcon,
+  Avatar,
+  AvatarGroup,
   BlueskyIcon,
   Breadcrumbs,
   Button,
@@ -4889,6 +4975,7 @@ export {
   TypeScriptIcon,
   XIcon,
   applyTheme,
+  avatarInitials,
   getStoredTheme,
   motionTokens,
   paginationRange,

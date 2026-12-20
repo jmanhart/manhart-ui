@@ -225,6 +225,13 @@ html.theme-transitioning *::after {
   --toast-bg: var(--surface000); /* Toast surface: page white in light, raised elsewhere */
   --tooltip-bg: var(--surface000); /* Tooltip surface: page white in light, raised elsewhere */
   --popover-bg: var(--surface000); /* Popover surface: page white in light, raised elsewhere */
+  /* Avatar initials hues, picked per name. Single-hue themes map them all to the text colour. */
+  --avatar-1: var(--blue100);
+  --avatar-2: var(--green100);
+  --avatar-3: var(--violet100);
+  --avatar-4: var(--amber100);
+  --avatar-5: var(--rose100);
+  --avatar-6: var(--teal100);
   --card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.08);
   --shadow-100: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03);
   --shadow-200: 0 2px 6px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -270,6 +277,13 @@ html.theme-transitioning *::after {
   --toast-bg: var(--surface200); /* Toast surface: page white in light, raised elsewhere */
   --tooltip-bg: var(--surface200); /* Tooltip surface: page white in light, raised elsewhere */
   --popover-bg: var(--surface200); /* Popover surface: page white in light, raised elsewhere */
+  /* Avatar initials hues, picked per name. Single-hue themes map them all to the text colour. */
+  --avatar-1: var(--blue200);
+  --avatar-2: var(--green200);
+  --avatar-3: var(--violet200);
+  --avatar-4: var(--amber200);
+  --avatar-5: var(--rose200);
+  --avatar-6: var(--teal200);
   --card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.6);
   --shadow-100: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.3);
   --shadow-200: 0 3px 8px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
@@ -328,6 +342,13 @@ html.theme-transitioning *::after {
   --toast-bg: var(--surface200); /* Toast surface: page white in light, raised elsewhere */
   --tooltip-bg: var(--surface200); /* Tooltip surface: page white in light, raised elsewhere */
   --popover-bg: var(--surface200); /* Popover surface: page white in light, raised elsewhere */
+  /* Avatar initials hues: one-colour theme, so every name uses the text colour. */
+  --avatar-1: var(--text-primary);
+  --avatar-2: var(--text-primary);
+  --avatar-3: var(--text-primary);
+  --avatar-4: var(--text-primary);
+  --avatar-5: var(--text-primary);
+  --avatar-6: var(--text-primary);
   --card-shadow-hover: 0 4px 16px rgba(204, 68, 0, 0.4);
   --shadow-100: 0 1px 3px rgba(204, 68, 0, 0.2), 0 1px 1px rgba(204, 68, 0, 0.15);
   --shadow-200: 0 3px 8px rgba(204, 68, 0, 0.3), 0 1px 3px rgba(204, 68, 0, 0.2);
@@ -380,6 +401,13 @@ html.theme-transitioning *::after {
   --toast-bg: var(--surface200); /* Toast surface: page white in light, raised elsewhere */
   --tooltip-bg: var(--surface200); /* Tooltip surface: page white in light, raised elsewhere */
   --popover-bg: var(--surface200); /* Popover surface: page white in light, raised elsewhere */
+  /* Avatar initials hues: one-colour theme, so every name uses the text colour. */
+  --avatar-1: var(--text-primary);
+  --avatar-2: var(--text-primary);
+  --avatar-3: var(--text-primary);
+  --avatar-4: var(--text-primary);
+  --avatar-5: var(--text-primary);
+  --avatar-6: var(--text-primary);
   --card-shadow-hover: 0 4px 16px rgba(255, 0, 0, 0.5);
   --shadow-100: 0 1px 3px rgba(255, 0, 0, 0.2), 0 1px 1px rgba(255, 0, 0, 0.15);
   --shadow-200: 0 3px 8px rgba(255, 0, 0, 0.35), 0 1px 3px rgba(255, 0, 0, 0.25);

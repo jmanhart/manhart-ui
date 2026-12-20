@@ -208,4 +208,10 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--toast-bg` | `var(--surface000)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` |
 | `--tooltip-bg` | `var(--surface000)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` |
 | `--popover-bg` | `var(--surface000)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` |
+| `--avatar-1` | `var(--blue100)` | `var(--blue200)` | `var(--text-primary)` | `var(--text-primary)` |
+| `--avatar-2` | `var(--green100)` | `var(--green200)` | `var(--text-primary)` | `var(--text-primary)` |
+| `--avatar-3` | `var(--violet100)` | `var(--violet200)` | `var(--text-primary)` | `var(--text-primary)` |
+| `--avatar-4` | `var(--amber100)` | `var(--amber200)` | `var(--text-primary)` | `var(--text-primary)` |
+| `--avatar-5` | `var(--rose100)` | `var(--rose200)` | `var(--text-primary)` | `var(--text-primary)` |
+| `--avatar-6` | `var(--teal100)` | `var(--teal200)` | `var(--text-primary)` | `var(--text-primary)` |
 | `--scroll-shade` |  | `rgba(0, 0, 0, 0.35)` |  | `rgba(0, 0, 0, 0.45)` |
