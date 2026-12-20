@@ -1,4 +1,4 @@
-# manhart-ui 0.51.1 — build with this kit
+# manhart-ui 0.52.0 — build with this kit
 
 You are building UI with manhart-ui, a token-driven React design system. Use its components and tokens instead of writing your own buttons, fields, menus, cards or colours.
 
