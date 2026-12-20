@@ -108,8 +108,8 @@ Token-driven — adapts across light/dark/orange/metal. Key tokens:
 | Part | Token |
 |---|---|
 | Panel surface | `--surface000` |
-| Scroll shades (under header / above footer while nav content is hidden past that edge) | `--scroll-shade` (falls back to `rgba(0,0,0,0.1)`; dark / metal set a stronger one), `--space-4` tall, fades with `--duration-fast` |
-| Right border / footer divider | `--divider` (`--border-width` thick) |
+| Scroll shades (under header / above footer while nav content is hidden past that edge) | `--scroll-shade` (falls back to `rgba(0,0,0,0.05)`; dark / metal set a stronger one), `--space-4` tall, fades with `--duration-fast` |
+| Right border / header + footer dividers | `--divider` (`--border-width` thick) |
 | Group title | `--text-tertiary` (uppercase, tracked) |
 | Idle item text | `--text-secondary` |
 | Item hover | bg `--surface100`, text `--text-primary` |
