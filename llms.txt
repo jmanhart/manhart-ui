@@ -1,4 +1,4 @@
-# manhart-ui 0.43.0 — build with this kit
+# manhart-ui 0.44.0 — build with this kit
 
 You are building UI with manhart-ui, a token-driven React design system. Use its components and tokens instead of writing your own buttons, fields, menus, cards or colours.
 
@@ -74,7 +74,7 @@ framework; the storage key is `"manhart-theme"`):
   bottom margin, no wrapper gap needed. For that same rhythm, put a bare
   `Checkbox` / `Switch` row in a `FormGroup` too (no `Label` needed).
 - **Sizes:** `Input`, `Select`, `Textarea`, `Checkbox`, `RadioGroup`,
-  `Switch`, `Button`, `SegmentedControl` and `Table` / `DataTable` all take
+  `Switch`, `Slider`, `Button`, `SegmentedControl` and `Table` / `DataTable` all take
   `size="small" | "medium" | "large"` (default `"medium"`). Use one size
   across a form. `SearchBar` adds `"compact"` for toolbars / filters above a
   table.
@@ -82,7 +82,7 @@ framework; the storage key is `"manhart-theme"`):
   it in your own validation. Skip native `required` on inputs.
 - **Event vs value:** `Input`, `Textarea`, `Checkbox`, `Switch` `onChange` get
   a native event; `Select`, `RadioGroup`, `SegmentedControl` `onChange` get the
-  value string.
+  value string; `Slider` `onChange` gets the value **number**.
 - **Validation:** put `noValidate` on the `<form>` and set `FormGroup` `error`
   from your own checks — otherwise native `type="email"` popups block submit
   before your errors render. `Checkbox` and `RadioGroup` inside a `FormGroup`
@@ -106,7 +106,7 @@ framework; the storage key is `"manhart-theme"`):
 
 | Area | Components |
 |---|---|
-| Forms | `FormGroup`, `Label`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` / `RadioGroup`, `Switch`, `SegmentedControl`, `SearchBar` |
+| Forms | `FormGroup`, `Label`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` / `RadioGroup`, `Switch`, `Slider`, `SegmentedControl`, `SearchBar` |
 | Actions | `Button`, `Dropdown`, `CopyField` / `CopyButton`, `TextLink` |
 | Layout | `AppBar`, `Sidebar`, `ContentLayout`, `Card`, `List` / `ListRow`, `TableOfContents`, `Tabs` |
 | Data | `DataTable`, `Table` / `TableHead` / `TableBody` / `TableRow` / `TableHeaderCell` / `TableCell` |
@@ -1562,6 +1562,63 @@ Rules:
 - It's a block `<span>`; don't put it inside inline text expecting inline flow.
 - `circle` needs matching `width` and `height`, otherwise it's an ellipse.
 - Has no children; don't wrap content in it.
+
+---
+
+Use the `Slider` component from manhart-ui (already installed in this project).
+
+Pick a number in a range by dragging a knob, clicking the track or using the keyboard. The knob is the Switch knob (same size, border, radius, shadow) with a ||| grip; the track and fill use the Switch's off / on colours, so it follows every theme. Each knob is a `<button role="slider">`.
+
+Import:
+```tsx
+import { Slider } from "manhart-ui";
+```
+
+Props:
+
+Other `ButtonHTMLAttributes` (`id`, `aria-label`, `aria-labelledby`,
+`aria-valuetext`, `onBlur`, `onFocus`…) land on the knob, the focusable
+`role="slider"` element. `className` / `style` go on the outer wrapper.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `number` | — | Controlled value. Pair with `onChange`. |
+| `defaultValue` | `number` | `min` | Uncontrolled starting value. |
+| `onChange` | `(value: number) => void` | — | New value on drag, track click and keys. **A number, not an event.** |
+| `min` | `number` | `0` | Lowest value. |
+| `max` | `number` | `100` | Highest value. |
+| `step` | `number` | `1` | Increment the value snaps to. Decimals work (`0.05`). |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Knob 16 / 22 / 28px — same as Switch knob and Checkbox box. |
+| `name` | `string` | — | Submits the value in a native form (hidden input). |
+| `invalid` | `boolean` | `false` | Red track border + fill, `aria-invalid`. Also set by a `FormGroup` `error`. |
+| `disabled` | `boolean` | `false` | Dims to 50% and ignores pointer + keys. |
+
+Example:
+```tsx
+"use client";
+import { useState } from "react";
+import { FormGroup, Label, Slider } from "manhart-ui";
+
+function VolumeField() {
+  const [volume, setVolume] = useState(40);
+  return (
+    <FormGroup>
+      <div style={{ display: "flex", justifyContent: "space-between" }}>
+        <Label htmlFor="volume">Volume</Label>
+        <span>{volume}%</span>
+      </div>
+      <Slider id="volume" value={volume} onChange={setVolume} aria-valuetext={`${volume}%`} />
+    </FormGroup>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `onChange` gets a **number**: `onChange={setVolume}`, not `onChange={(e) => setVolume(e.target.value)}`.
+- Controlled without `onChange` = frozen knob.
+- Interactive → **`"use client"`** in Next.js RSC.
+- `status: beta`: single value only for now. Multiple knobs (ranges), marked stops and an axis are planned; the single-value API above won't change.
 
 ---
 
