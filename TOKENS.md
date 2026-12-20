@@ -197,3 +197,9 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--sb-track` | `#f6f6f6` | `#171717` | `#ff8a5f` | `#1a0000` |
 | `--sb-thumb` | `#c4c4c4` | `#4e3f58` | `#aa3300` | `#5c0000` |
 | `--sb-hover` | `#444444` | `#d1d1d1` | `#8f2900` | `#ff3333` |
+
+## Other
+
+| Token | light (base) | dark | orange | metal |
+|---|---|---|---|---|
+| `--scroll-shade` |  | `rgba(0, 0, 0, 0.6)` |  | `rgba(0, 0, 0, 0.75)` |

@@ -1147,13 +1147,37 @@ a.mui-card {
   border-right: var(--border-width) solid var(--divider);
 }
 .mui-sidebar__header {
+  position: relative;
+  z-index: 1;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: 0 var(--space-4);
-  margin-bottom: var(--space-5);
+  padding: 0 var(--space-4) var(--space-5);
+}
+.mui-sidebar__header::after,
+.mui-sidebar__footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--space-4);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.mui-sidebar__header::after {
+  top: 100%;
+  background: linear-gradient(var(--scroll-shade, rgba(0, 0, 0, 0.1)), transparent);
+}
+.mui-sidebar__footer::before {
+  bottom: 100%;
+  background: linear-gradient(transparent, var(--scroll-shade, rgba(0, 0, 0, 0.1)));
+}
+.mui-sidebar--scrolled-above .mui-sidebar__header::after,
+.mui-sidebar--scrolled-below .mui-sidebar__footer::before {
+  opacity: 1;
 }
 .mui-sidebar__nav {
   flex: 1;
@@ -1165,6 +1189,8 @@ a.mui-card {
   padding: 0 var(--space-4);
 }
 .mui-sidebar__footer {
+  position: relative;
+  z-index: 1;
   flex-shrink: 0;
   padding: var(--space-4) var(--space-4) 0;
   border-top: var(--border-width) solid var(--divider);

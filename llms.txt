@@ -1,4 +1,4 @@
-# manhart-ui 0.50.0 — build with this kit
+# manhart-ui 0.51.0 — build with this kit
 
 You are building UI with manhart-ui, a token-driven React design system. Use its components and tokens instead of writing your own buttons, fields, menus, cards or colours.
 
@@ -305,6 +305,10 @@ Every token that exists (base = light value; themes override colours). Use only 
 - `--sb-track`: #f6f6f6
 - `--sb-thumb`: #c4c4c4
 - `--sb-hover`: #444444
+
+### Other
+
+- `--scroll-shade`: (theme-only; no light value)
 
 Optional, if you can read files: per-theme values in `node_modules/manhart-ui/TOKENS.md`; full per-component specs in `node_modules/manhart-ui/src/components/<Name>/<Name>.md`. Everything needed to build is in this file.
 
