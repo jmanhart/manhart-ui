@@ -120,6 +120,12 @@
   box-shadow: var(--shadow-200);
 }
 
+/* Not enough room below (viewport or a scrolling parent): open upward. */
+.mui-select--up .mui-select__menu {
+  top: auto;
+  bottom: calc(100% + var(--space-2));
+}
+
 .mui-select__menu[hidden] {
   display: none;
 }

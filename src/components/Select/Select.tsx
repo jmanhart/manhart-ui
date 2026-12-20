@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { ButtonHTMLAttributes, KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useFormGroupField } from "../FormGroup/FormGroup";
 import "./select.css";
@@ -43,6 +43,9 @@ export type SelectSize = "small" | "medium" | "large";
  * trigger; arrows / Home / End / type-ahead move the active option, Enter or
  * Space picks it, Escape or Tab closes.
  */
+// useLayoutEffect on the client (measure before paint), no-op warning on the server.
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export function Select({
   options,
   placeholder,
@@ -76,7 +79,34 @@ export function Select({
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const rootRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLUListElement>(null);
+  const [dropUp, setDropUp] = useState(false);
   const typeahead = useRef({ text: "", at: 0 });
+
+  // Open upward when the menu would be cut off below — by the viewport or a
+  // scrolling / clipping ancestor (e.g. a Modal body) — and there's more room above.
+  useIsoLayoutEffect(() => {
+    if (!open) return;
+    const root = rootRef.current;
+    const menu = menuRef.current;
+    if (!root || !menu) return;
+    let top = 0;
+    let bottom = window.innerHeight;
+    for (let el = root.parentElement; el && el !== document.body; el = el.parentElement) {
+      if (/(auto|scroll|hidden|clip)/.test(getComputedStyle(el).overflowY)) {
+        const rect = el.getBoundingClientRect();
+        top = Math.max(top, rect.top);
+        bottom = Math.min(bottom, rect.bottom);
+      }
+    }
+    const trigger = root.getBoundingClientRect();
+    const rect = menu.getBoundingClientRect();
+    const gap = Math.max(rect.top - trigger.bottom, trigger.top - rect.bottom);
+    const needed = rect.height + gap;
+    const below = bottom - trigger.bottom;
+    const above = trigger.top - top;
+    setDropUp(needed > below && above > below);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -191,6 +221,7 @@ export function Select({
     `mui-select--${size}`,
     invalid && "mui-select--invalid",
     open && "mui-select--open",
+    open && dropUp && "mui-select--up",
     className,
   ]
     .filter(Boolean)
@@ -239,6 +270,7 @@ export function Select({
       </svg>
       {name != null && <input type="hidden" name={name} value={value} />}
       <ul
+        ref={menuRef}
         id={listId}
         className="mui-select__menu"
         role="listbox"
