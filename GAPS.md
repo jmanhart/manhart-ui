@@ -41,8 +41,7 @@ themes, a11y), each its own minor release.
 - **[todo] Component bugs surfaced while writing LLM specs (0.39.0)** — each
   is also called out in that component's `.md` Gotchas (fixed ones moved to
   Closed → reliability debt):
-  - *AppBar*: `actions` rendered twice while the overlay is open; no
-    hamburger when `links` is empty.
+  - *AppBar*: no hamburger when `links` is empty.
   - *Media*: failed loads still fade in; reduced-motion still plays on hover;
     videos never autoplay without `IntersectionObserver`.
   - *ThemeToggle*: not controllable; `getStoredTheme` doesn't validate names.
@@ -62,6 +61,10 @@ themes, a11y), each its own minor release.
   · first consumer: ui.manhart.io PropsTable (every Props section).
 
 ## Closed
+
+- **[done] AppBar renders `actions` once** — while the overlay is open the
+  actions render only in the overlay (the bar keeps just the hamburger), so
+  ids and side effects aren't duplicated. Fixed in 0.63.0. · seen in: spec review.
 
 - **[done] List non-link rows no longer hover** — hover styles apply only to
   `href` rows (`<a>`); `<div>` rows stay static, `active` still highlights.

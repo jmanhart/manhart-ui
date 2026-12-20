@@ -120,7 +120,8 @@ export function AppBar({
       )}
 
       <div className="mui-app-bar__actions">
-        {actions}
+        {/* While the overlay is open, actions render there instead — never twice. */}
+        {!open && actions}
         {links.length > 0 && (
           <button
             type="button"

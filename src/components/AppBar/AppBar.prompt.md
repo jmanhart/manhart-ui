@@ -44,7 +44,6 @@ Rules:
 - Mark the current page with `active: true`; the bar doesn't read the URL.
 - Links are plain `<a href>` — no router `Link` integration; client-side routing needs a click handler upstream or full navigation.
 - Without `links`, there is no hamburger, so `actions` are the only thing on mobile.
-- `actions` is rendered twice while the overlay is open (bar + overlay); avoid components with unique `id`s or side effects there.
 - Link `href`s are used as React keys; keep them unique.
 - Uses state/effects → `"use client"` in Next.js RSC.
 - Style via tokens; don't override `.mui-app-bar*` classes.
