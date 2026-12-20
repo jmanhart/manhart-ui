@@ -202,4 +202,4 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 
 | Token | light (base) | dark | orange | metal |
 |---|---|---|---|---|
-| `--scroll-shade` |  | `rgba(0, 0, 0, 0.6)` |  | `rgba(0, 0, 0, 0.75)` |
+| `--scroll-shade` |  | `rgba(0, 0, 0, 0.35)` |  | `rgba(0, 0, 0, 0.45)` |
