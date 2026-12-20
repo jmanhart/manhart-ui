@@ -206,3 +206,6 @@ export type { ComboboxProps, ComboboxOption, ComboboxSize } from "./components/C
 
 export { Breadcrumbs } from "./components/Breadcrumbs/Breadcrumbs";
 export type { BreadcrumbsProps, BreadcrumbItem, BreadcrumbsSize } from "./components/Breadcrumbs/Breadcrumbs";
+
+export { Avatar, AvatarGroup, avatarInitials } from "./components/Avatar/Avatar";
+export type { AvatarProps, AvatarGroupProps, AvatarSize, AvatarShape, AvatarStatus } from "./components/Avatar/Avatar";
