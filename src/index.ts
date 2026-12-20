@@ -197,3 +197,6 @@ export type { PopoverProps, PopoverPlacement, PopoverAlign, PopoverApi } from ".
 
 export { Drawer } from "./components/Drawer/Drawer";
 export type { DrawerProps, DrawerSide, DrawerSize } from "./components/Drawer/Drawer";
+
+export { Pagination, paginationRange } from "./components/Pagination/Pagination";
+export type { PaginationProps, PaginationVariant, PaginationSize } from "./components/Pagination/Pagination";

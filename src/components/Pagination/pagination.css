@@ -1,0 +1,161 @@
+/* Pagination — namespaced (mui-) page controls. Every value comes from
+   manhart-ui tokens; items match the small secondary Button, the current page
+   uses the primary Button's fill. */
+
+.mui-pagination {
+  --mui-pagination-h: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+}
+
+.mui-pagination--small {
+  --mui-pagination-h: 1.875rem;
+  font-size: 0.8125rem;
+}
+
+.mui-pagination__summary {
+  margin: 0;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mui-pagination__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* With only the list, keep it at the start. */
+.mui-pagination__list:only-child {
+  margin-right: auto;
+}
+
+.mui-pagination__item {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--mui-pagination-h);
+  height: var(--mui-pagination-h);
+  padding: 0 var(--space-2);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.mui-pagination__item:hover:not(:disabled):not(.mui-pagination__item--disabled):not(.mui-pagination__item--current) {
+  background-color: var(--surface100);
+  border-color: var(--divider);
+}
+
+.mui-pagination__item:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.mui-pagination__item--current {
+  background-color: var(--surface300);
+  font-weight: 600;
+  cursor: default;
+}
+
+.mui-pagination__item:disabled,
+.mui-pagination__item--disabled {
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.mui-pagination__step {
+  padding: 0 var(--space-3);
+}
+
+.mui-pagination__chevron {
+  display: inline-flex;
+}
+
+.mui-pagination__chevron--next {
+  transform: scaleX(-1);
+}
+
+/* « »: the two chevrons overlap a little. */
+.mui-pagination__chevron svg + svg {
+  margin-left: -6px;
+}
+
+.mui-pagination__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--mui-pagination-h);
+  color: var(--text-tertiary);
+}
+
+.mui-pagination__status {
+  padding: 0 var(--space-2);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Numbered shows page numbers; the "Page x of n" status is for narrow screens. */
+.mui-pagination--numbered .mui-pagination__status {
+  display: none;
+}
+
+.mui-pagination__size {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+}
+
+.mui-pagination__size-label {
+  white-space: nowrap;
+}
+
+/* Narrow: numbered collapses to compact, step labels become just chevrons. */
+@media (max-width: 480px) {
+  .mui-pagination--numbered .mui-pagination__page {
+    display: none;
+  }
+
+  .mui-pagination--numbered .mui-pagination__status {
+    display: list-item;
+    list-style: none;
+  }
+
+  .mui-pagination--numbered .mui-pagination__step-label,
+  .mui-pagination--compact .mui-pagination__step-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .mui-pagination--numbered .mui-pagination__step,
+  .mui-pagination--compact .mui-pagination__step {
+    padding: 0;
+  }
+}
