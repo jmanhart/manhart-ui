@@ -203,4 +203,5 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | Token | light (base) | dark | orange | metal |
 |---|---|---|---|---|
 | `--timeline-card-bg` | `var(--surface000)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` |
+| `--toast-bg` | `var(--surface000)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` |
 | `--scroll-shade` |  | `rgba(0, 0, 0, 0.35)` |  | `rgba(0, 0, 0, 0.45)` |

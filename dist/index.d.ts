@@ -1,5 +1,5 @@
 import * as react from 'react';
-import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, ElementType, Key, TdHTMLAttributes, ThHTMLAttributes, SVGProps, KeyboardEvent, LiHTMLAttributes } from 'react';
+import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, ElementType, Key, TdHTMLAttributes, ThHTMLAttributes, SVGProps, KeyboardEvent, LiHTMLAttributes, MouseEvent } from 'react';
 
 type ButtonVariant = "primary" | "secondary" | "tertiary" | "accent";
 type ButtonSize = "small" | "medium" | "large";
@@ -1143,4 +1143,80 @@ interface TimelineItemProps extends Omit<LiHTMLAttributes<HTMLLIElement>, "title
 /** TimelineItem — one event in a `Timeline`: a dot on the line, title, meta and body. */
 declare function TimelineItem({ title, titleAs: Title, href, meta, weight, icon, className, children, ...rest }: TimelineItemProps): react.JSX.Element;
 
-export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, motionTokens, sampleSuggestions, useSuggestionNav };
+type ToastTone = "neutral" | "info" | "success" | "warning" | "error" | "loading";
+type ToastPosition = "bottom-left" | "bottom-center" | "bottom-right";
+/** Why a toast closed: its timer ran out, the ✕ was pressed, its action ran, or `toast.dismiss()`. */
+type ToastDismissReason = "timeout" | "close" | "action" | "dismiss";
+interface ToastAction {
+    label: ReactNode;
+    onClick: (event: MouseEvent<HTMLButtonElement>) => void;
+    /** Close the toast after the action runs. Defaults to true. */
+    dismiss?: boolean;
+}
+interface ToastLink {
+    label: ReactNode;
+    href: string;
+    target?: string;
+    rel?: string;
+}
+interface ToastOptions {
+    /** Reuse an id to replace that toast instead of adding one. */
+    id?: string;
+    tone?: ToastTone;
+    /** Second, quieter line under the message. */
+    description?: ReactNode;
+    /** Leading icon. Defaults to the tone's glyph (none for neutral); `false` hides it. */
+    icon?: ReactNode | false;
+    /** A small button — Undo, Retry, View. */
+    action?: ToastAction;
+    /** A text link — "View file", "Open in GitHub". */
+    link?: ToastLink;
+    /** ms before it closes. Default 5000, 8000 with an action, never for loading. `Infinity` = until closed. */
+    duration?: number;
+    /** Thin bar counting down the time left. Defaults to on when there's an action. */
+    countdown?: boolean;
+    /** Show the ✕. Defaults to true. */
+    dismissible?: boolean;
+    /** Overrides the Toaster's position for this toast. */
+    position?: ToastPosition;
+    /** Called once, when the toast starts to close. */
+    onDismiss?: (reason: ToastDismissReason) => void;
+}
+declare function show(message: ReactNode, options?: ToastOptions): string;
+type ToastShortcut = (message: ReactNode, options?: Omit<ToastOptions, "tone">) => string;
+/**
+ * toast — show a notification from anywhere. Returns its id.
+ * Needs one `<Toaster />` mounted in the app.
+ */
+declare const toast: typeof show & {
+    info: ToastShortcut;
+    success: ToastShortcut;
+    warning: ToastShortcut;
+    error: ToastShortcut;
+    /** Spinner, never times out. Turn it into a result with `toast.update(id, …)`. */
+    loading: ToastShortcut;
+    /** Change a live toast (message, tone, action…); its timer restarts. */
+    update(id: string, patch: ToastOptions & {
+        message?: ReactNode;
+    }): void;
+    /** Close one toast, or every toast when called without an id. */
+    dismiss(id?: string): void;
+};
+interface ToasterProps {
+    /** Where toasts stack, from the bottom of the screen. Defaults to "bottom-right". */
+    position?: ToastPosition;
+    /** Most toasts visible per position; the rest wait their turn. Defaults to 3. */
+    max?: number;
+    /** Accessible name of the notification region. Defaults to "Notifications". */
+    label?: string;
+    className?: string;
+}
+/**
+ * Toaster — mount once, near the root. Renders every `toast()` in a fixed,
+ * bottom-anchored region (portalled to document.body after hydration).
+ * Hover, keyboard focus or a hidden tab pause the timers; Alt+T moves focus
+ * to the newest toast.
+ */
+declare function Toaster({ position, max, label, className }: ToasterProps): react.ReactPortal | null;
+
+export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, motionTokens, sampleSuggestions, toast, useSuggestionNav };
