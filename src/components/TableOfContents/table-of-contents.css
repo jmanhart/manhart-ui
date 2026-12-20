@@ -1,5 +1,6 @@
 /* TableOfContents — namespaced (mui-). Token-driven, so it adapts across every
-   theme the host app loads. Positioning (sticky rail) is left to the layout. */
+   theme the host app loads. Positioning (sticky rail) is left to the layout.
+   Looks like vertical Tabs (same rail + accent bar) but stays a list of links. */
 
 .mui-toc__list {
   margin: 0;
@@ -7,18 +8,18 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  border-left: var(--border-width) solid var(--divider);
 }
 
 .mui-toc__link {
   display: block;
+  margin-left: calc(var(--border-width) * -1);
   padding: var(--space-1) var(--space-3);
   color: var(--text-secondary);
   font-size: 0.875rem;
   line-height: 1.5;
   text-decoration: none;
   border-left: 2px solid transparent;
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   transition:
     color var(--duration-fast) var(--ease-standard),
     background-color var(--duration-fast) var(--ease-standard),
@@ -27,15 +28,13 @@
 
 .mui-toc__link:hover {
   color: var(--text-primary);
-  background-color: var(--surface100);
-  border-left-color: var(--divider);
+  border-left-color: var(--surface400);
 }
 
 .mui-toc__link--active {
   color: var(--text-primary);
   font-weight: 500;
-  background-color: var(--surface100);
-  border-left-color: var(--text-primary);
+  border-left-color: var(--link);
 }
 
 .mui-toc__link:focus-visible {

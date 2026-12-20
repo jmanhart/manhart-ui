@@ -58,9 +58,12 @@ Extends `HTMLAttributes<HTMLElement>`; spread onto the root `<nav>`.
 
 ## Theming
 
-Links `--text-secondary`, hover/active `--text-primary` on `--surface100`
-with a 2px left border (`--divider` on hover, `--text-primary` active);
-`--radius-sm` right corners; focus ring `--link`; spacing `--space-1/3`.
+Same look as vertical **`Tabs`**: a 1px `--divider` rail down the left of the
+list; each link has a 2px left bar sitting on the rail — `--surface400` on
+hover, `--link` when active. Links `--text-secondary`, hover / active
+`--text-primary` (active weight 500); focus ring `--link`; spacing
+`--space-1/3`. It stays a list of links (not a tablist), so screen readers
+announce page navigation, not tabs.
 
 ## Composition
 
