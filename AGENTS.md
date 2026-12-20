@@ -33,13 +33,31 @@ pnpm dev:docs   # starts ui.manhart.io's dev:local preview → http://localhost:
   `dist/tokens.css`. Four themes via `data-theme` on `<html>` (light is base).
 - `src/components/icons/` — `currentColor` icon components (IconProps).
 - `dist/` is **committed** (git-installed, no registry).
-- Each component ships as its own commit with a minor version bump.
+- Each component ships as its own commit; versions are cut with `pnpm release` (below).
+
+## Versioning & releases
+
+Stay on 0.x. **minor** = new component / prop / token / feature, or any
+breaking change (commit type with `!`, e.g. `refactor!:`, lands under
+"Breaking"). **patch** = fixes, visual tweaks, docs/spec only.
+
+- Commit subjects drive release notes: `feat` → Added, `fix`/`perf` → Fixed,
+  `refactor`/`style`/`docs` → Changed; `chore`/`release`/`build` are skipped.
+- `pnpm release:preview` — unreleased commits since the last `v*` tag + the
+  bump they call for.
+- `pnpm release patch|minor` (on clean `main`) — bumps, builds, prepends
+  CHANGELOG.md, commits `release: X`, tags `vX`, pushes, creates the GitHub
+  Release. Then `update:ui` + deploy the docs (the Changelog page reads it).
+
+> **Agent:** after each chunk of kit work, run `release:preview` and tell the
+> user the recommended bump. **Don't release until they say so.** Don't hand-bump
+> `package.json` anymore.
 
 ## Ship workflow
 
 ```bash
-pnpm build                            # dist/ — tokens + components + types
-git commit -am "feat: … (#N)" && git push   # library live on main
+git commit -am "feat: …" && git push  # library live on main (unreleased)
+pnpm release minor                    # when the user says ship a version
 
 # then surface it in the docs app:
 pnpm -C ../ui.manhart.io run update:ui       # pull latest manhart-ui into docs
