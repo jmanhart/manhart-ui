@@ -1464,6 +1464,56 @@ a.mui-card {
   text-align: center;
 }
 
+/* src/components/Prose/prose.css */
+.mui-prose :where(ul, ol):not([class]) {
+  margin: 0 0 var(--space-4);
+  padding-inline-start: var(--list-indent);
+  list-style-position: outside;
+}
+.mui-prose :where(ul):not([class]) {
+  list-style-type: var(--list-marker);
+}
+.mui-prose :where(ol):not([class]) {
+  list-style-type: var(--list-marker-ordered);
+}
+.mui-prose :where(li) :where(ul):not([class]) {
+  list-style-type: var(--list-marker-nested);
+}
+.mui-prose :where(li) :where(ul, ol):not([class]) {
+  margin: var(--list-item-gap) 0 0;
+}
+.mui-prose :where(ul, ol):not([class]) > li {
+  margin-bottom: var(--list-item-gap);
+  padding-inline-start: 0.25em;
+  font-size: var(--p-size);
+  line-height: var(--body-line-height);
+  text-wrap: pretty;
+}
+.mui-prose :where(ul, ol):not([class]) > li:last-child {
+  margin-bottom: 0;
+}
+.mui-prose :where(ul, ol):not([class]) > li::marker {
+  color: var(--list-marker-color, var(--text-tertiary));
+}
+.mui-prose :where(ol):not([class]) > li::marker {
+  font-variant-numeric: tabular-nums;
+}
+.mui-prose :where(blockquote):not([class]) {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-1) 0 var(--space-1) var(--space-4);
+  border-left: 4px solid var(--divider);
+  color: var(--text-secondary);
+}
+.mui-prose :where(blockquote):not([class]) > :last-child {
+  margin-bottom: 0;
+}
+.mui-prose :where(hr):not([class]) {
+  height: 0;
+  margin: var(--space-6) 0;
+  border: none;
+  border-top: var(--border-width) solid var(--divider);
+}
+
 /* src/components/Slider/slider.css */
 .mui-slider {
   --mui-slider-knob: 1.375rem;

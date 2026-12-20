@@ -131,6 +131,11 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--body-line-height` | `1.5` |  |  |  |
 | `--label-size` | `0.75rem` |  |  |  |
 | `--label-tracking` | `0.05em` |  |  |  |
+| `--list-marker` | `disc` |  |  |  |
+| `--list-marker-nested` | `circle` |  |  |  |
+| `--list-marker-ordered` | `decimal` |  |  |  |
+| `--list-indent` | `1.5em` |  |  |  |
+| `--list-item-gap` | `0.5em` |  |  |  |
 
 ## Spacing
 
