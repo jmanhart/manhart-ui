@@ -18,7 +18,7 @@ themes, a11y), each its own minor release.
    - ~~**Popover**~~ — shipped 0.56.0 (beta): title + ✕, footer, 4 sides × 3 alignments, non-modal focus, controlled, bottom sheet on phones.
    - ~~**Drawer**~~ — shipped 0.57.0 (beta): 4 edges, sm/md/lg, modal or non-modal, footer, swipe to close; powers the docs' mobile nav.
 2. **Navigation / data**
-   - **Pagination**, **Combobox** (typeable select for long lists), **Breadcrumbs**, **Avatar**.
+   - ~~**Pagination**~~ — shipped 0.58.0 (beta). **Combobox** (next) (typeable select for long lists), **Breadcrumbs**, **Avatar**.
    - **Table**: sorting, row selection, skeleton loading rows (see Table roadmap below).
 3. **Reliability debt** (one patch release): AppBar focus return; TableOfContents
    live re-collect + active-item-on-click bug; Skeleton default height;
