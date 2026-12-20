@@ -192,16 +192,19 @@ interface ModalBaseProps {
     size?: ModalSize;
     closeOnBackdrop?: boolean;
     closeOnEscape?: boolean;
+    /** Action row pinned under the body, right-aligned (e.g. Cancel + Confirm). */
+    footer?: ReactNode;
 }
 type ModalProps = ModalBaseProps & Omit<HTMLAttributes<HTMLDivElement>, keyof ModalBaseProps>;
 /**
  * Modal — the shared dialog primitive. Styling is driven entirely by
  * manhart-ui tokens, so it adapts across every theme the host app loads.
  * Headless and dependency-free: renders a scrim-backed panel into a portal
- * on `document.body`, with backdrop-click, Escape, focus and body-scroll
- * handling built in. App-specific content composes inside via `children`.
+ * on `document.body`, with backdrop-click, Escape, body-scroll lock and modal
+ * focus (moved in on open, trapped while open, returned to the opener on
+ * close). App-specific content composes inside via `children` + `footer`.
  */
-declare function Modal({ open, onClose, title, size, closeOnBackdrop, closeOnEscape, className, children, ...rest }: ModalProps): react.ReactPortal | null;
+declare function Modal({ open, onClose, title, size, closeOnBackdrop, closeOnEscape, footer, className, children, ...rest }: ModalProps): react.ReactPortal | null;
 
 interface DropdownItem {
     value: string;

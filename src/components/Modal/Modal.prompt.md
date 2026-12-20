@@ -23,6 +23,7 @@ panel (the `role="dialog"` element), so `id`, `data-*`, `style`, etc. pass throu
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Max-width of the panel. |
 | `closeOnBackdrop` | `boolean` | `true` | Whether clicking the scrim calls `onClose`. |
 | `closeOnEscape` | `boolean` | `true` | Whether pressing Escape calls `onClose`. |
+| `footer` | `ReactNode` | — | Action row under the body, right-aligned with `--space-2` gaps (e.g. Cancel + Confirm `Button`s). |
 | `className` | `string` | — | Extra class on the panel for parent overrides. |
 
 Example:
@@ -36,12 +37,19 @@ function DeleteDialog() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Delete…</Button>
-      <Modal open={open} onClose={() => setOpen(false)} title="Delete project?" size="sm">
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Delete project?"
+        size="sm"
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="primary" onClick={() => setOpen(false)}>Delete</Button>
+          </>
+        }
+      >
         <p>This can't be undone.</p>
-        <div style={{ display: "flex", gap: "0.5rem", justifyContent: "flex-end" }}>
-          <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
-          <Button variant="primary" onClick={() => setOpen(false)}>Delete</Button>
-        </div>
       </Modal>
     </>
   );
@@ -52,7 +60,7 @@ Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
 - Interactive + portal → **`"use client"`** in Next.js RSC.
 - **Controlled, not self-closing:** forgetting to flip `open` to `false` in `onClose` leaves it stuck open.
-- **No focus trap / no focus restore** yet — Tab can leave the panel, and focus doesn't return to the opener on close.
+- Put action buttons in **`footer`**, not at the end of `children`, so spacing and alignment match every other dialog.
 - A **title-less** modal has no accessible name; add `aria-label` via `...rest`.
 - The close button only exists **when `title` is set** — for a title-less modal, provide your own close affordance (backdrop/Escape still work).
 - The scrim is a hardcoded `rgba(0,0,0,0.6)` and does not retheme.

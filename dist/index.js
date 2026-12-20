@@ -855,6 +855,12 @@ import { useEffect as useEffect2, useRef } from "react";
 import { createPortal } from "react-dom";
 import { jsx as jsx37, jsxs as jsxs15 } from "react/jsx-runtime";
 var labelCounter = 0;
+var FOCUSABLE = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
+function focusables(root) {
+  return Array.from(root.querySelectorAll(FOCUSABLE)).filter(
+    (el) => !el.closest("[inert]") && el.getClientRects().length > 0
+  );
+}
 function Modal({
   open,
   onClose,
@@ -862,6 +868,7 @@ function Modal({
   size = "md",
   closeOnBackdrop = true,
   closeOnEscape = true,
+  footer,
   className = "",
   children,
   ...rest
@@ -873,24 +880,48 @@ function Modal({
     labelIdRef.current = `mui-modal-title-${labelCounter}`;
   }
   useEffect2(() => {
-    if (!open) return;
-    panelRef.current?.focus();
-    if (typeof document !== "undefined") {
-      const previousOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      return () => {
-        document.body.style.overflow = previousOverflow;
-      };
-    }
+    if (!open || typeof document === "undefined") return;
+    const opener = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const panel = panelRef.current;
+    const initial = panel?.querySelector("[data-autofocus], [autofocus]");
+    (initial ?? panel)?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (opener?.isConnected) opener.focus();
+    };
   }, [open]);
   useEffect2(() => {
-    if (!open || !closeOnEscape) return;
-    if (typeof window === "undefined") return;
+    if (!open || typeof document === "undefined") return;
     function handleKeyDown(event) {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        if (closeOnEscape) onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const items = focusables(panel);
+      if (items.length === 0) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      const outside = !panel.contains(active);
+      if (event.shiftKey && (active === first || active === panel || outside)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || outside)) {
+        event.preventDefault();
+        first.focus();
+      }
     }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
   }, [open, closeOnEscape, onClose]);
   if (!open) return null;
   if (typeof document === "undefined") return null;
@@ -943,7 +974,8 @@ function Modal({
               }
             )
           ] }),
-          children
+          children,
+          footer != null && /* @__PURE__ */ jsx37("div", { className: "mui-modal__footer", children: footer })
         ]
       }
     ) }),
@@ -1479,19 +1511,19 @@ function AppBar({
     if (!open || typeof document === "undefined") return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const focusables = () => Array.from(
+    const focusables2 = () => Array.from(
       overlayRef.current?.querySelectorAll(
         "a[href], button:not([disabled])"
       ) ?? []
     );
-    focusables()[0]?.focus();
+    focusables2()[0]?.focus();
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
         setOpen(false);
         return;
       }
       if (event.key !== "Tab") return;
-      const items = focusables();
+      const items = focusables2();
       if (items.length === 0) return;
       const first = items[0];
       const last = items[items.length - 1];

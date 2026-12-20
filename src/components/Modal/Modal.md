@@ -47,6 +47,7 @@ panel (the `role="dialog"` element), so `id`, `data-*`, `style`, etc. pass throu
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Max-width of the panel. |
 | `closeOnBackdrop` | `boolean` | `true` | Whether clicking the scrim calls `onClose`. |
 | `closeOnEscape` | `boolean` | `true` | Whether pressing Escape calls `onClose`. |
+| `footer` | `ReactNode` | — | Action row under the body, right-aligned with `--space-2` gaps (e.g. Cancel + Confirm `Button`s). |
 | `className` | `string` | — | Extra class on the panel for parent overrides. |
 
 ## Sizes
@@ -72,7 +73,11 @@ when content overflows.
   Clicks inside the panel `stopPropagation`, so they never reach the backdrop.
 - **Escape.** A `window` keydown listener calls `onClose` on Escape (when
   `closeOnEscape`); it's attached only while open.
-- **Focus.** On open, focus moves to the panel (`tabIndex={-1}`).
+- **Focus.** On open, focus moves to the first child marked `data-autofocus`
+  (or `autoFocus`), else to the panel itself. While open, Tab / Shift+Tab cycle
+  through the panel's controls and never reach the page behind. On close (any
+  route: ✕, Escape, backdrop, your own button), focus returns to the element
+  that was focused when it opened.
 
 ## Accessibility
 
@@ -81,10 +86,9 @@ when content overflows.
   id; without a title there is no label — pass `aria-label` via `...rest` for a
   title-less dialog.
 - Header close button: `aria-label="Close"`; the ✕ icon is `aria-hidden`.
-- **Known gaps:** focus is moved in but **not trapped** inside the panel (Tab can
-  escape to the page behind), and focus is **not restored** to the opener on
-  close — manage the trigger's focus yourself if it matters. Flagged for a future
-  a11y pass.
+- Focus is trapped while open and restored to the opener on close (see Behavior).
+- The panel shows no focus ring when it receives focus: it's a landing spot,
+  not a control. Controls inside keep their own rings.
 
 ## Theming
 
@@ -98,7 +102,8 @@ scrim, which has no token yet.
 | Panel shadow | `--shadow-200` |
 | Panel padding / backdrop padding | `--space-5` / `--space-4` |
 | Text | `--text-primary` |
-| Focus ring (panel + close) | `--link` |
+| Focus ring (close button) | `--link` |
+| Footer gap / top margin | `--space-2` / `--space-5` |
 | Close button | `--text-secondary`; hover `--surface200` + `--text-primary` |
 | Close icon size | `--icon-md` |
 
@@ -106,8 +111,8 @@ Change the look by changing tokens — never by overriding `.mui-*` classes.
 
 ## Composition
 
-- **Single component, slot-driven.** There are no exported subcomponents; compose
-  your own header actions, footers and forms as `children`.
+- **Single component, slot-driven.** No exported subcomponents: `title` is the
+  header, `children` the body, `footer` the action row.
 - **Header is opt-in.** It only renders when `title` is set; otherwise the panel is
   pure `children` and you build the whole chrome yourself.
 - Pass-through props land on the panel, so you can attach `aria-describedby`,
@@ -118,8 +123,8 @@ Change the look by changing tokens — never by overriding `.mui-*` classes.
 - Interactive + portal → **`"use client"`** in Next.js RSC.
 - **Controlled, not self-closing:** forgetting to flip `open` to `false` in
   `onClose` leaves it stuck open.
-- **No focus trap / no focus restore** yet — Tab can leave the panel, and focus
-  doesn't return to the opener on close.
+- Put action buttons in **`footer`**, not at the end of `children`, so spacing
+  and alignment match every other dialog.
 - A **title-less** modal has no accessible name; add `aria-label` via `...rest`.
 - The close button only exists **when `title` is set** — for a title-less modal,
   provide your own close affordance (backdrop/Escape still work).
@@ -137,12 +142,19 @@ function DeleteDialog() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Delete…</Button>
-      <Modal open={open} onClose={() => setOpen(false)} title="Delete project?" size="sm">
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Delete project?"
+        size="sm"
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="primary" onClick={() => setOpen(false)}>Delete</Button>
+          </>
+        }
+      >
         <p>This can't be undone.</p>
-        <div style={{ display: "flex", gap: "0.5rem", justifyContent: "flex-end" }}>
-          <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
-          <Button variant="primary" onClick={() => setOpen(false)}>Delete</Button>
-        </div>
       </Modal>
     </>
   );

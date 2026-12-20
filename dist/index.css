@@ -495,10 +495,6 @@ a.mui-card {
 .mui-modal__panel:focus {
   outline: none;
 }
-.mui-modal__panel:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
-}
 .mui-modal__panel--sm {
   max-width: 24rem;
 }
@@ -519,6 +515,13 @@ a.mui-card {
   font-size: 1.25rem;
   font-weight: 600;
   color: var(--text-primary);
+}
+.mui-modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
 }
 .mui-modal__close {
   display: inline-flex;
