@@ -16,3 +16,34 @@
   border-radius: var(--radius-pill);
   transition: width var(--duration-medium) var(--ease-standard);
 }
+
+/* ---- Indeterminate: no `value` — a segment sweeps the track until done ---- */
+.mui-progress--indeterminate .mui-progress__fill {
+  width: 40%;
+  animation: mui-progress-sweep var(--duration-shimmer) var(--ease-in-out) infinite;
+}
+
+@keyframes mui-progress-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    /* Track = 2.5 × the 40% segment, so 250% carries it fully off the end. */
+    transform: translateX(250%);
+  }
+}
+
+/* Reduced motion: no sweep — the centred segment breathes instead, so the
+   bar still reads as working without anything travelling across it. */
+@media (prefers-reduced-motion: reduce) {
+  .mui-progress--indeterminate .mui-progress__fill {
+    margin-inline: auto;
+    animation: mui-progress-pulse var(--duration-spin) var(--ease-in-out) infinite;
+  }
+}
+
+@keyframes mui-progress-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}

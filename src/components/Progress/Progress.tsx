@@ -2,7 +2,8 @@ import type { HTMLAttributes } from "react";
 import "./progress.css";
 
 export interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
-  value: number;
+  /** Current amount in units of `max`. Omit for an indeterminate bar. */
+  value?: number;
   max?: number;
   /** Accessible name announced for the progress bar. */
   label?: string;
@@ -10,7 +11,8 @@ export interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
 
 /**
  * Progress — the shared meter primitive. A slim track with a token-driven
- * fill whose width reflects the clamped percentage. Styling is driven entirely
+ * fill whose width reflects the clamped percentage; without a `value` it is
+ * indeterminate and a segment sweeps the track. Styling is driven entirely
  * by manhart-ui tokens, so it adapts across every theme the host app loads.
  */
 export function Progress({
@@ -20,9 +22,21 @@ export function Progress({
   className = "",
   ...rest
 }: ProgressProps) {
+  const classes = ["mui-progress", value == null && "mui-progress--indeterminate", className]
+    .filter(Boolean)
+    .join(" ");
+
+  if (value == null) {
+    // Indeterminate per ARIA: a progressbar without aria-valuenow.
+    return (
+      <div className={classes} role="progressbar" aria-label={label} {...rest}>
+        <div className="mui-progress__fill" />
+      </div>
+    );
+  }
+
   const clamped = Math.min(Math.max(value, 0), max);
   const percent = max > 0 ? (clamped / max) * 100 : 0;
-  const classes = ["mui-progress", className].filter(Boolean).join(" ");
 
   return (
     <div
