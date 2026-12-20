@@ -15,7 +15,8 @@
     "./components.css": "./dist/index.css",
     "./tokens.css": "./dist/tokens.css",
     "./scss": "./src/index.scss",
-    "./themes.json": "./themes.json"
+    "./themes.json": "./themes.json",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
