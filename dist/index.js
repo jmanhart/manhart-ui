@@ -3437,39 +3437,38 @@ function TimelineItem({
 import { useEffect as useEffect14, useState as useState16, useSyncExternalStore } from "react";
 import { createPortal as createPortal3 } from "react-dom";
 import { jsx as jsx66, jsxs as jsxs37 } from "react/jsx-runtime";
-var records = [];
-var counter = 0;
-var listeners = /* @__PURE__ */ new Set();
+var STORE_KEY = "__manhartUiToastStore";
+var store = globalThis[STORE_KEY] ?? (globalThis[STORE_KEY] = { records: [], counter: 0, listeners: /* @__PURE__ */ new Set() });
 var EMPTY = [];
 function emit(next) {
-  records = next;
-  listeners.forEach((listener) => listener());
+  store.records = next;
+  store.listeners.forEach((listener) => listener());
 }
 function subscribe(listener) {
-  listeners.add(listener);
+  store.listeners.add(listener);
   return () => {
-    listeners.delete(listener);
+    store.listeners.delete(listener);
   };
 }
 function show(message, options = {}) {
   const { id: givenId, ...rest } = options;
-  const id = givenId ?? `mui-toast-${++counter}`;
-  const existing = records.find((r) => r.id === id && !r.closing);
+  const id = givenId ?? `mui-toast-${++store.counter}`;
+  const existing = store.records.find((r) => r.id === id && !r.closing);
   if (existing) {
-    emit(records.map((r) => r.id === id ? { ...r, ...rest, message, tone: rest.tone ?? r.tone, version: r.version + 1 } : r));
+    emit(store.records.map((r) => r.id === id ? { ...r, ...rest, message, tone: rest.tone ?? r.tone, version: r.version + 1 } : r));
   } else {
-    emit([...records, { ...rest, id, message, tone: rest.tone ?? "neutral", version: 0, closing: false }]);
+    emit([...store.records, { ...rest, id, message, tone: rest.tone ?? "neutral", version: 0, closing: false }]);
   }
   return id;
 }
 function close(id, reason) {
-  const record = records.find((r) => r.id === id);
+  const record = store.records.find((r) => r.id === id);
   if (!record || record.closing) return;
-  emit(records.map((r) => r.id === id ? { ...r, closing: true } : r));
+  emit(store.records.map((r) => r.id === id ? { ...r, closing: true } : r));
   record.onDismiss?.(reason);
 }
 function remove(id) {
-  emit(records.filter((r) => r.id !== id));
+  emit(store.records.filter((r) => r.id !== id));
 }
 var withTone = (tone) => (message, options) => show(message, { ...options, tone });
 var toast = Object.assign(show, {
@@ -3481,7 +3480,7 @@ var toast = Object.assign(show, {
   loading: withTone("loading"),
   /** Change a live toast (message, tone, action…); its timer restarts. */
   update(id, patch) {
-    const record = records.find((r) => r.id === id && !r.closing);
+    const record = store.records.find((r) => r.id === id && !r.closing);
     if (!record) return;
     const { message, ...options } = patch;
     show(message ?? record.message, { ...options, id });
@@ -3489,7 +3488,7 @@ var toast = Object.assign(show, {
   /** Close one toast, or every toast when called without an id. */
   dismiss(id) {
     if (id) close(id, "dismiss");
-    else records.forEach((r) => close(r.id, "dismiss"));
+    else store.records.forEach((r) => close(r.id, "dismiss"));
   }
 });
 function durationOf(record) {
@@ -3498,7 +3497,7 @@ function durationOf(record) {
 }
 var POSITIONS = ["bottom-left", "bottom-center", "bottom-right"];
 function Toaster({ position = "bottom-right", max = 3, label = "Notifications", className = "" }) {
-  const items = useSyncExternalStore(subscribe, () => records, () => EMPTY);
+  const items = useSyncExternalStore(subscribe, () => store.records, () => EMPTY);
   const [mounted, setMounted] = useState16(false);
   const [hidden, setHidden] = useState16(false);
   const [pausedAt, setPausedAt] = useState16(null);
