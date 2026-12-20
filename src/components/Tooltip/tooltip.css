@@ -1,0 +1,61 @@
+/* Tooltip — namespaced (mui-) hover / focus label. Every value comes from
+   manhart-ui tokens: the same raised surface as Toast (page white in light),
+   divider border, small shadow, primary text. */
+
+.mui-tooltip {
+  --mui-tooltip-shift: 4px;
+  position: fixed;
+  z-index: 1200; /* above Modal, Lightbox and Toast */
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  max-width: min(16rem, calc(100vw - 16px));
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-sm);
+  background-color: var(--tooltip-bg);
+  box-shadow: var(--shadow-200);
+  color: var(--text-primary);
+  font-size: calc(var(--p-size) * 0.8125);
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  animation: mui-tooltip-in var(--duration-fast) var(--ease-out) both;
+}
+
+/* Enter from the trigger's direction. */
+.mui-tooltip[data-side="top"] {
+  --mui-tooltip-from: translateY(var(--mui-tooltip-shift));
+}
+
+.mui-tooltip[data-side="bottom"] {
+  --mui-tooltip-from: translateY(calc(-1 * var(--mui-tooltip-shift)));
+}
+
+.mui-tooltip[data-side="left"] {
+  --mui-tooltip-from: translateX(var(--mui-tooltip-shift));
+}
+
+.mui-tooltip[data-side="right"] {
+  --mui-tooltip-from: translateX(calc(-1 * var(--mui-tooltip-shift)));
+}
+
+.mui-tooltip__shortcut {
+  flex: none;
+  padding: 0 var(--space-1);
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-sm);
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+@keyframes mui-tooltip-in {
+  from {
+    opacity: 0;
+    transform: var(--mui-tooltip-from, none);
+  }
+}

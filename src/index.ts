@@ -188,3 +188,6 @@ export type {
   ToastLink,
   ToastDismissReason,
 } from "./components/Toast/Toast";
+
+export { Tooltip } from "./components/Tooltip/Tooltip";
+export type { TooltipProps, TooltipPlacement, TooltipAlign } from "./components/Tooltip/Tooltip";
