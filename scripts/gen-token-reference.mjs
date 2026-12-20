@@ -36,7 +36,7 @@ const GROUPS = [
   ["Surfaces & text", /^--(surface|text|divider|link|inverse|card|media|knob)/],
   ["Accent & status", /^--(accent|success|warning|red\d)/],
   ["Utility palette (theme-agnostic)", /^--(orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone|brown)\d/],
-  ["Typography", /^--(font|h\d|p-|label|body)/],
+  ["Typography", /^--(font|h\d|p-|label|body|list)/],
   ["Spacing", /^--space-/],
   ["Radius, borders, shadows", /^--(radius|border|shadow)/],
   ["Sizing", /^--(icon|container)/],

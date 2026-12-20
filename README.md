@@ -112,6 +112,11 @@ framework; the storage key is `"manhart-theme"`):
   dependency: if the app uses it, pass `motionTokens.enter` / `.exit` /
   `.state` / `.move` (from "manhart-ui") as `transition`, inside
   `<MotionConfig reducedMotion="user">`.
+- **Long-form content** (Markdown, case studies, release notes): wrap it in
+  `<Prose>` (or `class="mui-prose"`) so plain `ul` / `ol` / `blockquote` / `hr`
+  get the kit's styles. Bullets default to `disc` (`--list-marker`); pick
+  another per block with `marker="circle" | "square" | "dash" | "none"`. Don't
+  hand-style list bullets or indents.
 - **Tabular data:** `DataTable` with typed `columns` + `rows` — never a
   hand-written `<table>`. It's framed, themed and has hover / selected /
   empty states built in; `onRowClick` gets the row object.
@@ -127,6 +132,7 @@ framework; the storage key is `"manhart-theme"`):
 | Actions | `Button`, `Dropdown`, `CopyField` / `CopyButton`, `TextLink` |
 | Layout | `AppBar`, `Sidebar`, `ContentLayout`, `Card`, `List` / `ListRow`, `TableOfContents`, `Tabs` |
 | Data | `DataTable`, `Table` / `TableHead` / `TableBody` / `TableRow` / `TableHeaderCell` / `TableCell` |
+| Typography | `Prose` (long-form `ul` / `ol` / `blockquote` / `hr`) |
 | Feedback | `Alert`, `Pill`, `Progress`, `Skeleton`, `Modal` |
 | Media | `Media`, `Lightbox`, `MaskedIcon`, icons |
 | Theme | `ThemeToggle` |
