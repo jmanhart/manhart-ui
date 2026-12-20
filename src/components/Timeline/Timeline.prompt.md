@@ -23,19 +23,19 @@ Extends `HTMLAttributes<HTMLOListElement>`; spread onto the root `<ol>`.
 
 Example:
 ```tsx
-import { Timeline, TimelineItem, Prose } from "manhart-ui";
+import { GlobeIcon, Prose, Timeline, TimelineItem } from "manhart-ui";
 
 <Timeline endCap>
-  <TimelineItem title="Anduril" href="https://www.anduril.com" weight="major" icon={<img src="/anduril.svg" alt="" />} meta="Apr 2026 – Present · Seattle, WA">
-    <h4>Senior Product Designer</h4>
+  <TimelineItem title="Jurassic Park" weight="major" icon={<GlobeIcon />} meta="1993 · Universal Pictures">
+    <h4>Director</h4>
     <Prose>
       <ul>
-        <li>Software for autonomous systems.</li>
+        <li>A theme park of cloned dinosaurs.</li>
       </ul>
     </Prose>
   </TimelineItem>
-  <TimelineItem title="Sentry" meta="2019 – 2026 · Seattle, WA">
-    <Prose><ul><li>Design systems and developer tooling.</li></ul></Prose>
+  <TimelineItem title="Jaws" meta="1975 · Universal Pictures">
+    <Prose><ul><li>A shark, a beach town, a bigger boat.</li></ul></Prose>
   </TimelineItem>
 </Timeline>
 ```

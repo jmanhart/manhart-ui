@@ -92,7 +92,7 @@ Tunable on the root: `--mui-timeline-axis` (line x), `--mui-timeline-gap`
 
 ## Composition
 
-- Resume: `weight="major"` + `icon` for each company, roles as `<h4>` + a
+- Resume / filmography: `weight="major"` + `icon` for each entry, roles as `<h4>` + a
   `Prose` bullet list in the body, `endCap`.
 - Changelog: one item per version — `title="v0.52.0"`, `meta` = date, body =
   `Prose` with `h4` group headings and lists. Pass `id` + `data-toc-title` to
@@ -111,19 +111,19 @@ Tunable on the root: `--mui-timeline-axis` (line x), `--mui-timeline-gap`
 ## Example
 
 ```tsx
-import { Timeline, TimelineItem, Prose } from "manhart-ui";
+import { GlobeIcon, Prose, Timeline, TimelineItem } from "manhart-ui";
 
 <Timeline endCap>
-  <TimelineItem title="Anduril" href="https://www.anduril.com" weight="major" icon={<img src="/anduril.svg" alt="" />} meta="Apr 2026 – Present · Seattle, WA">
-    <h4>Senior Product Designer</h4>
+  <TimelineItem title="Jurassic Park" weight="major" icon={<GlobeIcon />} meta="1993 · Universal Pictures">
+    <h4>Director</h4>
     <Prose>
       <ul>
-        <li>Software for autonomous systems.</li>
+        <li>A theme park of cloned dinosaurs.</li>
       </ul>
     </Prose>
   </TimelineItem>
-  <TimelineItem title="Sentry" meta="2019 – 2026 · Seattle, WA">
-    <Prose><ul><li>Design systems and developer tooling.</li></ul></Prose>
+  <TimelineItem title="Jaws" meta="1975 · Universal Pictures">
+    <Prose><ul><li>A shark, a beach town, a bigger boat.</li></ul></Prose>
   </TimelineItem>
 </Timeline>
 ```
