@@ -73,7 +73,8 @@ Extends `ButtonHTMLAttributes<HTMLButtonElement>`, so `onClick`, `type`,
 - Renders a native `<button>`; clicks, form submission, and keyboard activation
   (Enter / Space) are the browser's.
 - `loading` sets `disabled` as well, so a pending button cannot be re-clicked. The
-  label color goes transparent and a centered spinner (`mui-button-spin`) overlays it.
+  label goes transparent (it still names the button for screen readers) and a
+  centered spinner (`mui-button-spin`) overlays it.
 - `disabled || loading` both drive the native `disabled` attribute.
 - Active press nudges `transform: scale(0.98)` for tactile feedback (not while
   disabled).
