@@ -1,6 +1,7 @@
+import { iconA11y } from "./a11y";
 import type { IconProps } from "./types";
 
-export function OrangeIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }: IconProps) {
+export function OrangeIcon({ size = "1em", ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -8,7 +9,7 @@ export function OrangeIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...
       width={size}
       height={size}
       fill="none"
-      aria-hidden={ariaHidden}
+      {...iconA11y(props)}
       {...props}
     >
       <circle cx="32" cy="32" r="29" stroke="currentColor" strokeWidth="4"/>

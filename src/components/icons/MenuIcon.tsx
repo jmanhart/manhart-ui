@@ -1,6 +1,7 @@
+import { iconA11y } from "./a11y";
 import type { IconProps } from "./types";
 
-export function MenuIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }: IconProps) {
+export function MenuIcon({ size = "1em", ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -8,7 +9,7 @@ export function MenuIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...pr
       width={size}
       height={size}
       fill="currentColor"
-      aria-hidden={ariaHidden}
+      {...iconA11y(props)}
       {...props}
     >
       <path d="M23 5H5V8H23V5Z" />

@@ -1,6 +1,7 @@
+import { iconA11y } from "./a11y";
 import type { IconProps } from "./types";
 
-export function GarminIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }: IconProps) {
+export function GarminIcon({ size = "1em", ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -8,7 +9,7 @@ export function GarminIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...
       width={size}
       height={size}
       fill="currentColor"
-      aria-hidden={ariaHidden}
+      {...iconA11y(props)}
       {...props}
     >
       <path d="M42.8358 29.9672C42.0924 29.9672 41.4912 30.4573 41.4912 31.1738C41.4912 31.5175 41.4995 47.0748 41.4995 47.0748C41.4995 47.8203 41.0784 47.9894 40.5621 47.4537L24.6404 30.9391C24.1234 30.4034 23.3668 29.9672 22.348 29.9672H19.3536C18.4121 29.9672 18 30.4697 18 30.9784C18 31.4851 18 55.8964 18 56.4058C18 56.9131 18.4832 57.397 19.228 57.397H22.2272C22.9692 57.397 23.4897 56.9925 23.4897 56.3078C23.4897 55.964 23.5049 39.5564 23.5049 39.5564C23.5049 38.813 23.9253 38.6431 24.4402 39.1802L41.0418 56.4389C41.5692 56.967 42.2097 57.397 43.3494 57.397H45.6024C46.3472 57.397 46.9553 56.7889 46.9553 56.0448V31.3194C46.9553 30.5746 46.3472 29.9679 45.6024 29.9679L42.8358 29.9672Z" fill="currentColor"/>

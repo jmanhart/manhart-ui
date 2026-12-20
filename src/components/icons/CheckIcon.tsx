@@ -1,6 +1,7 @@
+import { iconA11y } from "./a11y";
 import type { IconProps } from "./types";
 
-export function CheckIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }: IconProps) {
+export function CheckIcon({ size = "1em", ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -12,7 +13,7 @@ export function CheckIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...p
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      aria-hidden={ariaHidden}
+      {...iconA11y(props)}
       {...props}
     >
       <path d="M20 6 9 17l-5-5" />

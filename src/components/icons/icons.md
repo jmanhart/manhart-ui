@@ -12,8 +12,8 @@ related: [MaskedIcon, ThemeToggle, Button]
 
 > Inline SVG icon components. Every icon shares one contract — `IconProps`:
 > `size` (default `"1em"`, so it scales with font size), color from
-> `currentColor`, decorative (`aria-hidden`) by default. All other SVG props
-> pass through.
+> `currentColor`, decorative (`aria-hidden`) unless given an `aria-label`.
+> All other SVG props pass through.
 
 ## When to use
 
@@ -39,7 +39,8 @@ last and overrides defaults.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `size` | `number \| string` | `"1em"` | Sets both `width` and `height`. Number = px. |
-| `aria-hidden` | `boolean \| "true" \| "false"` | `true` | Pass `false` (plus `aria-label` + `role="img"`) for a meaningful standalone icon. |
+| `aria-label` | `string` | — | Names a meaningful standalone icon: it is then exposed as `role="img"` instead of `aria-hidden`. `aria-labelledby` works the same. |
+| `aria-hidden` | `boolean \| "true" \| "false"` | `true` unless labelled | Explicit value always wins over the default. |
 
 ## Exported icons
 
@@ -52,6 +53,7 @@ last and overrides defaults.
 ## Behavior
 
 - Each renders one `<svg>` with `width={size} height={size}` and a fixed `viewBox`.
+- Unlabelled → `aria-hidden="true"`. With `aria-label` or `aria-labelledby` → `role="img"` and no `aria-hidden`. Explicit `aria-hidden` / `role` props override either default.
 - Stroke icons (`fill="none" stroke="currentColor" strokeWidth="2"`): `ArrowIcon`, `CheckIcon`, `CloseIcon`, `GithubIcon`, `GlobeIcon`, `LockIcon`, `SearchIcon`, `SunIcon`; `OrangeIcon` mixes a stroked circle with paths. All others are `fill="currentColor"`.
 - No CSS file, no state — safe in server components.
 
@@ -59,6 +61,7 @@ last and overrides defaults.
 
 - Decorative by default. Inside a labeled `Button`/link, leave as is.
 - Icon-only control: put `aria-label` on the button, not the icon.
+- Standalone meaningful icon (e.g. a lock marking a private item): `<LockIcon aria-label="Private" />` → `role="img"` with that name.
 
 ## Theming
 
@@ -75,7 +78,7 @@ No tokens; color is `currentColor` — set `color` on the icon or a parent
 - `ArrowIcon` and `ChevronIcon` point **left**; rotate with `style={{ transform: "rotate(180deg)" }}` (etc.) for other directions — there is no `direction` prop.
 - Color via `color`/`currentColor`, not `fill` — overriding `fill` on stroke icons fills their shapes.
 - `size` sets width and height together; don't pass both `width`/`height` unless you want non-square.
-- Icons are `aria-hidden` unless you pass `aria-hidden={false}`; `aria-label` alone is ignored by screen readers.
+- Don't label an icon that sits inside an already-labelled button or link — it would be announced twice.
 - Import from `"manhart-ui"`, not from internal `components/icons` paths.
 
 ## Example

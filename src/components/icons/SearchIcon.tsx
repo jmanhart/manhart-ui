@@ -1,6 +1,7 @@
+import { iconA11y } from "./a11y";
 import type { IconProps } from "./types";
 
-export function SearchIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }: IconProps) {
+export function SearchIcon({ size = "1em", ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -8,7 +9,7 @@ export function SearchIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...
       width={size}
       height={size}
       fill="none"
-      aria-hidden={ariaHidden}
+      {...iconA11y(props)}
       {...props}
     >
       <circle cx="16.5" cy="15.5" r="12" stroke="currentColor" strokeWidth="3" />

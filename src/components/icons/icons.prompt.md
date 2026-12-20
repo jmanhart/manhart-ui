@@ -2,7 +2,7 @@
 
 Use the `icons` component from manhart-ui (already installed in this project).
 
-Inline SVG icon components. Every icon shares one contract — `IconProps`: `size` (default `"1em"`, so it scales with font size), color from `currentColor`, decorative (`aria-hidden`) by default. All other SVG props pass through.
+Inline SVG icon components. Every icon shares one contract — `IconProps`: `size` (default `"1em"`, so it scales with font size), color from `currentColor`, decorative (`aria-hidden`) unless given an `aria-label`. All other SVG props pass through.
 
 Import:
 ```tsx
@@ -18,7 +18,8 @@ last and overrides defaults.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `size` | `number \| string` | `"1em"` | Sets both `width` and `height`. Number = px. |
-| `aria-hidden` | `boolean \| "true" \| "false"` | `true` | Pass `false` (plus `aria-label` + `role="img"`) for a meaningful standalone icon. |
+| `aria-label` | `string` | — | Names a meaningful standalone icon: it is then exposed as `role="img"` instead of `aria-hidden`. `aria-labelledby` works the same. |
+| `aria-hidden` | `boolean \| "true" \| "false"` | `true` unless labelled | Explicit value always wins over the default. |
 
 Example:
 ```tsx
@@ -40,5 +41,5 @@ Rules:
 - `ArrowIcon` and `ChevronIcon` point **left**; rotate with `style={{ transform: "rotate(180deg)" }}` (etc.) for other directions — there is no `direction` prop.
 - Color via `color`/`currentColor`, not `fill` — overriding `fill` on stroke icons fills their shapes.
 - `size` sets width and height together; don't pass both `width`/`height` unless you want non-square.
-- Icons are `aria-hidden` unless you pass `aria-hidden={false}`; `aria-label` alone is ignored by screen readers.
+- Don't label an icon that sits inside an already-labelled button or link — it would be announced twice.
 - Import from `"manhart-ui"`, not from internal `components/icons` paths.

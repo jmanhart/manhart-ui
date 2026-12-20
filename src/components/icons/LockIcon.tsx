@@ -1,6 +1,7 @@
+import { iconA11y } from "./a11y";
 import type { IconProps } from "./types";
 
-export function LockIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }: IconProps) {
+export function LockIcon({ size = "1em", ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -12,7 +13,7 @@ export function LockIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...pr
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      aria-hidden={ariaHidden}
+      {...iconA11y(props)}
       {...props}
     >
       <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />

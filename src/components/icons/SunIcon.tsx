@@ -1,6 +1,7 @@
+import { iconA11y } from "./a11y";
 import type { IconProps } from "./types";
 
-export function SunIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }: IconProps) {
+export function SunIcon({ size = "1em", ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -8,7 +9,7 @@ export function SunIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...pro
       width={size}
       height={size}
       fill="none"
-      aria-hidden={ariaHidden}
+      {...iconA11y(props)}
       {...props}
     >
       <circle cx="54" cy="54" r="24.5" stroke="currentColor" strokeWidth="7"/>
