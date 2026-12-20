@@ -90,7 +90,7 @@
   transform: translateY(-50%);
   color: var(--text-secondary);
   pointer-events: none;
-  transition: transform 0.18s ease;
+  transition: transform var(--duration-fast) var(--ease-standard);
 }
 
 .mui-select--open .mui-select__chevron {

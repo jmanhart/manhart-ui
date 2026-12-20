@@ -36,7 +36,7 @@
 .mui-search-bar__input::placeholder {
   color: var(--text-secondary);
   opacity: 0.9;
-  transition: opacity 0.2s ease;
+  transition: opacity var(--duration-fast) var(--ease-standard);
 }
 
 .mui-search-bar__input:focus::placeholder {

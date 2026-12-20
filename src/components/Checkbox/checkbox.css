@@ -55,7 +55,7 @@
   border-radius: var(--mui-checkbox-radius);
   background-color: var(--surface200);
   color: var(--surface000);
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
 }
 
 .mui-checkbox__check {
@@ -66,7 +66,7 @@
 .mui-checkbox__tick,
 .mui-checkbox__dash {
   opacity: 0;
-  transition: opacity 0.18s ease;
+  transition: opacity var(--duration-fast) var(--ease-standard);
 }
 
 /* Checked / indeterminate: fill with accent like the Switch's on track. */

@@ -70,7 +70,7 @@
   background-color: var(--knob-surface, var(--surface000));
   box-shadow: var(--knob-shadow, var(--shadow-100));
   cursor: grab;
-  transition: color 0.18s ease, border-color 0.18s ease;
+  transition: color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
 }
 
 .mui-slider__grip {

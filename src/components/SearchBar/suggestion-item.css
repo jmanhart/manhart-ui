@@ -11,8 +11,8 @@
   list-style: none;
   color: var(--text-primary);
   transition:
-    background-color 0.12s ease,
-    color 0.12s ease;
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
 }
 
 /* Hover (pointer) and active (keyboard up/down) share one highlight so both

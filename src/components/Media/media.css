@@ -25,7 +25,7 @@
   inset: 0;
   background: var(--surface100);
   opacity: 1;
-  transition: opacity 0.3s ease;
+  transition: opacity var(--duration-medium) var(--ease-standard);
 }
 
 .mui-media__skeleton.is-loaded {
@@ -41,7 +41,7 @@
   display: block;
   object-fit: var(--mui-media-fit, cover);
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity var(--duration-slow) var(--ease-standard);
 }
 
 .mui-media__el.is-loaded {

@@ -80,7 +80,7 @@
   gap: var(--space-5);
   padding: var(--space-4);
   background-color: var(--surface000);
-  animation: mui-app-bar-overlay-in 0.3s ease;
+  animation: mui-app-bar-overlay-in var(--duration-medium) var(--ease-standard);
 }
 
 .mui-app-bar__overlay-top {

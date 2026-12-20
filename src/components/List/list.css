@@ -17,7 +17,7 @@
   border-bottom: var(--border-width) solid var(--divider);
   text-decoration: none;
   color: inherit;
-  transition: color 0.2s ease;
+  transition: color var(--duration-fast) var(--ease-standard);
 }
 
 .mui-list-row__text {
@@ -31,15 +31,15 @@
 .mui-list-row__title {
   color: var(--text-tertiary);
   transition:
-    color 0.2s ease,
-    font-weight 0.2s ease;
+    color var(--duration-fast) var(--ease-standard),
+    font-weight var(--duration-fast) var(--ease-standard);
 }
 
 .mui-list-row__description {
   font-size: 0.75rem;
   line-height: 1.6;
   color: var(--text-tertiary);
-  transition: color 0.2s ease;
+  transition: color var(--duration-fast) var(--ease-standard);
 }
 
 .mui-list-row__end {
@@ -52,7 +52,7 @@
   font-size: 0.875rem;
   /* Tabular figures so stacked dates stay column-aligned. */
   font-variant-numeric: tabular-nums;
-  transition: color 0.2s ease;
+  transition: color var(--duration-fast) var(--ease-standard);
 }
 
 /* ---- Detailed: larger title (matches the Coding list) ---- */
