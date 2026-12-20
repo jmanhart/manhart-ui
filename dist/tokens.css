@@ -116,6 +116,9 @@ html.theme-transitioning *::after {
   --duration-fast: 180ms; /* state changes: hover, focus, toggles, colour */
   --duration-medium: 300ms; /* enter / exit: overlays, menus, progress */
   --duration-slow: 400ms; /* large surfaces, image fade-ins */
+  /* Loops: one cycle of an animation that repeats until work finishes */
+  --duration-spin: 0.8s; /* one turn of a loading spinner */
+  --duration-shimmer: 1.5s; /* one sweep of a skeleton shimmer */
   /* Easings */
   --ease-standard: ease; /* state changes (default) */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* entering: fast start, soft landing */
@@ -124,13 +127,16 @@ html.theme-transitioning *::after {
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* light spring: overshoots ~5%, settles */
 }
 
-/* Reduced motion: every token-driven transition becomes instant. Looping
-   animations (spinners, shimmer) handle this themselves. */
+/* Reduced motion: every token-driven transition becomes instant. Loops can't
+   go to 0ms (an infinite 0ms loop is a flicker, not stillness): spinners slow
+   to a calm turn so "still working" still reads; the shimmer stops outright
+   (Skeleton sets `animation: none`). */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 0ms;
     --duration-medium: 0ms;
     --duration-slow: 0ms;
+    --duration-spin: 2.4s;
   }
 }
 /* ===========================================

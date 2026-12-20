@@ -608,6 +608,10 @@ declare const duration: {
     readonly medium: 0.3;
     /** 400ms — large surfaces, image fade-ins. */
     readonly slow: 0.4;
+    /** 800ms — one turn of a loading spinner (loop). */
+    readonly spin: 0.8;
+    /** 1.5s — one sweep of a skeleton shimmer (loop). */
+    readonly shimmer: 1.5;
 };
 declare const ease: {
     /** CSS `ease` — state changes (default). */
@@ -638,6 +642,10 @@ declare const motionTokens: {
         readonly medium: 0.3;
         /** 400ms — large surfaces, image fade-ins. */
         readonly slow: 0.4;
+        /** 800ms — one turn of a loading spinner (loop). */
+        readonly spin: 0.8;
+        /** 1.5s — one sweep of a skeleton shimmer (loop). */
+        readonly shimmer: 1.5;
     };
     readonly ease: {
         /** CSS `ease` — state changes (default). */

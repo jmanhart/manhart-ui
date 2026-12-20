@@ -2231,7 +2231,11 @@ var duration = {
   /** 300ms — enter / exit: overlays, menus, progress. */
   medium: 0.3,
   /** 400ms — large surfaces, image fade-ins. */
-  slow: 0.4
+  slow: 0.4,
+  /** 800ms — one turn of a loading spinner (loop). */
+  spin: 0.8,
+  /** 1.5s — one sweep of a skeleton shimmer (loop). */
+  shimmer: 1.5
 };
 var ease = {
   /** CSS `ease` — state changes (default). */
