@@ -853,14 +853,18 @@ var MANHART_THEME_ICONS = {
 // src/components/Modal/Modal.tsx
 import { useEffect as useEffect2, useRef, useState as useState2 } from "react";
 import { createPortal } from "react-dom";
-import { jsx as jsx37, jsxs as jsxs15 } from "react/jsx-runtime";
-var labelCounter = 0;
+
+// src/lib/focus.ts
 var FOCUSABLE = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
 function focusables(root) {
   return Array.from(root.querySelectorAll(FOCUSABLE)).filter(
     (el) => !el.closest("[inert]") && el.getClientRects().length > 0
   );
 }
+
+// src/components/Modal/Modal.tsx
+import { jsx as jsx37, jsxs as jsxs15 } from "react/jsx-runtime";
+var labelCounter = 0;
 function Modal({
   open,
   onClose,
@@ -1555,19 +1559,19 @@ function AppBar({
     if (!open || typeof document === "undefined") return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const focusables3 = () => Array.from(
+    const focusables2 = () => Array.from(
       overlayRef.current?.querySelectorAll(
         "a[href], button:not([disabled])"
       ) ?? []
     );
-    focusables3()[0]?.focus();
+    focusables2()[0]?.focus();
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
         setOpen(false);
         return;
       }
       if (event.key !== "Tab") return;
-      const items = focusables3();
+      const items = focusables2();
       if (items.length === 0) return;
       const first = items[0];
       const last = items[items.length - 1];
@@ -3795,12 +3799,6 @@ import { createPortal as createPortal5 } from "react-dom";
 import { Fragment as Fragment5, jsx as jsx68, jsxs as jsxs39 } from "react/jsx-runtime";
 var GAP2 = 8;
 var SHEET_QUERY = "(max-width: 640px)";
-var FOCUSABLE2 = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
-function focusables2(root) {
-  return Array.from(root.querySelectorAll(FOCUSABLE2)).filter(
-    (el) => !el.closest("[inert]") && el.getClientRects().length > 0
-  );
-}
 function usePhone(enabled) {
   const [phone, setPhone] = useState18(false);
   useEffect17(() => {
@@ -3853,7 +3851,7 @@ function Popover({
       trigger.focus({ preventScroll: true });
       return;
     }
-    const order = focusables2(document.body).filter((el) => !panel.current?.contains(el));
+    const order = focusables(document.body).filter((el) => !panel.current?.contains(el));
     (order[order.indexOf(trigger) + 1] ?? trigger).focus();
   };
   const closeRef = useRef17(close2);
@@ -3894,7 +3892,7 @@ function Popover({
     focused.current = true;
     const root = panel.current;
     const marked = root.querySelector("[data-autofocus], [autofocus]");
-    const first = focusables2(root).find((el) => !el.closest(".mui-popover__header"));
+    const first = focusables(root).find((el) => !el.closest(".mui-popover__header"));
     (marked ?? first ?? root).focus({ preventScroll: true });
   }, [open, ready]);
   useEffect17(() => {
@@ -3921,7 +3919,7 @@ function Popover({
   }, [open, sheet]);
   const onPanelKeyDown = (event) => {
     if (event.key !== "Tab" || !panel.current) return;
-    const items = focusables2(panel.current);
+    const items = focusables(panel.current);
     const active = document.activeElement;
     if (!event.shiftKey && (items.length === 0 || active === items[items.length - 1])) {
       event.preventDefault();
@@ -3983,6 +3981,213 @@ function Popover({
     )
   ] });
 }
+
+// src/components/Drawer/Drawer.tsx
+import { useEffect as useEffect18, useId as useId6, useRef as useRef18, useState as useState19 } from "react";
+import { createPortal as createPortal6 } from "react-dom";
+import { Fragment as Fragment6, jsx as jsx69, jsxs as jsxs40 } from "react/jsx-runtime";
+var SWIPE_START = 10;
+var SWIPE_CLOSE = 0.3;
+var SWIPE_FLICK = 0.5;
+var OUTWARD = {
+  left: [-1, 0],
+  right: [1, 0],
+  top: [0, -1],
+  bottom: [0, 1]
+};
+function Drawer({
+  open,
+  onClose,
+  side = "right",
+  size = "md",
+  title,
+  footer,
+  modal = true,
+  closeOnBackdrop = true,
+  closeOnEscape = true,
+  swipe = true,
+  className = "",
+  children,
+  ...rest
+}) {
+  const titleId = `mui-drawer-${useId6().replace(/:/g, "")}-title`;
+  const panel = useRef18(null);
+  const [present, setPresent] = useState19(open);
+  const [mounted, setMounted] = useState19(false);
+  const [offset, setOffset] = useState19(0);
+  const drag = useRef18(null);
+  const swipedOut = useRef18(false);
+  const onCloseRef = useRef18(onClose);
+  onCloseRef.current = onClose;
+  useEffect18(() => setMounted(true), []);
+  useEffect18(() => {
+    if (open) {
+      swipedOut.current = false;
+      setOffset(0);
+      setPresent(true);
+      return;
+    }
+    if (!present) return;
+    const node = panel.current;
+    const seconds = node ? parseFloat(getComputedStyle(node).animationDuration) || 0 : 0;
+    if (swipedOut.current || seconds === 0) {
+      setPresent(false);
+      return;
+    }
+    const done = () => setPresent(false);
+    node?.addEventListener("animationend", done, { once: true });
+    const fallback = window.setTimeout(done, seconds * 1e3 + 100);
+    return () => {
+      node?.removeEventListener("animationend", done);
+      window.clearTimeout(fallback);
+    };
+  }, [open, present]);
+  useEffect18(() => {
+    if (!open || !mounted || !present) return;
+    const opener = document.activeElement;
+    const root = panel.current;
+    if (root) {
+      const marked = root.querySelector("[data-autofocus], [autofocus]");
+      const first = focusables(root).find((el) => !el.closest(".mui-drawer__header"));
+      (marked ?? first ?? root).focus({ preventScroll: true });
+    }
+    const overflow = document.body.style.overflow;
+    if (modal) document.body.style.overflow = "hidden";
+    return () => {
+      if (modal) document.body.style.overflow = overflow;
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, [open, mounted, modal, present]);
+  useEffect18(() => {
+    if (!open) return;
+    const onKey = (event) => {
+      const root = panel.current;
+      if (!root) return;
+      if (event.key === "Escape") {
+        if (closeOnEscape && (modal || root.contains(document.activeElement))) onCloseRef.current();
+        return;
+      }
+      if (event.key !== "Tab" || !modal) return;
+      const items = focusables(root);
+      if (items.length === 0) {
+        event.preventDefault();
+        root.focus();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      const outside = !root.contains(active);
+      if (event.shiftKey && (active === first || active === root || outside)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || outside)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, modal, closeOnEscape]);
+  const [ox, oy] = OUTWARD[side];
+  const vertical = side === "top" || side === "bottom";
+  const onPointerDown = (event) => {
+    if (!swipe || event.pointerType !== "touch") return;
+    if (vertical && !event.target.closest(".mui-drawer__handle, .mui-drawer__header")) return;
+    drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, t: event.timeStamp, active: false, offset: 0, velocity: 0 };
+  };
+  const onPointerMove = (event) => {
+    const d = drag.current;
+    if (!d || d.id !== event.pointerId) return;
+    const dx = event.clientX - d.x;
+    const dy = event.clientY - d.y;
+    const along = dx * ox + dy * oy;
+    const across = vertical ? dx : dy;
+    if (!d.active) {
+      if (Math.abs(along) < SWIPE_START && Math.abs(across) < SWIPE_START) return;
+      if (along <= 0 || Math.abs(across) > Math.abs(along)) {
+        drag.current = null;
+        return;
+      }
+      d.active = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+    const next = Math.max(0, along);
+    const dt = event.timeStamp - d.t;
+    if (dt > 0) d.velocity = (next - d.offset) / dt;
+    d.offset = next;
+    d.t = event.timeStamp;
+    setOffset(next);
+  };
+  const onPointerEnd = (event) => {
+    const d = drag.current;
+    if (!d || d.id !== event.pointerId) return;
+    drag.current = null;
+    if (!d.active) return;
+    const extent = vertical ? event.currentTarget.offsetHeight : event.currentTarget.offsetWidth;
+    if (event.type === "pointerup" && (d.offset > extent * SWIPE_CLOSE || d.velocity > SWIPE_FLICK)) {
+      swipedOut.current = true;
+      setOffset(extent);
+      window.setTimeout(() => onCloseRef.current(), 180);
+    } else {
+      setOffset(0);
+    }
+  };
+  if (!mounted || !present) return null;
+  const closing = !open;
+  const dragging = offset > 0 && !swipedOut.current && drag.current?.active;
+  const classes = [
+    "mui-drawer",
+    `mui-drawer--${side}`,
+    `mui-drawer--${size}`,
+    !modal && "mui-drawer--floating",
+    swipe && "mui-drawer--swipe",
+    className
+  ].filter(Boolean).join(" ");
+  return createPortal6(
+    /* @__PURE__ */ jsxs40(Fragment6, { children: [
+      modal && /* @__PURE__ */ jsx69(
+        "div",
+        {
+          className: "mui-drawer__backdrop",
+          "data-state": closing ? "closed" : "open",
+          style: offset ? { opacity: Math.max(0, 1 - offset / 400) } : void 0,
+          "aria-hidden": "true",
+          onClick: () => closeOnBackdrop && onClose()
+        }
+      ),
+      /* @__PURE__ */ jsxs40(
+        "div",
+        {
+          ref: panel,
+          className: classes,
+          role: "dialog",
+          "aria-modal": modal || void 0,
+          "aria-labelledby": title != null ? titleId : void 0,
+          tabIndex: -1,
+          "data-state": closing ? "closed" : "open",
+          "data-dragging": dragging || void 0,
+          style: offset ? { transform: `translate(${ox * offset}px, ${oy * offset}px)` } : void 0,
+          onPointerDown,
+          onPointerMove,
+          onPointerUp: onPointerEnd,
+          onPointerCancel: onPointerEnd,
+          ...rest,
+          children: [
+            swipe && vertical && /* @__PURE__ */ jsx69("div", { className: "mui-drawer__handle", "aria-hidden": "true" }),
+            title != null && /* @__PURE__ */ jsxs40("div", { className: "mui-drawer__header", children: [
+              /* @__PURE__ */ jsx69("h2", { className: "mui-drawer__title", id: titleId, children: title }),
+              /* @__PURE__ */ jsx69("button", { type: "button", className: "mui-drawer__close", "aria-label": "Close", onClick: onClose, children: /* @__PURE__ */ jsx69(CloseIcon, { size: 18 }) })
+            ] }),
+            /* @__PURE__ */ jsx69("div", { className: "mui-drawer__body", children }),
+            footer != null && /* @__PURE__ */ jsx69("div", { className: "mui-drawer__footer", children: footer })
+          ]
+        }
+      )
+    ] }),
+    document.body
+  );
+}
 export {
   Alert,
   AndurilIcon,
@@ -4002,6 +4207,7 @@ export {
   DEFAULT_THEME,
   DataTable,
   DiscordIcon,
+  Drawer,
   Dropdown,
   FormGroup,
   GarminIcon,
