@@ -1340,4 +1340,61 @@ type DrawerProps = DrawerBaseProps & Omit<HTMLAttributes<HTMLDivElement>, keyof 
  */
 declare function Drawer({ open, onClose, side, size, title, footer, modal, closeOnBackdrop, closeOnEscape, swipe, className, children, ...rest }: DrawerProps): react.ReactPortal | null;
 
-export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Drawer, type DrawerProps, type DrawerSide, type DrawerSize, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Popover, type PopoverAlign, type PopoverApi, type PopoverPlacement, type PopoverProps, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, Tooltip, type TooltipAlign, type TooltipPlacement, type TooltipProps, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, motionTokens, sampleSuggestions, toast, useSuggestionNav };
+type PaginationVariant = "numbered" | "compact" | "simple";
+type PaginationSize = "small" | "medium";
+interface PaginationBaseProps {
+    /** The current page, 1-based. */
+    page: number;
+    /** Total pages. Required for "numbered" and "compact"; optional for "simple" (use `hasNext`). */
+    pageCount?: number;
+    /** Button mode: called with the page to go to. */
+    onPageChange?: (page: number) => void;
+    /** Link mode: the URL for a page. Every control becomes a link. */
+    href?: (page: number) => string;
+    /** Link component for link mode, e.g. a router's `Link`. Defaults to `a`. */
+    linkAs?: ElementType;
+    /** The prop `linkAs` takes the URL in: "href" (default) or "to" for React Router. */
+    linkProp?: string;
+    /**
+     * "numbered" (default): ‹ 1 … 4 5 6 … 20 ›, collapsing to "compact" on narrow screens.
+     * "compact": ‹ Page 5 of 20 ›. "simple": just previous / next.
+     */
+    variant?: PaginationVariant;
+    /** Pages shown either side of the current one in "numbered". Defaults to 1. */
+    siblings?: number;
+    /** Add First / Last controls (« »). */
+    showFirstLast?: boolean;
+    /** "simple" without `pageCount`: whether there's a next page. */
+    hasNext?: boolean;
+    /** Previous / next labels. Default "Previous" / "Next". */
+    prevLabel?: ReactNode;
+    nextLabel?: ReactNode;
+    /** Total items: with `pageSize`, shows "Showing 41–50 of 312". */
+    total?: number;
+    /** Items per page, for the summary and the page-size Select. */
+    pageSize?: number;
+    /** Offer a "Rows per page" Select with these sizes (needs `onPageSizeChange`). */
+    pageSizeOptions?: number[];
+    onPageSizeChange?: (size: number) => void;
+    size?: PaginationSize;
+    /** Names the nav landmark. Defaults to "Pagination". */
+    "aria-label"?: string;
+}
+type PaginationProps = PaginationBaseProps & Omit<HTMLAttributes<HTMLElement>, keyof PaginationBaseProps>;
+type Item = number | "start-ellipsis" | "end-ellipsis";
+/**
+ * Page numbers to show: always the first and last page and `siblings` either
+ * side of `page`, with an ellipsis for each gap. The count stays constant
+ * (2 × siblings + 5 when it collapses) so the control doesn't change width as
+ * you move through pages.
+ */
+declare function paginationRange(page: number, pageCount: number, siblings?: number): Item[];
+/**
+ * Pagination — moves through pages of a list or table. Buttons with
+ * `onPageChange`, or real links with `href(page)` (and `linkAs` for a router).
+ * Numbered, compact or simple; optional First / Last, a "Showing x–y of n"
+ * summary and a rows-per-page Select. A `nav` landmark with `aria-current`.
+ */
+declare function Pagination({ page, pageCount, onPageChange, href, linkAs: LinkAs, linkProp, variant, siblings, showFirstLast, hasNext, prevLabel, nextLabel, total, pageSize, pageSizeOptions, onPageSizeChange, size, "aria-label": ariaLabel, className, ...rest }: PaginationProps): react.JSX.Element;
+
+export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Drawer, type DrawerProps, type DrawerSide, type DrawerSize, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pagination, type PaginationProps, type PaginationSize, type PaginationVariant, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Popover, type PopoverAlign, type PopoverApi, type PopoverPlacement, type PopoverProps, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, Tooltip, type TooltipAlign, type TooltipPlacement, type TooltipProps, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, motionTokens, paginationRange, sampleSuggestions, toast, useSuggestionNav };

@@ -4188,6 +4188,130 @@ function Drawer({
     document.body
   );
 }
+
+// src/components/Pagination/Pagination.tsx
+import { useId as useId7 } from "react";
+import { Fragment as Fragment7, jsx as jsx70, jsxs as jsxs41 } from "react/jsx-runtime";
+function paginationRange(page, pageCount, siblings = 1) {
+  const slots = siblings * 2 + 5;
+  if (pageCount <= slots) return Array.from({ length: pageCount }, (_, i) => i + 1);
+  const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  const left = Math.max(page - siblings, 2);
+  const right = Math.min(page + siblings, pageCount - 1);
+  const showStart = left > 3;
+  const showEnd = right < pageCount - 2;
+  if (!showStart) return [...range(1, slots - 2), "end-ellipsis", pageCount];
+  if (!showEnd) return [1, "start-ellipsis", ...range(pageCount - (slots - 3), pageCount)];
+  return [1, "start-ellipsis", ...range(left, right), "end-ellipsis", pageCount];
+}
+function Pagination({
+  page,
+  pageCount,
+  onPageChange,
+  href,
+  linkAs: LinkAs = "a",
+  linkProp = "href",
+  variant = "numbered",
+  siblings = 1,
+  showFirstLast = false,
+  hasNext,
+  prevLabel = "Previous",
+  nextLabel = "Next",
+  total,
+  pageSize,
+  pageSizeOptions,
+  onPageSizeChange,
+  size = "medium",
+  "aria-label": ariaLabel = "Pagination",
+  className = "",
+  ...rest
+}) {
+  const sizeLabelId = `mui-pagination-${useId7().replace(/:/g, "")}-size`;
+  const current = Math.max(1, Math.min(page, pageCount ?? page));
+  const canPrev = current > 1;
+  const canNext = pageCount != null ? current < pageCount : hasNext ?? false;
+  const control = (target, enabled, content, extra) => {
+    const classes = ["mui-pagination__item", extra.className, extra.current && "mui-pagination__item--current"].filter(Boolean).join(" ");
+    const shared = { className: classes, "aria-label": extra.label, "aria-current": extra.current ? "page" : void 0 };
+    if (!enabled) {
+      return href ? /* @__PURE__ */ jsx70("span", { ...shared, "aria-disabled": "true", className: `${classes} mui-pagination__item--disabled`, children: content }) : /* @__PURE__ */ jsx70("button", { type: "button", ...shared, disabled: true, children: content });
+    }
+    if (href) {
+      return /* @__PURE__ */ jsx70(LinkAs, { ...shared, ...{ [linkProp]: href(target) }, children: content });
+    }
+    return /* @__PURE__ */ jsx70("button", { type: "button", ...shared, onClick: () => !extra.current && onPageChange?.(target), children: content });
+  };
+  const chevron = (dir, double = false) => /* @__PURE__ */ jsxs41("span", { className: `mui-pagination__chevron mui-pagination__chevron--${dir}`, "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsx70(ChevronIcon, { size: 12 }),
+    double && /* @__PURE__ */ jsx70(ChevronIcon, { size: 12 })
+  ] });
+  const first = showFirstLast && pageCount != null && /* @__PURE__ */ jsx70("li", { children: control(1, canPrev, chevron("prev", true), { className: "mui-pagination__edge", label: "First page" }) });
+  const lastCtl = showFirstLast && pageCount != null && /* @__PURE__ */ jsx70("li", { children: control(pageCount, canNext, chevron("next", true), { className: "mui-pagination__edge", label: "Last page" }) });
+  const prev = /* @__PURE__ */ jsx70("li", { children: control(current - 1, canPrev, /* @__PURE__ */ jsxs41(Fragment7, { children: [
+    chevron("prev"),
+    /* @__PURE__ */ jsx70("span", { className: "mui-pagination__step-label", children: prevLabel })
+  ] }), {
+    className: "mui-pagination__step",
+    label: typeof prevLabel === "string" ? void 0 : "Previous page"
+  }) });
+  const next = /* @__PURE__ */ jsx70("li", { children: control(current + 1, canNext, /* @__PURE__ */ jsxs41(Fragment7, { children: [
+    /* @__PURE__ */ jsx70("span", { className: "mui-pagination__step-label", children: nextLabel }),
+    chevron("next")
+  ] }), {
+    className: "mui-pagination__step",
+    label: typeof nextLabel === "string" ? void 0 : "Next page"
+  }) });
+  const status = pageCount != null && /* @__PURE__ */ jsxs41("li", { className: "mui-pagination__status", "aria-live": "polite", children: [
+    "Page ",
+    current,
+    " of ",
+    pageCount
+  ] });
+  const pages = pageCount != null && paginationRange(current, pageCount, siblings).map(
+    (item) => typeof item === "number" ? /* @__PURE__ */ jsx70("li", { className: "mui-pagination__page", children: control(item, true, item, { className: "", label: `Page ${item}`, current: item === current }) }, item) : /* @__PURE__ */ jsx70("li", { className: "mui-pagination__page mui-pagination__ellipsis", "aria-hidden": "true", children: "\u2026" }, item)
+  );
+  const from = total != null && pageSize ? Math.min((current - 1) * pageSize + 1, total) : null;
+  const to = total != null && pageSize ? Math.min(current * pageSize, total) : null;
+  return /* @__PURE__ */ jsxs41(
+    "nav",
+    {
+      "aria-label": ariaLabel,
+      className: ["mui-pagination", `mui-pagination--${variant}`, `mui-pagination--${size}`, className].filter(Boolean).join(" "),
+      ...rest,
+      children: [
+        total != null && from != null && /* @__PURE__ */ jsx70("p", { className: "mui-pagination__summary", children: total === 0 ? "No results" : /* @__PURE__ */ jsxs41(Fragment7, { children: [
+          "Showing ",
+          from,
+          "\u2013",
+          to,
+          " of ",
+          total.toLocaleString()
+        ] }) }),
+        /* @__PURE__ */ jsxs41("ul", { className: "mui-pagination__list", children: [
+          first,
+          prev,
+          variant === "numbered" && pages,
+          variant !== "simple" && status,
+          next,
+          lastCtl
+        ] }),
+        pageSizeOptions && onPageSizeChange && pageSize != null && /* @__PURE__ */ jsxs41("div", { className: "mui-pagination__size", children: [
+          /* @__PURE__ */ jsx70("span", { id: sizeLabelId, className: "mui-pagination__size-label", children: "Rows per page" }),
+          /* @__PURE__ */ jsx70(
+            Select,
+            {
+              "aria-labelledby": sizeLabelId,
+              size: "small",
+              value: String(pageSize),
+              onChange: (value) => onPageSizeChange(Number(value)),
+              options: pageSizeOptions.map((n) => ({ value: String(n), label: String(n) }))
+            }
+          )
+        ] })
+      ]
+    }
+  );
+}
 export {
   Alert,
   AndurilIcon,
@@ -4230,6 +4354,7 @@ export {
   MoonIcon,
   NodeIcon,
   OrangeIcon,
+  Pagination,
   Pill,
   Popover,
   Progress,
@@ -4275,6 +4400,7 @@ export {
   applyTheme,
   getStoredTheme,
   motionTokens,
+  paginationRange,
   sampleSuggestions,
   toast,
   useSuggestionNav
