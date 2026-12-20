@@ -3617,6 +3617,169 @@ function ToastItem({ record, paused }) {
     }
   );
 }
+
+// src/components/Tooltip/Tooltip.tsx
+import { Children, cloneElement, isValidElement, useEffect as useEffect15, useId as useId4, useLayoutEffect as useLayoutEffect2, useRef as useRef16, useState as useState17 } from "react";
+import { createPortal as createPortal4 } from "react-dom";
+import { Fragment as Fragment4, jsx as jsx67, jsxs as jsxs38 } from "react/jsx-runtime";
+var GAP = 8;
+var EDGE = 8;
+var CLOSE_GRACE = 100;
+var SKIP_WINDOW = 300;
+var lastClosedAt = 0;
+var openTooltips = /* @__PURE__ */ new Set();
+var useIsoLayoutEffect2 = typeof window === "undefined" ? useEffect15 : useLayoutEffect2;
+var OPPOSITE = { top: "bottom", bottom: "top", left: "right", right: "left" };
+function place(trigger, tip, placement, align) {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const fits = (side2) => side2 === "top" ? trigger.top - GAP - tip.height >= EDGE : side2 === "bottom" ? trigger.bottom + GAP + tip.height <= vh - EDGE : side2 === "left" ? trigger.left - GAP - tip.width >= EDGE : trigger.right + GAP + tip.width <= vw - EDGE;
+  const side = fits(placement) || !fits(OPPOSITE[placement]) ? placement : OPPOSITE[placement];
+  const vertical = side === "top" || side === "bottom";
+  const cross = (start, length, size) => align === "start" ? start : align === "end" ? start + length - size : start + (length - size) / 2;
+  const clamp = (value, size, max) => Math.min(Math.max(value, EDGE), max - size - EDGE);
+  if (vertical) {
+    const top = side === "top" ? trigger.top - GAP - tip.height : trigger.bottom + GAP;
+    return { side, top, left: clamp(cross(trigger.left, trigger.width, tip.width), tip.width, vw) };
+  }
+  const left = side === "left" ? trigger.left - GAP - tip.width : trigger.right + GAP;
+  return { side, left, top: clamp(cross(trigger.top, trigger.height, tip.height), tip.height, vh) };
+}
+var chain = (theirs, ours) => (event) => {
+  theirs?.(event);
+  ours(event);
+};
+function Tooltip({
+  content,
+  shortcut,
+  placement = "top",
+  align = "center",
+  delay = 300,
+  open: openProp,
+  onOpenChange,
+  disabled = false,
+  className = "",
+  children
+}) {
+  const id = `mui-tooltip-${useId4().replace(/:/g, "")}`;
+  const [openState, setOpenState] = useState17(false);
+  const open = !disabled && (openProp ?? openState);
+  const [mounted, setMounted] = useState17(false);
+  const [position, setPosition] = useState17(null);
+  const trigger = useRef16(null);
+  const tip = useRef16(null);
+  const timer = useRef16(void 0);
+  useEffect15(() => setMounted(true), []);
+  useEffect15(() => () => window.clearTimeout(timer.current), []);
+  const setOpen = (next) => {
+    if (openProp === void 0) setOpenState(next);
+    onOpenChange?.(next);
+  };
+  const show2 = (immediate) => {
+    window.clearTimeout(timer.current);
+    if (open) return;
+    if (immediate || openTooltips.size > 0 || Date.now() - lastClosedAt < SKIP_WINDOW) setOpen(true);
+    else timer.current = window.setTimeout(() => setOpen(true), delay);
+  };
+  const hide = (immediate) => {
+    window.clearTimeout(timer.current);
+    if (!open) return;
+    if (immediate) setOpen(false);
+    else timer.current = window.setTimeout(() => setOpen(false), CLOSE_GRACE);
+  };
+  const closeNow = useRef16(() => {
+  });
+  closeNow.current = () => hide(true);
+  useEffect15(() => {
+    if (!open) return;
+    const close2 = () => closeNow.current();
+    openTooltips.forEach((other) => other());
+    openTooltips.add(close2);
+    return () => {
+      openTooltips.delete(close2);
+      lastClosedAt = Date.now();
+    };
+  }, [open]);
+  useIsoLayoutEffect2(() => {
+    if (!open) {
+      setPosition(null);
+      return;
+    }
+    let frame = 0;
+    const update = () => {
+      if (!trigger.current || !tip.current) return;
+      setPosition(place(trigger.current.getBoundingClientRect(), tip.current.getBoundingClientRect(), placement, align));
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, true);
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule, true);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [open, placement, align, content, shortcut]);
+  useEffect15(() => {
+    if (!open) return;
+    const onKey = (event) => {
+      if (event.key === "Escape") hide(true);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  });
+  const child = Children.only(children);
+  if (!isValidElement(child)) return children;
+  const props = child.props;
+  const redundant = typeof content === "string" && props["aria-label"] === content;
+  const describedBy = [props["aria-describedby"], open && !redundant ? id : null].filter(Boolean).join(" ") || void 0;
+  const triggerProps = {
+    "aria-describedby": describedBy,
+    onPointerEnter: chain(props.onPointerEnter, (event) => {
+      if (event.pointerType === "touch") return;
+      trigger.current = event.currentTarget;
+      show2(false);
+    }),
+    onPointerLeave: chain(props.onPointerLeave, (event) => {
+      if (event.pointerType !== "touch") hide(false);
+    }),
+    onPointerDown: chain(props.onPointerDown, () => hide(true)),
+    onFocus: chain(props.onFocus, (event) => {
+      trigger.current = event.currentTarget;
+      if (event.currentTarget.matches(":focus-visible")) show2(true);
+    }),
+    onBlur: chain(props.onBlur, () => hide(true)),
+    onKeyDown: chain(props.onKeyDown, (event) => {
+      if (event.key === "Enter" || event.key === " ") hide(true);
+    })
+  };
+  return /* @__PURE__ */ jsxs38(Fragment4, { children: [
+    cloneElement(child, triggerProps),
+    mounted && open && createPortal4(
+      /* @__PURE__ */ jsxs38(
+        "div",
+        {
+          ref: tip,
+          id,
+          role: "tooltip",
+          className: ["mui-tooltip", className].filter(Boolean).join(" "),
+          "data-side": position?.side ?? placement,
+          style: position ? { top: position.top, left: position.left } : { top: 0, left: 0, visibility: "hidden" },
+          onPointerEnter: () => window.clearTimeout(timer.current),
+          onPointerLeave: () => hide(false),
+          children: [
+            /* @__PURE__ */ jsx67("span", { className: "mui-tooltip__label", children: content }),
+            shortcut != null && /* @__PURE__ */ jsx67("kbd", { className: "mui-tooltip__shortcut", children: shortcut })
+          ]
+        }
+      ),
+      document.body
+    )
+  ] });
+}
 export {
   Alert,
   AndurilIcon,
@@ -3696,6 +3859,7 @@ export {
   Timeline,
   TimelineItem,
   Toaster,
+  Tooltip,
   TypeScriptIcon,
   XIcon,
   applyTheme,
