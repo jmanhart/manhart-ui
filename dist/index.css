@@ -2585,7 +2585,8 @@ a.mui-list-row:focus-visible {
 /* src/components/Timeline/timeline.css */
 .mui-timeline {
   --mui-timeline-axis: 1rem;
-  --mui-timeline-head: calc(var(--h3-line-height) / 2);
+  --mui-timeline-inset: 0px;
+  --mui-timeline-head: calc(var(--mui-timeline-inset) + var(--h3-line-height) / 2);
   --mui-timeline-gap: var(--space-7);
   --mui-timeline-line: 2px;
   --mui-timeline-indent: calc(var(--mui-timeline-axis) + var(--space-6));
@@ -2696,7 +2697,7 @@ a.mui-list-row:focus-visible {
 .mui-timeline__item--micro .mui-timeline__title {
   font-size: var(--p-size);
   line-height: 1.5rem;
-  padding-top: calc(var(--mui-timeline-head) - 0.75rem);
+  padding-top: calc(var(--h3-line-height) / 2 - 0.75rem);
 }
 .mui-timeline__link {
   color: inherit;
@@ -2728,6 +2729,21 @@ a.mui-list-row:focus-visible {
 .mui-timeline__body > :last-child {
   margin-bottom: 0;
 }
+.mui-timeline--card {
+  --mui-timeline-inset: var(--space-5);
+  --mui-timeline-head: calc( var(--mui-timeline-inset) + var(--border-width) + var(--h3-line-height) / 2 );
+  --mui-timeline-gap: var(--space-4);
+  --mui-timeline-indent: calc(var(--mui-timeline-axis) + var(--space-5));
+}
+.mui-timeline--card .mui-timeline__content {
+  box-sizing: border-box;
+  margin-left: var(--mui-timeline-indent);
+  padding: var(--mui-timeline-inset) var(--space-5) var(--space-5);
+  background-color: var(--card-bg, var(--surface200));
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-md);
+  box-shadow: var(--card-shadow);
+}
 .mui-timeline--alternating {
   --mui-timeline-axis: 50%;
   --mui-timeline-gap: var(--space-5);
@@ -2739,6 +2755,10 @@ a.mui-list-row:focus-visible {
 }
 .mui-timeline--alternating .mui-timeline__content {
   padding-left: 0;
+  margin-left: 0;
+}
+.mui-timeline--alternating.mui-timeline--card .mui-timeline__content {
+  padding-left: var(--space-5);
 }
 .mui-timeline--alternating .mui-timeline__item:nth-child(odd of .mui-timeline__item) .mui-timeline__content {
   grid-column: 1;
@@ -2754,8 +2774,11 @@ a.mui-list-row:focus-visible {
   .mui-timeline--alternating .mui-timeline__item {
     display: block;
   }
-  .mui-timeline--alternating .mui-timeline__content {
+  .mui-timeline--alternating:not(.mui-timeline--card) .mui-timeline__content {
     padding-left: var(--mui-timeline-indent);
+  }
+  .mui-timeline--alternating.mui-timeline--card .mui-timeline__content {
+    margin-left: var(--mui-timeline-indent);
   }
   .mui-timeline--alternating .mui-timeline__item:nth-child(odd of .mui-timeline__item) .mui-timeline__content {
     text-align: left;

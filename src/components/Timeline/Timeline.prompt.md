@@ -16,6 +16,7 @@ Extends `HTMLAttributes<HTMLOListElement>`; spread onto the root `<ol>`.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `variant` | `"rail" \| "alternating"` (`TimelineVariant`) | `"rail"` | Line down the left / centred line with alternating sides. |
+| `card` | `boolean` | `false` | Each item's content sits on a Card surface (`--surface200`, divider border, `--radius-md`); dots still centre on the titles. |
 | `endCap` | `boolean` | `false` | A small dot closing the line below the last item. |
 | `progress` | `boolean` | `false` | Scroll-linked: the line fills to the viewport's midline and the dots it passes turn solid. |
 | `reveal` | `boolean` | `false` | Items below the fold fade up as they scroll in. Skipped under reduced motion. |

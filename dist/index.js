@@ -3330,6 +3330,7 @@ import {
 import { jsx as jsx64, jsxs as jsxs35 } from "react/jsx-runtime";
 function Timeline({
   variant = "rail",
+  card = false,
   endCap = false,
   progress = false,
   reveal = false,
@@ -3398,7 +3399,7 @@ function Timeline({
       root.classList.remove("mui-timeline--reveal");
     };
   }, [reveal, children]);
-  const classes = ["mui-timeline", `mui-timeline--${variant}`, progress && "mui-timeline--progress", className].filter(Boolean).join(" ");
+  const classes = ["mui-timeline", `mui-timeline--${variant}`, card && "mui-timeline--card", progress && "mui-timeline--progress", className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs35("ol", { ref, className: classes, ...rest, children: [
     children,
     endCap && /* @__PURE__ */ jsx64("li", { className: "mui-timeline__cap", "aria-hidden": "true", children: /* @__PURE__ */ jsx64("span", { className: "mui-timeline__dot mui-timeline__dot--minor" }) })

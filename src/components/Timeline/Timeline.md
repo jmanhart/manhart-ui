@@ -39,6 +39,7 @@ Extends `HTMLAttributes<HTMLOListElement>`; spread onto the root `<ol>`.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `variant` | `"rail" \| "alternating"` (`TimelineVariant`) | `"rail"` | Line down the left / centred line with alternating sides. |
+| `card` | `boolean` | `false` | Each item's content sits on a Card surface (`--surface200`, divider border, `--radius-md`); dots still centre on the titles. |
 | `endCap` | `boolean` | `false` | A small dot closing the line below the last item. |
 | `progress` | `boolean` | `false` | Scroll-linked: the line fills to the viewport's midline and the dots it passes turn solid. |
 | `reveal` | `boolean` | `false` | Items below the fold fade up as they scroll in. Skipped under reduced motion. |
@@ -62,8 +63,8 @@ Extends `LiHTMLAttributes<HTMLLIElement>` (minus `title`); spread onto the `<li>
 
 - The line is pure CSS: each item draws a segment from its dot to the next
   dot, so it renders server-side and ends exactly on the last dot (or the cap).
-- Every dot centres on the title's first line (`--h3-line-height / 2`), for
-  every weight.
+- Every dot centres on the title's first line (`--mui-timeline-inset` +
+  `--h3-line-height / 2`), for every weight and with `card`.
 - `alternating` alternates by item order (odd left and right-aligned, even
   right). At ≤600px it collapses to the rail.
 - `progress` measures the dots on scroll / resize (rAF-throttled, any scroll
@@ -86,7 +87,11 @@ Extends `LiHTMLAttributes<HTMLLIElement>` (minus `title`); spread onto the `<li>
 (body), `--text-tertiary` (meta), `--h3-size`, `--h3-line-height`, `--p-size`,
 `--space-2/5/6/7`, `--duration-*`, `--ease-*`.
 
-Tunable on the root: `--mui-timeline-axis` (line x), `--mui-timeline-gap`
+`card`: `--card-bg` (fallback `--surface200`), `--card-shadow`, `--radius-md`,
+`--border-width`, `--space-4/5`.
+
+Tunable on the root: `--mui-timeline-axis` (line x), `--mui-timeline-inset`
+(space above titles; the card's top padding), `--mui-timeline-gap`
 (space between items), `--mui-timeline-line` (line width),
 `--mui-timeline-indent` (content start, rail).
 
@@ -94,7 +99,7 @@ Tunable on the root: `--mui-timeline-axis` (line x), `--mui-timeline-gap`
 
 - Resume / filmography: `weight="major"` + `icon` for each entry, roles as `<h4>` + a
   `Prose` bullet list in the body, `endCap`.
-- Changelog: one item per version — `title="v0.52.0"`, `meta` = date, body =
+- Changelog: `card`, one item per version — `title="v0.52.0"`, `meta` = date, body =
   `Prose` with `h4` group headings and lists. Pass `id` + `data-toc-title` to
   feed a `TableOfContents`.
 - Life log / main page: `variant="alternating"` with `progress` and `reveal`;

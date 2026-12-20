@@ -1107,6 +1107,8 @@ interface TimelineProps extends HTMLAttributes<HTMLOListElement> {
      * right (manhart.io's main page); collapses to `rail` on narrow screens.
      */
     variant?: TimelineVariant;
+    /** Put each item's content on a Card surface; dots still align to the titles. */
+    card?: boolean;
     /** Close the line with a small dot below the last item. */
     endCap?: boolean;
     /** Fill the line and the dots as the page scrolls past them (scroll-linked). */
@@ -1121,7 +1123,7 @@ interface TimelineProps extends HTMLAttributes<HTMLOListElement> {
  * inside. SSR-safe: the line and dots are pure CSS; `progress` and `reveal`
  * enhance after hydration and never hide content without JavaScript.
  */
-declare function Timeline({ variant, endCap, progress, reveal, className, children, ...rest }: TimelineProps): react.JSX.Element;
+declare function Timeline({ variant, card, endCap, progress, reveal, className, children, ...rest }: TimelineProps): react.JSX.Element;
 interface TimelineItemProps extends Omit<LiHTMLAttributes<HTMLLIElement>, "title"> {
     /** The event: a company, a version, a milestone. */
     title: ReactNode;

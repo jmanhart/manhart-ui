@@ -18,6 +18,8 @@ export interface TimelineProps extends HTMLAttributes<HTMLOListElement> {
    * right (manhart.io's main page); collapses to `rail` on narrow screens.
    */
   variant?: TimelineVariant;
+  /** Put each item's content on a Card surface; dots still align to the titles. */
+  card?: boolean;
   /** Close the line with a small dot below the last item. */
   endCap?: boolean;
   /** Fill the line and the dots as the page scrolls past them (scroll-linked). */
@@ -35,6 +37,7 @@ export interface TimelineProps extends HTMLAttributes<HTMLOListElement> {
  */
 export function Timeline({
   variant = "rail",
+  card = false,
   endCap = false,
   progress = false,
   reveal = false,
@@ -111,7 +114,7 @@ export function Timeline({
     };
   }, [reveal, children]);
 
-  const classes = ["mui-timeline", `mui-timeline--${variant}`, progress && "mui-timeline--progress", className]
+  const classes = ["mui-timeline", `mui-timeline--${variant}`, card && "mui-timeline--card", progress && "mui-timeline--progress", className]
     .filter(Boolean)
     .join(" ");
 
