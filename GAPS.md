@@ -13,8 +13,8 @@ Build order: one component at a time, fully (spec, prompt, docs page, all four
 themes, a11y), each its own minor release.
 
 1. **Feedback / overlays**
-   - **Toast** (next) — transient "Saved" / "Copied" / error notices; queue, auto-dismiss, actions.
-   - **Tooltip** — labels for icon-only buttons; hover + focus, a11y-correct.
+   - ~~**Toast**~~ — shipped 0.53.0 (beta): 3 bottom positions, 6 tones, link or button, undo, countdown, queue. Later: swipe to dismiss, `toast.promise`.
+   - **Tooltip** (next) — labels for icon-only buttons; hover + focus, a11y-correct.
    - **Popover** — anchored floating panel (filters, small forms) between Dropdown and Modal.
    - **Drawer / Sheet** — side panel; the docs' mobile nav already fakes one.
 2. **Navigation / data**
