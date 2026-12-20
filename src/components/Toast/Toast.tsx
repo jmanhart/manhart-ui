@@ -59,46 +59,53 @@ interface ToastRecord extends Omit<ToastOptions, "id"> {
   closing: boolean;
 }
 
-// ── Store ── module-level so `toast()` works from anywhere (handlers, effects,
-// non-React code). The server snapshot is always empty: nothing renders in SSR.
-let records: ToastRecord[] = [];
-let counter = 0;
-const listeners = new Set<() => void>();
+// ── Store ── lives on globalThis so `toast()` works from anywhere (handlers,
+// effects, non-React code) and every copy of this module shares it: a hot
+// reload, or two copies of manhart-ui in one bundle, still reach the mounted
+// Toaster. The server snapshot is always empty: nothing renders in SSR.
+interface ToastStore {
+  records: ToastRecord[];
+  counter: number;
+  listeners: Set<() => void>;
+}
+const STORE_KEY = "__manhartUiToastStore";
+const store: ToastStore = ((globalThis as Record<string, unknown>)[STORE_KEY] as ToastStore | undefined) ??
+  ((globalThis as Record<string, unknown>)[STORE_KEY] = { records: [], counter: 0, listeners: new Set() } as ToastStore);
 const EMPTY: ToastRecord[] = [];
 
 function emit(next: ToastRecord[]) {
-  records = next;
-  listeners.forEach((listener) => listener());
+  store.records = next;
+  store.listeners.forEach((listener) => listener());
 }
 
 function subscribe(listener: () => void) {
-  listeners.add(listener);
+  store.listeners.add(listener);
   return () => {
-    listeners.delete(listener);
+    store.listeners.delete(listener);
   };
 }
 
 function show(message: ReactNode, options: ToastOptions = {}): string {
   const { id: givenId, ...rest } = options;
-  const id = givenId ?? `mui-toast-${++counter}`;
-  const existing = records.find((r) => r.id === id && !r.closing);
+  const id = givenId ?? `mui-toast-${++store.counter}`;
+  const existing = store.records.find((r) => r.id === id && !r.closing);
   if (existing) {
-    emit(records.map((r) => (r.id === id ? { ...r, ...rest, message, tone: rest.tone ?? r.tone, version: r.version + 1 } : r)));
+    emit(store.records.map((r) => (r.id === id ? { ...r, ...rest, message, tone: rest.tone ?? r.tone, version: r.version + 1 } : r)));
   } else {
-    emit([...records, { ...rest, id, message, tone: rest.tone ?? "neutral", version: 0, closing: false }]);
+    emit([...store.records, { ...rest, id, message, tone: rest.tone ?? "neutral", version: 0, closing: false }]);
   }
   return id;
 }
 
 function close(id: string, reason: ToastDismissReason) {
-  const record = records.find((r) => r.id === id);
+  const record = store.records.find((r) => r.id === id);
   if (!record || record.closing) return;
-  emit(records.map((r) => (r.id === id ? { ...r, closing: true } : r)));
+  emit(store.records.map((r) => (r.id === id ? { ...r, closing: true } : r)));
   record.onDismiss?.(reason);
 }
 
 function remove(id: string) {
-  emit(records.filter((r) => r.id !== id));
+  emit(store.records.filter((r) => r.id !== id));
 }
 
 type ToastShortcut = (message: ReactNode, options?: Omit<ToastOptions, "tone">) => string;
@@ -120,7 +127,7 @@ export const toast = Object.assign(show, {
   loading: withTone("loading"),
   /** Change a live toast (message, tone, action…); its timer restarts. */
   update(id: string, patch: ToastOptions & { message?: ReactNode }) {
-    const record = records.find((r) => r.id === id && !r.closing);
+    const record = store.records.find((r) => r.id === id && !r.closing);
     if (!record) return;
     const { message, ...options } = patch;
     show(message ?? record.message, { ...options, id });
@@ -128,7 +135,7 @@ export const toast = Object.assign(show, {
   /** Close one toast, or every toast when called without an id. */
   dismiss(id?: string) {
     if (id) close(id, "dismiss");
-    else records.forEach((r) => close(r.id, "dismiss"));
+    else store.records.forEach((r) => close(r.id, "dismiss"));
   },
 });
 
@@ -158,7 +165,7 @@ const POSITIONS: ToastPosition[] = ["bottom-left", "bottom-center", "bottom-righ
  * to the newest toast.
  */
 export function Toaster({ position = "bottom-right", max = 3, label = "Notifications", className = "" }: ToasterProps) {
-  const items = useSyncExternalStore(subscribe, () => records, () => EMPTY);
+  const items = useSyncExternalStore(subscribe, () => store.records, () => EMPTY);
   const [mounted, setMounted] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [pausedAt, setPausedAt] = useState<ToastPosition | null>(null);
