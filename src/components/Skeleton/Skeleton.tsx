@@ -3,6 +3,7 @@ import "./skeleton.css";
 
 interface SkeletonBaseProps {
   width?: number | string;
+  /** Defaults to `1em` — one line of text at the current font size. */
   height?: number | string;
   radius?: number | string;
   /** Render as a circle (for avatars/thumbnails). */

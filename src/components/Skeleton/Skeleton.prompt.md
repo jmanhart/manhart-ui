@@ -17,7 +17,7 @@ spread on the `<span>`. `style` is merged after the sizing styles, so it wins.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `width` | `number \| string` | — | Inline `width` (numbers = px). Unset → fills the line (it's `display: block`). |
-| `height` | `number \| string` | — | Inline `height`. Unset → **0 tall**; set it. |
+| `height` | `number \| string` | `1em` | Inline `height`. Unset → `1em`, one text line at the current font size. |
 | `radius` | `number \| string` | — | Inline `border-radius`; else `--radius-sm`. Ignored when `circle`. |
 | `circle` | `boolean` | `false` | `border-radius: 50%`. Give equal `width`/`height`. |
 | `className` | `string` | `""` | Appended to `mui-skeleton`. |
@@ -37,7 +37,7 @@ import { Skeleton } from "manhart-ui";
 
 Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
-- Always pass `height` — with no children and no height it is invisible.
+- Without `height` it's `1em` tall — fine for a text line; pass `height` for anything else (avatars, cards, thumbnails).
 - It's a block `<span>`; don't put it inside inline text expecting inline flow.
 - `circle` needs matching `width` and `height`, otherwise it's an ellipse.
 - Has no children; don't wrap content in it.

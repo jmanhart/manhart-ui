@@ -3,6 +3,8 @@
 
 .mui-skeleton {
   display: block;
+  /* One line of text at the current font size until `height` is passed. */
+  height: 1em;
   background: linear-gradient(
     90deg,
     var(--surface100) 25%,
