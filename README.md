@@ -107,10 +107,10 @@ framework; the storage key is `"manhart-theme"`):
 - **Motion:** transitions use `--duration-fast` (180ms, state changes) /
   `--duration-medium` (300ms, enter / exit) / `--duration-slow` (400ms) and
   `--ease-standard` / `--ease-out` (entering) / `--ease-in` (leaving) /
-  `--ease-in-out` (moving). Never hard-code a duration; the tokens drop to 0
+  `--ease-in-out` (moving) / `--ease-spring` (light overshoot). Never hard-code a duration; the tokens drop to 0
   under `prefers-reduced-motion`. Framer Motion is optional and not a kit
   dependency: if the app uses it, pass `motionTokens.enter` / `.exit` /
-  `.state` / `.move` (from "manhart-ui") as `transition`, inside
+  `.state` / `.move` / `.spring` (from "manhart-ui") as `transition`, inside
   `<MotionConfig reducedMotion="user">`.
 - **Long-form content** (Markdown, case studies, release notes): wrap it in
   `<Prose>` (or `class="mui-prose"`) so plain `ul` / `ol` / `blockquote` / `hr`
