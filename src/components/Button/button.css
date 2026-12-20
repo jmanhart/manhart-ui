@@ -106,9 +106,14 @@
 }
 
 /* ---- Loading ---- */
+/* Hide the label without touching `color`: the spinner below is drawn in
+   currentColor, so `color: transparent` would hide it too. */
 .mui-button--loading {
   position: relative;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.mui-button--loading > * {
+  visibility: hidden;
 }
 .mui-button--loading::after {
   content: "";
