@@ -18,12 +18,14 @@
   list-style-type: var(--list-marker-ordered);
 }
 
-/* Nested bullets step down (disc → circle); nested lists sit tight. */
-.mui-prose :where(li) :where(ul):not([class]) {
+/* Nested bullets step down (disc → circle); nested lists sit tight. Only inside
+   another prose list: a list inside a component's classed list (a Timeline
+   item, say) is a top-level list. */
+.mui-prose :where(:is(ul, ol):not([class]) > li) :where(ul):not([class]) {
   list-style-type: var(--list-marker-nested);
 }
 
-.mui-prose :where(li) :where(ul, ol):not([class]) {
+.mui-prose :where(:is(ul, ol):not([class]) > li) :where(ul, ol):not([class]) {
   margin: var(--list-item-gap) 0 0;
 }
 
