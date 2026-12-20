@@ -1496,7 +1496,7 @@ a.mui-card {
   box-sizing: border-box;
   border: var(--border-width) solid var(--divider);
   border-radius: var(--radius-sm);
-  background-color: var(--surface200);
+  background-color: var(--knob-track, var(--surface200));
   overflow: hidden;
 }
 .mui-slider__fill {
@@ -1517,8 +1517,8 @@ a.mui-card {
   color: var(--text-secondary);
   border: var(--border-width) solid var(--divider);
   border-radius: var(--radius-sm);
-  background-color: var(--surface000);
-  box-shadow: var(--shadow-100);
+  background-color: var(--knob-surface, var(--surface000));
+  box-shadow: var(--knob-shadow, var(--shadow-100));
   cursor: grab;
   transition: color 0.18s ease, border-color 0.18s ease;
 }
@@ -1527,7 +1527,7 @@ a.mui-card {
   height: 100%;
 }
 .mui-slider__control:hover .mui-slider__thumb {
-  border-color: var(--surface400);
+  border-color: var(--knob-border-hover, var(--surface400));
 }
 .mui-slider--dragging .mui-slider__control,
 .mui-slider--dragging .mui-slider__thumb {
@@ -1826,7 +1826,7 @@ a.mui-card {
   box-sizing: border-box;
   border: var(--border-width) solid var(--divider);
   border-radius: var(--radius-md);
-  background-color: var(--surface200);
+  background-color: var(--knob-track, var(--surface200));
   transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 .mui-switch__thumb {
@@ -1838,8 +1838,8 @@ a.mui-card {
   box-sizing: border-box;
   border: var(--border-width) solid var(--divider);
   border-radius: var(--radius-sm);
-  background-color: var(--surface000);
-  box-shadow: var(--shadow-100);
+  background-color: var(--knob-surface, var(--surface000));
+  box-shadow: var(--knob-shadow, var(--shadow-100));
   transition: transform 0.18s ease, color 0.18s ease;
   transform: translateX(0);
 }

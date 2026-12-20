@@ -82,11 +82,15 @@ Other `ButtonHTMLAttributes` (`id`, `aria-label`, `aria-labelledby`,
 
 | Part | Token |
 |---|---|
-| Track | `--surface200`, border `--divider` (`--border-width`), `--radius-sm` |
+| Track | `--knob-track` (falls back to `--surface200`), border `--divider` (`--border-width`), `--radius-sm` |
 | Fill | `--link` (error: `--red100`) |
-| Knob | `--surface000`, border `--divider` (hover `--surface400`), `--radius-sm`, `--shadow-100` |
+| Knob | `--knob-surface` (falls back to `--surface000`), border `--divider` (hover `--knob-border-hover`, else `--surface400`), `--radius-sm`, `--knob-shadow` (else `--shadow-100`) |
 | Grip | `--text-secondary`; focused / dragging `--link` (orange theme: `--inverse`) |
 | Focus ring | `--link` |
+
+Dark and metal set the `--knob-*` tokens so the knob is lighter than its track
+and casts a deeper shadow (it stands out on a dark page); light and orange use
+the fallbacks. Switch shares the same tokens.
 
 Change the look by changing tokens — never by overriding `.mui-*` classes.
 

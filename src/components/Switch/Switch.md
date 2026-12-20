@@ -52,9 +52,12 @@ Extends `InputHTMLAttributes<HTMLInputElement>` (minus `type` and native
 
 ## Theming
 
-Track `--surface200` + `--divider`, on `--link`; knob `--surface000`,
-`--divider` border, `--shadow-100`; glyph `--text-secondary` off, `--link` on.
-Track `--radius-md`, knob `--radius-sm`.
+Track `--knob-track` (falls back to `--surface200`) + `--divider`, on `--link`;
+knob `--knob-surface` (falls back to `--surface000`), `--divider` border,
+`--knob-shadow` (falls back to `--shadow-100`); glyph `--text-secondary` off,
+`--link` on (orange: `--inverse`). Track `--radius-md`, knob `--radius-sm`.
+Dark and metal set the `--knob-*` tokens so the knob is lighter than its track
+and stands out; light and orange use the fallbacks. Slider shares these tokens.
 
 ## Composition
 
