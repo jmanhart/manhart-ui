@@ -21,6 +21,8 @@ export interface SuggestionMenuProps {
   showTypeBadge?: boolean;
   /** Extra class on the <ul> — e.g. positioning when used as a dropdown. */
   className?: string;
+  /** Accessible name of the listbox. Defaults to "Suggestions". */
+  "aria-label"?: string;
 }
 
 /**
@@ -38,6 +40,7 @@ export function SuggestionMenu({
   emptyLabel,
   showTypeBadge = false,
   className,
+  "aria-label": ariaLabel = "Suggestions",
 }: SuggestionMenuProps) {
   if (items.length === 0) {
     return emptyLabel ? (
@@ -51,6 +54,7 @@ export function SuggestionMenu({
     <ul
       id={id}
       role="listbox"
+      aria-label={ariaLabel}
       className={`mui-suggestion-menu${className ? ` ${className}` : ""}`}
     >
       {items.map((suggestion, index) => (

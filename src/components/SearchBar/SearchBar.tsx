@@ -253,6 +253,7 @@ export function SearchBar({
           onFocus={handleInputFocus}
           placeholder={placeholder}
           className="mui-search-bar__input"
+          role="combobox"
           aria-autocomplete="list"
           aria-expanded={showSuggestions}
           aria-controls={menuId}

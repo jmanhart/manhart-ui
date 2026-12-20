@@ -115,8 +115,8 @@ On select, the input is set to the suggestion's `label`, the menu closes (unless
 
 - Input: named by your `id` + `<Label htmlFor>`, `aria-label` or
   `aria-labelledby`; falls back to `aria-label="Search"` when none is given.
-  `aria-autocomplete="list"`, `aria-expanded` reflects the menu state,
-  `aria-controls` points at the listbox, and `aria-activedescendant` tracks the
+  `role="combobox"`, `aria-autocomplete="list"`, `aria-expanded` reflects the
+  menu state, `aria-controls` points at the listbox, and `aria-activedescendant` tracks the
   highlighted row so screen readers announce it.
 - Menu: `<ul role="listbox">`; rows: `<li role="option" aria-selected>`. Menu
   and row ids are unique per instance, so several SearchBars can share a page.
