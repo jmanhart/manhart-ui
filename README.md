@@ -3,8 +3,8 @@
 **Source of truth for shared UI across the manhart.io ecosystem**
 (manhart.io, work.manhart.io, records.manhart.io, chess.manhart.io).
 
-- **Tokens** — color, typography, spacing, sizing and themes as plain CSS
-  custom properties. Framework-agnostic.
+- **Tokens** — color, typography, spacing, sizing, motion and themes as plain
+  CSS custom properties. Framework-agnostic.
 - **React components** — token-driven, zero runtime deps, SSR-safe. Every
   component has a spec (`src/components/<Name>/<Name>.md`) and a drop-in LLM
   prompt (`<Name>.prompt.md`).
@@ -104,6 +104,14 @@ framework; the storage key is `"manhart-theme"`):
   `--warning` / `--red100`.
 - **Status chips** (Shipped / Pending / Failed): `<Badge tone="success" |
   "warning" | "error">`, never a hand-coloured span.
+- **Motion:** transitions use `--duration-fast` (180ms, state changes) /
+  `--duration-medium` (300ms, enter / exit) / `--duration-slow` (400ms) and
+  `--ease-standard` / `--ease-out` (entering) / `--ease-in` (leaving) /
+  `--ease-in-out` (moving). Never hard-code a duration; the tokens drop to 0
+  under `prefers-reduced-motion`. Framer Motion is optional and not a kit
+  dependency: if the app uses it, pass `motionTokens.enter` / `.exit` /
+  `.state` / `.move` (from "manhart-ui") as `transition`, inside
+  `<MotionConfig reducedMotion="user">`.
 - **Tabular data:** `DataTable` with typed `columns` + `rows` — never a
   hand-written `<table>`. It's framed, themed and has hover / selected /
   empty states built in; `onRowClick` gets the row object.
