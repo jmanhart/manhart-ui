@@ -119,6 +119,9 @@ export type {
   DataTableProps,
 } from "./components/Table/Table";
 
+export { Slider } from "./components/Slider/Slider";
+export type { SliderProps, SliderSize } from "./components/Slider/Slider";
+
 export { Alert } from "./components/Alert/Alert";
 export type { AlertProps, AlertTone } from "./components/Alert/Alert";
 
