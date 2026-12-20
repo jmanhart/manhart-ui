@@ -22,7 +22,9 @@
     "src",
     "themes.json",
     "TOKENS.md",
-    "llms.txt"
+    "llms.txt",
+    "CHANGELOG.md",
+    "LICENSE"
   ],
   "scripts": {
     "build:tokens": "sass src/index.scss dist/tokens.css --no-source-map --style=expanded",
@@ -33,7 +35,9 @@
     "build": "pnpm build:tokens && pnpm build:token-ref && pnpm build:prompts && pnpm build:llms && pnpm build:components",
     "watch:tokens": "sass --watch src/index.scss dist/tokens.css --no-source-map",
     "dev": "tsup --watch",
-    "dev:docs": "pnpm -C ../ui.manhart.io run dev:local"
+    "dev:docs": "pnpm -C ../ui.manhart.io run dev:local",
+    "release": "node scripts/release.mjs",
+    "release:preview": "node scripts/release.mjs --preview"
   },
   "peerDependencies": {
     "react": ">=18",
