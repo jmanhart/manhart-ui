@@ -1004,6 +1004,8 @@ interface SuggestionMenuProps {
     showTypeBadge?: boolean;
     /** Extra class on the <ul> — e.g. positioning when used as a dropdown. */
     className?: string;
+    /** Accessible name of the listbox. Defaults to "Suggestions". */
+    "aria-label"?: string;
 }
 /**
  * The accessible suggestions dropdown: a `role="listbox"` of `SuggestionItem`s.
@@ -1011,7 +1013,7 @@ interface SuggestionMenuProps {
  * `useSuggestionNav`), so the same menu works under SearchBar and any
  * autocomplete.
  */
-declare function SuggestionMenu({ items, activeIndex, onSelect, id, itemIdPrefix, emptyLabel, showTypeBadge, className, }: SuggestionMenuProps): react.JSX.Element | null;
+declare function SuggestionMenu({ items, activeIndex, onSelect, id, itemIdPrefix, emptyLabel, showTypeBadge, className, "aria-label": ariaLabel, }: SuggestionMenuProps): react.JSX.Element | null;
 interface UseSuggestionNavArgs {
     /** Number of items currently in the menu. */
     count: number;
