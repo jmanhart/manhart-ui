@@ -4734,6 +4734,73 @@ function Combobox(props) {
     }
   );
 }
+
+// src/components/Breadcrumbs/Breadcrumbs.tsx
+import { jsx as jsx72, jsxs as jsxs43 } from "react/jsx-runtime";
+var Separator = () => /* @__PURE__ */ jsx72("span", { className: "mui-breadcrumbs__separator", "aria-hidden": "true", children: /* @__PURE__ */ jsx72(ChevronIcon, { size: 10 }) });
+function Breadcrumbs({
+  items,
+  maxItems = 4,
+  linkAs: LinkAs = "a",
+  linkProp = "href",
+  backOnMobile = true,
+  size = "medium",
+  "aria-label": ariaLabel = "Breadcrumb",
+  className = "",
+  ...rest
+}) {
+  if (items.length === 0) return null;
+  const link = (item, className2, onClick) => item.href != null ? /* @__PURE__ */ jsx72(LinkAs, { className: className2, onClick, ...{ [linkProp]: item.href }, children: item.label }) : /* @__PURE__ */ jsx72("span", { className: `${className2} mui-breadcrumbs__text`, children: item.label });
+  const last = items.length - 1;
+  const collapse = items.length > maxItems && maxItems >= 3;
+  const tail = Math.max(1, maxItems - 2);
+  const hidden = collapse ? items.slice(1, items.length - tail) : [];
+  const shown = collapse ? [{ item: items[0], index: 0 }, ...items.slice(items.length - tail).map((item, i) => ({ item, index: items.length - tail + i }))] : items.map((item, index) => ({ item, index }));
+  const parent = [...items.slice(0, last)].reverse().find((item) => item.href != null);
+  const crumb = ({ item, index }) => /* @__PURE__ */ jsxs43("li", { className: "mui-breadcrumbs__item", children: [
+    index > 0 && /* @__PURE__ */ jsx72(Separator, {}),
+    index === last ? /* @__PURE__ */ jsx72("span", { className: "mui-breadcrumbs__current", "aria-current": "page", children: item.label }) : link(item, "mui-breadcrumbs__link")
+  ] }, index);
+  return /* @__PURE__ */ jsxs43(
+    "nav",
+    {
+      "aria-label": ariaLabel,
+      className: [
+        "mui-breadcrumbs",
+        `mui-breadcrumbs--${size}`,
+        backOnMobile && parent && "mui-breadcrumbs--back-on-mobile",
+        className
+      ].filter(Boolean).join(" "),
+      ...rest,
+      children: [
+        /* @__PURE__ */ jsxs43("ol", { className: "mui-breadcrumbs__list", children: [
+          crumb(shown[0]),
+          collapse && /* @__PURE__ */ jsxs43("li", { className: "mui-breadcrumbs__item", children: [
+            /* @__PURE__ */ jsx72(Separator, {}),
+            /* @__PURE__ */ jsx72(
+              Popover,
+              {
+                "aria-label": "Hidden levels",
+                width: "auto",
+                sheet: false,
+                content: ({ close: close2 }) => (
+                  // Close on follow: in-app routes and hash links don't unmount the trail.
+                  /* @__PURE__ */ jsx72("ul", { className: "mui-breadcrumbs__menu", children: hidden.map((item, i) => /* @__PURE__ */ jsx72("li", { children: link(item, "mui-breadcrumbs__menu-link", close2) }, i)) })
+                ),
+                children: /* @__PURE__ */ jsx72("button", { type: "button", className: "mui-breadcrumbs__more", "aria-label": `Show ${hidden.length} more levels`, children: "\u2026" })
+              }
+            )
+          ] }),
+          shown.slice(1).map(crumb)
+        ] }),
+        backOnMobile && parent && /* @__PURE__ */ jsxs43(LinkAs, { className: "mui-breadcrumbs__back", ...{ [linkProp]: parent.href }, children: [
+          /* @__PURE__ */ jsx72("span", { className: "mui-breadcrumbs__back-chevron", "aria-hidden": "true", children: /* @__PURE__ */ jsx72(ChevronIcon, { size: 10 }) }),
+          parent.label
+        ] })
+      ]
+    }
+  );
+}
 export {
   Alert,
   AndurilIcon,
@@ -4741,6 +4808,7 @@ export {
   ArrowIcon,
   AstroIcon,
   BlueskyIcon,
+  Breadcrumbs,
   Button,
   Card,
   CheckIcon,
