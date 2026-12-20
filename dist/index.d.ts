@@ -16,11 +16,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
  */
 declare function Button({ variant, size, iconLeft, iconRight, loading, disabled, className, children, ...rest }: ButtonProps): react.JSX.Element;
 
-type BadgeVariant = "default" | "primary" | "secondary" | "tertiary";
-type BadgeSize = "small" | "medium";
+type PillVariant = "default" | "primary" | "secondary" | "tertiary";
+type PillSize = "small" | "medium";
 /** Status colour, the same tokens Alert uses. `neutral` keeps the variant's colours. */
-type BadgeTone = "neutral" | "success" | "warning" | "error";
-interface BadgeProps extends HTMLAttributes<HTMLElement> {
+type PillTone = "neutral" | "success" | "warning" | "error";
+interface PillProps extends HTMLAttributes<HTMLElement> {
     /** Plain chip text (alias: children). */
     text?: string;
     /** Stat label, e.g. "Posts" — pair with `value`. */
@@ -31,15 +31,15 @@ interface BadgeProps extends HTMLAttributes<HTMLElement> {
     valueKey?: string;
     /** Leading icon node. */
     icon?: ReactNode;
-    variant?: BadgeVariant;
-    size?: BadgeSize;
+    variant?: PillVariant;
+    size?: PillSize;
     /** Status colour (Shipped / Pending / Failed). Overrides the variant's colours. */
-    tone?: BadgeTone;
-    /** When false, renders a static, non-hoverable badge (stats, status chips). */
+    tone?: PillTone;
+    /** When false, renders a static, non-hoverable pill (stats, status chips). */
     interactive?: boolean;
     /** Filled/active state — selected filter or active status. */
     selected?: boolean;
-    /** Renders the badge as a link. */
+    /** Renders the pill as a link. */
     href?: string;
     /** Open the link in a new tab. */
     external?: boolean;
@@ -47,11 +47,11 @@ interface BadgeProps extends HTMLAttributes<HTMLElement> {
     as?: "span" | "a" | "button";
 }
 /**
- * Badge — the single chip primitive (consolidates the old Tag + Pill).
+ * Pill — the single chip primitive (ported from manhart.io's Pill.astro; was `Badge` before 0.47.0).
  * Covers plain chips, stat label+value pairs, status chips, filter buttons,
  * and links. Fully token-driven, so it adapts to every theme.
  */
-declare function Badge({ text, label, value, valueKey, icon, variant, size, tone, interactive, selected, href, external, as, className, children, ...rest }: BadgeProps): react.JSX.Element;
+declare function Pill({ text, label, value, valueKey, icon, variant, size, tone, interactive, selected, href, external, as, className, children, ...rest }: PillProps): react.JSX.Element;
 
 type CardVariant = "default" | "interactive";
 interface CardBaseProps {
@@ -1015,12 +1015,12 @@ interface ListRowBaseProps {
     variant?: ListRowVariant;
     /** Render the row as a link. */
     href?: string;
-    /** Leading content before the title — a rating, an index, a badge. */
+    /** Leading content before the title — a rating, an index, a pill. */
     start?: ReactNode;
     title: ReactNode;
     /** Secondary line under the title (shown when provided; pairs with `detailed`). */
     description?: ReactNode;
-    /** Trailing content — badges, a date, stack icons, etc. */
+    /** Trailing content — pills, a date, stack icons, etc. */
     end?: ReactNode;
     /** Marks the row as current: applies the hover treatment + `aria-current`. */
     active?: boolean;
@@ -1030,7 +1030,7 @@ type ListRowProps = ListRowBaseProps & Omit<HTMLAttributes<HTMLElement>, keyof L
 /**
  * ListRow — one row in a `List`. Two variants: `compact` (Words-style, single
  * line) and `detailed` (Coding-style, with a description). Renders as an `<a>`
- * when `href` is set, otherwise a `<div>`. Trailing content (badges, a date,
+ * when `href` is set, otherwise a `<div>`. Trailing content (pills, a date,
  * icons) composes into `end`.
  */
 declare function ListRow({ variant, href, start, title, description, end, active, className, children, ...rest }: ListRowProps): react.JSX.Element;
@@ -1061,11 +1061,11 @@ interface SegmentedControlProps<T extends string = string> {
 }
 /**
  * SegmentedControl — a single-select control styled as a row of chips (shares
- * the Badge vocabulary: surfaces, radius, small type). The selected segment
+ * the Pill vocabulary: surfaces, radius, small type). The selected segment
  * lifts onto `--surface000` with a soft shadow; the rest sit flat on the track.
  * A `radiogroup` with roving focus + arrow-key nav. Token-driven, so it adapts
  * across every theme the host app loads.
  */
 declare function SegmentedControl<T extends string = string>({ options, value, onChange, size, "aria-label": ariaLabel, fullWidth, className, }: SegmentedControlProps<T>): react.JSX.Element;
 
-export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeTone, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, motionTokens, sampleSuggestions, useSuggestionNav };
+export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, motionTokens, sampleSuggestions, useSuggestionNav };

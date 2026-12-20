@@ -1,4 +1,4 @@
-# manhart-ui 0.46.0 — build with this kit
+# manhart-ui 0.47.0 — build with this kit
 
 You are building UI with manhart-ui, a token-driven React design system. Use its components and tokens instead of writing your own buttons, fields, menus, cards or colours.
 
@@ -93,7 +93,7 @@ framework; the storage key is `"manhart-theme"`):
   `className` / `style`). Validation-failure copy: "Fix the highlighted
   fields, then save again." Custom status styling uses `--success` /
   `--warning` / `--red100`.
-- **Status chips** (Shipped / Pending / Failed): `<Badge tone="success" |
+- **Status chips** (Shipped / Pending / Failed): `<Pill tone="success" |
   "warning" | "error">`, never a hand-coloured span.
 - **Motion:** transitions use `--duration-fast` (180ms, state changes) /
   `--duration-medium` (300ms, enter / exit) / `--duration-slow` (400ms) and
@@ -118,7 +118,7 @@ framework; the storage key is `"manhart-theme"`):
 | Actions | `Button`, `Dropdown`, `CopyField` / `CopyButton`, `TextLink` |
 | Layout | `AppBar`, `Sidebar`, `ContentLayout`, `Card`, `List` / `ListRow`, `TableOfContents`, `Tabs` |
 | Data | `DataTable`, `Table` / `TableHead` / `TableBody` / `TableRow` / `TableHeaderCell` / `TableCell` |
-| Feedback | `Alert`, `Badge`, `Progress`, `Skeleton`, `Modal` |
+| Feedback | `Alert`, `Pill`, `Progress`, `Skeleton`, `Modal` |
 | Media | `Media`, `Lightbox`, `MaskedIcon`, icons |
 | Theme | `ThemeToggle` |
 
@@ -390,75 +390,6 @@ Rules:
 
 ---
 
-Use the `Badge` component from manhart-ui (already installed in this project).
-
-The single chip primitive — it consolidates the old Tag and Pill. One component covers plain chips, stat `label`+`value` pairs, status chips, filter buttons, and links. Fully token-driven, so it adapts to every theme.
-
-Import:
-```tsx
-import { Badge } from "manhart-ui";
-```
-
-Props:
-
-Extends `HTMLAttributes<HTMLElement>`, so `onClick`, `aria-*`, `title`, etc. pass
-through to the rendered element.
-
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `text` | `string` | — | Plain chip text. Alias for `children`. |
-| `label` | `string` | — | Stat label, e.g. `"Posts"` — pair with `value`. |
-| `value` | `string \| number` | — | Stat value, e.g. `23`. |
-| `valueKey` | `string` | — | Sets `data-stat-key` on the value span (live re-count hook). |
-| `icon` | `ReactNode` | — | Leading icon node. |
-| `variant` | `"default" \| "primary" \| "secondary" \| "tertiary"` | `"default"` | Visual weight. |
-| `tone` | `"neutral" \| "success" \| "warning" \| "error"` | `"neutral"` | Status colour (Shipped / Pending / Failed), the same tokens as `Alert`. Overrides the variant's colours; tone chips don't hover-restyle. |
-| `size` | `"small" \| "medium"` | `"small"` | Visual size. |
-| `interactive` | `boolean` | `true` | When `false`, renders a static, non-hoverable chip (stats, status). |
-| `selected` | `boolean` | `false` | Filled/active state — selected filter or active status. |
-| `href` | `string` | — | Renders the badge as an `<a>`. |
-| `external` | `boolean` | `false` | Open the link in a new tab (adds `target="_blank"` + `rel`). |
-| `as` | `"span" \| "a" \| "button"` | `"span"` | Element override. `href` always wins to `"a"`. |
-| `children` | `ReactNode` | — | Same as `text`. |
-| `className` | `string` | `""` | Extra class on the root. |
-
-Example:
-```tsx
-import { Badge } from "manhart-ui";
-
-function PostCardMeta({ tags, active, onToggle }: {
-  tags: string[]; active: string | null; onToggle: (t: string) => void;
-}) {
-  return (
-    <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-      <Badge label="Posts" value={23} interactive={false} />
-      <Badge tone="success" interactive={false}>Published</Badge>
-      {tags.map((t) => (
-        <Badge
-          key={t}
-          as="button"
-          text={t}
-          selected={t === active}
-          onClick={() => onToggle(t)}
-        />
-      ))}
-    </div>
-  );
-}
-```
-
-Rules:
-- Token-driven — theme via tokens; never override `.mui-*` classes.
-- Interactive (`onClick`, `href` with a client router) → **`"use client"`** in Next.js RSC.
-- **A clickable `span` isn't accessible** — use `as="button"` or `href`, not an `onClick` on the default span.
-- **`href` overrides `as`** — passing both `as="button"` and `href` still renders an `<a>`.
-- `text` and `children` are the same slot (`text` wins); don't pass both.
-- Hover styling is suppressed for `interactive={false}` and for icon-only chips — a static stat badge intentionally won't react to the pointer.
-- Small `text` is auto-UPPERCASED + letter-spaced; pre-formatted casing will be overridden at `size="small"`.
-- Status colour is `tone`, not `variant` (`variant` is visual weight only). Pair a tone with readable text: colour alone doesn't carry meaning, and the metal theme renders every tone in its single red. Use `Alert` when the status itself is the message.
-
----
-
 Use the `Button` component from manhart-ui (already installed in this project).
 
 The shared action primitive. Three visual weights (primary / secondary / tertiary), three sizes, optional leading/trailing icons, and a built-in loading spinner. Every value is a manhart-ui token, so it adapts to every theme the host app loads.
@@ -536,7 +467,7 @@ Props:
 
 Example:
 ```tsx
-import { Card, Badge } from "manhart-ui";
+import { Card, Pill } from "manhart-ui";
 
 // Static panel.
 function StatPanel() {
@@ -554,7 +485,7 @@ function ArtistCard({ artist }: { artist: Artist }) {
     <Card href={`/artist/${artist.id}`}>
       <img src={artist.avatar} alt="" />
       <h3>{artist.name}</h3>
-      <Badge>{artist.city}</Badge>
+      <Pill>{artist.city}</Pill>
     </Card>
   );
 }
@@ -974,7 +905,7 @@ Extends `HTMLAttributes<HTMLDivElement>`; spread onto the root `<div>`.
 
 Example:
 ```tsx
-import { Badge, List, ListRow } from "manhart-ui";
+import { Pill, List, ListRow } from "manhart-ui";
 
 <List>
   <ListRow
@@ -982,7 +913,7 @@ import { Badge, List, ListRow } from "manhart-ui";
     href="/coding/manhart-ui"
     title="manhart-ui"
     description="Token-driven React component kit."
-    end={<Badge>React</Badge>}
+    end={<Pill>React</Pill>}
     active
   />
   <ListRow href="/words/tokens" title="On design tokens" end="Dec 2026" />
@@ -1162,6 +1093,76 @@ Rules:
 
 ---
 
+Use the `Pill` component from manhart-ui (already installed in this project).
+
+The single chip primitive, ported from manhart.io's `Pill.astro`. One component covers plain chips, stat `label`+`value` pairs, status chips, filter buttons, and links. Fully token-driven, so it adapts to every theme.
+
+Import:
+```tsx
+import { Pill } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLElement>`, so `onClick`, `aria-*`, `title`, etc. pass
+through to the rendered element.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `text` | `string` | — | Plain chip text. Alias for `children`. |
+| `label` | `string` | — | Stat label, e.g. `"Posts"` — pair with `value`. |
+| `value` | `string \| number` | — | Stat value, e.g. `23`. |
+| `valueKey` | `string` | — | Sets `data-stat-key` on the value span (live re-count hook). |
+| `icon` | `ReactNode` | — | Leading icon node. |
+| `variant` | `"default" \| "primary" \| "secondary" \| "tertiary"` | `"default"` | Visual weight. |
+| `tone` | `"neutral" \| "success" \| "warning" \| "error"` | `"neutral"` | Status colour (Shipped / Pending / Failed), the same tokens as `Alert`. Overrides the variant's colours; tone chips don't hover-restyle. |
+| `size` | `"small" \| "medium"` | `"small"` | Visual size. |
+| `interactive` | `boolean` | `true` | When `false`, renders a static, non-hoverable chip (stats, status). |
+| `selected` | `boolean` | `false` | Filled/active state — selected filter or active status. |
+| `href` | `string` | — | Renders the pill as an `<a>`. |
+| `external` | `boolean` | `false` | Open the link in a new tab (adds `target="_blank"` + `rel`). |
+| `as` | `"span" \| "a" \| "button"` | `"span"` | Element override. `href` always wins to `"a"`. |
+| `children` | `ReactNode` | — | Same as `text`. |
+| `className` | `string` | `""` | Extra class on the root. |
+
+Example:
+```tsx
+import { Pill } from "manhart-ui";
+
+function PostCardMeta({ tags, active, onToggle }: {
+  tags: string[]; active: string | null; onToggle: (t: string) => void;
+}) {
+  return (
+    <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+      <Pill label="Posts" value={23} interactive={false} />
+      <Pill tone="success" interactive={false}>Published</Pill>
+      {tags.map((t) => (
+        <Pill
+          key={t}
+          as="button"
+          text={t}
+          selected={t === active}
+          onClick={() => onToggle(t)}
+        />
+      ))}
+    </div>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- **Renamed from `Badge` in 0.47.0** (props unchanged): `Badge` → `Pill`, `BadgeProps` / `BadgeVariant` / `BadgeSize` / `BadgeTone` → `Pill*`, classes `mui-badge*` → `mui-pill*`.
+- Interactive (`onClick`, `href` with a client router) → **`"use client"`** in Next.js RSC.
+- **A clickable `span` isn't accessible** — use `as="button"` or `href`, not an `onClick` on the default span.
+- **`href` overrides `as`** — passing both `as="button"` and `href` still renders an `<a>`.
+- `text` and `children` are the same slot (`text` wins); don't pass both.
+- Hover styling is suppressed for `interactive={false}` and for icon-only chips — a static stat pill intentionally won't react to the pointer.
+- Small `text` is auto-UPPERCASED + letter-spaced; pre-formatted casing will be overridden at `size="small"`.
+- Status colour is `tone`, not `variant` (`variant` is visual weight only). Pair a tone with readable text: colour alone doesn't carry meaning, and the metal theme renders every tone in its single red. Use `Alert` when the status itself is the message.
+
+---
+
 Use the `Progress` component from manhart-ui (already installed in this project).
 
 A slim determinate meter: a pill track with a fill whose width is `value / max` as a percentage. `value` is clamped to `0…max`. No indeterminate mode, no built-in text.
@@ -1336,7 +1337,7 @@ Rules:
 
 Use the `SegmentedControl` component from manhart-ui (already installed in this project).
 
-A single-select control styled as a row of chips. The picked segment lifts onto the lightest surface with a soft shadow; the rest sit flat on the track. It is a `radiogroup` with roving focus and arrow-key nav, and it shares the Badge vocabulary — surfaces, radius, small type — so it reads as part of the same family across every theme.
+A single-select control styled as a row of chips. The picked segment lifts onto the lightest surface with a soft shadow; the rest sit flat on the track. It is a `radiogroup` with roving focus and arrow-key nav, and it shares the Pill vocabulary — surfaces, radius, small type — so it reads as part of the same family across every theme.
 
 Import:
 ```tsx
@@ -1731,13 +1732,13 @@ accept their native element's attributes (`colSpan`, `style`, …).
 Example:
 ```tsx
 import { useState } from "react";
-import { Badge, DataTable, type DataTableColumn } from "manhart-ui";
+import { Pill, DataTable, type DataTableColumn } from "manhart-ui";
 
 interface Member { id: string; name: string; role: string; seats: number }
 
 const columns: DataTableColumn<Member>[] = [
   { key: "name", header: "Name", tone: "strong" },
-  { key: "role", header: "Role", cell: (m) => <Badge text={m.role} size="small" /> },
+  { key: "role", header: "Role", cell: (m) => <Pill text={m.role} size="small" /> },
   { key: "seats", header: "Seats", align: "end" },
 ];
 

@@ -25,9 +25,9 @@ function Button({
   ] });
 }
 
-// src/components/Badge/Badge.tsx
+// src/components/Pill/Pill.tsx
 import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
-function Badge({
+function Pill({
   text,
   label,
   value,
@@ -49,22 +49,22 @@ function Badge({
   const hasText = Boolean(label || value != null || content != null);
   const Comp = href ? "a" : as ?? "span";
   const classes = [
-    "mui-badge",
-    `mui-badge--${variant}`,
-    `mui-badge--${size}`,
-    tone !== "neutral" && `mui-badge--tone mui-badge--tone-${tone}`,
-    !interactive && "mui-badge--static",
-    selected && "mui-badge--selected",
-    !hasText && "mui-badge--icon-only",
+    "mui-pill",
+    `mui-pill--${variant}`,
+    `mui-pill--${size}`,
+    tone !== "neutral" && `mui-pill--tone mui-pill--tone-${tone}`,
+    !interactive && "mui-pill--static",
+    selected && "mui-pill--selected",
+    !hasText && "mui-pill--icon-only",
     className
   ].filter(Boolean).join(" ");
   const linkProps = href ? { href, ...external && { target: "_blank", rel: "noopener noreferrer" } } : {};
   const buttonProps = Comp === "button" ? { type: "button" } : {};
   return /* @__PURE__ */ jsxs2(Comp, { className: classes, ...linkProps, ...buttonProps, ...rest, children: [
-    icon && /* @__PURE__ */ jsx2("span", { className: "mui-badge__icon", children: icon }),
-    label && /* @__PURE__ */ jsx2("span", { className: "mui-badge__label", children: label }),
-    value != null && /* @__PURE__ */ jsx2("span", { className: "mui-badge__value", "data-stat-key": valueKey, children: value }),
-    content != null && /* @__PURE__ */ jsx2("span", { className: "mui-badge__text", children: content })
+    icon && /* @__PURE__ */ jsx2("span", { className: "mui-pill__icon", children: icon }),
+    label && /* @__PURE__ */ jsx2("span", { className: "mui-pill__label", children: label }),
+    value != null && /* @__PURE__ */ jsx2("span", { className: "mui-pill__value", "data-stat-key": valueKey, children: value }),
+    content != null && /* @__PURE__ */ jsx2("span", { className: "mui-pill__text", children: content })
   ] });
 }
 
@@ -3282,7 +3282,6 @@ export {
   AppBar,
   ArrowIcon,
   AstroIcon,
-  Badge,
   BlueskyIcon,
   Button,
   Card,
@@ -3318,6 +3317,7 @@ export {
   MoonIcon,
   NodeIcon,
   OrangeIcon,
+  Pill,
   Progress,
   Radio,
   RadioGroup,
