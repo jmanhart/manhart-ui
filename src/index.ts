@@ -119,6 +119,9 @@ export type {
   DataTableProps,
 } from "./components/Table/Table";
 
+export { motionTokens } from "./motion";
+export type { MotionDuration, MotionEase } from "./motion";
+
 export { Slider } from "./components/Slider/Slider";
 export type { SliderProps, SliderSize } from "./components/Slider/Slider";
 
