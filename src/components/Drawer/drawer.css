@@ -15,7 +15,7 @@
 }
 
 .mui-drawer {
-  --mui-drawer-size: 28rem;
+  --mui-drawer-size: var(--drawer-md);
   --mui-drawer-from: translateX(100%);
   position: fixed;
   z-index: 1000;
@@ -46,15 +46,15 @@
 
 /* ---- Sizes: width on the left / right, height on the top / bottom ---- */
 .mui-drawer--sm {
-  --mui-drawer-size: 20rem;
+  --mui-drawer-size: var(--drawer-sm);
 }
 
 .mui-drawer--md {
-  --mui-drawer-size: 28rem;
+  --mui-drawer-size: var(--drawer-md);
 }
 
 .mui-drawer--lg {
-  --mui-drawer-size: 40rem;
+  --mui-drawer-size: var(--drawer-lg);
 }
 
 .mui-drawer--top.mui-drawer--sm,

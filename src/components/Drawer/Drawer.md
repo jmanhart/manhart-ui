@@ -44,7 +44,7 @@ Also accepts any `HTMLAttributes<HTMLDivElement>` (e.g. `aria-label`, `id`), spr
 | `open` | `boolean` | — | **Required.** Whether it's open. Closing plays the exit slide before unmounting. |
 | `onClose` | `() => void` | — | **Required.** Called by ✕, Escape, a backdrop press or a swipe. Set `open` to false here. |
 | `side` | `"left" \| "right" \| "top" \| "bottom"` (`DrawerSide`) | `"right"` | The edge it slides in from. |
-| `size` | `"sm" \| "md" \| "lg"` (`DrawerSize`) | `"md"` | Left / right width: 20 / 28 / 40rem. Top / bottom height: 16 / 24 / 36rem. Always leaves a 3rem strip of page showing. |
+| `size` | `"sm" \| "md" \| "lg"` (`DrawerSize`) | `"md"` | Left / right width: `--drawer-sm` / `--drawer-md` / `--drawer-lg` (260 / 448 / 640px). Top / bottom height: 16 / 24 / 36rem. Always leaves a 3rem strip of page showing. |
 | `title` | `ReactNode` | — | Adds a header with this heading and a ✕, and labels the dialog. Without it, pass `aria-label`. |
 | `footer` | `ReactNode` | — | Action row pinned under the body, right-aligned, ruled off. |
 | `modal` | `boolean` | `true` | `false`: no backdrop, no focus trap, no scroll lock; Escape closes only while focus is inside. |
