@@ -1,0 +1,228 @@
+/* Toast — namespaced (mui-) bottom-anchored notifications. Every value comes
+   from manhart-ui tokens; the tone colours only the icon (and the countdown),
+   text stays --text-primary so it reads on every theme. */
+
+.mui-toaster__list {
+  --mui-toast-inset: var(--space-5);
+  --mui-toast-width: 22.5rem;
+  position: fixed;
+  bottom: calc(var(--mui-toast-inset) + env(safe-area-inset-bottom, 0px));
+  z-index: 1100; /* above Modal (1000) so feedback from a dialog stays visible */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(var(--mui-toast-width), calc(100vw - 2 * var(--mui-toast-inset)));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none; /* the empty list never blocks the page; toasts opt back in */
+}
+
+.mui-toaster__list--bottom-left {
+  left: var(--mui-toast-inset);
+}
+
+.mui-toaster__list--bottom-right {
+  right: var(--mui-toast-inset);
+}
+
+.mui-toaster__list--bottom-center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Phones: every position becomes a full-width stack at the bottom. */
+@media (max-width: 640px) {
+  .mui-toaster__list {
+    --mui-toast-inset: var(--space-3);
+    left: var(--mui-toast-inset);
+    right: var(--mui-toast-inset);
+    width: auto;
+    transform: none;
+  }
+}
+
+.mui-toast {
+  --mui-toast-tone: var(--text-tertiary);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  overflow: hidden;
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-md);
+  background-color: var(--toast-bg);
+  box-shadow: var(--shadow-300);
+  color: var(--text-primary);
+  font-size: calc(var(--p-size) * 0.875);
+  line-height: 1.5;
+  pointer-events: auto;
+  animation: mui-toast-in var(--duration-medium) var(--ease-spring) both;
+}
+
+.mui-toast:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+.mui-toast--closing {
+  animation: mui-toast-out var(--duration-fast) var(--ease-in) forwards;
+  pointer-events: none;
+}
+
+.mui-toast--info {
+  --mui-toast-tone: var(--link);
+}
+
+.mui-toast--success {
+  --mui-toast-tone: var(--success);
+}
+
+.mui-toast--warning {
+  --mui-toast-tone: var(--warning);
+}
+
+.mui-toast--error {
+  --mui-toast-tone: var(--red100);
+}
+
+.mui-toast--loading {
+  --mui-toast-tone: var(--text-secondary);
+}
+
+/* Icon centres on the first 24px row, like the message, button and ✕. */
+.mui-toast__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: calc((1.5rem - 1.25rem) / 2);
+  color: var(--mui-toast-tone);
+  font-size: 1.125rem; /* custom icons sized in em land at 18px */
+}
+
+.mui-toast__spinner {
+  animation: mui-toast-spin 0.8s linear infinite;
+}
+
+.mui-toast__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  /* Single-line messages centre on the buttons; the close button is 1.5rem. */
+  padding-block: calc((1.5rem - 1.5em) / 2);
+}
+
+.mui-toast__message {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.mui-toast__description {
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.mui-toast__actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 1.5rem;
+}
+
+.mui-toast__actions .mui-button {
+  /* Compact: one 24px row, the same as the ✕, so the message centres on it. */
+  height: 1.5rem;
+  padding: 0 var(--space-3);
+  font-size: inherit;
+}
+
+.mui-toast__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+}
+
+.mui-toast__close:hover {
+  color: var(--text-primary);
+  background-color: color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+
+.mui-toast__close:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 1px;
+}
+
+/* The timer is always present for timed toasts (its animationend closes the
+   toast); it's only painted with `countdown`. Its duration is set inline, so
+   reduced motion doesn't change how long a toast stays. */
+.mui-toast__timer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--mui-toast-tone);
+  opacity: 0;
+  transform-origin: left center;
+  animation-name: mui-toast-timer;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.mui-toast--neutral .mui-toast__timer {
+  background-color: var(--text-tertiary);
+}
+
+.mui-toast__timer--visible {
+  opacity: 0.6;
+}
+
+@keyframes mui-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.97);
+  }
+}
+
+@keyframes mui-toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(0.375rem) scale(0.97);
+  }
+}
+
+@keyframes mui-toast-timer {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes mui-toast-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mui-toast__spinner {
+    animation-duration: 2.4s;
+  }
+}
