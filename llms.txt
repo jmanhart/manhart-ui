@@ -1125,7 +1125,7 @@ Rules:
 
 Use the `List` component from manhart-ui (already installed in this project).
 
-A ruled vertical stack of rows. `List` is the container (top rule); each `ListRow` adds a bottom rule and lays out `start` · `title` / `description` · `end`. A row renders as `<a>` when `href` is set, otherwise `<div>`. Three variants: `compact` (default), `detailed`, `dense`.
+A ruled vertical stack of rows. `List` is the container (top rule); each `ListRow` adds a bottom rule and lays out `start` · `title` / `description` · `end`. A row renders as `<a>` when `href` is set, otherwise `<div>`. Three variants: `compact` (default), `detailed`, `dense`. Exposed as a list (`role="list"` / `listitem`).
 
 Import:
 ```tsx
@@ -1160,7 +1160,8 @@ import { Pill, List, ListRow } from "manhart-ui";
 Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
 - `title` is required; content goes in `title`/`description`/`end`, not children (children land in the trailing slot).
-- Rows go inside `List`; without it the top rule is missing.
+- Rows go inside `List`; without it the top rule is missing and each row is an orphan `listitem`.
+- Don't pass `role` to `ListRow`: on link rows it lands on the `<a>`, on plain rows it replaces `listitem`.
 - Don't nest links/buttons inside an `href` row — the row is already an `<a>`.
 - External links: pass `target="_blank" rel="noopener noreferrer"` yourself; nothing is added automatically.
 - `onClick` on a non-`href` row gives a clickable `<div>` with no keyboard access; prefer `href`.
@@ -1527,7 +1528,7 @@ Rules:
 
 Use the `Progress` component from manhart-ui (already installed in this project).
 
-A slim determinate meter: a pill track with a fill whose width is `value / max` as a percentage. `value` is clamped to `0…max`. No indeterminate mode, no built-in text.
+A slim meter: a pill track with a fill whose width is `value / max` as a percentage. `value` is clamped to `0…max`. Omit `value` for an indeterminate bar — a segment sweeps the track. No built-in text.
 
 Import:
 ```tsx
@@ -1542,8 +1543,8 @@ so they can override the ARIA attributes below.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `value` | `number` | — | Required. Current amount, clamped to `[0, max]`. |
-| `max` | `number` | `100` | Upper bound. `max <= 0` renders an empty fill. |
+| `value` | `number` | — | Current amount, clamped to `[0, max]`. Omit (or `undefined`) for indeterminate. |
+| `max` | `number` | `100` | Upper bound. `max <= 0` renders an empty fill. Ignored when indeterminate. |
 | `label` | `string` | — | Becomes `aria-label`. |
 | `className` | `string` | `""` | Appended to `mui-progress`. |
 
@@ -1551,15 +1552,20 @@ Example:
 ```tsx
 import { Progress } from "manhart-ui";
 
-<div>
-  <p>Step {step} of 5</p>
-  <Progress value={step} max={5} label="Onboarding progress" />
-</div>
+<>
+  <div>
+    <p>Step {step} of 5</p>
+    <Progress value={step} max={5} label="Onboarding progress" />
+  </div>
+
+  {/* Unknown duration: omit value. */}
+  <Progress label="Connecting" />
+</>
 ```
 
 Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
-- No `indeterminate` prop; omitting `value` is a type error, not a spinner.
+- There's no `indeterminate` prop — omit `value`. `value={0}` is a determinate, empty bar.
 - `value` is in units of `max`, not a percentage unless `max` is 100.
 - No visible label; `label` is screen-reader only.
 - Size/color via tokens only; don't override `.mui-progress*` classes.
@@ -1975,7 +1981,7 @@ spread on the `<span>`. `style` is merged after the sizing styles, so it wins.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `width` | `number \| string` | — | Inline `width` (numbers = px). Unset → fills the line (it's `display: block`). |
-| `height` | `number \| string` | — | Inline `height`. Unset → **0 tall**; set it. |
+| `height` | `number \| string` | `1em` | Inline `height`. Unset → `1em`, one text line at the current font size. |
 | `radius` | `number \| string` | — | Inline `border-radius`; else `--radius-sm`. Ignored when `circle`. |
 | `circle` | `boolean` | `false` | `border-radius: 50%`. Give equal `width`/`height`. |
 | `className` | `string` | `""` | Appended to `mui-skeleton`. |
@@ -1995,7 +2001,7 @@ import { Skeleton } from "manhart-ui";
 
 Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
-- Always pass `height` — with no children and no height it is invisible.
+- Without `height` it's `1em` tall — fine for a text line; pass `height` for anything else (avatars, cards, thumbnails).
 - It's a block `<span>`; don't put it inside inline text expecting inline flow.
 - `circle` needs matching `width` and `height`, otherwise it's an ellipse.
 - Has no children; don't wrap content in it.
@@ -2098,11 +2104,11 @@ Rules:
 
 Use the `Table` component from manhart-ui (already installed in this project).
 
-Ruled data tables. `DataTable` builds one from typed `columns` + `rows` — start there. The primitives (`Table`, `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell`, `TableCell`) are thin wrappers over the native elements for layouts DataTable doesn't model. Rows are ruled with `--divider`, the header is a small uppercase tertiary label, body text is secondary.
+Ruled data tables. `DataTable` builds one from typed `columns` + `rows` — start there; it also does controlled sorting, checkbox row selection and skeleton loading rows. The primitives (`Table`, `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell`, `TableCell`) are thin wrappers over the native elements for layouts DataTable doesn't model. Rows are ruled with `--divider`, the header is a small uppercase tertiary label, body text is secondary.
 
 Import:
 ```tsx
-import { DataTable, type DataTableColumn, Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from "manhart-ui";
+import { DataTable, type DataTableColumn, type TableSort, Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from "manhart-ui";
 ```
 
 Props:
@@ -2117,18 +2123,26 @@ Plus every `TableProps` prop below (`size`, `maxHeight`, `stickyHeader`, `captio
 | `empty` | `ReactNode` | `"Nothing to show."` | Shown in one full-width row when `rows` is empty. |
 | `onRowClick` | `(row: T, index: number) => void` | — | Rows become interactive: hover, focusable, Enter / Space / click call it with the **row**. |
 | `isRowSelected` | `(row: T, index: number) => boolean` | — | Highlights matching rows; sets `aria-selected`. |
+| `sort` | `TableSort \| null` | — | Current sort, `{ key, direction: "asc" \| "desc" }` (controlled). Sets `aria-sort` on that column's header. Rows are **not** reordered for you. |
+| `onSortChange` | `(sort: TableSort \| null) => void` | — | A `sortable` header was activated. Cycles a column asc → desc → `null`; another column starts at asc. |
+| `selection` | `readonly Key[]` | — | Selected row keys (the `rowKey` values, controlled). Passing it adds a leading checkbox column. |
+| `onSelectionChange` | `(selection: Key[]) => void` | — | The next selection after a row checkbox or the select-all header toggles. |
+| `rowLabel` | `(row: T, index: number) => string` | `"Select row N"` | Accessible name of each row's checkbox — name the row (`` `Select ${row.name}` ``). |
+| `loading` | `boolean` | `false` | Renders `loadingRows` `Skeleton` rows instead of `rows`; sets `aria-busy` and disables select-all. |
+| `loadingRows` | `number` | `5` | How many placeholder rows `loading` shows. |
 
 `DataTableColumn<T>`:
 
 | Field | Type | Default | Description |
 |---|---|---|---|
-| `key` | `string` | — | Column id; also the field read when there's no `cell`. |
+| `key` | `string` | — | Column id; the field read when there's no `cell`, and the sort key reported to `onSortChange`. |
 | `header` | `ReactNode` | — | Header content. |
 | `cell` | `(row: T, index: number) => ReactNode` | `row[key]` | Custom cell content. |
 | `width` | `string \| number` | — | Column width (on the header cell). |
 | `align` | `"start" \| "center" \| "end"` | `"start"` | `end` for numbers (also tabular figures). |
 | `tone` | `"default" \| "strong" \| "muted"` | `"default"` | `strong` = primary text (identifiers), `muted` = tertiary. |
 | `mono` | `boolean` | `false` | Monospace — code, ids, versions. |
+| `sortable` | `boolean` | `false` | Header becomes a sort button (needs `sort` + `onSortChange`). |
 
 `TableProps` (extends `<table>` attributes):
 
@@ -2145,28 +2159,45 @@ accept their native element's attributes (`colSpan`, `style`, …).
 
 Example:
 ```tsx
-import { useState } from "react";
-import { Pill, DataTable, type DataTableColumn } from "manhart-ui";
+import { useMemo, useState, type Key } from "react";
+import { Pill, DataTable, type DataTableColumn, type TableSort } from "manhart-ui";
 
 interface Member { id: string; name: string; role: string; seats: number }
+// From your data hook: `members` is [] until loaded, `isLoading` while fetching.
+declare const members: Member[];
+declare const isLoading: boolean;
 
 const columns: DataTableColumn<Member>[] = [
-  { key: "name", header: "Name", tone: "strong" },
+  { key: "name", header: "Name", tone: "strong", sortable: true },
   { key: "role", header: "Role", cell: (m) => <Pill text={m.role} size="small" /> },
-  { key: "seats", header: "Seats", align: "end" },
+  { key: "seats", header: "Seats", align: "end", sortable: true },
 ];
 
-const [selectedId, setSelectedId] = useState<string | null>(null);
+const [sort, setSort] = useState<TableSort | null>({ key: "name", direction: "asc" });
+const [selection, setSelection] = useState<Key[]>([]);
+
+const sorted = useMemo(() => {
+  if (!sort) return members;
+  const k = sort.key as "name" | "seats";
+  const sign = sort.direction === "asc" ? 1 : -1;
+  return [...members].sort((a, b) =>
+    sign * (k === "seats" ? a.seats - b.seats : a.name.localeCompare(b.name)),
+  );
+}, [members, sort]);
 
 <DataTable
   columns={columns}
-  rows={members}
+  rows={sorted}
   rowKey="id"
   empty="No members yet."
+  loading={isLoading}
   maxHeight="20rem"
   stickyHeader
-  onRowClick={(m) => setSelectedId(m.id)}
-  isRowSelected={(m) => m.id === selectedId}
+  sort={sort}
+  onSortChange={setSort}
+  selection={selection}
+  onSelectionChange={setSelection}
+  rowLabel={(m) => `Select ${m.name}`}
 />
 ```
 
@@ -2175,6 +2206,9 @@ Rules:
 - Start with `DataTable`; drop to the primitives only for layouts it can't express (row groups, spans).
 - Pass `rowKey` with a unique field; the index default breaks when rows reorder.
 - `onRowClick` receives the row object, not an event. There is no `selectedKey`: highlight with `isRowSelected={(row) => row.id === selectedId}`.
+- `sort` doesn't reorder anything — pass the rows already sorted (`useMemo` on `sort`). Setting `sortable` without `onSortChange` gives a button that does nothing.
+- `selection` holds `rowKey` values with their original type (`rowKey="id"` with numeric ids → numbers). With the index default, keys shift when rows sort or page — always pass `rowKey` with `selection`.
+- Multi-row checkbox selection (`selection`) and single "current row" highlight (`isRowSelected`) are separate; both use the selected tint.
 - Don't put a `Select` / `Dropdown` in a cell — the scroll wrapper clips its menu.
 - `stickyHeader` only sticks when the table itself scrolls: set `maxHeight` too.
 - Don't put a Table inside a `Card` — the borders double up.
@@ -2197,7 +2231,7 @@ Extends `HTMLAttributes<HTMLElement>`; spread onto the root `<nav>`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` | `TocItem[]` | — | `{ id: string; label: string }[]`. Omit to auto-collect from the DOM. |
+| `items` | `TocItem[]` | — | `{ id: string; label: string }[]`. Omit to auto-collect from the DOM. Updates when it changes. |
 | `selector` | `string` | `"[data-toc-title]"` | CSS selector for auto-collection (only when `items` is omitted). |
 | `rootMargin` | `string` | `"-20% 0px -60% 0px"` | IntersectionObserver `rootMargin` for active-section detection. |
 | `smooth` | `boolean` | `true` | Smooth vs instant scroll on click. |
@@ -2219,7 +2253,7 @@ Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
 - Auto-collected targets need an `id`; `data-toc-title` alone is silently skipped.
 - Default selector is `[data-toc-title]`, not `h2`; pass `selector="h2[id]"` to collect plain headings.
-- `items` is read only as initial state; changing it later doesn't update the list — remount with a `key` to refresh.
+- A last section too short to scroll into the band is only active after clicking it; widen `rootMargin`'s bottom if it should activate on scroll.
 - It is not sticky by itself; put it in a sticky container.
 - Sticky header covering targets? Add `scroll-margin-top` to the headings.
 - Uses effects → `"use client"` in Next.js RSC.
@@ -2586,7 +2620,7 @@ Rules:
 
 Use the `icons` component from manhart-ui (already installed in this project).
 
-Inline SVG icon components. Every icon shares one contract — `IconProps`: `size` (default `"1em"`, so it scales with font size), color from `currentColor`, decorative (`aria-hidden`) by default. All other SVG props pass through.
+Inline SVG icon components. Every icon shares one contract — `IconProps`: `size` (default `"1em"`, so it scales with font size), color from `currentColor`, decorative (`aria-hidden`) unless given an `aria-label`. All other SVG props pass through.
 
 Import:
 ```tsx
@@ -2602,7 +2636,8 @@ last and overrides defaults.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `size` | `number \| string` | `"1em"` | Sets both `width` and `height`. Number = px. |
-| `aria-hidden` | `boolean \| "true" \| "false"` | `true` | Pass `false` (plus `aria-label` + `role="img"`) for a meaningful standalone icon. |
+| `aria-label` | `string` | — | Names a meaningful standalone icon: it is then exposed as `role="img"` instead of `aria-hidden`. `aria-labelledby` works the same. |
+| `aria-hidden` | `boolean \| "true" \| "false"` | `true` unless labelled | Explicit value always wins over the default. |
 
 Example:
 ```tsx
@@ -2624,5 +2659,5 @@ Rules:
 - `ArrowIcon` and `ChevronIcon` point **left**; rotate with `style={{ transform: "rotate(180deg)" }}` (etc.) for other directions — there is no `direction` prop.
 - Color via `color`/`currentColor`, not `fill` — overriding `fill` on stroke icons fills their shapes.
 - `size` sets width and height together; don't pass both `width`/`height` unless you want non-square.
-- Icons are `aria-hidden` unless you pass `aria-hidden={false}`; `aria-label` alone is ignored by screen readers.
+- Don't label an icon that sits inside an already-labelled button or link — it would be announced twice.
 - Import from `"manhart-ui"`, not from internal `components/icons` paths.

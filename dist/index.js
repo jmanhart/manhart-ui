@@ -271,9 +271,14 @@ function ThemeToggle({
   );
 }
 
+// src/components/icons/a11y.ts
+function iconA11y(props) {
+  return props["aria-label"] != null || props["aria-labelledby"] != null ? { role: "img" } : { "aria-hidden": true };
+}
+
 // src/components/icons/ArrowIcon.tsx
 import { jsx as jsx9, jsxs as jsxs4 } from "react/jsx-runtime";
-function ArrowIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function ArrowIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsxs4(
     "svg",
     {
@@ -286,7 +291,7 @@ function ArrowIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
       strokeWidth: "2",
       strokeLinecap: "round",
       strokeLinejoin: "round",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: [
         /* @__PURE__ */ jsx9("path", { d: "M5 12h14" }),
@@ -298,7 +303,7 @@ function ArrowIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
 
 // src/components/icons/ChevronIcon.tsx
 import { jsx as jsx10 } from "react/jsx-runtime";
-function ChevronIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function ChevronIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx10(
     "svg",
     {
@@ -307,7 +312,7 @@ function ChevronIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props 
       width: size,
       height: size,
       fill: "currentColor",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: /* @__PURE__ */ jsx10("path", { d: "M7.43934 12.9393C6.85355 13.5251 6.85355 14.4749 7.43934 15.0607L16.9853 24.6066C17.5711 25.1924 18.5208 25.1924 19.1066 24.6066C19.6924 24.0208 19.6924 23.0711 19.1066 22.4853L10.6213 14L19.1066 5.51472C19.6924 4.92893 19.6924 3.97918 19.1066 3.3934C18.5208 2.80761 17.5711 2.80761 16.9853 3.3934L7.43934 12.9393Z" })
     }
@@ -316,7 +321,7 @@ function ChevronIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props 
 
 // src/components/icons/MenuIcon.tsx
 import { jsx as jsx11, jsxs as jsxs5 } from "react/jsx-runtime";
-function MenuIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function MenuIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsxs5(
     "svg",
     {
@@ -325,7 +330,7 @@ function MenuIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) 
       width: size,
       height: size,
       fill: "currentColor",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: [
         /* @__PURE__ */ jsx11("path", { d: "M23 5H5V8H23V5Z" }),
@@ -338,7 +343,7 @@ function MenuIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) 
 
 // src/components/icons/CloseIcon.tsx
 import { jsx as jsx12, jsxs as jsxs6 } from "react/jsx-runtime";
-function CloseIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function CloseIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsxs6(
     "svg",
     {
@@ -351,7 +356,7 @@ function CloseIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
       strokeWidth: "2",
       strokeLinecap: "round",
       strokeLinejoin: "round",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: [
         /* @__PURE__ */ jsx12("line", { x1: "18", y1: "6", x2: "6", y2: "18" }),
@@ -363,7 +368,7 @@ function CloseIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
 
 // src/components/icons/GithubIcon.tsx
 import { jsx as jsx13 } from "react/jsx-runtime";
-function GithubIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function GithubIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx13(
     "svg",
     {
@@ -376,7 +381,7 @@ function GithubIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }
       strokeWidth: "2",
       strokeLinecap: "round",
       strokeLinejoin: "round",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: /* @__PURE__ */ jsx13("path", { d: "M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" })
     }
@@ -385,7 +390,7 @@ function GithubIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }
 
 // src/components/icons/GlobeIcon.tsx
 import { jsx as jsx14, jsxs as jsxs7 } from "react/jsx-runtime";
-function GlobeIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function GlobeIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsxs7(
     "svg",
     {
@@ -398,7 +403,7 @@ function GlobeIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
       strokeWidth: "2",
       strokeLinecap: "round",
       strokeLinejoin: "round",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: [
         /* @__PURE__ */ jsx14("circle", { cx: "12", cy: "12", r: "10" }),
@@ -411,7 +416,7 @@ function GlobeIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
 
 // src/components/icons/SearchIcon.tsx
 import { jsx as jsx15, jsxs as jsxs8 } from "react/jsx-runtime";
-function SearchIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function SearchIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsxs8(
     "svg",
     {
@@ -420,7 +425,7 @@ function SearchIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }
       width: size,
       height: size,
       fill: "none",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: [
         /* @__PURE__ */ jsx15("circle", { cx: "16.5", cy: "15.5", r: "12", stroke: "currentColor", strokeWidth: "3" }),
@@ -438,7 +443,7 @@ function SearchIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }
 
 // src/components/icons/CheckIcon.tsx
 import { jsx as jsx16 } from "react/jsx-runtime";
-function CheckIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function CheckIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx16(
     "svg",
     {
@@ -451,7 +456,7 @@ function CheckIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
       strokeWidth: "2",
       strokeLinecap: "round",
       strokeLinejoin: "round",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: /* @__PURE__ */ jsx16("path", { d: "M20 6 9 17l-5-5" })
     }
@@ -460,7 +465,7 @@ function CheckIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
 
 // src/components/icons/ReactIcon.tsx
 import { jsx as jsx17 } from "react/jsx-runtime";
-function ReactIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function ReactIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx17(
     "svg",
     {
@@ -469,7 +474,7 @@ function ReactIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
       width: size,
       height: size,
       fill: "currentColor",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: /* @__PURE__ */ jsx17("path", { d: "M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z" })
     }
@@ -478,7 +483,7 @@ function ReactIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
 
 // src/components/icons/TypeScriptIcon.tsx
 import { jsx as jsx18 } from "react/jsx-runtime";
-function TypeScriptIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function TypeScriptIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx18(
     "svg",
     {
@@ -487,7 +492,7 @@ function TypeScriptIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...pro
       width: size,
       height: size,
       fill: "currentColor",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: /* @__PURE__ */ jsx18("path", { d: "M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z" })
     }
@@ -496,7 +501,7 @@ function TypeScriptIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...pro
 
 // src/components/icons/SupabaseIcon.tsx
 import { jsx as jsx19 } from "react/jsx-runtime";
-function SupabaseIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function SupabaseIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx19(
     "svg",
     {
@@ -505,7 +510,7 @@ function SupabaseIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props
       width: size,
       height: size,
       fill: "currentColor",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: /* @__PURE__ */ jsx19("path", { d: "M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z" })
     }
@@ -514,7 +519,7 @@ function SupabaseIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props
 
 // src/components/icons/AstroIcon.tsx
 import { jsx as jsx20 } from "react/jsx-runtime";
-function AstroIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function AstroIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx20(
     "svg",
     {
@@ -523,7 +528,7 @@ function AstroIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
       width: size,
       height: size,
       fill: "currentColor",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: /* @__PURE__ */ jsx20("path", { d: "M8.358 20.162c-1.186-1.07-1.532-3.316-1.038-4.944.856 1.026 2.043 1.352 3.272 1.535 1.897.283 3.76.177 5.522-.678.202-.098.388-.229.608-.36.166.473.209.95.151 1.437-.14 1.185-.738 2.1-1.688 2.794-.38.277-.782.525-1.175.787-1.205.804-1.531 1.747-1.078 3.119l.044.148a3.158 3.158 0 0 1-1.407-1.188 3.31 3.31 0 0 1-.544-1.815c-.004-.32-.004-.642-.048-.958-.106-.769-.472-1.113-1.161-1.133-.707-.02-1.267.411-1.415 1.09-.012.053-.028.104-.045.165h.002zm-5.961-4.445s3.24-1.575 6.49-1.575l2.451-7.565c.092-.366.36-.614.662-.614.302 0 .57.248.662.614l2.45 7.565c3.85 0 6.491 1.575 6.491 1.575L16.088.727C15.93.285 15.663 0 15.303 0H8.697c-.36 0-.615.285-.784.727l-5.516 14.99z" })
     }
@@ -532,7 +537,7 @@ function AstroIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
 
 // src/components/icons/SassIcon.tsx
 import { jsx as jsx21 } from "react/jsx-runtime";
-function SassIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function SassIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx21(
     "svg",
     {
@@ -541,7 +546,7 @@ function SassIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) 
       width: size,
       height: size,
       fill: "currentColor",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: /* @__PURE__ */ jsx21("path", { d: "M12 0c6.627 0 12 5.373 12 12s-5.373 12-12 12S0 18.627 0 12 5.373 0 12 0zM9.615 15.998c.175.645.156 1.248-.024 1.792l-.065.18c-.024.061-.052.12-.078.176-.14.29-.326.56-.555.81-.698.759-1.672 1.047-2.09.805-.45-.262-.226-1.335.584-2.19.871-.918 2.12-1.509 2.12-1.509v-.003l.108-.061zm9.911-10.861c-.542-2.133-4.077-2.834-7.422-1.645-1.989.707-4.144 1.818-5.693 3.267C4.568 8.48 4.275 9.98 4.396 10.607c.427 2.211 3.457 3.657 4.703 4.73v.006c-.367.18-3.056 1.529-3.686 2.925-.675 1.47.105 2.521.615 2.655 1.575.436 3.195-.36 4.065-1.649.84-1.261.766-2.881.404-3.676.496-.135 1.08-.195 1.83-.104 2.101.24 2.521 1.56 2.43 2.1-.09.539-.523.854-.674.944-.15.091-.195.12-.181.181.015.09.091.09.21.075.165-.03 1.096-.45 1.141-1.471.045-1.29-1.186-2.729-3.375-2.7-.9.016-1.471.091-1.875.256-.03-.045-.061-.075-.105-.105-1.35-1.455-3.855-2.475-3.75-4.41.03-.705.285-2.564 4.8-4.814 3.705-1.846 6.661-1.335 7.171-.21.733 1.604-1.576 4.59-5.431 5.024-1.47.165-2.235-.404-2.431-.615-.209-.225-.239-.24-.314-.194-.12.06-.045.255 0 .375.12.3.585.825 1.396 1.095.704.225 2.43.359 4.5-.45 2.324-.899 4.139-3.405 3.614-5.505l.073.067z" })
     }
@@ -550,7 +555,7 @@ function SassIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) 
 
 // src/components/icons/NodeIcon.tsx
 import { jsx as jsx22 } from "react/jsx-runtime";
-function NodeIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function NodeIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx22(
     "svg",
     {
@@ -559,7 +564,7 @@ function NodeIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) 
       width: size,
       height: size,
       fill: "currentColor",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: /* @__PURE__ */ jsx22("path", { d: "M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z" })
     }
@@ -568,7 +573,7 @@ function NodeIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) 
 
 // src/components/icons/SwiftIcon.tsx
 import { jsx as jsx23 } from "react/jsx-runtime";
-function SwiftIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function SwiftIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx23(
     "svg",
     {
@@ -577,7 +582,7 @@ function SwiftIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
       width: size,
       height: size,
       fill: "currentColor",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: /* @__PURE__ */ jsx23("path", { d: "M7.508 0c-.287 0-.573 0-.86.002-.241.002-.483.003-.724.01-.132.003-.263.009-.395.015A9.154 9.154 0 0 0 4.348.15 5.492 5.492 0 0 0 2.85.645 5.04 5.04 0 0 0 .645 2.848c-.245.48-.4.972-.495 1.5-.093.52-.122 1.05-.136 1.576a35.2 35.2 0 0 0-.012.724C0 6.935 0 7.221 0 7.508v8.984c0 .287 0 .575.002.862.002.24.005.481.012.722.014.526.043 1.057.136 1.576.095.528.25 1.02.495 1.5a5.03 5.03 0 0 0 2.205 2.203c.48.244.97.4 1.498.495.52.093 1.05.124 1.576.138.241.007.483.009.724.01.287.002.573.002.86.002h8.984c.287 0 .573 0 .86-.002.241-.001.483-.003.724-.01a10.523 10.523 0 0 0 1.578-.138 5.322 5.322 0 0 0 1.498-.495 5.035 5.035 0 0 0 2.203-2.203c.245-.48.4-.972.495-1.5.093-.52.124-1.05.138-1.576.007-.241.009-.481.01-.722.002-.287.002-.575.002-.862V7.508c0-.287 0-.573-.002-.86a33.662 33.662 0 0 0-.01-.724 10.5 10.5 0 0 0-.138-1.576 5.328 5.328 0 0 0-.495-1.5A5.039 5.039 0 0 0 21.152.645 5.32 5.32 0 0 0 19.654.15a10.493 10.493 0 0 0-1.578-.138 34.98 34.98 0 0 0-.722-.01C17.067 0 16.779 0 16.492 0H7.508zm6.035 3.41c4.114 2.47 6.545 7.162 5.549 11.131-.024.093-.05.181-.076.272l.002.001c2.062 2.538 1.5 5.258 1.236 4.745-1.072-2.086-3.066-1.568-4.088-1.043a6.803 6.803 0 0 1-.281.158l-.02.012-.002.002c-2.115 1.123-4.957 1.205-7.812-.022a12.568 12.568 0 0 1-5.64-4.838c.649.48 1.35.902 2.097 1.252 3.019 1.414 6.051 1.311 8.197-.002C9.651 12.73 7.101 9.67 5.146 7.191a10.628 10.628 0 0 1-1.005-1.384c2.34 2.142 6.038 4.83 7.365 5.576C8.69 8.408 6.208 4.743 6.324 4.86c4.436 4.47 8.528 6.996 8.528 6.996.154.085.27.154.36.213.085-.215.16-.437.224-.668.708-2.588-.09-5.548-1.893-7.992z" })
     }
@@ -586,7 +591,7 @@ function SwiftIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
 
 // src/components/icons/BlueskyIcon.tsx
 import { jsx as jsx24 } from "react/jsx-runtime";
-function BlueskyIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function BlueskyIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx24(
     "svg",
     {
@@ -595,7 +600,7 @@ function BlueskyIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props 
       width: size,
       height: size,
       fill: "currentColor",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: /* @__PURE__ */ jsx24("path", { d: "M7.75 7.735c-.693-1.348-2.58-3.86-4.334-5.097-1.68-1.187-2.32-.981-2.74-.79C.188 2.065.1 2.812.1 3.251s.241 3.602.398 4.13c.52 1.744 2.367 2.333 4.07 2.145-2.495.37-4.71 1.278-1.805 4.512 3.196 3.309 4.38-.71 4.987-2.746.608 2.036 1.307 5.91 4.93 2.746 2.72-2.746.747-4.143-1.747-4.512 1.702.189 3.55-.4 4.07-2.145.156-.528.397-3.691.397-4.13s-.088-1.186-.575-1.406c-.42-.19-1.06-.395-2.741.79-1.755 1.24-3.64 3.752-4.334 5.099" })
     }
@@ -604,7 +609,7 @@ function BlueskyIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props 
 
 // src/components/icons/DiscordIcon.tsx
 import { jsx as jsx25 } from "react/jsx-runtime";
-function DiscordIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function DiscordIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx25(
     "svg",
     {
@@ -613,7 +618,7 @@ function DiscordIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props 
       width: size,
       height: size,
       fill: "currentColor",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: /* @__PURE__ */ jsx25("path", { d: "M16.224 3.768a14.5 14.5 0 0 0-3.67-1.153c-.158.286-.343.67-.47.976a13.5 13.5 0 0 0-4.067 0c-.128-.306-.317-.69-.476-.976A14.4 14.4 0 0 0 3.868 3.77C1.546 7.28.916 10.703 1.231 14.077a14.7 14.7 0 0 0 4.5 2.306q.545-.748.965-1.587a9.5 9.5 0 0 1-1.518-.74q.191-.14.372-.293c2.927 1.369 6.107 1.369 8.999 0q.183.152.372.294-.723.437-1.52.74.418.838.963 1.588a14.6 14.6 0 0 0 4.504-2.308c.37-3.911-.63-7.302-2.644-10.309m-9.13 8.234c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.894 0 1.614.82 1.599 1.82.001 1-.705 1.82-1.6 1.82m5.91 0c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.893 0 1.614.82 1.599 1.82 0 1-.706 1.82-1.6 1.82" })
     }
@@ -622,7 +627,7 @@ function DiscordIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props 
 
 // src/components/icons/XIcon.tsx
 import { jsx as jsx26 } from "react/jsx-runtime";
-function XIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function XIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx26(
     "svg",
     {
@@ -633,7 +638,7 @@ function XIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
       fill: "currentColor",
       fillRule: "evenodd",
       clipRule: "evenodd",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: /* @__PURE__ */ jsx26("path", { d: "M1.893 1.98c.052.072 1.245 1.769 2.653 3.77l2.892 4.114c.183.261.333.48.333.486s-.068.089-.152.183l-.522.593-.765.867-3.597 4.087c-.375.426-.734.834-.798.905a1 1 0 0 0-.118.148c0 .01.236.017.664.017h.663l.729-.83c.4-.457.796-.906.879-.999a692 692 0 0 0 1.794-2.038c.034-.037.301-.34.594-.675l.551-.624.345-.392a7 7 0 0 1 .34-.374c.006 0 .93 1.306 2.052 2.903l2.084 2.965.045.063h2.275c1.87 0 2.273-.003 2.266-.021-.008-.02-1.098-1.572-3.894-5.547-2.013-2.862-2.28-3.246-2.273-3.266.008-.019.282-.332 2.085-2.38l2-2.274 1.567-1.782c.022-.028-.016-.03-.65-.03h-.674l-.3.342a871 871 0 0 1-1.782 2.025c-.067.075-.405.458-.75.852a100 100 0 0 1-.803.91c-.148.172-.299.344-.99 1.127-.304.343-.32.358-.345.327-.015-.019-.904-1.282-1.976-2.808L6.365 1.85H1.8zm1.782.91 8.078 11.294c.772 1.08 1.413 1.973 1.425 1.984.016.017.241.02 1.05.017l1.03-.004-2.694-3.766L7.796 5.75 5.722 2.852l-1.039-.004-1.039-.004z" })
     }
@@ -642,7 +647,7 @@ function XIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
 
 // src/components/icons/LockIcon.tsx
 import { jsx as jsx27, jsxs as jsxs9 } from "react/jsx-runtime";
-function LockIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function LockIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsxs9(
     "svg",
     {
@@ -655,7 +660,7 @@ function LockIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) 
       strokeWidth: "2",
       strokeLinecap: "round",
       strokeLinejoin: "round",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: [
         /* @__PURE__ */ jsx27("rect", { x: "3", y: "11", width: "18", height: "11", rx: "2", ry: "2" }),
@@ -667,7 +672,7 @@ function LockIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) 
 
 // src/components/icons/SunIcon.tsx
 import { jsx as jsx28, jsxs as jsxs10 } from "react/jsx-runtime";
-function SunIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function SunIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsxs10(
     "svg",
     {
@@ -676,7 +681,7 @@ function SunIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
       width: size,
       height: size,
       fill: "none",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: [
         /* @__PURE__ */ jsx28("circle", { cx: "54", cy: "54", r: "24.5", stroke: "currentColor", strokeWidth: "7" }),
@@ -698,7 +703,7 @@ function SunIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
 
 // src/components/icons/MoonIcon.tsx
 import { jsx as jsx29 } from "react/jsx-runtime";
-function MoonIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function MoonIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx29(
     "svg",
     {
@@ -707,7 +712,7 @@ function MoonIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) 
       width: size,
       height: size,
       fill: "none",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: /* @__PURE__ */ jsx29("path", { d: "M54.5125 92.5562C33.0625 92.5562 16 75.7125 16 54.5375C16 53.575 16 52.1313 16 51.1688C16 50.2063 16.4875 49.2438 17.4625 48.2812C18.925 47.3187 20.3875 47.3187 21.85 48.2812C22.3375 48.7625 22.3375 48.7625 22.825 49.2438C26.2375 54.0563 32.0875 56.9438 37.9375 56.9438C48.175 56.9438 56.4625 48.7625 56.4625 38.6562C56.4625 32.8812 53.5375 27.1062 48.6625 23.7375C47.2 22.775 46.7125 21.3313 47.2 19.8875C47.6875 18.4438 48.6625 17.4813 50.125 17C51.5875 17 52.5625 17 54.025 17C75.475 17 92.5375 33.8438 92.5375 55.0188C92.5375 76.1938 75.9625 92.5562 54.5125 92.5562ZM23.8 59.35C26.2375 73.7875 39.4 84.8563 54.5125 84.8563C71.575 84.8563 85.7125 70.9 85.7125 54.0563C85.7125 38.6563 74.5 26.1437 59.3875 23.7375C62.3125 28.0687 63.775 32.8813 63.775 37.6938C63.775 51.65 52.075 63.2 37.9375 63.2C33.0625 63.6813 28.1875 62.2375 23.8 59.35Z", fill: "currentColor" })
     }
@@ -716,7 +721,7 @@ function MoonIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) 
 
 // src/components/icons/MetalIcon.tsx
 import { jsx as jsx30, jsxs as jsxs11 } from "react/jsx-runtime";
-function MetalIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function MetalIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsxs11(
     "svg",
     {
@@ -725,7 +730,7 @@ function MetalIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
       width: size,
       height: size,
       fill: "none",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: [
         /* @__PURE__ */ jsx30("g", { clipPath: "url(#metalicon-clip0_48_2)", children: /* @__PURE__ */ jsx30("path", { d: "M22.0688 12.0516L22.1975 18.3018C25.5987 16.5591 29.3052 16.966 31.994 19.6053C34.628 17.095 38.0751 16.4685 41.7876 18.2931L41.9582 5.58788C42.0031 2.23666 45.5879 -0.0157861 48.9142 -0.000101713C52.6167 0.0173253 55.9322 2.47193 55.9381 6.00613L56 42.6221C56.02 54.4873 45.4921 63.8979 32.2105 63.999C18.7613 64.1018 7.99202 54.6172 8 42.6343L8.02095 12.7103C8.02394 9.11251 10.6799 6.36687 14.7056 6.16385C18.2954 5.98261 21.9909 8.31522 22.0688 12.0516ZM53.1405 25.5907L53.1645 6.3965C53.1675 4.10397 51.3207 2.45711 48.9182 2.45798C46.5028 2.45798 44.667 4.10136 44.67 6.39824L44.6949 24.5973C47.8068 24.5198 50.4038 24.5581 53.1405 25.5915V25.5907ZM43.6144 34.4706C44.1322 34.4706 44.8725 35.6557 44.66 36.0495C44.4824 36.3771 43.6792 36.9627 43.2602 36.9618C35.2984 36.9583 29.7322 42.9663 30.6571 49.7663C30.7149 50.1898 30.4116 51.1344 30.1283 51.4193C29.8449 51.7042 28.7734 51.719 28.4102 51.516C28.0471 51.3121 27.8216 50.5889 27.7777 50.1088C27.3127 44.9591 29.2852 40.5117 33.8747 37.2006L29.4239 36.3214C26.8658 37.2119 24.5062 37.0951 22.405 35.8874C20.3826 34.7259 19.3091 32.7506 19.3091 30.4284L19.3131 12.3365C19.3131 10.1085 17.3236 8.63152 15.0788 8.63326C12.8299 8.63501 10.8375 10.1032 10.8395 12.3409L10.8574 43.0473C10.8634 53.521 20.5792 61.6316 32.2155 61.5375C43.6603 61.4451 53.1396 53.3528 53.1356 43.0639L53.1306 30.4903C53.1306 28.7275 51.207 27.0876 49.1597 27.0903L26.6223 27.1234C25.5697 31.4252 29.2683 34.4793 33.7849 34.4767L43.6134 34.4697L43.6144 34.4706ZM26.1534 34.3251C24.2767 32.1023 22.8819 29.4996 23.8766 26.8829C24.7875 24.4867 27.7807 24.6339 30.1981 24.5686C31.4303 22.8564 29.6963 20.2806 27.5781 19.8397C25.4161 19.3901 22.411 20.319 22.2593 22.7091C22.0907 25.3728 22.1117 28.074 22.1306 30.8014C22.1446 32.7244 23.7888 34.468 26.1534 34.3251ZM41.8345 24.579C42.049 22.2786 41.3146 20.9655 39.7991 20.2031C38.3055 19.4511 36.2493 19.5958 34.9053 20.5333C33.6662 21.3986 33.0027 23.2615 33.6831 24.6043L41.8345 24.579Z", fill: "currentColor" }) }),
@@ -737,7 +742,7 @@ function MetalIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props })
 
 // src/components/icons/OrangeIcon.tsx
 import { jsx as jsx31, jsxs as jsxs12 } from "react/jsx-runtime";
-function OrangeIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function OrangeIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsxs12(
     "svg",
     {
@@ -746,7 +751,7 @@ function OrangeIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }
       width: size,
       height: size,
       fill: "none",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: [
         /* @__PURE__ */ jsx31("circle", { cx: "32", cy: "32", r: "29", stroke: "currentColor", strokeWidth: "4" }),
@@ -765,7 +770,7 @@ function OrangeIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }
 
 // src/components/icons/SentryIcon.tsx
 import { jsx as jsx32 } from "react/jsx-runtime";
-function SentryIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function SentryIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx32(
     "svg",
     {
@@ -774,7 +779,7 @@ function SentryIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }
       width: size,
       height: size,
       fill: "currentColor",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: /* @__PURE__ */ jsx32("path", { d: "M36.1377 10.4614C34.7497 8.05264 31.7566 7.28003 29.4576 8.73436C28.7636 9.14339 28.1997 9.77966 27.8093 10.4614L20.9556 22.7777C31.6265 28.3678 38.6536 39.4116 39.4344 51.8643H34.6195C33.8387 41.184 27.6791 31.7309 18.5265 27.0498L12.1933 38.5481C17.3553 40.9568 20.9556 46.0015 21.8232 51.8188H10.7619C10.3281 51.8188 9.98109 51.4098 10.0245 50.9099C10.0245 50.7735 10.0245 50.6826 10.1112 50.5917L13.191 45.138C12.15 44.229 10.9788 43.5473 9.67745 43.0474L6.64102 48.5011C5.3397 50.8644 6.07712 53.9094 8.33275 55.2728C8.33275 55.2728 8.33275 55.2728 8.37612 55.2728C9.11354 55.6819 9.89434 55.9091 10.7185 55.9091H25.8573C26.4212 48.5011 23.2546 41.3658 17.5288 37.0029L19.9145 32.6399C27.1586 37.8664 31.2361 46.7287 30.6288 55.9091H43.4685C44.0758 41.9567 37.5692 28.7314 26.3778 21.187L31.2361 12.4611C31.453 12.052 31.9301 11.9157 32.3205 12.1884C32.8844 12.5065 53.4454 50.1372 53.8358 50.5917C54.0526 51.0008 53.9225 51.5007 53.5321 51.7279C53.402 51.8188 53.2719 51.8188 53.1417 51.8188H48.1967C48.2401 53.2277 48.2401 54.5911 48.1967 56H53.1851C55.8311 56 58 53.7731 58 51.0008C58 51.0008 58 51.0008 58 50.9553C58 50.0918 57.7831 49.2283 57.3493 48.4557L36.1377 10.4614Z", fill: "currentColor" })
     }
@@ -783,7 +788,7 @@ function SentryIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }
 
 // src/components/icons/AndurilIcon.tsx
 import { jsx as jsx33 } from "react/jsx-runtime";
-function AndurilIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function AndurilIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx33(
     "svg",
     {
@@ -792,7 +797,7 @@ function AndurilIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props 
       width: size,
       height: size,
       fill: "currentColor",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: /* @__PURE__ */ jsx33("path", { d: "M58.3013 38.788C57.6111 38.4547 56.9446 38.0739 56.2782 37.6931C54.0672 36.3942 52.0076 34.8535 50.1372 33.0993C49.4946 32.5042 48.8519 31.8854 48.2568 31.2189C42.8696 25.3656 39.6665 17.8329 39.1882 9.89221L39.1168 7.82143V7.63101C39.1201 7.58216 39.1133 7.53316 39.0968 7.48706C39.0803 7.44096 39.0545 7.39873 39.0211 7.36302C38.9876 7.3273 38.9471 7.29885 38.9022 7.27944C38.8572 7.26003 38.8088 7.25007 38.7598 7.25018H25.0498C25.0008 7.25007 24.9524 7.26003 24.9074 7.27944C24.8625 7.29885 24.822 7.3273 24.7885 7.36302C24.755 7.39873 24.7293 7.44096 24.7128 7.48706C24.6963 7.53316 24.6895 7.58216 24.6928 7.63101V7.82143L24.6214 9.89221C24.1439 17.7334 21.0129 25.1788 15.7432 31.0047C15.1481 31.6711 14.5055 32.3138 13.8628 32.9088C11.9952 34.6938 9.93566 36.2664 7.72186 37.5979C7.05973 37.9851 6.38497 38.3502 5.69868 38.6928C5.61353 38.7339 5.54817 38.8071 5.51693 38.8963C5.4857 38.9856 5.49114 39.0836 5.53206 39.1688C5.84149 39.8829 6.15092 40.5493 6.48415 41.1682C7.68547 43.4899 9.19906 45.6361 10.9827 47.5471C11.5064 48.1184 12.0776 48.6658 12.6489 49.2133C17.9249 54.0484 24.8178 56.7366 31.9743 56.7498C39.1307 56.763 46.0335 54.1003 51.3273 49.2847C51.9224 48.7373 52.4698 48.1898 52.9935 47.6424C54.7833 45.7398 56.3048 43.6016 57.5159 41.2872C57.8641 40.6278 58.1818 39.9527 58.4679 39.264C58.5089 39.1788 58.5143 39.0808 58.4831 38.9915C58.4518 38.9023 58.3865 38.8291 58.3013 38.788ZM17.0047 48.0946C17.0094 48.1629 16.9943 48.2311 16.9613 48.2911C16.9283 48.3511 16.8787 48.4003 16.8185 48.433C16.7583 48.4656 16.69 48.4802 16.6217 48.4751C16.5534 48.4699 16.4881 48.4453 16.4334 48.404C16.005 48.0867 15.5924 47.7534 15.1957 47.4043C14.5769 46.8807 14.0532 46.357 13.5534 45.8572C11.9543 44.1993 10.5853 42.3339 9.48321 40.3113C9.43845 40.2318 9.42584 40.1381 9.44798 40.0496C9.47011 39.9611 9.5253 39.8844 9.60222 39.8353C11.5819 38.6285 13.4463 37.2421 15.1719 35.6937C15.7908 35.1462 16.4096 34.5512 16.9809 33.9561C21.6325 29.1997 24.9207 23.2809 26.5017 16.8186C26.5017 16.7239 26.5393 16.6331 26.6063 16.5662C26.6732 16.4992 26.7641 16.4616 26.8587 16.4616C26.9534 16.4616 27.0443 16.4992 27.1112 16.5662C27.1782 16.6331 27.2158 16.7239 27.2158 16.8186C27.8639 20.1722 28.8775 23.4447 30.2386 26.5775C30.2619 26.6258 30.2739 26.6786 30.2739 26.7322C30.2739 26.7858 30.2619 26.8386 30.2386 26.8869C27.9245 31.7435 24.7469 36.139 20.8606 39.8591C20.2734 40.3817 19.7171 40.938 19.1945 41.5252C18.121 42.7802 17.4056 44.3014 17.1237 45.9286C17.0283 46.4548 16.9805 46.9886 16.9809 47.5233V48.0946H17.0047ZM40.1641 41.192C40.2049 41.2305 40.236 41.2781 40.2549 41.3308C40.2738 41.3836 40.2801 41.4401 40.2731 41.4957C40.2662 41.5513 40.2462 41.6045 40.2149 41.651C40.1835 41.6975 40.1417 41.7359 40.0927 41.7632C37.6689 43.1939 34.9097 43.9576 32.0952 43.9768H32.0238C29.1191 43.9751 26.2706 43.1765 23.7883 41.668C23.7435 41.6401 23.7054 41.6026 23.6768 41.5582C23.6483 41.5137 23.6299 41.4636 23.6231 41.4112C23.6162 41.3588 23.6211 41.3056 23.6373 41.2553C23.6536 41.2051 23.6807 41.1591 23.7169 41.1206C24.4309 40.4065 25.145 39.6448 25.7877 38.8832C28.0122 36.3447 29.9591 33.5759 31.5954 30.6238C31.6267 30.5695 31.6718 30.5243 31.7261 30.4929C31.7804 30.4615 31.842 30.4449 31.9048 30.4449C31.9675 30.4449 32.0292 30.4615 32.0835 30.4929C32.1378 30.5243 32.1829 30.5695 32.2142 30.6238C34.3556 34.509 37.0317 38.0744 40.1641 41.2158V41.192ZM21.0272 43.9054C21.0536 43.8661 21.0874 43.8323 21.1269 43.8062C21.1664 43.78 21.2107 43.762 21.2572 43.7532C21.3037 43.7443 21.3516 43.7448 21.3979 43.7546C21.4442 43.7644 21.4881 43.7833 21.5271 43.8102C24.6324 45.8905 28.2861 47.0007 32.0238 46.9997L32.8807 46.9759C33.6307 46.9428 34.3779 46.8633 35.1181 46.7379C37.7831 46.2951 40.3229 45.2888 42.5681 43.7864C42.6325 43.7434 42.7091 43.7225 42.7863 43.7268C42.8636 43.7311 42.9374 43.7604 42.9966 43.8102C44.5719 45.1553 46.2337 46.3956 47.9712 47.5233C48.0203 47.5559 48.0606 47.6001 48.0885 47.652C48.1163 47.7039 48.1309 47.7619 48.1309 47.8209C48.1309 47.8798 48.1163 47.9378 48.0885 47.9897C48.0606 48.0416 48.0203 48.0858 47.9712 48.1184C43.5005 51.6714 37.9722 53.6314 32.2618 53.6881H32.0476C30.8774 53.685 29.7086 53.6054 28.5487 53.4501C26.0188 53.1087 23.5552 52.3865 21.2415 51.3079C21.1842 51.2815 21.1349 51.2405 21.0986 51.1889C20.3386 50.1288 19.9258 48.8591 19.9173 47.5547C19.9088 46.2503 20.3049 44.9754 21.051 43.9054H21.0272ZM44.7817 41.5252L43.068 39.9781C39.0455 36.1528 35.7758 31.6075 33.4281 26.5775C32.9954 25.6569 32.5984 24.72 32.238 23.7688C30.623 19.5766 29.6597 15.1617 29.3818 10.6777C29.3749 10.627 29.3791 10.5754 29.394 10.5264C29.4088 10.4774 29.434 10.4322 29.4679 10.3938C29.5018 10.3555 29.5435 10.3248 29.5902 10.304C29.637 10.2831 29.6876 10.2726 29.7388 10.273H35.9274C35.9743 10.2698 36.0213 10.2759 36.0659 10.2909C36.1105 10.3059 36.1516 10.3296 36.187 10.3605C36.2224 10.3915 36.2513 10.4291 36.2721 10.4713C36.2929 10.5135 36.3052 10.5594 36.3082 10.6063L36.4986 12.6295C37.5667 20.7567 41.261 28.3124 47.0191 34.1466C47.5904 34.7416 48.2092 35.3129 48.8281 35.8603C50.5543 37.394 52.4188 38.7645 54.3978 39.9543C54.4747 40.0034 54.5299 40.0801 54.552 40.1686C54.5742 40.2571 54.5616 40.3508 54.5168 40.4303C53.4938 42.2747 52.2466 43.9856 50.8037 45.524C50.7486 45.587 50.6732 45.6287 50.5905 45.6417C50.5078 45.6548 50.4232 45.6384 50.3514 45.5954C48.3924 44.3847 46.5303 43.0239 44.7817 41.5252Z", fill: "currentColor" })
     }
@@ -801,7 +806,7 @@ function AndurilIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props 
 
 // src/components/icons/GarminIcon.tsx
 import { jsx as jsx34, jsxs as jsxs13 } from "react/jsx-runtime";
-function GarminIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function GarminIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsxs13(
     "svg",
     {
@@ -810,7 +815,7 @@ function GarminIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }
       width: size,
       height: size,
       fill: "currentColor",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: [
         /* @__PURE__ */ jsx34("path", { d: "M42.8358 29.9672C42.0924 29.9672 41.4912 30.4573 41.4912 31.1738C41.4912 31.5175 41.4995 47.0748 41.4995 47.0748C41.4995 47.8203 41.0784 47.9894 40.5621 47.4537L24.6404 30.9391C24.1234 30.4034 23.3668 29.9672 22.348 29.9672H19.3536C18.4121 29.9672 18 30.4697 18 30.9784C18 31.4851 18 55.8964 18 56.4058C18 56.9131 18.4832 57.397 19.228 57.397H22.2272C22.9692 57.397 23.4897 56.9925 23.4897 56.3078C23.4897 55.964 23.5049 39.5564 23.5049 39.5564C23.5049 38.813 23.9253 38.6431 24.4402 39.1802L41.0418 56.4389C41.5692 56.967 42.2097 57.397 43.3494 57.397H45.6024C46.3472 57.397 46.9553 56.7889 46.9553 56.0448V31.3194C46.9553 30.5746 46.3472 29.9679 45.6024 29.9679L42.8358 29.9672Z", fill: "currentColor" }),
@@ -822,7 +827,7 @@ function GarminIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }
 
 // src/components/icons/MarlinIcon.tsx
 import { jsx as jsx35, jsxs as jsxs14 } from "react/jsx-runtime";
-function MarlinIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }) {
+function MarlinIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsxs14(
     "svg",
     {
@@ -831,7 +836,7 @@ function MarlinIcon({ size = "1em", "aria-hidden": ariaHidden = true, ...props }
       width: size,
       height: size,
       fill: "currentColor",
-      "aria-hidden": ariaHidden,
+      ...iconA11y(props),
       ...props,
       children: [
         /* @__PURE__ */ jsx35("path", { d: "M21.6728 47.091C20.3709 48.3704 18.2908 47.5479 17.3324 46.6023C16.1365 45.4186 15.776 43.3466 17.1119 41.9993L31.7934 27.1957C32.9957 25.9823 32.4995 23.9889 31.6938 23.0411C30.888 22.0933 28.5916 21.3878 27.4721 22.5056L10.297 39.6616C7.17575 36.6227 9.75838 30.3855 12.1099 27.8757C14.8028 25.0026 17.519 22.3101 20.3645 19.6069C23.6236 16.5106 27.8389 15.3524 32.2535 15.8539L38.4323 16.5552C40.3831 16.7762 42.5862 16.3619 44.0005 14.9614L49.8803 9.14283C51.2013 7.83375 53.0248 7.59149 54.5133 8.7178C55.705 9.61885 56.7143 11.897 55.3339 13.3229L49.2824 19.5793C47.62 21.2985 46.8927 23.5894 47.1641 25.9716L47.8341 31.8582C48.2837 35.8131 47.5012 39.9783 44.7129 43.0725C41.6468 46.4748 38.4281 49.6752 35.044 52.7651C33.2204 54.4291 27.2113 56.5669 24.4399 53.834L41.2206 36.9606C42.4271 35.7472 42.1324 33.8197 41.2949 32.7019C40.4361 31.5564 38.3496 30.9317 37.0923 32.1217L31.91 37.0371L21.6749 47.091H21.6728Z", fill: "currentColor" }),
@@ -1521,9 +1526,12 @@ function Progress({
   className = "",
   ...rest
 }) {
+  const classes = ["mui-progress", value == null && "mui-progress--indeterminate", className].filter(Boolean).join(" ");
+  if (value == null) {
+    return /* @__PURE__ */ jsx42("div", { className: classes, role: "progressbar", "aria-label": label, ...rest, children: /* @__PURE__ */ jsx42("div", { className: "mui-progress__fill" }) });
+  }
   const clamped = Math.min(Math.max(value, 0), max);
   const percent = max > 0 ? clamped / max * 100 : 0;
-  const classes = ["mui-progress", className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsx42(
     "div",
     {
@@ -1555,6 +1563,7 @@ function AppBar({
 }) {
   const [open, setOpen] = useState6(false);
   const overlayRef = useRef5(null);
+  const burgerRef = useRef5(null);
   useEffect5(() => {
     if (!open || typeof document === "undefined") return;
     const prevOverflow = document.body.style.overflow;
@@ -1587,6 +1596,7 @@ function AppBar({
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = prevOverflow;
+      burgerRef.current?.focus();
     };
   }, [open]);
   const classes = ["mui-app-bar", className].filter(Boolean).join(" ");
@@ -1613,6 +1623,7 @@ function AppBar({
         "button",
         {
           type: "button",
+          ref: burgerRef,
           className: "mui-app-bar__burger",
           "aria-label": "Open menu",
           "aria-expanded": open,
@@ -1666,6 +1677,7 @@ function AppBar({
 // src/components/TableOfContents/TableOfContents.tsx
 import { useEffect as useEffect6, useRef as useRef6, useState as useState7 } from "react";
 import { jsx as jsx44 } from "react/jsx-runtime";
+var SCROLL_SETTLE_MS = 150;
 function TableOfContents({
   items,
   selector = "[data-toc-title]",
@@ -1675,43 +1687,115 @@ function TableOfContents({
   className = "",
   ...rest
 }) {
-  const [collected, setCollected] = useState7(items ?? []);
+  const [collected, setCollected] = useState7([]);
+  const [targets, setTargets] = useState7([]);
   const [activeId, setActiveId] = useState7(null);
   const smoothRef = useRef6(smooth);
   smoothRef.current = smooth;
+  const itemsRef = useRef6(items);
+  itemsRef.current = items;
+  const releaseRef = useRef6(null);
+  const list = items ?? collected;
+  const auto = items == null;
+  const itemsKey = items?.map((item) => item.id).join("\0");
   useEffect6(() => {
-    if (items != null || typeof document === "undefined") return;
-    const found = [];
-    document.querySelectorAll(selector).forEach((el) => {
-      if (!el.id) return;
-      found.push({ id: el.id, label: el.dataset.tocTitle ?? el.textContent ?? el.id });
+    if (typeof document === "undefined") return;
+    const sync = () => {
+      let els;
+      if (auto) {
+        els = Array.from(document.querySelectorAll(selector)).filter((el) => el.id);
+        const found = els.map((el) => ({
+          id: el.id,
+          label: el.dataset.tocTitle ?? el.textContent ?? el.id
+        }));
+        setCollected(
+          (prev) => prev.length === found.length && prev.every((item, i) => item.id === found[i].id && item.label === found[i].label) ? prev : found
+        );
+      } else {
+        els = (itemsRef.current ?? []).map((item) => document.getElementById(item.id)).filter((el) => el != null);
+      }
+      setTargets(
+        (prev) => prev.length === els.length && prev.every((el, i) => el === els[i]) ? prev : els
+      );
+    };
+    sync();
+    if (typeof MutationObserver === "undefined") return;
+    let frame = 0;
+    const observer = new MutationObserver(() => {
+      if (frame === 0) frame = requestAnimationFrame(() => {
+        frame = 0;
+        sync();
+      });
     });
-    setCollected(found);
-  }, [items, selector]);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ["id", "data-toc-title"]
+    });
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [auto, selector, itemsKey]);
   useEffect6(() => {
-    if (collected.length === 0 || typeof IntersectionObserver === "undefined") return;
-    const targets = collected.map((item) => document.getElementById(item.id)).filter((el) => el != null);
-    if (targets.length === 0) return;
+    if (targets.length === 0 || typeof IntersectionObserver === "undefined") return;
+    const ordered = [...targets].sort(
+      (a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+    );
+    const inBand = /* @__PURE__ */ new Set();
+    let bandTop = 0;
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting);
-        if (visible) setActiveId(visible.target.id);
+        for (const entry of entries) {
+          if (entry.isIntersecting) inBand.add(entry.target);
+          else inBand.delete(entry.target);
+          if (entry.rootBounds) bandTop = entry.rootBounds.top;
+        }
+        if (releaseRef.current) return;
+        const current = ordered.find((el) => inBand.has(el));
+        if (current) {
+          setActiveId(current.id);
+          return;
+        }
+        let above = null;
+        for (const el of ordered) {
+          if (el.getBoundingClientRect().top >= bandTop) break;
+          above = el.id;
+        }
+        setActiveId(above);
       },
       { rootMargin, threshold: 0 }
     );
-    targets.forEach((el) => observer.observe(el));
+    ordered.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [collected, rootMargin]);
-  if (collected.length === 0) return null;
+  }, [targets, rootMargin]);
+  useEffect6(() => () => releaseRef.current?.(), []);
+  if (list.length === 0) return null;
   function handleClick(event, id) {
     const target = document.getElementById(id);
     if (!target) return;
     event.preventDefault();
-    target.scrollIntoView({ behavior: smoothRef.current ? "smooth" : "auto", block: "start" });
     setActiveId(id);
+    releaseRef.current?.();
+    let timer = 0;
+    const onScroll = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(release, SCROLL_SETTLE_MS);
+    };
+    const release = () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("scroll", onScroll, true);
+      releaseRef.current = null;
+    };
+    releaseRef.current = release;
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    onScroll();
+    target.scrollIntoView({ behavior: smoothRef.current ? "smooth" : "auto", block: "start" });
   }
   const classes = ["mui-toc", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx44("nav", { className: classes, "aria-label": ariaLabel, ...rest, children: /* @__PURE__ */ jsx44("ul", { className: "mui-toc__list", children: collected.map((item) => {
+  return /* @__PURE__ */ jsx44("nav", { className: classes, "aria-label": ariaLabel, ...rest, children: /* @__PURE__ */ jsx44("ul", { className: "mui-toc__list", children: list.map((item) => {
     const active = item.id === activeId;
     return /* @__PURE__ */ jsx44("li", { className: "mui-toc__item", children: /* @__PURE__ */ jsx44(
       "a",
@@ -2110,8 +2194,84 @@ function Lightbox({
   ] });
 }
 
-// src/components/Table/Table.tsx
+// src/components/Checkbox/Checkbox.tsx
+import { useEffect as useEffect10, useRef as useRef10 } from "react";
 import { jsx as jsx50, jsxs as jsxs24 } from "react/jsx-runtime";
+function Checkbox({
+  label,
+  indeterminate = false,
+  size = "medium",
+  invalid: invalidProp = false,
+  "aria-describedby": describedByProp,
+  disabled,
+  className = "",
+  ...rest
+}) {
+  const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
+  const inputRef = useRef10(null);
+  useEffect10(() => {
+    if (inputRef.current) {
+      inputRef.current.indeterminate = indeterminate;
+    }
+  }, [indeterminate]);
+  const classes = [
+    "mui-checkbox",
+    `mui-checkbox--${size}`,
+    invalid && "mui-checkbox--invalid",
+    disabled && "mui-checkbox--disabled",
+    className
+  ].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsxs24("label", { className: classes, children: [
+    /* @__PURE__ */ jsx50(
+      "input",
+      {
+        ref: inputRef,
+        type: "checkbox",
+        className: "mui-checkbox__input",
+        disabled,
+        "aria-invalid": invalid || void 0,
+        "aria-describedby": describedBy,
+        ...rest
+      }
+    ),
+    /* @__PURE__ */ jsx50("span", { className: "mui-checkbox__box", "aria-hidden": "true", children: /* @__PURE__ */ jsxs24(
+      "svg",
+      {
+        className: "mui-checkbox__check",
+        viewBox: "0 0 16 16",
+        fill: "none",
+        xmlns: "http://www.w3.org/2000/svg",
+        children: [
+          /* @__PURE__ */ jsx50(
+            "path",
+            {
+              className: "mui-checkbox__tick",
+              d: "M3.5 8.5L6.5 11.5L12.5 4.5",
+              stroke: "currentColor",
+              strokeWidth: "2",
+              strokeLinecap: "round",
+              strokeLinejoin: "round"
+            }
+          ),
+          /* @__PURE__ */ jsx50(
+            "path",
+            {
+              className: "mui-checkbox__dash",
+              d: "M4 8H12",
+              stroke: "currentColor",
+              strokeWidth: "2",
+              strokeLinecap: "round"
+            }
+          )
+        ]
+      }
+    ) }),
+    label != null && /* @__PURE__ */ jsx50("span", { className: "mui-checkbox__label", children: label })
+  ] });
+}
+
+// src/components/Table/Table.tsx
+import { jsx as jsx51, jsxs as jsxs25 } from "react/jsx-runtime";
 function Table({
   size = "medium",
   maxHeight,
@@ -2127,16 +2287,16 @@ function Table({
     stickyHeader && "mui-table--sticky",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx50("div", { className: "mui-table-scroll", style: { maxHeight }, children: /* @__PURE__ */ jsxs24("table", { className: classes, ...rest, children: [
-    caption != null && /* @__PURE__ */ jsx50("caption", { className: "mui-table__caption", children: caption }),
+  return /* @__PURE__ */ jsx51("div", { className: "mui-table-scroll", style: { maxHeight }, children: /* @__PURE__ */ jsxs25("table", { className: classes, ...rest, children: [
+    caption != null && /* @__PURE__ */ jsx51("caption", { className: "mui-table__caption", children: caption }),
     children
   ] }) });
 }
 function TableHead({ className = "", ...rest }) {
-  return /* @__PURE__ */ jsx50("thead", { className: ["mui-table__head", className].filter(Boolean).join(" "), ...rest });
+  return /* @__PURE__ */ jsx51("thead", { className: ["mui-table__head", className].filter(Boolean).join(" "), ...rest });
 }
 function TableBody({ className = "", ...rest }) {
-  return /* @__PURE__ */ jsx50("tbody", { className: ["mui-table__body", className].filter(Boolean).join(" "), ...rest });
+  return /* @__PURE__ */ jsx51("tbody", { className: ["mui-table__body", className].filter(Boolean).join(" "), ...rest });
 }
 function TableRow({
   selected = false,
@@ -2150,7 +2310,7 @@ function TableRow({
     selected && "mui-table__row--selected",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx50("tr", { className: classes, "aria-selected": selected || void 0, ...rest });
+  return /* @__PURE__ */ jsx51("tr", { className: classes, "aria-selected": selected || void 0, ...rest });
 }
 function cellClass(base, { align = "start", tone = "default", mono = false }, className) {
   return [
@@ -2167,11 +2327,42 @@ function TableHeaderCell({
   className = "",
   ...rest
 }) {
-  return /* @__PURE__ */ jsx50("th", { scope, className: cellClass("mui-table__th", { align }, className), ...rest });
+  return /* @__PURE__ */ jsx51("th", { scope, className: cellClass("mui-table__th", { align }, className), ...rest });
 }
 function TableCell({ align, tone, mono, className = "", ...rest }) {
-  return /* @__PURE__ */ jsx50("td", { className: cellClass("mui-table__td", { align, tone, mono }, className), ...rest });
+  return /* @__PURE__ */ jsx51("td", { className: cellClass("mui-table__td", { align, tone, mono }, className), ...rest });
 }
+function nextSort(sort, key) {
+  if (sort?.key !== key) return { key, direction: "asc" };
+  return sort.direction === "asc" ? { key, direction: "desc" } : null;
+}
+function SortIcon() {
+  return /* @__PURE__ */ jsxs25("svg", { className: "mui-table__sort-icon", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsx51(
+      "path",
+      {
+        className: "mui-table__sort-asc",
+        d: "M5 6.5L8 3.5L11 6.5",
+        stroke: "currentColor",
+        strokeWidth: "1.75",
+        strokeLinecap: "round",
+        strokeLinejoin: "round"
+      }
+    ),
+    /* @__PURE__ */ jsx51(
+      "path",
+      {
+        className: "mui-table__sort-desc",
+        d: "M5 9.5L8 12.5L11 9.5",
+        stroke: "currentColor",
+        strokeWidth: "1.75",
+        strokeLinecap: "round",
+        strokeLinejoin: "round"
+      }
+    )
+  ] });
+}
+var SKELETON_WIDTHS = ["72%", "48%", "86%", "60%", "40%"];
 function DataTable({
   columns,
   rows,
@@ -2179,42 +2370,145 @@ function DataTable({
   empty = "Nothing to show.",
   onRowClick,
   isRowSelected,
+  sort,
+  onSortChange,
+  selection,
+  onSelectionChange,
+  rowLabel,
+  loading = false,
+  loadingRows = 5,
+  size = "medium",
   ...tableProps
 }) {
-  const keyOf = (row, index) => typeof rowKey === "function" ? rowKey(row, index) : rowKey != null ? String(row[rowKey]) : index;
-  return /* @__PURE__ */ jsxs24(Table, { ...tableProps, children: [
-    /* @__PURE__ */ jsx50(TableHead, { children: /* @__PURE__ */ jsx50(TableRow, { children: columns.map((column) => /* @__PURE__ */ jsx50(TableHeaderCell, { align: column.align, style: { width: column.width }, children: column.header }, column.key)) }) }),
-    /* @__PURE__ */ jsx50(TableBody, { children: rows.length === 0 ? /* @__PURE__ */ jsx50(TableRow, { children: /* @__PURE__ */ jsx50(TableCell, { colSpan: columns.length, tone: "muted", className: "mui-table__empty", children: empty }) }) : rows.map((row, index) => /* @__PURE__ */ jsx50(
-      TableRow,
-      {
-        selected: isRowSelected?.(row, index),
-        interactive: onRowClick != null,
-        tabIndex: onRowClick ? 0 : void 0,
-        onClick: onRowClick && (() => onRowClick(row, index)),
-        onKeyDown: onRowClick && ((event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            onRowClick(row, index);
-          }
-        }),
-        children: columns.map((column) => /* @__PURE__ */ jsx50(
-          TableCell,
+  const keys = rows.map(
+    (row, index) => typeof rowKey === "function" ? rowKey(row, index) : rowKey != null ? row[rowKey] : index
+  );
+  const selectable = selection != null;
+  const selected = new Set(selection);
+  const selectedCount = selectable && !loading ? keys.reduce((n, key) => n + (selected.has(key) ? 1 : 0), 0) : 0;
+  const allSelected = keys.length > 0 && selectedCount === keys.length;
+  const checkboxSize = size === "large" ? "medium" : "small";
+  const checkboxBox = checkboxSize === "small" ? "1rem" : "1.375rem";
+  const span = columns.length + (selectable ? 1 : 0);
+  const toggleAll = () => {
+    if (!selection) return;
+    if (allSelected) {
+      const visible = new Set(keys);
+      onSelectionChange?.(selection.filter((key) => !visible.has(key)));
+    } else {
+      onSelectionChange?.([...selection, ...keys.filter((key) => !selected.has(key))]);
+    }
+  };
+  const toggleRow = (key) => {
+    if (!selection) return;
+    onSelectionChange?.(
+      selected.has(key) ? selection.filter((k) => k !== key) : [...selection, key]
+    );
+  };
+  let body;
+  if (loading) {
+    body = Array.from({ length: loadingRows }, (_, r) => /* @__PURE__ */ jsxs25(TableRow, { "aria-hidden": "true", children: [
+      selectable && /* @__PURE__ */ jsx51(TableCell, { className: "mui-table__select", children: /* @__PURE__ */ jsx51(Skeleton, { width: checkboxBox, height: checkboxBox, className: "mui-table__skeleton" }) }),
+      columns.map((column, c) => /* @__PURE__ */ jsx51(TableCell, { align: column.align, children: /* @__PURE__ */ jsx51(
+        Skeleton,
+        {
+          width: SKELETON_WIDTHS[(r + c) % SKELETON_WIDTHS.length],
+          height: "1em",
+          className: "mui-table__skeleton"
+        }
+      ) }, column.key))
+    ] }, r));
+  } else if (rows.length === 0) {
+    body = /* @__PURE__ */ jsx51(TableRow, { children: /* @__PURE__ */ jsx51(TableCell, { colSpan: span, tone: "muted", className: "mui-table__empty", children: empty }) });
+  } else {
+    body = rows.map((row, index) => {
+      const key = keys[index];
+      const checked = selectable && selected.has(key);
+      return /* @__PURE__ */ jsxs25(
+        TableRow,
+        {
+          selected: checked || isRowSelected?.(row, index),
+          interactive: onRowClick != null,
+          tabIndex: onRowClick ? 0 : void 0,
+          onClick: onRowClick && (() => onRowClick(row, index)),
+          onKeyDown: onRowClick && ((event) => {
+            if (event.target !== event.currentTarget) return;
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              onRowClick(row, index);
+            }
+          }),
+          children: [
+            selectable && /* @__PURE__ */ jsx51(
+              TableCell,
+              {
+                className: "mui-table__select",
+                onClick: (event) => {
+                  event.stopPropagation();
+                  if (event.target === event.currentTarget) toggleRow(key);
+                },
+                children: /* @__PURE__ */ jsx51(
+                  Checkbox,
+                  {
+                    size: checkboxSize,
+                    "aria-label": rowLabel ? rowLabel(row, index) : `Select row ${index + 1}`,
+                    checked,
+                    onChange: () => toggleRow(key)
+                  }
+                )
+              }
+            ),
+            columns.map((column) => /* @__PURE__ */ jsx51(TableCell, { align: column.align, tone: column.tone, mono: column.mono, children: column.cell ? column.cell(row, index) : row[column.key] }, column.key))
+          ]
+        },
+        key
+      );
+    });
+  }
+  return /* @__PURE__ */ jsxs25(Table, { size, "aria-busy": loading || void 0, ...tableProps, children: [
+    /* @__PURE__ */ jsx51(TableHead, { children: /* @__PURE__ */ jsxs25(TableRow, { children: [
+      selectable && /* @__PURE__ */ jsx51(TableHeaderCell, { className: "mui-table__select", children: /* @__PURE__ */ jsx51(
+        Checkbox,
+        {
+          size: checkboxSize,
+          "aria-label": "Select all rows",
+          checked: allSelected,
+          indeterminate: selectedCount > 0 && !allSelected,
+          disabled: loading || keys.length === 0,
+          onChange: toggleAll
+        }
+      ) }),
+      columns.map((column) => {
+        const direction = sort?.key === column.key ? sort.direction : void 0;
+        return /* @__PURE__ */ jsx51(
+          TableHeaderCell,
           {
             align: column.align,
-            tone: column.tone,
-            mono: column.mono,
-            children: column.cell ? column.cell(row, index) : row[column.key]
+            style: { width: column.width },
+            "aria-sort": direction === "asc" ? "ascending" : direction === "desc" ? "descending" : void 0,
+            children: column.sortable ? /* @__PURE__ */ jsxs25(
+              "button",
+              {
+                type: "button",
+                className: ["mui-table__sort", direction && `mui-table__sort--${direction}`].filter(Boolean).join(" "),
+                onClick: () => onSortChange?.(nextSort(sort, column.key)),
+                children: [
+                  column.header,
+                  /* @__PURE__ */ jsx51(SortIcon, {})
+                ]
+              }
+            ) : column.header
           },
           column.key
-        ))
-      },
-      keyOf(row, index)
-    )) })
+        );
+      })
+    ] }) }),
+    /* @__PURE__ */ jsx51(TableBody, { children: body })
   ] });
 }
 
 // src/components/Prose/Prose.tsx
-import { jsx as jsx51 } from "react/jsx-runtime";
+import { jsx as jsx52 } from "react/jsx-runtime";
 var MARKERS = {
   disc: "disc",
   circle: "circle",
@@ -2225,7 +2519,7 @@ var MARKERS = {
 function Prose({ as: Tag = "div", marker, className = "", style, ...rest }) {
   const classes = ["mui-prose", className].filter(Boolean).join(" ");
   const markerStyle = marker ? { "--list-marker": MARKERS[marker], ...style } : style;
-  return /* @__PURE__ */ jsx51(Tag, { className: classes, style: markerStyle, ...rest });
+  return /* @__PURE__ */ jsx52(Tag, { className: classes, style: markerStyle, ...rest });
 }
 
 // src/motion.ts
@@ -2270,9 +2564,9 @@ var motionTokens = {
 };
 
 // src/components/Slider/Slider.tsx
-import { useRef as useRef10, useState as useState11 } from "react";
-import { jsx as jsx52, jsxs as jsxs25 } from "react/jsx-runtime";
-var GRIP = /* @__PURE__ */ jsx52("svg", { className: "mui-slider__grip", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx52(
+import { useRef as useRef11, useState as useState11 } from "react";
+import { jsx as jsx53, jsxs as jsxs26 } from "react/jsx-runtime";
+var GRIP = /* @__PURE__ */ jsx53("svg", { className: "mui-slider__grip", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx53(
   "path",
   {
     d: "M5.5 5v6M8 5v6M10.5 5v6",
@@ -2307,8 +2601,8 @@ function Slider({
   const isControlled = valueProp !== void 0;
   const [internal, setInternal] = useState11(() => defaultValue ?? min);
   const values = [isControlled ? valueProp : internal];
-  const trackRef = useRef10(null);
-  const thumbRefs = useRef10([]);
+  const trackRef = useRef11(null);
+  const thumbRefs = useRef11([]);
   const [dragging, setDragging] = useState11(-1);
   const span = max - min || 1;
   const places = Math.max(decimals(step), decimals(min));
@@ -2403,8 +2697,8 @@ function Slider({
     className
   ].filter(Boolean).join(" ");
   const fillEnd = percent(values[values.length - 1]);
-  return /* @__PURE__ */ jsxs25("div", { className: classes, style, children: [
-    /* @__PURE__ */ jsxs25(
+  return /* @__PURE__ */ jsxs26("div", { className: classes, style, children: [
+    /* @__PURE__ */ jsxs26(
       "div",
       {
         ref: trackRef,
@@ -2414,14 +2708,14 @@ function Slider({
         onPointerUp: endDrag,
         onPointerCancel: endDrag,
         children: [
-          /* @__PURE__ */ jsx52("div", { className: "mui-slider__track", "aria-hidden": "true", children: /* @__PURE__ */ jsx52(
+          /* @__PURE__ */ jsx53("div", { className: "mui-slider__track", "aria-hidden": "true", children: /* @__PURE__ */ jsx53(
             "div",
             {
               className: "mui-slider__fill",
               style: { "--mui-slider-at": fillEnd / 100 }
             }
           ) }),
-          values.map((v, index) => /* @__PURE__ */ jsx52(
+          values.map((v, index) => /* @__PURE__ */ jsx53(
             "button",
             {
               ref: (el) => {
@@ -2447,34 +2741,34 @@ function Slider({
         ]
       }
     ),
-    name != null && /* @__PURE__ */ jsx52("input", { type: "hidden", name, value: values[0] })
+    name != null && /* @__PURE__ */ jsx53("input", { type: "hidden", name, value: values[0] })
   ] });
 }
 
 // src/components/Alert/ToneIcon.tsx
-import { Fragment as Fragment2, jsx as jsx53, jsxs as jsxs26 } from "react/jsx-runtime";
+import { Fragment as Fragment2, jsx as jsx54, jsxs as jsxs27 } from "react/jsx-runtime";
 var PATHS = {
-  info: /* @__PURE__ */ jsxs26(Fragment2, { children: [
-    /* @__PURE__ */ jsx53("circle", { cx: "8", cy: "8", r: "6.25" }),
-    /* @__PURE__ */ jsx53("path", { d: "M8 7.25V11" }),
-    /* @__PURE__ */ jsx53("path", { d: "M8 4.9v.1" })
+  info: /* @__PURE__ */ jsxs27(Fragment2, { children: [
+    /* @__PURE__ */ jsx54("circle", { cx: "8", cy: "8", r: "6.25" }),
+    /* @__PURE__ */ jsx54("path", { d: "M8 7.25V11" }),
+    /* @__PURE__ */ jsx54("path", { d: "M8 4.9v.1" })
   ] }),
-  success: /* @__PURE__ */ jsxs26(Fragment2, { children: [
-    /* @__PURE__ */ jsx53("circle", { cx: "8", cy: "8", r: "6.25" }),
-    /* @__PURE__ */ jsx53("path", { d: "M5.25 8.25 7.1 10.1 10.75 6" })
+  success: /* @__PURE__ */ jsxs27(Fragment2, { children: [
+    /* @__PURE__ */ jsx54("circle", { cx: "8", cy: "8", r: "6.25" }),
+    /* @__PURE__ */ jsx54("path", { d: "M5.25 8.25 7.1 10.1 10.75 6" })
   ] }),
-  warning: /* @__PURE__ */ jsxs26(Fragment2, { children: [
-    /* @__PURE__ */ jsx53("path", { d: "M8 2.25 14.25 13.25H1.75Z" }),
-    /* @__PURE__ */ jsx53("path", { d: "M8 6.5v3" }),
-    /* @__PURE__ */ jsx53("path", { d: "M8 11.4v.1" })
+  warning: /* @__PURE__ */ jsxs27(Fragment2, { children: [
+    /* @__PURE__ */ jsx54("path", { d: "M8 2.25 14.25 13.25H1.75Z" }),
+    /* @__PURE__ */ jsx54("path", { d: "M8 6.5v3" }),
+    /* @__PURE__ */ jsx54("path", { d: "M8 11.4v.1" })
   ] }),
-  error: /* @__PURE__ */ jsxs26(Fragment2, { children: [
-    /* @__PURE__ */ jsx53("circle", { cx: "8", cy: "8", r: "6.25" }),
-    /* @__PURE__ */ jsx53("path", { d: "M5.9 5.9l4.2 4.2M10.1 5.9l-4.2 4.2" })
+  error: /* @__PURE__ */ jsxs27(Fragment2, { children: [
+    /* @__PURE__ */ jsx54("circle", { cx: "8", cy: "8", r: "6.25" }),
+    /* @__PURE__ */ jsx54("path", { d: "M5.9 5.9l4.2 4.2M10.1 5.9l-4.2 4.2" })
   ] })
 };
 function ToneIcon({ tone, className }) {
-  return /* @__PURE__ */ jsx53(
+  return /* @__PURE__ */ jsx54(
     "svg",
     {
       className,
@@ -2491,91 +2785,15 @@ function ToneIcon({ tone, className }) {
 }
 
 // src/components/Alert/Alert.tsx
-import { jsx as jsx54, jsxs as jsxs27 } from "react/jsx-runtime";
+import { jsx as jsx55, jsxs as jsxs28 } from "react/jsx-runtime";
 function Alert({ tone = "info", title, className = "", children, ...rest }) {
   const classes = ["mui-alert", `mui-alert--${tone}`, className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs27("div", { className: classes, role: tone === "error" ? "alert" : "status", ...rest, children: [
-    /* @__PURE__ */ jsx54(ToneIcon, { tone, className: "mui-alert__icon" }),
-    /* @__PURE__ */ jsxs27("div", { className: "mui-alert__body", children: [
-      title != null && /* @__PURE__ */ jsx54("div", { className: "mui-alert__title", children: title }),
+  return /* @__PURE__ */ jsxs28("div", { className: classes, role: tone === "error" ? "alert" : "status", ...rest, children: [
+    /* @__PURE__ */ jsx55(ToneIcon, { tone, className: "mui-alert__icon" }),
+    /* @__PURE__ */ jsxs28("div", { className: "mui-alert__body", children: [
+      title != null && /* @__PURE__ */ jsx55("div", { className: "mui-alert__title", children: title }),
       children
     ] })
-  ] });
-}
-
-// src/components/Checkbox/Checkbox.tsx
-import { useEffect as useEffect10, useRef as useRef11 } from "react";
-import { jsx as jsx55, jsxs as jsxs28 } from "react/jsx-runtime";
-function Checkbox({
-  label,
-  indeterminate = false,
-  size = "medium",
-  invalid: invalidProp = false,
-  "aria-describedby": describedByProp,
-  disabled,
-  className = "",
-  ...rest
-}) {
-  const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
-  const inputRef = useRef11(null);
-  useEffect10(() => {
-    if (inputRef.current) {
-      inputRef.current.indeterminate = indeterminate;
-    }
-  }, [indeterminate]);
-  const classes = [
-    "mui-checkbox",
-    `mui-checkbox--${size}`,
-    invalid && "mui-checkbox--invalid",
-    disabled && "mui-checkbox--disabled",
-    className
-  ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs28("label", { className: classes, children: [
-    /* @__PURE__ */ jsx55(
-      "input",
-      {
-        ref: inputRef,
-        type: "checkbox",
-        className: "mui-checkbox__input",
-        disabled,
-        "aria-invalid": invalid || void 0,
-        "aria-describedby": describedBy,
-        ...rest
-      }
-    ),
-    /* @__PURE__ */ jsx55("span", { className: "mui-checkbox__box", "aria-hidden": "true", children: /* @__PURE__ */ jsxs28(
-      "svg",
-      {
-        className: "mui-checkbox__check",
-        viewBox: "0 0 16 16",
-        fill: "none",
-        xmlns: "http://www.w3.org/2000/svg",
-        children: [
-          /* @__PURE__ */ jsx55(
-            "path",
-            {
-              className: "mui-checkbox__tick",
-              d: "M3.5 8.5L6.5 11.5L12.5 4.5",
-              stroke: "currentColor",
-              strokeWidth: "2",
-              strokeLinecap: "round",
-              strokeLinejoin: "round"
-            }
-          ),
-          /* @__PURE__ */ jsx55(
-            "path",
-            {
-              className: "mui-checkbox__dash",
-              d: "M4 8H12",
-              stroke: "currentColor",
-              strokeWidth: "2",
-              strokeLinecap: "round"
-            }
-          )
-        ]
-      }
-    ) }),
-    label != null && /* @__PURE__ */ jsx55("span", { className: "mui-checkbox__label", children: label })
   ] });
 }
 
@@ -3216,7 +3434,7 @@ var sampleSuggestions = [
 // src/components/List/List.tsx
 import { Fragment as Fragment3, jsx as jsx63, jsxs as jsxs34 } from "react/jsx-runtime";
 function List({ className = "", children, ...rest }) {
-  return /* @__PURE__ */ jsx63("div", { className: ["mui-list", className].filter(Boolean).join(" "), ...rest, children });
+  return /* @__PURE__ */ jsx63("div", { role: "list", className: ["mui-list", className].filter(Boolean).join(" "), ...rest, children });
 }
 function ListRow({
   variant = "compact",
@@ -3248,7 +3466,7 @@ function ListRow({
     ] })
   ] });
   if (href != null) {
-    return /* @__PURE__ */ jsx63(
+    return /* @__PURE__ */ jsx63("div", { role: "listitem", children: /* @__PURE__ */ jsx63(
       "a",
       {
         className: classes,
@@ -3257,9 +3475,9 @@ function ListRow({
         ...rest,
         children: inner
       }
-    );
+    ) });
   }
-  return /* @__PURE__ */ jsx63("div", { className: classes, ...rest, children: inner });
+  return /* @__PURE__ */ jsx63("div", { role: "listitem", className: classes, ...rest, children: inner });
 }
 
 // src/components/SegmentedControl/SegmentedControl.tsx

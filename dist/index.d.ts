@@ -310,14 +310,16 @@ interface TextLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 declare function TextLink({ active, size, arrow, arrowDirection, className, children, ...rest }: TextLinkProps): react.JSX.Element;
 
 interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
-    value: number;
+    /** Current amount in units of `max`. Omit for an indeterminate bar. */
+    value?: number;
     max?: number;
     /** Accessible name announced for the progress bar. */
     label?: string;
 }
 /**
  * Progress — the shared meter primitive. A slim track with a token-driven
- * fill whose width reflects the clamped percentage. Styling is driven entirely
+ * fill whose width reflects the clamped percentage; without a `value` it is
+ * indeterminate and a segment sweeps the track. Styling is driven entirely
  * by manhart-ui tokens, so it adapts across every theme the host app loads.
  */
 declare function Progress({ value, max, label, className, ...rest }: ProgressProps): react.JSX.Element;
@@ -447,6 +449,7 @@ declare function SidebarItem({ as, active, icon, className, children, ...rest }:
 
 interface SkeletonBaseProps {
     width?: number | string;
+    /** Defaults to `1em` — one line of text at the current font size. */
     height?: number | string;
     radius?: number | string;
     /** Render as a circle (for avatars/thumbnails). */
@@ -551,8 +554,14 @@ declare function TableHeaderCell({ align, scope, className, ...rest }: TableHead
 interface TableCellProps extends Omit<TdHTMLAttributes<HTMLTableCellElement>, "align">, CellOptions {
 }
 declare function TableCell({ align, tone, mono, className, ...rest }: TableCellProps): react.JSX.Element;
+type TableSortDirection = "asc" | "desc";
+/** The active sort: which column (`key`) and which way. */
+interface TableSort {
+    key: string;
+    direction: TableSortDirection;
+}
 interface DataTableColumn<T> extends CellOptions {
-    /** Stable column id (React key; future sort key). */
+    /** Stable column id: the React key, the field read when there's no `cell`, and the sort key. */
     key: string;
     /** Header content. */
     header: ReactNode;
@@ -563,6 +572,8 @@ interface DataTableColumn<T> extends CellOptions {
     cell?: (row: T, index: number) => ReactNode;
     /** Column width (any CSS length), applied to the header cell. */
     width?: string | number;
+    /** Header becomes a sort button that reports `{ key, direction }` to `onSortChange`. */
+    sortable?: boolean;
 }
 interface DataTableProps<T> extends Omit<TableProps, "children"> {
     columns: DataTableColumn<T>[];
@@ -575,12 +586,27 @@ interface DataTableProps<T> extends Omit<TableProps, "children"> {
     onRowClick?: (row: T, index: number) => void;
     /** Marks rows as selected. */
     isRowSelected?: (row: T, index: number) => boolean;
+    /** Current sort (controlled). `rows` are shown as given — sort them yourself. */
+    sort?: TableSort | null;
+    /** A sortable header was activated: asc → desc → `null` (unsorted). */
+    onSortChange?: (sort: TableSort | null) => void;
+    /** Selected row keys (controlled). Passing it adds a checkbox column. */
+    selection?: readonly Key[];
+    /** Called with the next selection when a row or the select-all checkbox toggles. */
+    onSelectionChange?: (selection: Key[]) => void;
+    /** Accessible name for a row's checkbox. Default "Select row N". */
+    rowLabel?: (row: T, index: number) => string;
+    /** Shows `Skeleton` placeholder rows instead of `rows`; marks the table `aria-busy`. */
+    loading?: boolean;
+    /** How many placeholder rows `loading` shows. */
+    loadingRows?: number;
 }
 /**
- * DataTable — a `Table` generated from typed `columns` + `rows`. The growth
- * path for sorting, selection and pagination; the primitives stay unchanged.
+ * DataTable — a `Table` generated from typed `columns` + `rows`, with
+ * controlled sorting, checkbox row selection and skeleton loading rows.
+ * The primitives stay unchanged.
  */
-declare function DataTable<T>({ columns, rows, rowKey, empty, onRowClick, isRowSelected, ...tableProps }: DataTableProps<T>): react.JSX.Element;
+declare function DataTable<T>({ columns, rows, rowKey, empty, onRowClick, isRowSelected, sort, onSortChange, selection, onSelectionChange, rowLabel, loading, loadingRows, size, ...tableProps }: DataTableProps<T>): react.JSX.Element;
 
 /** Bullet style for unordered lists. Any CSS list-style-type works via `style`
  *  (`--list-marker`); these are the named, supported ones. */
@@ -859,59 +885,59 @@ interface IconProps extends SVGProps<SVGSVGElement> {
     size?: number | string;
 }
 
-declare function ArrowIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function ArrowIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function ChevronIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function ChevronIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function MenuIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function MenuIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function CloseIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function CloseIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function GithubIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function GithubIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function GlobeIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function GlobeIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function SearchIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function SearchIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function CheckIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function CheckIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function ReactIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function ReactIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function TypeScriptIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function TypeScriptIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function SupabaseIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function SupabaseIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function AstroIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function AstroIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function SassIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function SassIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function NodeIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function NodeIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function SwiftIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function SwiftIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function BlueskyIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function BlueskyIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function DiscordIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function DiscordIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function XIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function XIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function LockIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function LockIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function SunIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function SunIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function MoonIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function MoonIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function MetalIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function MetalIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function OrangeIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function OrangeIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function SentryIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function SentryIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function AndurilIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function AndurilIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function GarminIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function GarminIcon({ size, ...props }: IconProps): react.JSX.Element;
 
-declare function MarlinIcon({ size, "aria-hidden": ariaHidden, ...props }: IconProps): react.JSX.Element;
+declare function MarlinIcon({ size, ...props }: IconProps): react.JSX.Element;
 
 /**
  * A single search suggestion. Ported 1:1 from the manhart.io / trad-directory
@@ -1039,7 +1065,8 @@ interface ListProps extends HTMLAttributes<HTMLDivElement> {
 }
 /**
  * List — the shared ruled-row container. A vertical, divider-separated stack of
- * `ListRow`s. Token-driven, so it adapts across every theme the host app loads.
+ * `ListRow`s with list semantics (`role="list"`; each row is a `listitem`).
+ * Token-driven, so it adapts across every theme the host app loads.
  * (Ported from the manhart.io Coding + Words lists.)
  */
 declare function List({ className, children, ...rest }: ListProps): react.JSX.Element;
@@ -1068,8 +1095,9 @@ type ListRowProps = ListRowBaseProps & Omit<HTMLAttributes<HTMLElement>, keyof L
 /**
  * ListRow — one row in a `List`. Two variants: `compact` (Words-style, single
  * line) and `detailed` (Coding-style, with a description). Renders as an `<a>`
- * when `href` is set, otherwise a `<div>`. Trailing content (pills, a date,
- * icons) composes into `end`.
+ * when `href` is set (wrapped in a `listitem` div, since a link can't also be
+ * a list item), otherwise a `<div role="listitem">`. Trailing content (pills,
+ * a date, icons) composes into `end`.
  */
 declare function ListRow({ variant, href, start, title, description, end, active, className, children, ...rest }: ListRowProps): react.JSX.Element;
 
@@ -1539,4 +1567,4 @@ interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
  */
 declare function AvatarGroup({ max, size, className, children, ...rest }: AvatarGroupProps): react.JSX.Element;
 
-export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Avatar, AvatarGroup, type AvatarGroupProps, type AvatarProps, type AvatarShape, type AvatarSize, type AvatarStatus, BlueskyIcon, type BreadcrumbItem, Breadcrumbs, type BreadcrumbsProps, type BreadcrumbsSize, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, Combobox, type ComboboxOption, type ComboboxProps, type ComboboxSize, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Drawer, type DrawerProps, type DrawerSide, type DrawerSize, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pagination, type PaginationProps, type PaginationSize, type PaginationVariant, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Popover, type PopoverAlign, type PopoverApi, type PopoverPlacement, type PopoverProps, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, Tooltip, type TooltipAlign, type TooltipPlacement, type TooltipProps, TypeScriptIcon, XIcon, applyTheme, avatarInitials, getStoredTheme, motionTokens, paginationRange, sampleSuggestions, toast, useSuggestionNav };
+export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Avatar, AvatarGroup, type AvatarGroupProps, type AvatarProps, type AvatarShape, type AvatarSize, type AvatarStatus, BlueskyIcon, type BreadcrumbItem, Breadcrumbs, type BreadcrumbsProps, type BreadcrumbsSize, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, Combobox, type ComboboxOption, type ComboboxProps, type ComboboxSize, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Drawer, type DrawerProps, type DrawerSide, type DrawerSize, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pagination, type PaginationProps, type PaginationSize, type PaginationVariant, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Popover, type PopoverAlign, type PopoverApi, type PopoverPlacement, type PopoverProps, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, type TableSort, type TableSortDirection, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, Tooltip, type TooltipAlign, type TooltipPlacement, type TooltipProps, TypeScriptIcon, XIcon, applyTheme, avatarInitials, getStoredTheme, motionTokens, paginationRange, sampleSuggestions, toast, useSuggestionNav };
