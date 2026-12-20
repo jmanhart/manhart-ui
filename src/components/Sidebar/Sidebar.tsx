@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import type { ElementType, HTMLAttributes, ReactNode } from "react";
 import "./sidebar.css";
 
@@ -29,11 +30,40 @@ export function Sidebar({
   children,
   ...rest
 }: SidebarProps) {
-  const classes = ["mui-sidebar", className].filter(Boolean).join(" ");
+  // Scroll shadows: show a soft shade under the header / above the footer only
+  // while nav content is hidden beyond that edge.
+  const navRef = useRef<HTMLElement>(null);
+  const [edges, setEdges] = useState({ above: false, below: false });
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const measure = () => {
+      const above = nav.scrollTop > 1;
+      const below = nav.scrollTop + nav.clientHeight < nav.scrollHeight - 1;
+      setEdges((prev) => (prev.above === above && prev.below === below ? prev : { above, below }));
+    };
+    measure();
+    nav.addEventListener("scroll", measure, { passive: true });
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(nav);
+    return () => {
+      nav.removeEventListener("scroll", measure);
+      observer?.disconnect();
+    };
+  }, []);
+
+  const classes = [
+    "mui-sidebar",
+    edges.above && "mui-sidebar--scrolled-above",
+    edges.below && "mui-sidebar--scrolled-below",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
   return (
     <aside className={classes} {...rest}>
       {header != null && <div className="mui-sidebar__header">{header}</div>}
-      <nav className="mui-sidebar__nav" aria-label={navLabel}>
+      <nav ref={navRef} className="mui-sidebar__nav" aria-label={navLabel}>
         {children}
       </nav>
       {footer != null && <div className="mui-sidebar__footer">{footer}</div>}
