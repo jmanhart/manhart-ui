@@ -39,7 +39,7 @@ Extends `HTMLAttributes<HTMLOListElement>`; spread onto the root `<ol>`.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `variant` | `"rail" \| "alternating"` (`TimelineVariant`) | `"rail"` | Line down the left / centred line with alternating sides. |
-| `card` | `boolean` | `false` | Each item's content sits on a Card surface (`--surface200`, divider border, `--radius-md`); dots still centre on the titles. |
+| `card` | `boolean` | `false` | Each item's content sits on a card (`--timeline-card-bg`: page white in light, `--surface200` in the other themes; divider border, `--radius-md`); dots still centre on the titles. |
 | `endCap` | `boolean` | `false` | A small dot closing the line below the last item. |
 | `progress` | `boolean` | `false` | Scroll-linked: the line fills to the viewport's midline and the dots it passes turn solid. |
 | `reveal` | `boolean` | `false` | Items below the fold fade up as they scroll in. Skipped under reduced motion. |
@@ -87,7 +87,7 @@ Extends `LiHTMLAttributes<HTMLLIElement>` (minus `title`); spread onto the `<li>
 (body), `--text-tertiary` (meta), `--h3-size`, `--h3-line-height`, `--p-size`,
 `--space-2/5/6/7`, `--duration-*`, `--ease-*`.
 
-`card`: `--card-bg` (fallback `--surface200`), `--card-shadow`, `--radius-md`,
+`card`: `--timeline-card-bg`, `--card-shadow`, `--radius-md`,
 `--border-width`, `--space-4/5`.
 
 Tunable on the root: `--mui-timeline-axis` (line x), `--mui-timeline-inset`

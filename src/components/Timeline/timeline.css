@@ -206,7 +206,7 @@
   box-sizing: border-box;
   margin-left: var(--mui-timeline-indent);
   padding: var(--mui-timeline-inset) var(--space-5) var(--space-5);
-  background-color: var(--card-bg, var(--surface200));
+  background-color: var(--timeline-card-bg);
   border: var(--border-width) solid var(--divider);
   border-radius: var(--radius-md);
   box-shadow: var(--card-shadow);

@@ -308,6 +308,7 @@ Every token that exists (base = light value; themes override colours). Use only 
 
 ### Other
 
+- `--timeline-card-bg`: var(--surface000)
 - `--scroll-shade`: (theme-only; no light value)
 
 Optional, if you can read files: per-theme values in `node_modules/manhart-ui/TOKENS.md`; full per-component specs in `node_modules/manhart-ui/src/components/<Name>/<Name>.md`. Everything needed to build is in this file.
@@ -2110,7 +2111,7 @@ Extends `HTMLAttributes<HTMLOListElement>`; spread onto the root `<ol>`.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `variant` | `"rail" \| "alternating"` (`TimelineVariant`) | `"rail"` | Line down the left / centred line with alternating sides. |
-| `card` | `boolean` | `false` | Each item's content sits on a Card surface (`--surface200`, divider border, `--radius-md`); dots still centre on the titles. |
+| `card` | `boolean` | `false` | Each item's content sits on a card (`--timeline-card-bg`: page white in light, `--surface200` in the other themes; divider border, `--radius-md`); dots still centre on the titles. |
 | `endCap` | `boolean` | `false` | A small dot closing the line below the last item. |
 | `progress` | `boolean` | `false` | Scroll-linked: the line fills to the viewport's midline and the dots it passes turn solid. |
 | `reveal` | `boolean` | `false` | Items below the fold fade up as they scroll in. Skipped under reduced motion. |
