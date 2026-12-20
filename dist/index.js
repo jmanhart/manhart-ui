@@ -4312,6 +4312,428 @@ function Pagination({
     }
   );
 }
+
+// src/components/Combobox/Combobox.tsx
+import { Fragment as Fragment8, useEffect as useEffect19, useId as useId8, useMemo as useMemo2, useRef as useRef19, useState as useState20 } from "react";
+import { createPortal as createPortal7 } from "react-dom";
+import { Fragment as Fragment9, jsx as jsx71, jsxs as jsxs42 } from "react/jsx-runtime";
+var PHONE = "(max-width: 640px)";
+var fold = (s) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+function highlight(label, query) {
+  if (!query) return label;
+  const at = fold(label).indexOf(fold(query));
+  if (at < 0) return label;
+  return /* @__PURE__ */ jsxs42(Fragment9, { children: [
+    label.slice(0, at),
+    /* @__PURE__ */ jsx71("mark", { className: "mui-combobox__match", children: label.slice(at, at + query.length) }),
+    label.slice(at + query.length)
+  ] });
+}
+function usePhone2(enabled) {
+  const [phone, setPhone] = useState20(false);
+  useEffect19(() => {
+    if (!enabled) return setPhone(false);
+    const query = window.matchMedia(PHONE);
+    const update = () => setPhone(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, [enabled]);
+  return phone;
+}
+var Check = () => /* @__PURE__ */ jsx71("svg", { width: "14", height: "14", viewBox: "0 0 14 14", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx71("path", { d: "M2.5 7.5 5.5 10.5 11.5 3.5", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "round", strokeLinejoin: "round" }) });
+function Combobox(props) {
+  const {
+    options,
+    placeholder,
+    onSearch,
+    debounce = 250,
+    onCreate,
+    emptyText = "No results",
+    size = "medium",
+    invalid = false,
+    disabled = false,
+    clearable = true,
+    sheet: sheetProp = true,
+    sheetTitle,
+    name,
+    id,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
+    className = ""
+  } = props;
+  const multiple = props.multiple === true;
+  const uid = useId8().replace(/:/g, "");
+  const listId = `mui-combobox-${uid}-list`;
+  const optionId = (index2) => `mui-combobox-${uid}-opt-${index2}`;
+  const initial = props.defaultValue == null ? [] : Array.isArray(props.defaultValue) ? props.defaultValue : [props.defaultValue];
+  const [valueState, setValueState] = useState20(initial);
+  const controlled = props.value !== void 0;
+  const values = controlled ? props.value == null ? [] : Array.isArray(props.value) ? props.value : [props.value] : valueState;
+  const commit = (next) => {
+    if (!controlled) setValueState(next);
+    if (multiple) props.onChange?.(next);
+    else props.onChange?.(next[0] ?? null);
+  };
+  const known = useRef19(/* @__PURE__ */ new Map());
+  for (const option of options) known.current.set(option.value, option);
+  const labelOf = (value) => known.current.get(value)?.label ?? value;
+  const [open, setOpen] = useState20(false);
+  const [query, setQuery] = useState20("");
+  const [typing, setTyping] = useState20(false);
+  const [active, setActive] = useState20(-1);
+  const [remote, setRemote] = useState20(null);
+  const [loading, setLoading] = useState20(false);
+  const phone = usePhone2(sheetProp);
+  useEffect19(() => {
+    if (!onSearch) return;
+    if (!query) {
+      setRemote(null);
+      setLoading(false);
+      return;
+    }
+    let live = true;
+    setLoading(true);
+    const timer = window.setTimeout(() => {
+      onSearch(query).then((found) => {
+        if (!live) return;
+        for (const option of found) known.current.set(option.value, option);
+        setRemote(found);
+      }).catch(() => live && setRemote([])).finally(() => live && setLoading(false));
+    }, debounce);
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+    };
+  }, [query, onSearch, debounce]);
+  const filter = typing || multiple ? query : "";
+  const results = useMemo2(() => {
+    if (onSearch) return remote ?? options;
+    if (!filter) return options;
+    const q = fold(filter);
+    return options.filter((o) => fold(o.label).includes(q) || o.description != null && fold(o.description).includes(q));
+  }, [onSearch, remote, options, filter]);
+  const ordered = useMemo2(() => {
+    const groups = /* @__PURE__ */ new Map();
+    for (const option of results) {
+      const key = option.group ?? "";
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(option);
+    }
+    const ungrouped = groups.get("") ?? [];
+    groups.delete("");
+    return { ungrouped, groups: [...groups.entries()] };
+  }, [results]);
+  const flat = [...ordered.ungrouped, ...ordered.groups.flatMap(([, list2]) => list2)];
+  const trimmed = query.trim();
+  const canCreate = !!onCreate && !!trimmed && !loading && !flat.some((o) => fold(o.label) === fold(trimmed)) && (typing || multiple);
+  const count = flat.length + (canCreate ? 1 : 0);
+  useEffect19(() => {
+    if (!open) return setActive(-1);
+    const selected = multiple ? -1 : flat.findIndex((o) => o.value === values[0]);
+    setActive(selected >= 0 && !filter ? selected : flat.findIndex((o) => !o.disabled));
+  }, [open, filter, results]);
+  const field = useRef19(null);
+  const input = useRef19(null);
+  const sheetInput = useRef19(null);
+  const list = useRef19(null);
+  const [position, setPosition] = useState20(null);
+  const [mounted, setMounted] = useState20(false);
+  useEffect19(() => setMounted(true), []);
+  const inSheet = phone && open;
+  useIsoLayoutEffect2(() => {
+    if (!open || phone) return setPosition(null);
+    let frame = 0;
+    const update = () => {
+      if (!field.current || !list.current) return;
+      const anchor = field.current.getBoundingClientRect();
+      const placed = place(anchor, list.current.getBoundingClientRect(), "bottom", "start", 6);
+      setPosition({ ...placed, width: anchor.width });
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, true);
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule, true);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [open, phone, count, loading]);
+  useEffect19(() => {
+    if (active < 0) return;
+    document.getElementById(active === flat.length ? optionId(-1) : optionId(active))?.scrollIntoView({ block: "nearest" });
+  }, [active]);
+  useEffect19(() => {
+    if (!open || phone) return;
+    const onPointer = (event) => {
+      const target = event.target;
+      if (field.current?.contains(target) || list.current?.contains(target)) return;
+      close2();
+    };
+    document.addEventListener("pointerdown", onPointer, true);
+    return () => document.removeEventListener("pointerdown", onPointer, true);
+  });
+  const close2 = () => {
+    setOpen(false);
+    setTyping(false);
+    setQuery("");
+  };
+  const choose = (option) => {
+    if (option.disabled) return;
+    if (multiple) {
+      commit(values.includes(option.value) ? values.filter((v) => v !== option.value) : [...values, option.value]);
+      setQuery("");
+      (inSheet ? sheetInput : input).current?.focus();
+    } else {
+      commit([option.value]);
+      close2();
+      input.current?.focus();
+    }
+  };
+  const create = () => {
+    const made = onCreate?.(trimmed);
+    if (made) {
+      known.current.set(made.value, made);
+      choose(made);
+    } else {
+      setQuery("");
+    }
+  };
+  const move = (delta) => {
+    if (count === 0) return;
+    let next = active;
+    for (let i = 0; i < count; i++) {
+      next = (next + delta + count) % count;
+      if (next === flat.length || !flat[next]?.disabled) break;
+    }
+    setActive(next);
+  };
+  const onKeyDown = (event) => {
+    switch (event.key) {
+      case "ArrowDown":
+        event.preventDefault();
+        if (!open) setOpen(true);
+        else move(1);
+        break;
+      case "ArrowUp":
+        event.preventDefault();
+        if (!open) setOpen(true);
+        else move(-1);
+        break;
+      case "Enter":
+        if (!open || active < 0) return;
+        event.preventDefault();
+        if (active === flat.length) create();
+        else if (flat[active]) choose(flat[active]);
+        break;
+      case "Escape":
+        if (open) {
+          event.preventDefault();
+          event.stopPropagation();
+          close2();
+        } else if (!multiple && values.length && clearable) {
+          event.preventDefault();
+          commit([]);
+        }
+        break;
+      case "Backspace":
+        if (multiple && !query && values.length) commit(values.slice(0, -1));
+        break;
+      case "Tab":
+        if (open && !inSheet) close2();
+        break;
+    }
+  };
+  const onType = (text) => {
+    setQuery(text);
+    setTyping(true);
+    if (!open) setOpen(true);
+  };
+  const clear = () => {
+    commit([]);
+    setQuery("");
+    setTyping(false);
+    input.current?.focus();
+  };
+  const hasValue = values.length > 0;
+  const inputValue = multiple ? query : typing ? query : hasValue ? labelOf(values[0]) : "";
+  const activeId = open && active >= 0 ? active === flat.length ? optionId(-1) : optionId(active) : void 0;
+  let index = -1;
+  const renderOption = (option) => {
+    index += 1;
+    const i = index;
+    const selected = values.includes(option.value);
+    return /* @__PURE__ */ jsxs42(
+      "li",
+      {
+        id: optionId(i),
+        role: "option",
+        "aria-selected": selected,
+        "aria-disabled": option.disabled || void 0,
+        className: ["mui-combobox__option", i === active && "mui-combobox__option--active"].filter(Boolean).join(" "),
+        onPointerDown: (e) => e.preventDefault(),
+        onPointerMove: () => !option.disabled && active !== i && setActive(i),
+        onClick: () => choose(option),
+        children: [
+          /* @__PURE__ */ jsx71("span", { className: "mui-combobox__check", children: selected && /* @__PURE__ */ jsx71(Check, {}) }),
+          /* @__PURE__ */ jsxs42("span", { className: "mui-combobox__text", children: [
+            /* @__PURE__ */ jsx71("span", { className: "mui-combobox__label", children: highlight(option.label, filter) }),
+            option.description && /* @__PURE__ */ jsx71("span", { className: "mui-combobox__description", children: highlight(option.description, filter) })
+          ] })
+        ]
+      },
+      option.value
+    );
+  };
+  const listbox = /* @__PURE__ */ jsxs42(
+    "ul",
+    {
+      ref: list,
+      id: listId,
+      role: "listbox",
+      "aria-label": ariaLabel ?? placeholder,
+      "aria-labelledby": ariaLabel ? void 0 : ariaLabelledBy,
+      "aria-multiselectable": multiple || void 0,
+      className: ["mui-combobox__list", `mui-combobox--${size}`, inSheet && "mui-combobox__list--sheet"].filter(Boolean).join(" "),
+      style: inSheet ? void 0 : position ? { top: position.top, left: position.left, width: position.width } : { top: 0, left: 0, width: field.current?.offsetWidth, visibility: "hidden" },
+      "data-side": inSheet ? void 0 : position?.side,
+      children: [
+        ordered.ungrouped.map(renderOption),
+        ordered.groups.map(([group, items]) => /* @__PURE__ */ jsxs42(Fragment8, { children: [
+          /* @__PURE__ */ jsx71("li", { role: "presentation", className: "mui-combobox__group", id: `mui-combobox-${uid}-g-${group}`, children: group }),
+          items.map(renderOption)
+        ] }, group)),
+        canCreate && /* @__PURE__ */ jsxs42(
+          "li",
+          {
+            id: optionId(-1),
+            role: "option",
+            "aria-selected": false,
+            className: ["mui-combobox__option", "mui-combobox__create", active === flat.length && "mui-combobox__option--active"].filter(Boolean).join(" "),
+            onPointerDown: (e) => e.preventDefault(),
+            onPointerMove: () => setActive(flat.length),
+            onClick: create,
+            children: [
+              /* @__PURE__ */ jsx71("span", { className: "mui-combobox__check", children: "+" }),
+              /* @__PURE__ */ jsxs42("span", { className: "mui-combobox__label", children: [
+                "Create \u201C",
+                trimmed,
+                "\u201D"
+              ] })
+            ]
+          }
+        ),
+        loading && /* @__PURE__ */ jsxs42("li", { role: "presentation", className: "mui-combobox__status", children: [
+          /* @__PURE__ */ jsx71("span", { className: "mui-combobox__spinner", "aria-hidden": "true" }),
+          " Searching\u2026"
+        ] }),
+        !loading && count === 0 && /* @__PURE__ */ jsx71("li", { role: "presentation", className: "mui-combobox__status", children: emptyText })
+      ]
+    }
+  );
+  const inputProps = {
+    role: "combobox",
+    "aria-expanded": open,
+    "aria-controls": listId,
+    "aria-autocomplete": "list",
+    "aria-activedescendant": activeId,
+    autoComplete: "off",
+    spellCheck: false,
+    onKeyDown
+  };
+  const tags = multiple && hasValue && /* @__PURE__ */ jsx71("ul", { className: "mui-combobox__tags", "aria-label": "Selected", children: values.map((value) => /* @__PURE__ */ jsxs42("li", { className: "mui-combobox__tag", children: [
+    /* @__PURE__ */ jsx71("span", { className: "mui-combobox__tag-label", children: labelOf(value) }),
+    /* @__PURE__ */ jsx71(
+      "button",
+      {
+        type: "button",
+        className: "mui-combobox__tag-remove",
+        "aria-label": `Remove ${labelOf(value)}`,
+        disabled,
+        onClick: () => commit(values.filter((v) => v !== value)),
+        children: /* @__PURE__ */ jsx71(CloseIcon, { size: 12 })
+      }
+    )
+  ] }, value)) });
+  return /* @__PURE__ */ jsxs42(
+    "div",
+    {
+      className: [
+        "mui-combobox",
+        `mui-combobox--${size}`,
+        open && "mui-combobox--open",
+        invalid && "mui-combobox--invalid",
+        disabled && "mui-combobox--disabled",
+        multiple && "mui-combobox--multiple",
+        className
+      ].filter(Boolean).join(" "),
+      children: [
+        /* @__PURE__ */ jsxs42("div", { ref: field, className: "mui-combobox__field", onClick: () => !disabled && input.current?.focus(), children: [
+          tags,
+          /* @__PURE__ */ jsx71(
+            "input",
+            {
+              ref: input,
+              id,
+              className: "mui-combobox__input",
+              value: inputValue,
+              placeholder: multiple && hasValue ? void 0 : placeholder,
+              disabled,
+              "aria-label": ariaLabel,
+              "aria-labelledby": ariaLabelledBy,
+              "aria-describedby": ariaDescribedBy,
+              "aria-invalid": invalid || void 0,
+              readOnly: phone,
+              inputMode: phone ? "none" : void 0,
+              ...inputProps,
+              "aria-controls": inSheet ? void 0 : listId,
+              "aria-activedescendant": inSheet ? void 0 : activeId,
+              onChange: (e) => onType(e.target.value),
+              onClick: () => !open && setOpen(true)
+            }
+          ),
+          clearable && hasValue && !disabled && /* @__PURE__ */ jsx71("button", { type: "button", className: "mui-combobox__clear", "aria-label": "Clear", onClick: clear, children: /* @__PURE__ */ jsx71(CloseIcon, { size: 14 }) }),
+          /* @__PURE__ */ jsx71("span", { className: "mui-combobox__chevron", "aria-hidden": "true", children: /* @__PURE__ */ jsx71("svg", { width: "12", height: "12", viewBox: "0 0 12 12", fill: "none", children: /* @__PURE__ */ jsx71("path", { d: "M3 4.5 6 7.5 9 4.5", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" }) }) })
+        ] }),
+        name && values.map((value) => /* @__PURE__ */ jsx71("input", { type: "hidden", name, value }, value)),
+        mounted && open && !phone && createPortal7(listbox, document.body),
+        phone && /* @__PURE__ */ jsxs42(
+          Drawer,
+          {
+            open,
+            onClose: close2,
+            side: "bottom",
+            size: "lg",
+            title: sheetTitle ?? ariaLabel ?? placeholder ?? "Choose",
+            className: "mui-combobox__sheet",
+            footer: multiple ? /* @__PURE__ */ jsx71(Button, { onClick: close2, children: "Done" }) : void 0,
+            children: [
+              /* @__PURE__ */ jsx71(
+                "input",
+                {
+                  ref: sheetInput,
+                  className: "mui-combobox__sheet-input mui-input",
+                  value: query,
+                  placeholder: "Search",
+                  "aria-label": sheetTitle ?? ariaLabel ?? placeholder ?? "Search",
+                  "data-autofocus": true,
+                  ...inputProps,
+                  onChange: (e) => onType(e.target.value)
+                }
+              ),
+              listbox
+            ]
+          }
+        )
+      ]
+    }
+  );
+}
 export {
   Alert,
   AndurilIcon,
@@ -4325,6 +4747,7 @@ export {
   Checkbox,
   ChevronIcon,
   CloseIcon,
+  Combobox,
   ContentLayout,
   CopyButton,
   CopyField,

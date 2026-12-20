@@ -3482,3 +3482,296 @@ a.mui-list-row:focus-visible {
     padding: 0;
   }
 }
+
+/* src/components/Combobox/combobox.css */
+.mui-combobox {
+  --mui-combobox-pad-y: var(--space-3);
+  --mui-combobox-pad-x: var(--space-4);
+  --mui-combobox-line: 1.5rem;
+  --mui-combobox-font: 1rem;
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.mui-combobox--small {
+  --mui-combobox-pad-y: var(--space-2);
+  --mui-combobox-pad-x: var(--space-3);
+  --mui-combobox-line: 1.25rem;
+  --mui-combobox-font: 0.875rem;
+}
+.mui-combobox--large {
+  --mui-combobox-pad-y: var(--space-4);
+  --mui-combobox-pad-x: var(--space-5);
+  --mui-combobox-line: 1.75rem;
+  --mui-combobox-font: 1.125rem;
+}
+.mui-combobox__field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--mui-combobox-line) + 2 * var(--mui-combobox-pad-y) + 4px);
+  padding: var(--mui-combobox-pad-y) calc(var(--space-7) + var(--space-5)) var(--mui-combobox-pad-y) var(--mui-combobox-pad-x);
+  position: relative;
+  border: 2px solid var(--divider);
+  border-radius: var(--radius-md);
+  background-color: var(--surface000);
+  color: var(--text-primary);
+  font-size: var(--mui-combobox-font);
+  line-height: var(--mui-combobox-line);
+  cursor: text;
+  transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+}
+.mui-combobox__field:hover {
+  border-color: var(--surface300);
+}
+.mui-combobox__field:focus-within,
+.mui-combobox--open .mui-combobox__field {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+.mui-combobox--invalid .mui-combobox__field {
+  border-color: var(--red100, var(--divider));
+}
+.mui-combobox--disabled .mui-combobox__field {
+  background-color: var(--surface100);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.mui-combobox--multiple .mui-combobox__field {
+  padding-top: calc(var(--mui-combobox-pad-y) - 4px);
+  padding-bottom: calc(var(--mui-combobox-pad-y) - 4px);
+  padding-left: calc(var(--mui-combobox-pad-x) - 4px);
+}
+.mui-combobox__input {
+  flex: 1 1 4rem;
+  min-width: 4rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+}
+.mui-combobox--multiple .mui-combobox__input {
+  padding: 4px;
+}
+.mui-combobox__input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+.mui-combobox__input:disabled {
+  cursor: not-allowed;
+}
+.mui-combobox__chevron,
+.mui-combobox__clear {
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+}
+.mui-combobox__chevron {
+  right: var(--space-3);
+  pointer-events: none;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+.mui-combobox--open .mui-combobox__chevron {
+  transform: translateY(-50%) rotate(180deg);
+}
+.mui-combobox__clear {
+  right: calc(var(--space-3) + var(--space-5));
+  padding: var(--space-1);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+}
+.mui-combobox__clear:hover {
+  background-color: var(--surface200);
+  color: var(--text-primary);
+}
+.mui-combobox__clear:focus-visible,
+.mui-combobox__tag-remove:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
+}
+.mui-combobox__tags {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mui-combobox__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: 2px var(--space-1) 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface200);
+  font-size: 0.875em;
+  line-height: 1.4;
+}
+.mui-combobox__tag-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mui-combobox__tag-remove {
+  display: inline-flex;
+  padding: 2px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.mui-combobox__tag-remove:hover {
+  background-color: var(--surface300);
+  color: var(--text-primary);
+}
+.mui-combobox__list {
+  position: fixed;
+  z-index: 1050;
+  box-sizing: border-box;
+  max-height: min(18rem, calc(100vh - 16px));
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-md);
+  background-color: var(--popover-bg);
+  box-shadow: var(--shadow-200);
+  color: var(--text-primary);
+  font-size: var(--mui-combobox-font, 1rem);
+  animation: mui-combobox-in var(--duration-fast) var(--ease-out) backwards;
+}
+.mui-combobox__list.mui-combobox--small {
+  --mui-combobox-font: 0.875rem;
+}
+.mui-combobox__list.mui-combobox--large {
+  --mui-combobox-font: 1.125rem;
+}
+.mui-combobox__list[data-side=top] {
+  --mui-combobox-from: translateY(4px);
+}
+.mui-combobox__list[data-side=bottom] {
+  --mui-combobox-from: translateY(-4px);
+}
+.mui-combobox__option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.mui-combobox__option[aria-selected=true] {
+  background-color: var(--surface200);
+}
+.mui-combobox__option--active {
+  background-color: var(--surface100);
+}
+.mui-combobox__option--active[aria-selected=true] {
+  background-color: var(--surface300);
+}
+.mui-combobox__option[aria-disabled=true] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.mui-combobox__check {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-md, 1rem);
+  height: 1.5em;
+  color: var(--text-secondary);
+}
+.mui-combobox__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+.mui-combobox__description {
+  color: var(--text-secondary);
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+.mui-combobox__match {
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.mui-combobox__create .mui-combobox__label {
+  color: var(--text-secondary);
+}
+.mui-combobox__group {
+  padding: var(--space-3) var(--space-3) var(--space-1);
+  color: var(--text-tertiary);
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.mui-combobox__group:first-child {
+  padding-top: var(--space-1);
+}
+.mui-combobox__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  color: var(--text-secondary);
+}
+.mui-combobox__spinner {
+  width: 0.875em;
+  height: 0.875em;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: mui-combobox-spin var(--duration-spin) linear infinite;
+}
+.mui-combobox__sheet .mui-drawer__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+}
+.mui-combobox__sheet-input {
+  flex: none;
+}
+.mui-combobox__list--sheet {
+  position: static;
+  max-height: none;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: none;
+  animation: none;
+}
+@keyframes mui-combobox-in {
+  from {
+    opacity: 0;
+    transform: var(--mui-combobox-from, none);
+  }
+}
+@keyframes mui-combobox-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

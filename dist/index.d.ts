@@ -1397,4 +1397,74 @@ declare function paginationRange(page: number, pageCount: number, siblings?: num
  */
 declare function Pagination({ page, pageCount, onPageChange, href, linkAs: LinkAs, linkProp, variant, siblings, showFirstLast, hasNext, prevLabel, nextLabel, total, pageSize, pageSizeOptions, onPageSizeChange, size, "aria-label": ariaLabel, className, ...rest }: PaginationProps): react.JSX.Element;
 
-export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Drawer, type DrawerProps, type DrawerSide, type DrawerSize, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pagination, type PaginationProps, type PaginationSize, type PaginationVariant, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Popover, type PopoverAlign, type PopoverApi, type PopoverPlacement, type PopoverProps, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, Tooltip, type TooltipAlign, type TooltipPlacement, type TooltipProps, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, motionTokens, paginationRange, sampleSuggestions, toast, useSuggestionNav };
+interface ComboboxOption {
+    value: string;
+    label: string;
+    /** Muted second line, e.g. an email under a name. Also searched. */
+    description?: string;
+    /** Group heading; options sharing one are listed together under it. */
+    group?: string;
+    disabled?: boolean;
+}
+type ComboboxSize = "small" | "medium" | "large";
+interface ComboboxBaseProps {
+    /** The choices. With `onSearch`, what's shown before anything is typed. */
+    options: ComboboxOption[];
+    placeholder?: string;
+    /**
+     * Server search: called (debounced) with the query; resolve to the options
+     * to show. Without it, `options` are filtered locally ("contains", ignoring
+     * case and accents, on label and description).
+     */
+    onSearch?: (query: string) => Promise<ComboboxOption[]>;
+    /** Debounce for `onSearch`, ms. Defaults to 250. */
+    debounce?: number;
+    /**
+     * Offer "Create “query”" when nothing matches exactly. Return the new option
+     * to select it (and add it to your `options`).
+     */
+    onCreate?: (query: string) => ComboboxOption | void;
+    /** Shown when nothing matches. Defaults to "No results". */
+    emptyText?: ReactNode;
+    size?: ComboboxSize;
+    invalid?: boolean;
+    disabled?: boolean;
+    /** Show a ✕ that clears the value. Defaults to true. */
+    clearable?: boolean;
+    /** On phones (≤640px) open a full-screen picker instead of a dropdown. Defaults to true. */
+    sheet?: boolean;
+    /** Heading of the phone picker. Defaults to `aria-label`, then `placeholder`. */
+    sheetTitle?: string;
+    /** Form field name: a hidden input per selected value. */
+    name?: string;
+    id?: string;
+    "aria-label"?: string;
+    "aria-labelledby"?: string;
+    "aria-describedby"?: string;
+    className?: string;
+}
+interface SingleProps {
+    multiple?: false;
+    value?: string | null;
+    defaultValue?: string | null;
+    onChange?: (value: string | null) => void;
+}
+interface MultipleProps {
+    /** Pick several values; they show as removable tags. */
+    multiple: true;
+    value?: string[];
+    defaultValue?: string[];
+    onChange?: (value: string[]) => void;
+}
+type ComboboxProps = ComboboxBaseProps & (SingleProps | MultipleProps);
+/**
+ * Combobox — type to filter a long list, pick with arrows + Enter or a click
+ * (WAI-ARIA combobox with a listbox popup). Single or `multiple` (tags), local
+ * "contains" filtering with the match highlighted or `onSearch` for server
+ * results, optional groups, descriptions and "Create". The list is portalled
+ * and flips above the field when there's no room; on phones it opens a
+ * full-screen picker.
+ */
+declare function Combobox(props: ComboboxProps): react.JSX.Element;
+
+export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, Combobox, type ComboboxOption, type ComboboxProps, type ComboboxSize, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Drawer, type DrawerProps, type DrawerSide, type DrawerSize, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pagination, type PaginationProps, type PaginationSize, type PaginationVariant, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Popover, type PopoverAlign, type PopoverApi, type PopoverPlacement, type PopoverProps, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, Tooltip, type TooltipAlign, type TooltipPlacement, type TooltipProps, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, motionTokens, paginationRange, sampleSuggestions, toast, useSuggestionNav };
