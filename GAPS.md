@@ -13,10 +13,10 @@ Build order: one component at a time, fully (spec, prompt, docs page, all four
 themes, a11y), each its own minor release.
 
 1. **Feedback / overlays**
-   - ~~**Toast**~~ — shipped 0.53.0 (beta): 3 bottom positions, 6 tones, link or button, undo, countdown, queue. Later: swipe to dismiss, `toast.promise`.
+   - ~~**Toast**~~ — shipped 0.53.0, stable in 0.55.0: 3 bottom positions, 6 tones, link or button, undo, countdown, queue. Later: swipe to dismiss, `toast.promise`.
    - ~~**Tooltip**~~ — shipped 0.54.0 (beta): 4 sides × 3 alignments, flip/shift/follow, shortcut hint, toolbar follow-on, WCAG 1.4.13. Used on the docs sidebar buttons.
-   - **Popover** (next) — anchored floating panel (filters, small forms) between Dropdown and Modal.
-   - **Drawer / Sheet** — side panel; the docs' mobile nav already fakes one.
+   - ~~**Popover**~~ — shipped 0.56.0 (beta): title + ✕, footer, 4 sides × 3 alignments, non-modal focus, controlled, bottom sheet on phones.
+   - **Drawer / Sheet** (next) — side panel; the docs' mobile nav already fakes one. Source to port: manhart.io `stats.astro` trips panel (`.trips-card`) and `Header.astro` mobile menu overlay.
 2. **Navigation / data**
    - **Pagination**, **Combobox** (typeable select for long lists), **Breadcrumbs**, **Avatar**.
    - **Table**: sorting, row selection, skeleton loading rows (see Table roadmap below).
