@@ -54,6 +54,7 @@ adds `target="_blank" rel="noopener noreferrer"`.
 - Hamburger is rendered only when `links.length > 0`; with no links there is no mobile menu at all.
 - Overlay (`position: fixed; inset: 0; z-index: 60`, fades in 0.3s): close button top-right, links large and centered, `actions` at the bottom.
 - While open: `document.body.style.overflow = "hidden"` (restored on close), focus moves to the first focusable (the close button), Tab/Shift+Tab cycle inside, Escape closes.
+- On close (any way — Escape, close button, backdrop, link click), focus returns to the hamburger.
 - Clicking a link or the backdrop (overlay itself, not its children) closes it.
 - Open state is internal; there is no controlled `open` prop.
 
@@ -62,7 +63,7 @@ adds `target="_blank" rel="noopener noreferrer"`.
 - Both link groups are `<nav aria-label="Primary">`.
 - Hamburger: `aria-label="Open menu"`, `aria-expanded`. Close: `aria-label="Close menu"`.
 - Overlay is `role="dialog" aria-modal="true"` with a focus trap.
-- Focus does **not** return to the hamburger on close.
+- Closing returns focus to the hamburger that opened it.
 
 ## Theming
 

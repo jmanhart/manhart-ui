@@ -47,9 +47,11 @@ export function AppBar({
 }: AppBarProps) {
   const [open, setOpen] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
 
   // While the overlay is open: lock body scroll, move focus in, trap Tab, and
-  // close on Escape. All listeners live only while open and are SSR-guarded.
+  // close on Escape; on close, return focus to the hamburger. All listeners
+  // live only while open and are SSR-guarded.
   useEffect(() => {
     if (!open || typeof document === "undefined") return;
     const prevOverflow = document.body.style.overflow;
@@ -85,6 +87,7 @@ export function AppBar({
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = prevOverflow;
+      burgerRef.current?.focus();
     };
   }, [open]);
 
@@ -121,6 +124,7 @@ export function AppBar({
         {links.length > 0 && (
           <button
             type="button"
+            ref={burgerRef}
             className="mui-app-bar__burger"
             aria-label="Open menu"
             aria-expanded={open}
