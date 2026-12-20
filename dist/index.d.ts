@@ -1,5 +1,5 @@
 import * as react from 'react';
-import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, ElementType, Key, TdHTMLAttributes, ThHTMLAttributes, SVGProps, KeyboardEvent } from 'react';
+import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, ElementType, Key, TdHTMLAttributes, ThHTMLAttributes, SVGProps, KeyboardEvent, LiHTMLAttributes } from 'react';
 
 type ButtonVariant = "primary" | "secondary" | "tertiary" | "accent";
 type ButtonSize = "small" | "medium" | "large";
@@ -1098,4 +1098,47 @@ interface SegmentedControlProps<T extends string = string> {
  */
 declare function SegmentedControl<T extends string = string>({ options, value, onChange, size, "aria-label": ariaLabel, fullWidth, className, }: SegmentedControlProps<T>): react.JSX.Element;
 
-export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, motionTokens, sampleSuggestions, useSuggestionNav };
+type TimelineVariant = "rail" | "alternating";
+type TimelineWeight = "micro" | "minor" | "major";
+interface TimelineProps extends HTMLAttributes<HTMLOListElement> {
+    /**
+     * `rail` — one line down the left edge, content to the right (manhart.io's
+     * resume). `alternating` — a centred line with items alternating left and
+     * right (manhart.io's main page); collapses to `rail` on narrow screens.
+     */
+    variant?: TimelineVariant;
+    /** Close the line with a small dot below the last item. */
+    endCap?: boolean;
+    /** Fill the line and the dots as the page scrolls past them (scroll-linked). */
+    progress?: boolean;
+    /** Fade each item up as it scrolls into view. Off under reduced motion. */
+    reveal?: boolean;
+    children?: ReactNode;
+}
+/**
+ * Timeline — a vertical line of dated events. Ported from manhart.io: the
+ * resume (`rail`) and the main page (`alternating`). Compose `TimelineItem`s
+ * inside. SSR-safe: the line and dots are pure CSS; `progress` and `reveal`
+ * enhance after hydration and never hide content without JavaScript.
+ */
+declare function Timeline({ variant, endCap, progress, reveal, className, children, ...rest }: TimelineProps): react.JSX.Element;
+interface TimelineItemProps extends Omit<LiHTMLAttributes<HTMLLIElement>, "title"> {
+    /** The event: a company, a version, a milestone. */
+    title: ReactNode;
+    /** Heading element for the title. Default `h3`. */
+    titleAs?: ElementType;
+    /** Link the title. */
+    href?: string;
+    /** Secondary line under the title — a date range, a location. */
+    meta?: ReactNode;
+    /** Dot size: `micro` 8px, `minor` 12px (default), `major` 32px with `icon`. */
+    weight?: TimelineWeight;
+    /** Icon or logo inside a `major` dot (an icon component, inherits colour). */
+    icon?: ReactNode;
+    /** Body: roles, bullets, notes, media. */
+    children?: ReactNode;
+}
+/** TimelineItem — one event in a `Timeline`: a dot on the line, title, meta and body. */
+declare function TimelineItem({ title, titleAs: Title, href, meta, weight, icon, className, children, ...rest }: TimelineItemProps): react.JSX.Element;
+
+export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, motionTokens, sampleSuggestions, useSuggestionNav };

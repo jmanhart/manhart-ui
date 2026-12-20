@@ -169,3 +169,11 @@ export type {
   SegmentedControlSize,
   SegmentedOption,
 } from "./components/SegmentedControl/SegmentedControl";
+
+export { Timeline, TimelineItem } from "./components/Timeline/Timeline";
+export type {
+  TimelineProps,
+  TimelineItemProps,
+  TimelineVariant,
+  TimelineWeight,
+} from "./components/Timeline/Timeline";

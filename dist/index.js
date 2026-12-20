@@ -3321,6 +3321,110 @@ function SegmentedControl({
     );
   }) });
 }
+
+// src/components/Timeline/Timeline.tsx
+import {
+  useEffect as useEffect13,
+  useRef as useRef15
+} from "react";
+import { jsx as jsx64, jsxs as jsxs35 } from "react/jsx-runtime";
+function Timeline({
+  variant = "rail",
+  endCap = false,
+  progress = false,
+  reveal = false,
+  className = "",
+  children,
+  ...rest
+}) {
+  const ref = useRef15(null);
+  useEffect13(() => {
+    const root = ref.current;
+    if (!progress || !root) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const dots = root.querySelectorAll(":scope > li > .mui-timeline__dot");
+      if (!dots.length) return;
+      const box = root.getBoundingClientRect();
+      const centre = (d) => {
+        const r = d.getBoundingClientRect();
+        return r.top + r.height / 2;
+      };
+      const start = centre(dots[0]);
+      const end = centre(dots[dots.length - 1]);
+      const edge = window.innerHeight / 2;
+      root.style.setProperty("--mui-timeline-fill-top", `${start - box.top}px`);
+      root.style.setProperty("--mui-timeline-fill", `${Math.max(0, Math.min(edge, end) - start)}px`);
+      dots.forEach((d) => d.classList.toggle("mui-timeline__dot--active", centre(d) <= edge));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true, capture: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule, { capture: true });
+      window.removeEventListener("resize", schedule);
+    };
+  }, [progress, children]);
+  useEffect13(() => {
+    const root = ref.current;
+    if (!reveal || !root || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const items = [...root.querySelectorAll(":scope > .mui-timeline__item")];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add("mui-timeline__item--visible");
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.1 }
+    );
+    for (const item of items) {
+      if (item.getBoundingClientRect().top < window.innerHeight) {
+        item.classList.add("mui-timeline__item--visible");
+      } else {
+        io.observe(item);
+      }
+    }
+    root.classList.add("mui-timeline--reveal");
+    return () => {
+      io.disconnect();
+      root.classList.remove("mui-timeline--reveal");
+    };
+  }, [reveal, children]);
+  const classes = ["mui-timeline", `mui-timeline--${variant}`, progress && "mui-timeline--progress", className].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsxs35("ol", { ref, className: classes, ...rest, children: [
+    children,
+    endCap && /* @__PURE__ */ jsx64("li", { className: "mui-timeline__cap", "aria-hidden": "true", children: /* @__PURE__ */ jsx64("span", { className: "mui-timeline__dot mui-timeline__dot--minor" }) })
+  ] });
+}
+function TimelineItem({
+  title,
+  titleAs: Title = "h3",
+  href,
+  meta,
+  weight = "minor",
+  icon,
+  className = "",
+  children,
+  ...rest
+}) {
+  const classes = ["mui-timeline__item", `mui-timeline__item--${weight}`, className].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsxs35("li", { className: classes, ...rest, children: [
+    /* @__PURE__ */ jsx64("span", { className: `mui-timeline__dot mui-timeline__dot--${weight}`, "aria-hidden": "true", children: weight === "major" && icon }),
+    /* @__PURE__ */ jsxs35("div", { className: "mui-timeline__content", children: [
+      /* @__PURE__ */ jsx64(Title, { className: "mui-timeline__title", children: href ? /* @__PURE__ */ jsx64("a", { className: "mui-timeline__link", href, children: title }) : title }),
+      meta != null && /* @__PURE__ */ jsx64("p", { className: "mui-timeline__meta", children: meta }),
+      children != null && /* @__PURE__ */ jsx64("div", { className: "mui-timeline__body", children })
+    ] })
+  ] });
+}
 export {
   Alert,
   AndurilIcon,
@@ -3397,6 +3501,8 @@ export {
   TextLink,
   Textarea,
   ThemeToggle,
+  Timeline,
+  TimelineItem,
   TypeScriptIcon,
   XIcon,
   applyTheme,
