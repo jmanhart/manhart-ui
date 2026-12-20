@@ -28,6 +28,13 @@
   --toast-bg: var(--surface200); /* Toast surface: page white in light, raised elsewhere */
   --tooltip-bg: var(--surface200); /* Tooltip surface: page white in light, raised elsewhere */
   --popover-bg: var(--surface200); /* Popover surface: page white in light, raised elsewhere */
+  /* Avatar initials hues, picked per name. Single-hue themes map them all to the text colour. */
+  --avatar-1: var(--blue200);
+  --avatar-2: var(--green200);
+  --avatar-3: var(--violet200);
+  --avatar-4: var(--amber200);
+  --avatar-5: var(--rose200);
+  --avatar-6: var(--teal200);
   --card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.6);
 
   --shadow-100: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.3);
