@@ -1,10 +1,12 @@
-import { Children, cloneElement, isValidElement, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { Children, cloneElement, isValidElement, useEffect, useId, useRef, useState } from "react";
 import type { FocusEvent, KeyboardEvent as ReactKeyboardEvent, PointerEvent, ReactElement, ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { chain, place, useIsoLayoutEffect } from "../../lib/anchor";
+import type { AnchorAlign, AnchorPosition, AnchorSide } from "../../lib/anchor";
 import "./tooltip.css";
 
-export type TooltipPlacement = "top" | "bottom" | "left" | "right";
-export type TooltipAlign = "start" | "center" | "end";
+export type TooltipPlacement = AnchorSide;
+export type TooltipAlign = AnchorAlign;
 
 export interface TooltipProps {
   /** The label. Short, plain text; interactive content belongs in a Popover. */
@@ -28,7 +30,6 @@ export interface TooltipProps {
 }
 
 const GAP = 8; // trigger ↔ tooltip
-const EDGE = 8; // tooltip ↔ viewport edge
 const CLOSE_GRACE = 100; // ms to move the pointer from trigger onto the tooltip
 const SKIP_WINDOW = 300; // ms after a close during which the next tooltip opens instantly
 
@@ -37,49 +38,7 @@ const SKIP_WINDOW = 300; // ms after a close during which the next tooltip opens
 let lastClosedAt = 0;
 const openTooltips = new Set<() => void>();
 
-const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
-
-const OPPOSITE: Record<TooltipPlacement, TooltipPlacement> = { top: "bottom", bottom: "top", left: "right", right: "left" };
-
-interface Position {
-  top: number;
-  left: number;
-  side: TooltipPlacement;
-}
-
-function place(trigger: DOMRect, tip: DOMRect, placement: TooltipPlacement, align: TooltipAlign): Position {
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const fits = (side: TooltipPlacement) =>
-    side === "top"
-      ? trigger.top - GAP - tip.height >= EDGE
-      : side === "bottom"
-        ? trigger.bottom + GAP + tip.height <= vh - EDGE
-        : side === "left"
-          ? trigger.left - GAP - tip.width >= EDGE
-          : trigger.right + GAP + tip.width <= vw - EDGE;
-  const side = fits(placement) || !fits(OPPOSITE[placement]) ? placement : OPPOSITE[placement];
-  const vertical = side === "top" || side === "bottom";
-
-  const cross = (start: number, length: number, size: number) =>
-    align === "start" ? start : align === "end" ? start + length - size : start + (length - size) / 2;
-  const clamp = (value: number, size: number, max: number) => Math.min(Math.max(value, EDGE), max - size - EDGE);
-
-  if (vertical) {
-    const top = side === "top" ? trigger.top - GAP - tip.height : trigger.bottom + GAP;
-    return { side, top, left: clamp(cross(trigger.left, trigger.width, tip.width), tip.width, vw) };
-  }
-  const left = side === "left" ? trigger.left - GAP - tip.width : trigger.right + GAP;
-  return { side, left, top: clamp(cross(trigger.top, trigger.height, tip.height), tip.height, vh) };
-}
-
 type Handler<E> = ((event: E) => void) | undefined;
-const chain =
-  <E,>(theirs: Handler<E>, ours: (event: E) => void) =>
-  (event: E) => {
-    theirs?.(event);
-    ours(event);
-  };
 
 /**
  * Tooltip — a short label for the element it wraps, on hover (after `delay`)
@@ -103,7 +62,7 @@ export function Tooltip({
   const [openState, setOpenState] = useState(false);
   const open = !disabled && (openProp ?? openState);
   const [mounted, setMounted] = useState(false);
-  const [position, setPosition] = useState<Position | null>(null);
+  const [position, setPosition] = useState<AnchorPosition | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const tip = useRef<HTMLDivElement | null>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -154,7 +113,7 @@ export function Tooltip({
     let frame = 0;
     const update = () => {
       if (!trigger.current || !tip.current) return;
-      setPosition(place(trigger.current.getBoundingClientRect(), tip.current.getBoundingClientRect(), placement, align));
+      setPosition(place(trigger.current.getBoundingClientRect(), tip.current.getBoundingClientRect(), placement, align, GAP));
     };
     const schedule = () => {
       cancelAnimationFrame(frame);
