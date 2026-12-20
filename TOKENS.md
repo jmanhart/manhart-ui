@@ -188,6 +188,7 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` |  |  |  |
 | `--ease-in` | `cubic-bezier(0.7, 0, 0.84, 0)` |  |  |  |
 | `--ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` |  |  |  |
+| `--ease-spring` | `cubic-bezier(0.34, 1.4, 0.64, 1)` |  |  |  |
 
 ## Scrollbar
 

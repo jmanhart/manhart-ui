@@ -618,6 +618,8 @@ declare const ease: {
     readonly in: readonly [0.7, 0, 0.84, 0];
     /** Moving between two places. */
     readonly inOut: readonly [0.65, 0, 0.35, 1];
+    /** Light spring as a curve: overshoots ~5% and settles (CSS `--ease-spring`). */
+    readonly spring: readonly [0.34, 1.4, 0.64, 1];
 };
 type MotionDuration = keyof typeof duration;
 type MotionEase = keyof typeof ease;
@@ -646,6 +648,8 @@ declare const motionTokens: {
         readonly in: readonly [0.7, 0, 0.84, 0];
         /** Moving between two places. */
         readonly inOut: readonly [0.65, 0, 0.35, 1];
+        /** Light spring as a curve: overshoots ~5% and settles (CSS `--ease-spring`). */
+        readonly spring: readonly [0.34, 1.4, 0.64, 1];
     };
     /** Hover / focus / toggle state changes. */
     readonly state: {
@@ -666,6 +670,13 @@ declare const motionTokens: {
     readonly move: {
         readonly duration: 0.3;
         readonly ease: readonly [0.65, 0, 0.35, 1];
+    };
+    /** A real physics spring with a little give — for drags, toggles, playful
+     *  arrivals. Settles in about `duration.slow`. */
+    readonly spring: {
+        readonly type: "spring";
+        readonly bounce: 0.25;
+        readonly duration: 0.4;
     };
 };
 

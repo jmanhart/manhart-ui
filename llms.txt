@@ -1,4 +1,4 @@
-# manhart-ui 0.48.0 — build with this kit
+# manhart-ui 0.49.0 — build with this kit
 
 You are building UI with manhart-ui, a token-driven React design system. Use its components and tokens instead of writing your own buttons, fields, menus, cards or colours.
 
@@ -98,10 +98,10 @@ framework; the storage key is `"manhart-theme"`):
 - **Motion:** transitions use `--duration-fast` (180ms, state changes) /
   `--duration-medium` (300ms, enter / exit) / `--duration-slow` (400ms) and
   `--ease-standard` / `--ease-out` (entering) / `--ease-in` (leaving) /
-  `--ease-in-out` (moving). Never hard-code a duration; the tokens drop to 0
+  `--ease-in-out` (moving) / `--ease-spring` (light overshoot). Never hard-code a duration; the tokens drop to 0
   under `prefers-reduced-motion`. Framer Motion is optional and not a kit
   dependency: if the app uses it, pass `motionTokens.enter` / `.exit` /
-  `.state` / `.move` (from "manhart-ui") as `transition`, inside
+  `.state` / `.move` / `.spring` (from "manhart-ui") as `transition`, inside
   `<MotionConfig reducedMotion="user">`.
 - **Long-form content** (Markdown, case studies, release notes): wrap it in
   `<Prose>` (or `class="mui-prose"`) so plain `ul` / `ol` / `blockquote` / `hr`
@@ -298,6 +298,7 @@ Every token that exists (base = light value; themes override colours). Use only 
 - `--ease-out`: cubic-bezier(0.16, 1, 0.3, 1)
 - `--ease-in`: cubic-bezier(0.7, 0, 0.84, 0)
 - `--ease-in-out`: cubic-bezier(0.65, 0, 0.35, 1)
+- `--ease-spring`: cubic-bezier(0.34, 1.4, 0.64, 1)
 
 ### Scrollbar
 

@@ -2216,7 +2216,9 @@ var ease = {
   /** Leaving: gentle start, quick exit. */
   in: [0.7, 0, 0.84, 0],
   /** Moving between two places. */
-  inOut: [0.65, 0, 0.35, 1]
+  inOut: [0.65, 0, 0.35, 1],
+  /** Light spring as a curve: overshoots ~5% and settles (CSS `--ease-spring`). */
+  spring: [0.34, 1.4, 0.64, 1]
 };
 var motionTokens = {
   duration,
@@ -2228,7 +2230,10 @@ var motionTokens = {
   /** Something leaving. Slightly quicker than entering. */
   exit: { duration: duration.fast, ease: ease.in },
   /** Moving or resizing between two positions. */
-  move: { duration: duration.medium, ease: ease.inOut }
+  move: { duration: duration.medium, ease: ease.inOut },
+  /** A real physics spring with a little give — for drags, toggles, playful
+   *  arrivals. Settles in about `duration.slow`. */
+  spring: { type: "spring", bounce: 0.25, duration: duration.slow }
 };
 
 // src/components/Slider/Slider.tsx
