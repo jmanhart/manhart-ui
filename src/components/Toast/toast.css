@@ -106,7 +106,7 @@
 }
 
 .mui-toast__spinner {
-  animation: mui-toast-spin 0.8s linear infinite;
+  animation: mui-toast-spin var(--duration-spin) linear infinite;
 }
 
 .mui-toast__body {
@@ -221,8 +221,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mui-toast__spinner {
-    animation-duration: 2.4s;
-  }
-}

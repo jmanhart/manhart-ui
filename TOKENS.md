@@ -184,6 +184,8 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--duration-fast` | `180ms` |  |  |  |
 | `--duration-medium` | `300ms` |  |  |  |
 | `--duration-slow` | `400ms` |  |  |  |
+| `--duration-spin` | `0.8s` |  |  |  |
+| `--duration-shimmer` | `1.5s` |  |  |  |
 | `--ease-standard` | `ease` |  |  |  |
 | `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` |  |  |  |
 | `--ease-in` | `cubic-bezier(0.7, 0, 0.84, 0)` |  |  |  |

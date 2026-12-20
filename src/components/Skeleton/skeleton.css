@@ -11,7 +11,7 @@
   );
   background-size: 200% 100%;
   border-radius: var(--radius-sm);
-  animation: mui-skeleton-shimmer 1.5s ease-in-out infinite;
+  animation: mui-skeleton-shimmer var(--duration-shimmer) ease-in-out infinite;
 }
 
 .mui-skeleton--circle {

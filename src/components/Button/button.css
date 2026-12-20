@@ -118,7 +118,7 @@
   border: 2px solid transparent;
   border-top: 2px solid currentColor;
   border-radius: 50%;
-  animation: mui-button-spin 1s linear infinite;
+  animation: mui-button-spin var(--duration-spin) linear infinite;
 }
 @keyframes mui-button-spin {
   to {
