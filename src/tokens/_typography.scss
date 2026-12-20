@@ -42,4 +42,13 @@
   /* Small uppercase label/chip scale */
   --label-size: 0.75rem;
   --label-tracking: 0.05em;
+
+  /* Lists (styled inside Prose / .mui-prose). Markers take any CSS
+     list-style-type: a keyword (disc, circle, square, decimal, lower-alpha…)
+     or a quoted string ("– "). Colour lives in Prose (falls back per theme). */
+  --list-marker: disc;
+  --list-marker-nested: circle;
+  --list-marker-ordered: decimal;
+  --list-indent: 1.5em;
+  --list-item-gap: 0.5em;
 }

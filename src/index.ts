@@ -119,6 +119,9 @@ export type {
   DataTableProps,
 } from "./components/Table/Table";
 
+export { Prose } from "./components/Prose/Prose";
+export type { ProseProps, ProseMarker } from "./components/Prose/Prose";
+
 export { motionTokens } from "./motion";
 export type { MotionDuration, MotionEase } from "./motion";
 

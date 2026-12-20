@@ -1,0 +1,69 @@
+/* Prose — typographic styles for long-form content. Borrowed from manhart.io's
+   global list / blockquote / hr rules, scoped under .mui-prose and limited to
+   elements without a class so kit components inside are never restyled.
+   Every value comes from manhart-ui tokens. */
+
+/* ---- Lists ---- */
+.mui-prose :where(ul, ol):not([class]) {
+  margin: 0 0 var(--space-4);
+  padding-inline-start: var(--list-indent);
+  list-style-position: outside;
+}
+
+.mui-prose :where(ul):not([class]) {
+  list-style-type: var(--list-marker);
+}
+
+.mui-prose :where(ol):not([class]) {
+  list-style-type: var(--list-marker-ordered);
+}
+
+/* Nested bullets step down (disc → circle); nested lists sit tight. */
+.mui-prose :where(li) :where(ul):not([class]) {
+  list-style-type: var(--list-marker-nested);
+}
+
+.mui-prose :where(li) :where(ul, ol):not([class]) {
+  margin: var(--list-item-gap) 0 0;
+}
+
+.mui-prose :where(ul, ol):not([class]) > li {
+  margin-bottom: var(--list-item-gap);
+  padding-inline-start: 0.25em;
+  font-size: var(--p-size);
+  line-height: var(--body-line-height);
+  text-wrap: pretty;
+}
+
+.mui-prose :where(ul, ol):not([class]) > li:last-child {
+  margin-bottom: 0;
+}
+
+.mui-prose :where(ul, ol):not([class]) > li::marker {
+  color: var(--list-marker-color, var(--text-tertiary));
+}
+
+/* Ordered numbers line up and read as data. */
+.mui-prose :where(ol):not([class]) > li::marker {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Blockquote ---- */
+.mui-prose :where(blockquote):not([class]) {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-1) 0 var(--space-1) var(--space-4);
+  border-left: 4px solid var(--divider);
+  color: var(--text-secondary);
+}
+
+.mui-prose :where(blockquote):not([class]) > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---- Rule ---- */
+.mui-prose :where(hr):not([class]) {
+  height: 0;
+  margin: var(--space-6) 0;
+  border: none;
+  border-top: var(--border-width) solid var(--divider);
+}
