@@ -13,6 +13,8 @@ interface ModalBaseProps {
   size?: ModalSize;
   closeOnBackdrop?: boolean;
   closeOnEscape?: boolean;
+  /** Action row pinned under the body, right-aligned (e.g. Cancel + Confirm). */
+  footer?: ReactNode;
 }
 
 export type ModalProps = ModalBaseProps &
@@ -20,12 +22,22 @@ export type ModalProps = ModalBaseProps &
 
 let labelCounter = 0;
 
+const FOCUSABLE =
+  'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
+
+function focusables(root: HTMLElement): HTMLElement[] {
+  return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+    (el) => !el.closest("[inert]") && el.getClientRects().length > 0,
+  );
+}
+
 /**
  * Modal — the shared dialog primitive. Styling is driven entirely by
  * manhart-ui tokens, so it adapts across every theme the host app loads.
  * Headless and dependency-free: renders a scrim-backed panel into a portal
- * on `document.body`, with backdrop-click, Escape, focus and body-scroll
- * handling built in. App-specific content composes inside via `children`.
+ * on `document.body`, with backdrop-click, Escape, body-scroll lock and modal
+ * focus (moved in on open, trapped while open, returned to the opener on
+ * close). App-specific content composes inside via `children` + `footer`.
  */
 export function Modal({
   open,
@@ -34,6 +46,7 @@ export function Modal({
   size = "md",
   closeOnBackdrop = true,
   closeOnEscape = true,
+  footer,
   className = "",
   children,
   ...rest
@@ -45,26 +58,53 @@ export function Modal({
     labelIdRef.current = `mui-modal-title-${labelCounter}`;
   }
 
+  // Open: lock scroll, remember the opener, move focus in ([data-autofocus]
+  // first, else the panel). Close/unmount: restore scroll and the opener's focus.
   useEffect(() => {
-    if (!open) return;
-    panelRef.current?.focus();
-    if (typeof document !== "undefined") {
-      const previousOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      return () => {
-        document.body.style.overflow = previousOverflow;
-      };
-    }
+    if (!open || typeof document === "undefined") return;
+    const opener = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const panel = panelRef.current;
+    const initial = panel?.querySelector<HTMLElement>("[data-autofocus], [autofocus]");
+    (initial ?? panel)?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (opener?.isConnected) opener.focus();
+    };
   }, [open]);
 
+  // Escape closes; Tab / Shift+Tab cycle inside the panel.
   useEffect(() => {
-    if (!open || !closeOnEscape) return;
-    if (typeof window === "undefined") return;
+    if (!open || typeof document === "undefined") return;
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        if (closeOnEscape) onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const items = focusables(panel);
+      if (items.length === 0) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      const outside = !panel.contains(active);
+      if (event.shiftKey && (active === first || active === panel || outside)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || outside)) {
+        event.preventDefault();
+        first.focus();
+      }
     }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
   }, [open, closeOnEscape, onClose]);
 
   if (!open) return null;
@@ -122,6 +162,7 @@ export function Modal({
           </div>
         )}
         {children}
+        {footer != null && <div className="mui-modal__footer">{footer}</div>}
       </div>
     </div>,
     document.body,
