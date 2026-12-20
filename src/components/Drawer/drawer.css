@@ -1,0 +1,239 @@
+/* Drawer — namespaced (mui-) edge panel. Every value comes from manhart-ui
+   tokens: --popover-bg (page white in light, raised elsewhere), divider edge,
+   the large overlay shadow. The backdrop matches Modal's scrim. */
+
+.mui-drawer__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.6);
+  animation: mui-drawer-fade-in var(--duration-medium) var(--ease-out) backwards;
+}
+
+.mui-drawer__backdrop[data-state="closed"] {
+  animation: mui-drawer-fade-out var(--duration-medium) var(--ease-in) forwards;
+}
+
+.mui-drawer {
+  --mui-drawer-size: 28rem;
+  --mui-drawer-from: translateX(100%);
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--popover-bg);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-300);
+  /* Snap back / slide out after a swipe; none while the finger is down. */
+  transition: transform var(--duration-fast) var(--ease-out);
+  animation: mui-drawer-in var(--duration-medium) var(--ease-out) backwards;
+}
+
+.mui-drawer[data-dragging] {
+  transition: none;
+}
+
+.mui-drawer[data-state="closed"] {
+  animation: mui-drawer-out var(--duration-medium) var(--ease-in) forwards;
+}
+
+/* The panel only takes focus as a landing spot; it isn't a control. */
+.mui-drawer:focus {
+  outline: none;
+}
+
+/* ---- Sizes: width on the left / right, height on the top / bottom ---- */
+.mui-drawer--sm {
+  --mui-drawer-size: 20rem;
+}
+
+.mui-drawer--md {
+  --mui-drawer-size: 28rem;
+}
+
+.mui-drawer--lg {
+  --mui-drawer-size: 40rem;
+}
+
+.mui-drawer--top.mui-drawer--sm,
+.mui-drawer--bottom.mui-drawer--sm {
+  --mui-drawer-size: 16rem;
+}
+
+.mui-drawer--top.mui-drawer--md,
+.mui-drawer--bottom.mui-drawer--md {
+  --mui-drawer-size: 24rem;
+}
+
+.mui-drawer--top.mui-drawer--lg,
+.mui-drawer--bottom.mui-drawer--lg {
+  --mui-drawer-size: 36rem;
+}
+
+/* ---- Edges. Always leave a 3rem strip of page showing. ---- */
+.mui-drawer--left,
+.mui-drawer--right {
+  top: 0;
+  bottom: 0;
+  width: min(var(--mui-drawer-size), calc(100vw - 3rem));
+  height: 100dvh;
+  touch-action: pan-y; /* the body scrolls; a sideways drag is a swipe */
+}
+
+/* touch-action stops at a scroll container, so the scrolling body needs its own. */
+.mui-drawer--left .mui-drawer__body,
+.mui-drawer--right .mui-drawer__body {
+  touch-action: pan-y;
+}
+
+.mui-drawer--left {
+  left: 0;
+  border-right: var(--border-width) solid var(--divider);
+  --mui-drawer-from: translateX(-100%);
+}
+
+.mui-drawer--right {
+  right: 0;
+  border-left: var(--border-width) solid var(--divider);
+  --mui-drawer-from: translateX(100%);
+}
+
+.mui-drawer--top,
+.mui-drawer--bottom {
+  left: 0;
+  right: 0;
+  height: min(var(--mui-drawer-size), calc(100dvh - 3rem));
+}
+
+.mui-drawer--top {
+  top: 0;
+  border-bottom: var(--border-width) solid var(--divider);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  --mui-drawer-from: translateY(-100%);
+}
+
+.mui-drawer--bottom {
+  bottom: 0;
+  border-top: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  --mui-drawer-from: translateY(100%);
+}
+
+/* Non-modal: no backdrop, so a shadow alone separates it from the page. */
+.mui-drawer--floating {
+  box-shadow: var(--shadow-200);
+}
+
+/* ---- Grab handle (top / bottom with swipe) ---- */
+.mui-drawer__handle {
+  flex: none;
+  align-self: center;
+  width: 2.5rem;
+  height: 4px;
+  margin: var(--space-2) 0 0;
+  border-radius: 999px;
+  background-color: var(--divider);
+  touch-action: none;
+}
+
+/* On a top drawer the handle sits on its inner (bottom) edge. */
+.mui-drawer--top .mui-drawer__handle {
+  order: 1;
+  margin: 0 0 var(--space-2);
+}
+
+.mui-drawer--swipe.mui-drawer--top .mui-drawer__header,
+.mui-drawer--swipe.mui-drawer--bottom .mui-drawer__header {
+  touch-action: none;
+}
+
+/* ---- Header / body / footer ---- */
+.mui-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex: none;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: var(--border-width) solid var(--divider);
+}
+
+.mui-drawer__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.mui-drawer__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: var(--space-1);
+  margin: calc(var(--space-1) * -1);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.mui-drawer__close:hover {
+  background-color: var(--surface200);
+  color: var(--text-primary);
+}
+
+.mui-drawer__close:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.mui-drawer__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-5);
+}
+
+.mui-drawer__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  flex: none;
+  padding: var(--space-4) var(--space-5);
+  border-top: var(--border-width) solid var(--divider);
+}
+
+@keyframes mui-drawer-in {
+  from {
+    transform: var(--mui-drawer-from);
+  }
+}
+
+@keyframes mui-drawer-out {
+  to {
+    transform: var(--mui-drawer-from);
+  }
+}
+
+@keyframes mui-drawer-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mui-drawer-fade-out {
+  to {
+    opacity: 0;
+  }
+}

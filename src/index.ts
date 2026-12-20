@@ -194,3 +194,6 @@ export type { TooltipProps, TooltipPlacement, TooltipAlign } from "./components/
 
 export { Popover } from "./components/Popover/Popover";
 export type { PopoverProps, PopoverPlacement, PopoverAlign, PopoverApi } from "./components/Popover/Popover";
+
+export { Drawer } from "./components/Drawer/Drawer";
+export type { DrawerProps, DrawerSide, DrawerSize } from "./components/Drawer/Drawer";
