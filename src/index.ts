@@ -200,3 +200,6 @@ export type { DrawerProps, DrawerSide, DrawerSize } from "./components/Drawer/Dr
 
 export { Pagination, paginationRange } from "./components/Pagination/Pagination";
 export type { PaginationProps, PaginationVariant, PaginationSize } from "./components/Pagination/Pagination";
+
+export { Combobox } from "./components/Combobox/Combobox";
+export type { ComboboxProps, ComboboxOption, ComboboxSize } from "./components/Combobox/Combobox";
