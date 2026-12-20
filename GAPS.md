@@ -7,6 +7,29 @@ two consumers are the priority.
 
 Format: `[status] title — what's needed · seen in (apps) · notes`.
 
+## Road to 1.0 (agreed 2026-12-19)
+
+Build order: one component at a time, fully (spec, prompt, docs page, all four
+themes, a11y), each its own minor release.
+
+1. **Feedback / overlays**
+   - **Toast** (next) — transient "Saved" / "Copied" / error notices; queue, auto-dismiss, actions.
+   - **Tooltip** — labels for icon-only buttons; hover + focus, a11y-correct.
+   - **Popover** — anchored floating panel (filters, small forms) between Dropdown and Modal.
+   - **Drawer / Sheet** — side panel; the docs' mobile nav already fakes one.
+2. **Navigation / data**
+   - **Pagination**, **Combobox** (typeable select for long lists), **Breadcrumbs**, **Avatar**.
+   - **Table**: sorting, row selection, skeleton loading rows (see Table roadmap below).
+3. **Reliability debt** (one patch release): AppBar focus return; TableOfContents
+   live re-collect + active-item-on-click bug; Skeleton default height;
+   Progress indeterminate; icon `aria-label`; List `role="list"`;
+   `package.json` in `exports`.
+4. **Trust**: visual regression + axe in CI across all four themes; CI check that
+   spec examples compile; then **1.0** once one or two real apps depend on the kit
+   (the Changelog rail starts listing major versions).
+5. **Nice to have**: promote the docs ⌘K CommandPalette, `Kbd`, `Button` `href`,
+   Pirata One consistency in metal headings.
+
 ## Open
 
 - **[todo] Expose `package.json` in `exports`** — consumers can't
