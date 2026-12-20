@@ -26,6 +26,9 @@ Example:
 ```tsx
 import { Avatar, AvatarGroup } from "manhart-ui";
 
+// Your data.
+declare const team: { id: string; name: string; image?: string }[];
+
 <Avatar name="Ada Lovelace" src="/ada.jpg" status="online" />
 
 <AvatarGroup max={4}>

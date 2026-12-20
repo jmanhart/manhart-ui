@@ -40,6 +40,9 @@ Example:
 import { useState } from "react";
 import { SearchBar, type Suggestion } from "manhart-ui";
 
+// Your router's navigate.
+declare function navigate(to: string): void;
+
 // Typeahead — pass suggestions, react to a pick.
 function HeaderSearch({ suggestions }: { suggestions: Suggestion[] }) {
   return (

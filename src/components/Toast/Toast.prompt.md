@@ -24,6 +24,10 @@ Example:
 ```tsx
 import { Toaster, toast, Button } from "manhart-ui";
 
+// Your data actions.
+declare function restoreItems(): void;
+declare function deleteItems(): void;
+
 export function App() {
   return (
     <>

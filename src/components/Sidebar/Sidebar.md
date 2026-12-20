@@ -150,6 +150,11 @@ Change the look by changing tokens — never by overriding `.mui-*` classes.
 import { Sidebar, SidebarGroup, SidebarItem } from "manhart-ui";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+
+// Your app's brand mark and icon.
+declare function Brand(): ReactNode;
+declare function HomeIcon(): ReactNode;
 
 function AppNav() {
   const path = usePathname();

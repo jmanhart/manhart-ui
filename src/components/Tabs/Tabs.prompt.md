@@ -33,8 +33,12 @@ extra props spread onto the root `role="tablist"` div.
 
 Example:
 ```tsx
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Tabs } from "manhart-ui";
+
+// Your panels.
+declare function Overview(): ReactNode;
+declare function Activity(): ReactNode;
 
 const tabs = [
   { value: "overview", label: "Overview" },

@@ -118,6 +118,8 @@ Change the look via tokens, never by overriding `.mui-*` classes.
 ```tsx
 import { FormGroup, Label, Input } from "manhart-ui";
 
+interface EmailFieldProps { value: string; onChange: (value: string) => void; error?: string }
+
 function EmailField({ value, onChange, error }: EmailFieldProps) {
   return (
     <FormGroup hint="We never share it." error={error}>

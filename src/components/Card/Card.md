@@ -125,6 +125,8 @@ overriding `.mui-*` classes.
 ```tsx
 import { Card, Pill } from "manhart-ui";
 
+interface Artist { id: string; name: string; avatar: string; city: string }
+
 // Static panel.
 function StatPanel() {
   return (

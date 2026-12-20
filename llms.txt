@@ -411,7 +411,6 @@ Rules:
 - Mark the current page with `active: true`; the bar doesn't read the URL.
 - Links are plain `<a href>` — no router `Link` integration; client-side routing needs a click handler upstream or full navigation.
 - Without `links`, there is no hamburger, so `actions` are the only thing on mobile.
-- `actions` is rendered twice while the overlay is open (bar + overlay); avoid components with unique `id`s or side effects there.
 - Link `href`s are used as React keys; keep them unique.
 - Uses state/effects → `"use client"` in Next.js RSC.
 - Style via tokens; don't override `.mui-app-bar*` classes.
@@ -443,6 +442,9 @@ Also accepts any `HTMLAttributes<HTMLSpanElement>`.
 Example:
 ```tsx
 import { Avatar, AvatarGroup } from "manhart-ui";
+
+// Your data.
+declare const team: { id: string; name: string; image?: string }[];
 
 <Avatar name="Ada Lovelace" src="/ada.jpg" status="online" />
 
@@ -583,6 +585,8 @@ Props:
 Example:
 ```tsx
 import { Card, Pill } from "manhart-ui";
+
+interface Artist { id: string; name: string; avatar: string; city: string }
 
 // Static panel.
 function StatPanel() {
@@ -1014,6 +1018,8 @@ numeric `size`), so every native input prop (`value`, `onChange`,
 Example:
 ```tsx
 import { FormGroup, Label, Input } from "manhart-ui";
+
+interface EmailFieldProps { value: string; onChange: (value: string) => void; error?: string }
 
 function EmailField({ value, onChange, error }: EmailFieldProps) {
   return (
@@ -1717,6 +1723,9 @@ Example:
 import { useState } from "react";
 import { SearchBar, type Suggestion } from "manhart-ui";
 
+// Your router's navigate.
+declare function navigate(to: string): void;
+
 // Typeahead — pass suggestions, react to a pick.
 function HeaderSearch({ suggestions }: { suggestions: Suggestion[] }) {
   return (
@@ -1926,6 +1935,11 @@ Example:
 import { Sidebar, SidebarGroup, SidebarItem } from "manhart-ui";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+
+// Your app's brand mark and icon.
+declare function Brand(): ReactNode;
+declare function HomeIcon(): ReactNode;
 
 function AppNav() {
   const path = usePathname();
@@ -2294,8 +2308,12 @@ extra props spread onto the root `role="tablist"` div.
 
 Example:
 ```tsx
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Tabs } from "manhart-ui";
+
+// Your panels.
+declare function Overview(): ReactNode;
+declare function Activity(): ReactNode;
 
 const tabs = [
   { value: "overview", label: "Overview" },
@@ -2546,6 +2564,10 @@ Mount once, near the app root.
 Example:
 ```tsx
 import { Toaster, toast, Button } from "manhart-ui";
+
+// Your data actions.
+declare function restoreItems(): void;
+declare function deleteItems(): void;
 
 export function App() {
   return (
