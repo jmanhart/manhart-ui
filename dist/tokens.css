@@ -97,6 +97,34 @@ html.theme-transitioning *::after {
 }
 
 /* ===========================================
+ *  MOTION TOKENS
+ *  Durations + easings for every transition / animation in the kit, so motion
+ *  is consistent and tunable in one place. The same values ship as JS
+ *  constants (`motionTokens` from "manhart-ui") for Framer Motion / `motion`.
+ *  Starting point — extend as real usage lands.
+ * =========================================== */
+:root {
+  /* Durations */
+  --duration-fast: 180ms; /* state changes: hover, focus, toggles, colour */
+  --duration-medium: 300ms; /* enter / exit: overlays, menus, progress */
+  --duration-slow: 400ms; /* large surfaces, image fade-ins */
+  /* Easings */
+  --ease-standard: ease; /* state changes (default) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* entering: fast start, soft landing */
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0); /* leaving: gentle start, quick exit */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* moving between two places */
+}
+
+/* Reduced motion: every token-driven transition becomes instant. Looping
+   animations (spinners, shimmer) handle this themselves. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-medium: 0ms;
+    --duration-slow: 0ms;
+  }
+}
+/* ===========================================
  *  COLOR PALETTE (theme-agnostic)
  *  A broad, fixed utility palette — one ramp per hue, three steps each
  *  (100 = strong/saturated, 200 = light, 300 = pale), matching the themed

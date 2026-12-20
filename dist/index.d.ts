@@ -582,6 +582,74 @@ interface DataTableProps<T> extends Omit<TableProps, "children"> {
  */
 declare function DataTable<T>({ columns, rows, rowKey, empty, onRowClick, isRowSelected, ...tableProps }: DataTableProps<T>): react.JSX.Element;
 
+declare const duration: {
+    /** 180ms — state changes: hover, focus, toggles, colour. */
+    readonly fast: 0.18;
+    /** 300ms — enter / exit: overlays, menus, progress. */
+    readonly medium: 0.3;
+    /** 400ms — large surfaces, image fade-ins. */
+    readonly slow: 0.4;
+};
+declare const ease: {
+    /** CSS `ease` — state changes (default). */
+    readonly standard: readonly [0.25, 0.1, 0.25, 1];
+    /** Entering: fast start, soft landing. */
+    readonly out: readonly [0.16, 1, 0.3, 1];
+    /** Leaving: gentle start, quick exit. */
+    readonly in: readonly [0.7, 0, 0.84, 0];
+    /** Moving between two places. */
+    readonly inOut: readonly [0.65, 0, 0.35, 1];
+};
+type MotionDuration = keyof typeof duration;
+type MotionEase = keyof typeof ease;
+/**
+ * The kit's motion values for JS-driven animation, e.g. with Framer Motion:
+ * `<motion.div transition={motionTokens.enter} />`. Named `motionTokens` so it
+ * never clashes with Framer's own `motion` export.
+ * Pair with Framer's `useReducedMotion()` (or `MotionConfig reducedMotion="user"`)
+ * so they respect the OS setting like the CSS tokens do.
+ */
+declare const motionTokens: {
+    readonly duration: {
+        /** 180ms — state changes: hover, focus, toggles, colour. */
+        readonly fast: 0.18;
+        /** 300ms — enter / exit: overlays, menus, progress. */
+        readonly medium: 0.3;
+        /** 400ms — large surfaces, image fade-ins. */
+        readonly slow: 0.4;
+    };
+    readonly ease: {
+        /** CSS `ease` — state changes (default). */
+        readonly standard: readonly [0.25, 0.1, 0.25, 1];
+        /** Entering: fast start, soft landing. */
+        readonly out: readonly [0.16, 1, 0.3, 1];
+        /** Leaving: gentle start, quick exit. */
+        readonly in: readonly [0.7, 0, 0.84, 0];
+        /** Moving between two places. */
+        readonly inOut: readonly [0.65, 0, 0.35, 1];
+    };
+    /** Hover / focus / toggle state changes. */
+    readonly state: {
+        readonly duration: 0.18;
+        readonly ease: readonly [0.25, 0.1, 0.25, 1];
+    };
+    /** Something appearing: menus, toasts, overlays. */
+    readonly enter: {
+        readonly duration: 0.3;
+        readonly ease: readonly [0.16, 1, 0.3, 1];
+    };
+    /** Something leaving. Slightly quicker than entering. */
+    readonly exit: {
+        readonly duration: 0.18;
+        readonly ease: readonly [0.7, 0, 0.84, 0];
+    };
+    /** Moving or resizing between two positions. */
+    readonly move: {
+        readonly duration: 0.3;
+        readonly ease: readonly [0.65, 0, 0.35, 1];
+    };
+};
+
 type SliderSize = "small" | "medium" | "large";
 interface SliderProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "value" | "defaultValue" | "onChange" | "type" | "role"> {
     /** Controlled value. Pair with `onChange`. */
@@ -1000,4 +1068,4 @@ interface SegmentedControlProps<T extends string = string> {
  */
 declare function SegmentedControl<T extends string = string>({ options, value, onChange, size, "aria-label": ariaLabel, fullWidth, className, }: SegmentedControlProps<T>): react.JSX.Element;
 
-export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeTone, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, sampleSuggestions, useSuggestionNav };
+export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Badge, type BadgeProps, type BadgeSize, type BadgeTone, type BadgeVariant, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Progress, type ProgressProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, type TocItem, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, motionTokens, sampleSuggestions, useSuggestionNav };

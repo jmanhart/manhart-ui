@@ -2184,6 +2184,38 @@ function DataTable({
   ] });
 }
 
+// src/motion.ts
+var duration = {
+  /** 180ms — state changes: hover, focus, toggles, colour. */
+  fast: 0.18,
+  /** 300ms — enter / exit: overlays, menus, progress. */
+  medium: 0.3,
+  /** 400ms — large surfaces, image fade-ins. */
+  slow: 0.4
+};
+var ease = {
+  /** CSS `ease` — state changes (default). */
+  standard: [0.25, 0.1, 0.25, 1],
+  /** Entering: fast start, soft landing. */
+  out: [0.16, 1, 0.3, 1],
+  /** Leaving: gentle start, quick exit. */
+  in: [0.7, 0, 0.84, 0],
+  /** Moving between two places. */
+  inOut: [0.65, 0, 0.35, 1]
+};
+var motionTokens = {
+  duration,
+  ease,
+  /** Hover / focus / toggle state changes. */
+  state: { duration: duration.fast, ease: ease.standard },
+  /** Something appearing: menus, toasts, overlays. */
+  enter: { duration: duration.medium, ease: ease.out },
+  /** Something leaving. Slightly quicker than entering. */
+  exit: { duration: duration.fast, ease: ease.in },
+  /** Moving or resizing between two positions. */
+  move: { duration: duration.medium, ease: ease.inOut }
+};
+
 // src/components/Slider/Slider.tsx
 import { useRef as useRef9, useState as useState10 } from "react";
 import { jsx as jsx51, jsxs as jsxs25 } from "react/jsx-runtime";
@@ -3323,6 +3355,7 @@ export {
   XIcon,
   applyTheme,
   getStoredTheme,
+  motionTokens,
   sampleSuggestions,
   useSuggestionNav
 };

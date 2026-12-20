@@ -28,6 +28,10 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--card-shadow` | `0 0 1px rgba(0, 0, 0, 0.04)` | `0 2px 8px rgba(0, 0, 0, 0.4)` | `0 2px 8px rgba(204, 68, 0, 0.3)` | `0 2px 8px rgba(255, 0, 0, 0.3)` |
 | `--card-shadow-hover` | `0 4px 16px rgba(0, 0, 0, 0.08)` | `0 4px 16px rgba(0, 0, 0, 0.6)` | `0 4px 16px rgba(204, 68, 0, 0.4)` | `0 4px 16px rgba(255, 0, 0, 0.5)` |
 | `--surface010` |  | `#eeeeee` | `#401100` |  |
+| `--knob-surface` |  | `var(--surface400)` |  | `var(--surface400)` |
+| `--knob-track` |  | `var(--surface300)` |  | `var(--surface300)` |
+| `--knob-shadow` |  | `0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45)` |  | `0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45)` |
+| `--knob-border-hover` |  | `var(--surface500)` |  | `var(--surface500)` |
 
 ## Accent & status
 
@@ -168,6 +172,18 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--container-md` | `820px` |  |  |  |
 | `--container-lg` | `1024px` |  |  |  |
 
+## Motion (durations drop to 0ms under prefers-reduced-motion)
+
+| Token | light (base) | dark | orange | metal |
+|---|---|---|---|---|
+| `--duration-fast` | `180ms` |  |  |  |
+| `--duration-medium` | `300ms` |  |  |  |
+| `--duration-slow` | `400ms` |  |  |  |
+| `--ease-standard` | `ease` |  |  |  |
+| `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` |  |  |  |
+| `--ease-in` | `cubic-bezier(0.7, 0, 0.84, 0)` |  |  |  |
+| `--ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` |  |  |  |
+
 ## Scrollbar
 
 | Token | light (base) | dark | orange | metal |
@@ -175,12 +191,3 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--sb-track` | `#f6f6f6` | `#171717` | `#ff8a5f` | `#1a0000` |
 | `--sb-thumb` | `#c4c4c4` | `#4e3f58` | `#aa3300` | `#5c0000` |
 | `--sb-hover` | `#444444` | `#d1d1d1` | `#8f2900` | `#ff3333` |
-
-## Other
-
-| Token | light (base) | dark | orange | metal |
-|---|---|---|---|---|
-| `--knob-surface` |  | `var(--surface400)` |  | `var(--surface400)` |
-| `--knob-track` |  | `var(--surface300)` |  | `var(--surface300)` |
-| `--knob-shadow` |  | `0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45)` |  | `0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45)` |
-| `--knob-border-hover` |  | `var(--surface500)` |  | `var(--surface500)` |

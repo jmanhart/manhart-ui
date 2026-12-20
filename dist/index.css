@@ -273,7 +273,7 @@ a.mui-card {
   color: inherit;
 }
 .mui-card--interactive {
-  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+  transition: box-shadow var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
 }
 .mui-card--interactive:hover {
   background-color: var(--card-bg-hover, var(--surface300));
@@ -449,9 +449,9 @@ a.mui-card {
   border-radius: var(--radius-md);
   cursor: pointer;
   transition:
-    background-color 0.18s ease,
-    border-color 0.18s ease,
-    color 0.18s ease;
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
 }
 .mui-theme-toggle:hover {
   background-color: var(--surface200);
@@ -558,7 +558,7 @@ a.mui-card {
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
   cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
 }
 .mui-modal__close:hover {
   background-color: var(--surface200);
@@ -741,7 +741,7 @@ a.mui-card {
   transform: translateY(-50%);
   color: var(--text-secondary);
   pointer-events: none;
-  transition: transform 0.18s ease;
+  transition: transform var(--duration-fast) var(--ease-standard);
 }
 .mui-select--open .mui-select__chevron {
   transform: translateY(-50%) rotate(180deg);
@@ -876,7 +876,7 @@ a.mui-card {
   color: var(--text-tertiary);
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.3s ease;
+  transition: color var(--duration-medium) var(--ease-standard);
   --mui-text-link-underline: 2px;
   --mui-text-link-underline-active: 0.2em;
   --mui-text-link-bottom: 0.04em;
@@ -898,7 +898,7 @@ a.mui-card {
   width: 100%;
   height: var(--mui-text-link-underline);
   background: var(--divider);
-  transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s ease;
+  transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1), background var(--duration-slow) var(--ease-standard);
 }
 .mui-text-link:hover::after,
 .mui-text-link--active::after {
@@ -917,7 +917,7 @@ a.mui-card {
 .mui-text-link__arrow {
   display: inline-block;
   margin-left: 0.25em;
-  transition: transform 0.2s ease;
+  transition: transform var(--duration-fast) var(--ease-standard);
 }
 .mui-text-link--arrow-right:hover .mui-text-link__arrow {
   transform: translateX(var(--space-1));
@@ -945,7 +945,7 @@ a.mui-card {
   height: 100%;
   background-color: var(--link);
   border-radius: var(--radius-pill);
-  transition: width 0.3s ease;
+  transition: width var(--duration-medium) var(--ease-standard);
 }
 
 /* src/components/AppBar/app-bar.css */
@@ -1017,7 +1017,7 @@ a.mui-card {
   gap: var(--space-5);
   padding: var(--space-4);
   background-color: var(--surface000);
-  animation: mui-app-bar-overlay-in 0.3s ease;
+  animation: mui-app-bar-overlay-in var(--duration-medium) var(--ease-standard);
 }
 .mui-app-bar__overlay-top {
   display: flex;
@@ -1080,9 +1080,9 @@ a.mui-card {
   border-left: 2px solid transparent;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
 }
 .mui-toc__link:hover {
   color: var(--text-primary);
@@ -1263,7 +1263,7 @@ a.mui-card {
   inset: 0;
   background: var(--surface100);
   opacity: 1;
-  transition: opacity 0.3s ease;
+  transition: opacity var(--duration-medium) var(--ease-standard);
 }
 .mui-media__skeleton.is-loaded {
   opacity: 0;
@@ -1277,7 +1277,7 @@ a.mui-card {
   display: block;
   object-fit: var(--mui-media-fit, cover);
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity var(--duration-slow) var(--ease-standard);
 }
 .mui-media__el.is-loaded {
   opacity: 1;
@@ -1520,7 +1520,7 @@ a.mui-card {
   background-color: var(--knob-surface, var(--surface000));
   box-shadow: var(--knob-shadow, var(--shadow-100));
   cursor: grab;
-  transition: color 0.18s ease, border-color 0.18s ease;
+  transition: color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
 }
 .mui-slider__grip {
   width: 100%;
@@ -1651,7 +1651,7 @@ a.mui-card {
   border-radius: var(--mui-checkbox-radius);
   background-color: var(--surface200);
   color: var(--surface000);
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
 }
 .mui-checkbox__check {
   width: 100%;
@@ -1660,7 +1660,7 @@ a.mui-card {
 .mui-checkbox__tick,
 .mui-checkbox__dash {
   opacity: 0;
-  transition: opacity 0.18s ease;
+  transition: opacity var(--duration-fast) var(--ease-standard);
 }
 .mui-checkbox__input:checked + .mui-checkbox__box,
 .mui-checkbox__input:indeterminate + .mui-checkbox__box {
@@ -1740,7 +1740,7 @@ a.mui-card {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
 }
 .mui-radio__dot::after {
   content: "";
@@ -1752,7 +1752,7 @@ a.mui-card {
   background-color: var(--surface000);
   box-shadow: var(--shadow-100);
   transform: scale(0);
-  transition: transform 0.18s ease;
+  transition: transform var(--duration-fast) var(--ease-standard);
 }
 .mui-radio__input:checked + .mui-radio__dot {
   border-color: var(--link);
@@ -1827,7 +1827,7 @@ a.mui-card {
   border: var(--border-width) solid var(--divider);
   border-radius: var(--radius-md);
   background-color: var(--knob-track, var(--surface200));
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
 }
 .mui-switch__thumb {
   display: inline-flex;
@@ -1840,7 +1840,7 @@ a.mui-card {
   border-radius: var(--radius-sm);
   background-color: var(--knob-surface, var(--surface000));
   box-shadow: var(--knob-shadow, var(--shadow-100));
-  transition: transform 0.18s ease, color 0.18s ease;
+  transition: transform var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
   transform: translateX(0);
 }
 .mui-switch__icon {
@@ -1849,7 +1849,7 @@ a.mui-card {
 }
 .mui-switch__tick,
 .mui-switch__x {
-  transition: opacity 0.18s ease;
+  transition: opacity var(--duration-fast) var(--ease-standard);
 }
 .mui-switch__tick {
   opacity: 0;
@@ -2028,7 +2028,7 @@ a.mui-card {
   cursor: pointer;
   list-style: none;
   color: var(--text-primary);
-  transition: background-color 0.12s ease, color 0.12s ease;
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
 }
 .mui-suggestion-item:hover,
 .mui-suggestion-item--active {
@@ -2127,7 +2127,7 @@ a.mui-card {
 .mui-search-bar__input::placeholder {
   color: var(--text-secondary);
   opacity: 0.9;
-  transition: opacity 0.2s ease;
+  transition: opacity var(--duration-fast) var(--ease-standard);
 }
 .mui-search-bar__input:focus::placeholder {
   opacity: 0;
@@ -2328,7 +2328,7 @@ a.mui-card {
   border-bottom: var(--border-width) solid var(--divider);
   text-decoration: none;
   color: inherit;
-  transition: color 0.2s ease;
+  transition: color var(--duration-fast) var(--ease-standard);
 }
 .mui-list-row__text {
   flex: 1;
@@ -2339,13 +2339,13 @@ a.mui-card {
 }
 .mui-list-row__title {
   color: var(--text-tertiary);
-  transition: color 0.2s ease, font-weight 0.2s ease;
+  transition: color var(--duration-fast) var(--ease-standard), font-weight var(--duration-fast) var(--ease-standard);
 }
 .mui-list-row__description {
   font-size: 0.75rem;
   line-height: 1.6;
   color: var(--text-tertiary);
-  transition: color 0.2s ease;
+  transition: color var(--duration-fast) var(--ease-standard);
 }
 .mui-list-row__end {
   display: flex;
@@ -2356,7 +2356,7 @@ a.mui-card {
   white-space: nowrap;
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
-  transition: color 0.2s ease;
+  transition: color var(--duration-fast) var(--ease-standard);
 }
 .mui-list-row--detailed .mui-list-row__title {
   font-size: var(--h4-size);
@@ -2470,9 +2470,9 @@ a.mui-list-row:focus-visible {
   color: var(--text-secondary);
   border-radius: var(--radius-sm);
   transition:
-    background-color 0.15s ease,
-    color 0.15s ease,
-    box-shadow 0.15s ease;
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
 }
 .mui-segmented__option:hover {
   color: var(--text-primary);

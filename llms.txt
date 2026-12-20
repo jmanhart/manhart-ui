@@ -1,4 +1,4 @@
-# manhart-ui 0.45.0 — build with this kit
+# manhart-ui 0.46.0 — build with this kit
 
 You are building UI with manhart-ui, a token-driven React design system. Use its components and tokens instead of writing your own buttons, fields, menus, cards or colours.
 
@@ -95,6 +95,14 @@ framework; the storage key is `"manhart-theme"`):
   `--warning` / `--red100`.
 - **Status chips** (Shipped / Pending / Failed): `<Badge tone="success" |
   "warning" | "error">`, never a hand-coloured span.
+- **Motion:** transitions use `--duration-fast` (180ms, state changes) /
+  `--duration-medium` (300ms, enter / exit) / `--duration-slow` (400ms) and
+  `--ease-standard` / `--ease-out` (entering) / `--ease-in` (leaving) /
+  `--ease-in-out` (moving). Never hard-code a duration; the tokens drop to 0
+  under `prefers-reduced-motion`. Framer Motion is optional and not a kit
+  dependency: if the app uses it, pass `motionTokens.enter` / `.exit` /
+  `.state` / `.move` (from "manhart-ui") as `transition`, inside
+  `<MotionConfig reducedMotion="user">`.
 - **Tabular data:** `DataTable` with typed `columns` + `rows` — never a
   hand-written `<table>`. It's framed, themed and has hover / selected /
   empty states built in; `onRowClick` gets the row object.
@@ -138,6 +146,10 @@ Every token that exists (base = light value; themes override colours). Use only 
 - `--card-shadow`: 0 0 1px rgba(0, 0, 0, 0.04)
 - `--card-shadow-hover`: 0 4px 16px rgba(0, 0, 0, 0.08)
 - `--surface010`: (theme-only; no light value)
+- `--knob-surface`: (theme-only; no light value)
+- `--knob-track`: (theme-only; no light value)
+- `--knob-shadow`: (theme-only; no light value)
+- `--knob-border-hover`: (theme-only; no light value)
 
 ### Accent & status
 
@@ -266,18 +278,21 @@ Every token that exists (base = light value; themes override colours). Use only 
 - `--container-md`: 820px
 - `--container-lg`: 1024px
 
+### Motion (durations drop to 0ms under prefers-reduced-motion)
+
+- `--duration-fast`: 180ms
+- `--duration-medium`: 300ms
+- `--duration-slow`: 400ms
+- `--ease-standard`: ease
+- `--ease-out`: cubic-bezier(0.16, 1, 0.3, 1)
+- `--ease-in`: cubic-bezier(0.7, 0, 0.84, 0)
+- `--ease-in-out`: cubic-bezier(0.65, 0, 0.35, 1)
+
 ### Scrollbar
 
 - `--sb-track`: #f6f6f6
 - `--sb-thumb`: #c4c4c4
 - `--sb-hover`: #444444
-
-### Other
-
-- `--knob-surface`: (theme-only; no light value)
-- `--knob-track`: (theme-only; no light value)
-- `--knob-shadow`: (theme-only; no light value)
-- `--knob-border-hover`: (theme-only; no light value)
 
 Optional, if you can read files: per-theme values in `node_modules/manhart-ui/TOKENS.md`; full per-component specs in `node_modules/manhart-ui/src/components/<Name>/<Name>.md`. Everything needed to build is in this file.
 
