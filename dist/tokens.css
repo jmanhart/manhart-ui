@@ -86,6 +86,10 @@
   --container-sm: 640px;
   --container-md: 820px;
   --container-lg: 1024px;
+  /* Side-panel widths: Drawer sizes (left / right). sm is also the docs sidebar. */
+  --drawer-sm: 260px;
+  --drawer-md: 448px;
+  --drawer-lg: 640px;
   /* Borders */
   --border-width: 1px;
 }

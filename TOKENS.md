@@ -204,6 +204,9 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 
 | Token | light (base) | dark | orange | metal |
 |---|---|---|---|---|
+| `--drawer-sm` | `260px` |  |  |  |
+| `--drawer-md` | `448px` |  |  |  |
+| `--drawer-lg` | `640px` |  |  |  |
 | `--timeline-card-bg` | `var(--surface000)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` |
 | `--toast-bg` | `var(--surface000)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` |
 | `--tooltip-bg` | `var(--surface000)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` |
