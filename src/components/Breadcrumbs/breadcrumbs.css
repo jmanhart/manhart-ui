@@ -1,0 +1,133 @@
+/* Breadcrumbs — namespaced (mui-). Links match TextLink's quiet state; the
+   current page is primary text. Every value comes from manhart-ui tokens. */
+
+.mui-breadcrumbs {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.mui-breadcrumbs--small {
+  font-size: 0.8125rem;
+}
+
+.mui-breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mui-breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.mui-breadcrumbs__separator {
+  display: inline-flex;
+  margin: 0 var(--space-2);
+  color: var(--text-tertiary);
+  transform: scaleX(-1); /* the icon points left */
+}
+
+.mui-breadcrumbs__link,
+.mui-breadcrumbs__back {
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.mui-breadcrumbs__link:hover,
+.mui-breadcrumbs__back:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mui-breadcrumbs__link:focus-visible,
+.mui-breadcrumbs__back:focus-visible,
+.mui-breadcrumbs__more:focus-visible,
+.mui-breadcrumbs__menu-link:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.mui-breadcrumbs__text {
+  color: var(--text-tertiary);
+}
+
+.mui-breadcrumbs__current {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* "…": opens the hidden levels. */
+.mui-breadcrumbs__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75em;
+  height: 1.5em;
+  padding: 0 var(--space-1);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mui-breadcrumbs__more:hover,
+.mui-breadcrumbs__more[aria-expanded="true"] {
+  background-color: var(--surface200);
+  color: var(--text-primary);
+}
+
+.mui-breadcrumbs__menu {
+  display: flex;
+  flex-direction: column;
+  min-width: 10rem;
+  margin: calc(-1 * var(--space-3));
+  padding: 0;
+  list-style: none;
+}
+
+.mui-breadcrumbs__menu-link {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.mui-breadcrumbs__menu-link:hover {
+  background-color: var(--surface100);
+}
+
+/* Back link: phones only. */
+.mui-breadcrumbs__back {
+  display: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+@media (max-width: 640px) {
+  .mui-breadcrumbs--back-on-mobile .mui-breadcrumbs__list {
+    display: none;
+  }
+
+  .mui-breadcrumbs--back-on-mobile .mui-breadcrumbs__back {
+    display: inline-flex;
+  }
+}

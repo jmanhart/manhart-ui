@@ -203,3 +203,6 @@ export type { PaginationProps, PaginationVariant, PaginationSize } from "./compo
 
 export { Combobox } from "./components/Combobox/Combobox";
 export type { ComboboxProps, ComboboxOption, ComboboxSize } from "./components/Combobox/Combobox";
+
+export { Breadcrumbs } from "./components/Breadcrumbs/Breadcrumbs";
+export type { BreadcrumbsProps, BreadcrumbItem, BreadcrumbsSize } from "./components/Breadcrumbs/Breadcrumbs";
