@@ -5,7 +5,7 @@ status: stable
 since: 0.40.0
 import: 'import { DataTable, type DataTableColumn, Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from "manhart-ui";'
 exports: [Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell, DataTable, TableProps, TableSize, TableCellAlign, TableCellTone, TableRowProps, TableHeaderCellProps, TableCellProps, DataTableColumn, DataTableProps]
-related: [List, Card, Badge]
+related: [List, Card, Pill]
 ---
 
 # Table
@@ -106,7 +106,7 @@ focus `--link`.
 ## Composition
 
 - On the page or in a section. The table brings its own frame, so don't wrap it in a `Card`.
-- Cells take any component: `Badge` for status, `TextLink` for links,
+- Cells take any component: `Pill` for status, `TextLink` for links,
   `Button size="small"` for row actions.
 
 ## Gotchas
@@ -123,13 +123,13 @@ focus `--link`.
 
 ```tsx
 import { useState } from "react";
-import { Badge, DataTable, type DataTableColumn } from "manhart-ui";
+import { Pill, DataTable, type DataTableColumn } from "manhart-ui";
 
 interface Member { id: string; name: string; role: string; seats: number }
 
 const columns: DataTableColumn<Member>[] = [
   { key: "name", header: "Name", tone: "strong" },
-  { key: "role", header: "Role", cell: (m) => <Badge text={m.role} size="small" /> },
+  { key: "role", header: "Role", cell: (m) => <Pill text={m.role} size="small" /> },
   { key: "seats", header: "Seats", align: "end" },
 ];
 

@@ -29,12 +29,12 @@ interface ListRowBaseProps {
   variant?: ListRowVariant;
   /** Render the row as a link. */
   href?: string;
-  /** Leading content before the title — a rating, an index, a badge. */
+  /** Leading content before the title — a rating, an index, a pill. */
   start?: ReactNode;
   title: ReactNode;
   /** Secondary line under the title (shown when provided; pairs with `detailed`). */
   description?: ReactNode;
-  /** Trailing content — badges, a date, stack icons, etc. */
+  /** Trailing content — pills, a date, stack icons, etc. */
   end?: ReactNode;
   /** Marks the row as current: applies the hover treatment + `aria-current`. */
   active?: boolean;
@@ -48,7 +48,7 @@ export type ListRowProps = ListRowBaseProps &
 /**
  * ListRow — one row in a `List`. Two variants: `compact` (Words-style, single
  * line) and `detailed` (Coding-style, with a description). Renders as an `<a>`
- * when `href` is set, otherwise a `<div>`. Trailing content (badges, a date,
+ * when `href` is set, otherwise a `<div>`. Trailing content (pills, a date,
  * icons) composes into `end`.
  */
 export function ListRow({

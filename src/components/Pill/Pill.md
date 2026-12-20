@@ -1,16 +1,16 @@
 ---
-name: Badge
+name: Pill
 category: Data
 status: stable
 since: 0.1.0
-import: 'import { Badge } from "manhart-ui";'
-exports: [Badge]
+import: 'import { Pill } from "manhart-ui";'
+exports: [Pill, PillProps, PillVariant, PillSize, PillTone]
 related: [Button, TextLink, Card]
 ---
 
-# Badge
+# Pill
 
-> The single chip primitive — it consolidates the old Tag and Pill. One component
+> The single chip primitive, ported from manhart.io's `Pill.astro`. One component
 > covers plain chips, stat `label`+`value` pairs, status chips, filter buttons,
 > and links. Fully token-driven, so it adapts to every theme.
 
@@ -30,10 +30,10 @@ related: [Button, TextLink, Card]
 ## Import
 
 ```tsx
-import { Badge } from "manhart-ui";
+import { Pill } from "manhart-ui";
 ```
 
-## Props — `BadgeProps`
+## Props — `PillProps`
 
 Extends `HTMLAttributes<HTMLElement>`, so `onClick`, `aria-*`, `title`, etc. pass
 through to the rendered element.
@@ -50,7 +50,7 @@ through to the rendered element.
 | `size` | `"small" \| "medium"` | `"small"` | Visual size. |
 | `interactive` | `boolean` | `true` | When `false`, renders a static, non-hoverable chip (stats, status). |
 | `selected` | `boolean` | `false` | Filled/active state — selected filter or active status. |
-| `href` | `string` | — | Renders the badge as an `<a>`. |
+| `href` | `string` | — | Renders the pill as an `<a>`. |
 | `external` | `boolean` | `false` | Open the link in a new tab (adds `target="_blank"` + `rel`). |
 | `as` | `"span" \| "a" \| "button"` | `"span"` | Element override. `href` always wins to `"a"`. |
 | `children` | `ReactNode` | — | Same as `text`. |
@@ -113,15 +113,18 @@ overriding `.mui-*` classes.
 
 ## Composition
 
-- A single component — internal spans (`mui-badge__icon`, `__label`, `__value`,
+- A single component — internal spans (`mui-pill__icon`, `__label`, `__value`,
   `__text`) are layout only, not exported.
 - **Four shapes, one component:** plain chip (`text`), stat pair (`label`+`value`),
   link (`href`), and filter button (`as="button"` + `selected`).
 - `valueKey` sets `data-stat-key` on the value span so an app-level script can live
-  re-count a stat without re-rendering the badge.
+  re-count a stat without re-rendering the pill.
 
 ## Gotchas
 
+- **Renamed from `Badge` in 0.47.0** (props unchanged): `Badge` → `Pill`,
+  `BadgeProps` / `BadgeVariant` / `BadgeSize` / `BadgeTone` → `Pill*`, classes
+  `mui-badge*` → `mui-pill*`.
 - Interactive (`onClick`, `href` with a client router) → **`"use client"`** in
   Next.js RSC.
 - **A clickable `span` isn't accessible** — use `as="button"` or `href`, not an
@@ -130,7 +133,7 @@ overriding `.mui-*` classes.
   an `<a>`.
 - `text` and `children` are the same slot (`text` wins); don't pass both.
 - Hover styling is suppressed for `interactive={false}` and for icon-only chips —
-  a static stat badge intentionally won't react to the pointer.
+  a static stat pill intentionally won't react to the pointer.
 - Small `text` is auto-UPPERCASED + letter-spaced; pre-formatted casing will be
   overridden at `size="small"`.
 - Status colour is `tone`, not `variant` (`variant` is visual weight only). Pair a tone with readable text: colour alone doesn't carry meaning, and the metal theme renders every tone in its single red. Use `Alert` when the status itself is the message.
@@ -138,17 +141,17 @@ overriding `.mui-*` classes.
 ## Example
 
 ```tsx
-import { Badge } from "manhart-ui";
+import { Pill } from "manhart-ui";
 
 function PostCardMeta({ tags, active, onToggle }: {
   tags: string[]; active: string | null; onToggle: (t: string) => void;
 }) {
   return (
     <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-      <Badge label="Posts" value={23} interactive={false} />
-      <Badge tone="success" interactive={false}>Published</Badge>
+      <Pill label="Posts" value={23} interactive={false} />
+      <Pill tone="success" interactive={false}>Published</Pill>
       {tags.map((t) => (
-        <Badge
+        <Pill
           key={t}
           as="button"
           text={t}

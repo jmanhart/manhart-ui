@@ -5,7 +5,7 @@ status: stable
 since: 0.39.0
 import: 'import { Alert } from "manhart-ui";'
 exports: [Alert, AlertProps, AlertTone]
-related: [FormGroup, Badge, Modal]
+related: [FormGroup, Pill, Modal]
 ---
 
 # Alert
@@ -23,7 +23,7 @@ related: [FormGroup, Badge, Modal]
 ## When not to use
 
 - A single field's validation message → `FormGroup` `error`.
-- A small status label inside a row → **`Badge`**.
+- A small status label inside a row → **`Pill`**.
 - Something that must interrupt and be acknowledged → **`Modal`**.
 
 ## Import

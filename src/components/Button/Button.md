@@ -5,7 +5,7 @@ status: stable
 since: 0.1.0
 import: 'import { Button } from "manhart-ui";'
 exports: [Button]
-related: [Badge, TextLink, Switch]
+related: [Pill, TextLink, Switch]
 ---
 
 # Button
@@ -26,7 +26,7 @@ related: [Badge, TextLink, Switch]
 
 - Navigating to another page or URL → use **`TextLink`** (renders an `<a>` with
   link semantics).
-- A compact status/filter/stat chip → use **`Badge`**.
+- A compact status/filter/stat chip → use **`Pill`**.
 - A boolean on/off control → use **`Switch`**.
 
 ## Import

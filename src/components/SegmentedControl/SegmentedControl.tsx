@@ -31,7 +31,7 @@ export interface SegmentedControlProps<T extends string = string> {
 
 /**
  * SegmentedControl — a single-select control styled as a row of chips (shares
- * the Badge vocabulary: surfaces, radius, small type). The selected segment
+ * the Pill vocabulary: surfaces, radius, small type). The selected segment
  * lifts onto `--surface000` with a soft shadow; the rest sit flat on the track.
  * A `radiogroup` with roving focus + arrow-key nav. Token-driven, so it adapts
  * across every theme the host app loads.

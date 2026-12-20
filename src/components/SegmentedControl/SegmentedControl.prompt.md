@@ -2,7 +2,7 @@
 
 Use the `SegmentedControl` component from manhart-ui (already installed in this project).
 
-A single-select control styled as a row of chips. The picked segment lifts onto the lightest surface with a soft shadow; the rest sit flat on the track. It is a `radiogroup` with roving focus and arrow-key nav, and it shares the Badge vocabulary — surfaces, radius, small type — so it reads as part of the same family across every theme.
+A single-select control styled as a row of chips. The picked segment lifts onto the lightest surface with a soft shadow; the rest sit flat on the track. It is a `radiogroup` with roving focus and arrow-key nav, and it shares the Pill vocabulary — surfaces, radius, small type — so it reads as part of the same family across every theme.
 
 Import:
 ```tsx

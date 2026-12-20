@@ -1,7 +1,7 @@
-/* Badge — the chip primitive (consolidated Tag + Pill). Namespaced mui-,
+/* Pill — the chip primitive (consolidated Tag + Pill). Namespaced mui-,
    every value from manhart-ui tokens. */
 
-.mui-badge {
+.mui-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
@@ -20,148 +20,148 @@
 }
 
 /* ---- Sizes ---- */
-.mui-badge--small {
+.mui-pill--small {
   padding: 0.25rem 0.5rem;
   font-size: 11px;
   gap: 0.2rem;
 }
-.mui-badge--medium {
+.mui-pill--medium {
   padding: 0.375rem 0.75rem;
   font-size: 12px;
   gap: 0.25rem;
 }
 
-.mui-badge--small .mui-badge__text {
+.mui-pill--small .mui-pill__text {
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 /* ---- Icon ---- */
-.mui-badge__icon {
+.mui-pill__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
-.mui-badge__icon svg {
+.mui-pill__icon svg {
   width: 1em;
   height: 1em;
 }
-.mui-badge--icon-only .mui-badge__icon svg {
+.mui-pill--icon-only .mui-pill__icon svg {
   width: 0.875em;
   height: 0.875em;
 }
-.mui-badge--small.mui-badge--icon-only .mui-badge__icon svg {
+.mui-pill--small.mui-pill--icon-only .mui-pill__icon svg {
   width: 0.75em;
   height: 0.75em;
 }
 
 /* ---- Stat label + value pair ---- */
-.mui-badge__label {
+.mui-pill__label {
   color: var(--text-tertiary);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
-.mui-badge__value {
+.mui-pill__value {
   color: var(--text-secondary);
   font-weight: 500;
 }
 
 /* ---- Variants ---- */
-.mui-badge--default {
+.mui-pill--default {
   background: var(--surface200);
   color: var(--text-secondary);
   border-color: var(--divider);
 }
-.mui-badge--primary {
+.mui-pill--primary {
   background: var(--surface300);
   color: var(--text-primary);
   border-color: var(--divider);
 }
-.mui-badge--secondary {
+.mui-pill--secondary {
   background: transparent;
   color: var(--text-secondary);
   border-color: var(--divider);
 }
-.mui-badge--tertiary {
+.mui-pill--tertiary {
   background: var(--surface100);
   color: var(--text-tertiary);
   border-color: transparent;
 }
 
 /* ---- Hover (only interactive, text-bearing chips react) ---- */
-.mui-badge--default:not(.mui-badge--static, .mui-badge--tone):not(.mui-badge--icon-only):hover {
+.mui-pill--default:not(.mui-pill--static, .mui-pill--tone):not(.mui-pill--icon-only):hover {
   background: var(--surface300);
   color: var(--text-primary);
   border-color: var(--text-tertiary);
 }
-.mui-badge--primary:not(.mui-badge--static, .mui-badge--tone):not(.mui-badge--icon-only):hover {
+.mui-pill--primary:not(.mui-pill--static, .mui-pill--tone):not(.mui-pill--icon-only):hover {
   background: var(--surface400);
   border-color: var(--text-secondary);
 }
-.mui-badge--secondary:not(.mui-badge--static, .mui-badge--tone):not(.mui-badge--icon-only):hover {
+.mui-pill--secondary:not(.mui-pill--static, .mui-pill--tone):not(.mui-pill--icon-only):hover {
   background: var(--surface100);
   color: var(--text-primary);
   border-color: var(--text-tertiary);
 }
-.mui-badge--tertiary:not(.mui-badge--static, .mui-badge--tone):not(.mui-badge--icon-only):hover {
+.mui-pill--tertiary:not(.mui-pill--static, .mui-pill--tone):not(.mui-pill--icon-only):hover {
   background: var(--surface200);
   color: var(--text-secondary);
   transform: translateY(-1px);
 }
-.mui-badge:not(.mui-badge--static, .mui-badge--tone):not(.mui-badge--icon-only):hover {
+.mui-pill:not(.mui-pill--static, .mui-pill--tone):not(.mui-pill--icon-only):hover {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 /* Dark themes deepen the hover shadow, matching manhart.io's Tag. */
-.dark-theme .mui-badge:not(.mui-badge--static, .mui-badge--tone):not(.mui-badge--icon-only):hover,
-[data-theme="dark"] .mui-badge:not(.mui-badge--static, .mui-badge--tone):not(.mui-badge--icon-only):hover {
+.dark-theme .mui-pill:not(.mui-pill--static, .mui-pill--tone):not(.mui-pill--icon-only):hover,
+[data-theme="dark"] .mui-pill:not(.mui-pill--static, .mui-pill--tone):not(.mui-pill--icon-only):hover {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 /* ---- Static / icon-only: no pointer, no hover ---- */
-.mui-badge--static,
-.mui-badge--icon-only {
+.mui-pill--static,
+.mui-pill--icon-only {
   cursor: default;
 }
 
 /* ---- Selected / active (filled) ---- */
-.mui-badge--selected {
+.mui-pill--selected {
   background: var(--surface200);
   border-color: var(--text-secondary);
   color: var(--text-primary);
   font-weight: 600;
 }
-.mui-badge--selected .mui-badge__value,
-.mui-badge--selected .mui-badge__text {
+.mui-pill--selected .mui-pill__value,
+.mui-pill--selected .mui-pill__text {
   color: var(--text-primary);
 }
 
 /* ---- Status tone (overrides the variant's colours) ----
    Same recipe as Alert: faint tone tint, toned border, tone-leaning text. */
-.mui-badge--tone-success { --mui-badge-tone: var(--success); }
-.mui-badge--tone-warning { --mui-badge-tone: var(--warning); }
-.mui-badge--tone-error { --mui-badge-tone: var(--red100); }
+.mui-pill--tone-success { --mui-pill-tone: var(--success); }
+.mui-pill--tone-warning { --mui-pill-tone: var(--warning); }
+.mui-pill--tone-error { --mui-pill-tone: var(--red100); }
 /* --red100 is too dark for small text on the dark surface. */
-.dark-theme .mui-badge--tone-error,
-[data-theme="dark"] .mui-badge--tone-error { --mui-badge-tone: var(--red200); }
+.dark-theme .mui-pill--tone-error,
+[data-theme="dark"] .mui-pill--tone-error { --mui-pill-tone: var(--red200); }
 
-.mui-badge--tone {
-  background: color-mix(in srgb, var(--mui-badge-tone) 12%, var(--surface000));
-  border-color: color-mix(in srgb, var(--mui-badge-tone) 45%, transparent);
-  color: color-mix(in srgb, var(--mui-badge-tone) 65%, var(--text-primary));
+.mui-pill--tone {
+  background: color-mix(in srgb, var(--mui-pill-tone) 12%, var(--surface000));
+  border-color: color-mix(in srgb, var(--mui-pill-tone) 45%, transparent);
+  color: color-mix(in srgb, var(--mui-pill-tone) 65%, var(--text-primary));
 }
 
 /* Orange has no light surface to tint (its text is white), so status chips
    sit on --inverse (white) with the full tone as text. */
-[data-theme="orange"] .mui-badge--tone {
-  background: color-mix(in srgb, var(--mui-badge-tone) 8%, var(--inverse));
-  color: var(--mui-badge-tone);
+[data-theme="orange"] .mui-pill--tone {
+  background: color-mix(in srgb, var(--mui-pill-tone) 8%, var(--inverse));
+  color: var(--mui-pill-tone);
 }
 
 /* ---- Focus ---- */
-.mui-badge:focus-visible {
+.mui-pill:focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px var(--link);
 }

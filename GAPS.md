@@ -52,11 +52,11 @@ Format: `[status] title — what's needed · seen in (apps) · notes`.
 
 ## Closed
 
-- **[done] SearchBar label, CopyField native props, Lightbox focus, Badge
+- **[done] SearchBar label, CopyField native props, Lightbox focus, Pill
   status tones** — SearchBar passes input attributes through (`id` /
   `aria-label`, unique menu ids, `aria-activedescendant`); CopyField takes
   native input props and announces "Copied"; Lightbox moves / traps /
-  restores focus; `Badge tone` (success / warning / error) on a new
+  restores focus; `Pill tone` (success / warning / error) on a new
   `--warning` token, and `Alert tone="warning"`. Fixed in 0.41.0.
 
 - **[done] Success colour + status message** — `--success` token per theme

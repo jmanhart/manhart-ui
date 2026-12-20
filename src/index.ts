@@ -9,13 +9,13 @@ export type {
   ButtonSize,
 } from "./components/Button/Button";
 
-export { Badge } from "./components/Badge/Badge";
+export { Pill } from "./components/Pill/Pill";
 export type {
-  BadgeProps,
-  BadgeVariant,
-  BadgeSize,
-  BadgeTone,
-} from "./components/Badge/Badge";
+  PillProps,
+  PillVariant,
+  PillSize,
+  PillTone,
+} from "./components/Pill/Pill";
 
 export { Card } from "./components/Card/Card";
 export type { CardProps, CardVariant } from "./components/Card/Card";

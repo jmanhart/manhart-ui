@@ -78,7 +78,7 @@
   white-space: nowrap;
 }
 
-/* Leading slot — a rating, an index, a badge. Tabular + aligned. */
+/* Leading slot — a rating, an index, a pill. Tabular + aligned. */
 .mui-list-row__start {
   display: flex;
   align-items: center;

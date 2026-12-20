@@ -102,7 +102,7 @@ framework; the storage key is `"manhart-theme"`):
   `className` / `style`). Validation-failure copy: "Fix the highlighted
   fields, then save again." Custom status styling uses `--success` /
   `--warning` / `--red100`.
-- **Status chips** (Shipped / Pending / Failed): `<Badge tone="success" |
+- **Status chips** (Shipped / Pending / Failed): `<Pill tone="success" |
   "warning" | "error">`, never a hand-coloured span.
 - **Motion:** transitions use `--duration-fast` (180ms, state changes) /
   `--duration-medium` (300ms, enter / exit) / `--duration-slow` (400ms) and
@@ -127,7 +127,7 @@ framework; the storage key is `"manhart-theme"`):
 | Actions | `Button`, `Dropdown`, `CopyField` / `CopyButton`, `TextLink` |
 | Layout | `AppBar`, `Sidebar`, `ContentLayout`, `Card`, `List` / `ListRow`, `TableOfContents`, `Tabs` |
 | Data | `DataTable`, `Table` / `TableHead` / `TableBody` / `TableRow` / `TableHeaderCell` / `TableCell` |
-| Feedback | `Alert`, `Badge`, `Progress`, `Skeleton`, `Modal` |
+| Feedback | `Alert`, `Pill`, `Progress`, `Skeleton`, `Modal` |
 | Media | `Media`, `Lightbox`, `MaskedIcon`, icons |
 | Theme | `ThemeToggle` |
 

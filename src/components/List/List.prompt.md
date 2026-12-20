@@ -19,7 +19,7 @@ Extends `HTMLAttributes<HTMLDivElement>`; spread onto the root `<div>`.
 
 Example:
 ```tsx
-import { Badge, List, ListRow } from "manhart-ui";
+import { Pill, List, ListRow } from "manhart-ui";
 
 <List>
   <ListRow
@@ -27,7 +27,7 @@ import { Badge, List, ListRow } from "manhart-ui";
     href="/coding/manhart-ui"
     title="manhart-ui"
     description="Token-driven React component kit."
-    end={<Badge>React</Badge>}
+    end={<Pill>React</Pill>}
     active
   />
   <ListRow href="/words/tokens" title="On design tokens" end="Dec 2026" />

@@ -5,7 +5,7 @@ status: stable
 since: 0.20.0
 import: 'import { SegmentedControl } from "manhart-ui";'
 exports: [SegmentedControl]
-related: [Tabs, Switch, Badge]
+related: [Tabs, Switch, Pill]
 ---
 
 # SegmentedControl
@@ -13,7 +13,7 @@ related: [Tabs, Switch, Badge]
 > A single-select control styled as a row of chips. The picked segment lifts
 > onto the lightest surface with a soft shadow; the rest sit flat on the track.
 > It is a `radiogroup` with roving focus and arrow-key nav, and it shares the
-> Badge vocabulary — surfaces, radius, small type — so it reads as part of the
+> Pill vocabulary — surfaces, radius, small type — so it reads as part of the
 > same family across every theme.
 
 ## When to use
@@ -64,7 +64,7 @@ import { SegmentedControl, type SegmentedOption } from "manhart-ui";
 | `medium` *(default)* | 0.8125rem | 5px 12px | general |
 | `large` | 0.9375rem | 7px 16px | roomy, prominent toggles |
 
-Sizes track the Badge chip scale, so a control and its sibling badges line up.
+Sizes track the Pill chip scale, so a control and its sibling pills line up.
 
 ## Behavior
 
@@ -118,8 +118,8 @@ Change the look by changing tokens — never by overriding `.mui-*` classes.
   there are no child segment elements to compose.
 - **Generic over `T`** — type `options`/`value`/`onChange` with a string-literal
   union and the picked value stays narrowed end to end.
-- **Pairs with Badge:** matching surfaces and the shared size scale let a control
-  and its status badges sit together without visual seams.
+- **Pairs with Pill:** matching surfaces and the shared size scale let a control
+  and its status pills sit together without visual seams.
 
 ## Gotchas
 

@@ -50,13 +50,13 @@ accept their native element's attributes (`colSpan`, `style`, …).
 Example:
 ```tsx
 import { useState } from "react";
-import { Badge, DataTable, type DataTableColumn } from "manhart-ui";
+import { Pill, DataTable, type DataTableColumn } from "manhart-ui";
 
 interface Member { id: string; name: string; role: string; seats: number }
 
 const columns: DataTableColumn<Member>[] = [
   { key: "name", header: "Name", tone: "strong" },
-  { key: "role", header: "Role", cell: (m) => <Badge text={m.role} size="small" /> },
+  { key: "role", header: "Role", cell: (m) => <Pill text={m.role} size="small" /> },
   { key: "seats", header: "Seats", align: "end" },
 ];
 

@@ -5,7 +5,7 @@ status: stable
 since: 0.1.0
 import: 'import { Card } from "manhart-ui";'
 exports: [Card]
-related: [Badge, Media, Lightbox]
+related: [Pill, Media, Lightbox]
 ---
 
 # Card
@@ -26,7 +26,7 @@ related: [Badge, Media, Lightbox]
 ## When not to use
 
 - A full-screen or centered dialog → use **`Modal`** / **`Lightbox`**.
-- A tiny status pill or count → use **`Badge`**.
+- A tiny status pill or count → use **`Pill`**.
 - A bare image or video frame with no surface chrome → use **`Media`**.
 
 ## Import
@@ -100,7 +100,7 @@ overriding `.mui-*` classes.
 
 - **Content lives in `children`.** `Card` ships only the surface — titles, tags,
   media and stats are yours to lay out inside.
-- **`Media`** drops in cleanly as a card's image/video region; **`Badge`** suits
+- **`Media`** drops in cleanly as a card's image/video region; **`Pill`** suits
   corner labels and counts.
 - One component covers both shapes: a static panel (`<div>`) and a navigational
   tile (`href` → `<a>`).
@@ -123,7 +123,7 @@ overriding `.mui-*` classes.
 ## Example
 
 ```tsx
-import { Card, Badge } from "manhart-ui";
+import { Card, Pill } from "manhart-ui";
 
 // Static panel.
 function StatPanel() {
@@ -141,7 +141,7 @@ function ArtistCard({ artist }: { artist: Artist }) {
     <Card href={`/artist/${artist.id}`}>
       <img src={artist.avatar} alt="" />
       <h3>{artist.name}</h3>
-      <Badge>{artist.city}</Badge>
+      <Pill>{artist.city}</Pill>
     </Card>
   );
 }

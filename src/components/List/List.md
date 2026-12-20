@@ -5,7 +5,7 @@ status: stable
 since: 0.27.0
 import: 'import { List, ListRow } from "manhart-ui";'
 exports: [List, ListRow, ListProps, ListRowProps, ListRowVariant]
-related: [Badge, Card, TextLink, ContentLayout]
+related: [Pill, Card, TextLink, ContentLayout]
 ---
 
 # List
@@ -49,9 +49,9 @@ Extends `HTMLAttributes<HTMLElement>` plus anchor `target`, `rel`,
 | `title` | `ReactNode` | — | **Required.** Main text. |
 | `variant` | `"compact" \| "detailed" \| "dense"` (`ListRowVariant`) | `"compact"` | Single line / larger title + description / tight tabular row. |
 | `href` | `string` | — | Renders the row as `<a href>`. |
-| `start` | `ReactNode` | — | Leading slot (rating, index, badge). |
+| `start` | `ReactNode` | — | Leading slot (rating, index, pill). |
 | `description` | `ReactNode` | — | Secondary line under the title (any variant). |
-| `end` | `ReactNode` | — | Trailing slot (date, badges, icons). |
+| `end` | `ReactNode` | — | Trailing slot (date, pills, icons). |
 | `active` | `boolean` | `false` | Applies the hover treatment; `aria-current="page"` when `href` is set. |
 | `children` | `ReactNode` | — | Appended into the trailing slot after `end`. |
 
@@ -78,7 +78,7 @@ Extends `HTMLAttributes<HTMLElement>` plus anchor `target`, `rel`,
 
 ## Composition
 
-- `end={<time>Dec 2026</time>}` or `end={<Badge>New</Badge>}`.
+- `end={<time>Dec 2026</time>}` or `end={<Pill>New</Pill>}`.
 - `variant="dense" start={<span>9.2</span>}` for ranked data.
 
 ## Gotchas
@@ -94,7 +94,7 @@ Extends `HTMLAttributes<HTMLElement>` plus anchor `target`, `rel`,
 ## Example
 
 ```tsx
-import { Badge, List, ListRow } from "manhart-ui";
+import { Pill, List, ListRow } from "manhart-ui";
 
 <List>
   <ListRow
@@ -102,7 +102,7 @@ import { Badge, List, ListRow } from "manhart-ui";
     href="/coding/manhart-ui"
     title="manhart-ui"
     description="Token-driven React component kit."
-    end={<Badge>React</Badge>}
+    end={<Pill>React</Pill>}
     active
   />
   <ListRow href="/words/tokens" title="On design tokens" end="Dec 2026" />
