@@ -14,8 +14,8 @@ themes, a11y), each its own minor release.
 
 1. **Feedback / overlays**
    - ~~**Toast**~~ — shipped 0.53.0 (beta): 3 bottom positions, 6 tones, link or button, undo, countdown, queue. Later: swipe to dismiss, `toast.promise`.
-   - **Tooltip** (next) — labels for icon-only buttons; hover + focus, a11y-correct.
-   - **Popover** — anchored floating panel (filters, small forms) between Dropdown and Modal.
+   - ~~**Tooltip**~~ — shipped 0.54.0 (beta): 4 sides × 3 alignments, flip/shift/follow, shortcut hint, toolbar follow-on, WCAG 1.4.13. Used on the docs sidebar buttons.
+   - **Popover** (next) — anchored floating panel (filters, small forms) between Dropdown and Modal.
    - **Drawer / Sheet** — side panel; the docs' mobile nav already fakes one.
 2. **Navigation / data**
    - **Pagination**, **Combobox** (typeable select for long lists), **Breadcrumbs**, **Avatar**.
