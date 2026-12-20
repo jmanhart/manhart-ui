@@ -1555,19 +1555,19 @@ function AppBar({
     if (!open || typeof document === "undefined") return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const focusables2 = () => Array.from(
+    const focusables3 = () => Array.from(
       overlayRef.current?.querySelectorAll(
         "a[href], button:not([disabled])"
       ) ?? []
     );
-    focusables2()[0]?.focus();
+    focusables3()[0]?.focus();
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
         setOpen(false);
         return;
       }
       if (event.key !== "Tab") return;
-      const items = focusables2();
+      const items = focusables3();
       if (items.length === 0) return;
       const first = items[0];
       const last = items[items.length - 1];
@@ -3622,36 +3622,41 @@ function ToastItem({ record, paused }) {
 }
 
 // src/components/Tooltip/Tooltip.tsx
-import { Children, cloneElement, isValidElement, useEffect as useEffect15, useId as useId4, useLayoutEffect as useLayoutEffect2, useRef as useRef16, useState as useState17 } from "react";
+import { Children, cloneElement, isValidElement, useEffect as useEffect16, useId as useId4, useRef as useRef16, useState as useState17 } from "react";
 import { createPortal as createPortal4 } from "react-dom";
-import { Fragment as Fragment4, jsx as jsx67, jsxs as jsxs38 } from "react/jsx-runtime";
-var GAP = 8;
+
+// src/lib/anchor.ts
+import { useEffect as useEffect15, useLayoutEffect as useLayoutEffect2 } from "react";
 var EDGE = 8;
-var CLOSE_GRACE = 100;
-var SKIP_WINDOW = 300;
-var lastClosedAt = 0;
-var openTooltips = /* @__PURE__ */ new Set();
-var useIsoLayoutEffect2 = typeof window === "undefined" ? useEffect15 : useLayoutEffect2;
 var OPPOSITE = { top: "bottom", bottom: "top", left: "right", right: "left" };
-function place(trigger, tip, placement, align) {
+function place(trigger, floating, preferred, align, gap) {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const fits = (side2) => side2 === "top" ? trigger.top - GAP - tip.height >= EDGE : side2 === "bottom" ? trigger.bottom + GAP + tip.height <= vh - EDGE : side2 === "left" ? trigger.left - GAP - tip.width >= EDGE : trigger.right + GAP + tip.width <= vw - EDGE;
-  const side = fits(placement) || !fits(OPPOSITE[placement]) ? placement : OPPOSITE[placement];
+  const fits = (side2) => side2 === "top" ? trigger.top - gap - floating.height >= EDGE : side2 === "bottom" ? trigger.bottom + gap + floating.height <= vh - EDGE : side2 === "left" ? trigger.left - gap - floating.width >= EDGE : trigger.right + gap + floating.width <= vw - EDGE;
+  const side = fits(preferred) || !fits(OPPOSITE[preferred]) ? preferred : OPPOSITE[preferred];
   const vertical = side === "top" || side === "bottom";
   const cross = (start, length, size) => align === "start" ? start : align === "end" ? start + length - size : start + (length - size) / 2;
   const clamp = (value, size, max) => Math.min(Math.max(value, EDGE), max - size - EDGE);
   if (vertical) {
-    const top = side === "top" ? trigger.top - GAP - tip.height : trigger.bottom + GAP;
-    return { side, top, left: clamp(cross(trigger.left, trigger.width, tip.width), tip.width, vw) };
+    const top = side === "top" ? trigger.top - gap - floating.height : trigger.bottom + gap;
+    return { side, top, left: clamp(cross(trigger.left, trigger.width, floating.width), floating.width, vw) };
   }
-  const left = side === "left" ? trigger.left - GAP - tip.width : trigger.right + GAP;
-  return { side, left, top: clamp(cross(trigger.top, trigger.height, tip.height), tip.height, vh) };
+  const left = side === "left" ? trigger.left - gap - floating.width : trigger.right + gap;
+  return { side, left, top: clamp(cross(trigger.top, trigger.height, floating.height), floating.height, vh) };
 }
+var useIsoLayoutEffect2 = typeof window === "undefined" ? useEffect15 : useLayoutEffect2;
 var chain = (theirs, ours) => (event) => {
   theirs?.(event);
   ours(event);
 };
+
+// src/components/Tooltip/Tooltip.tsx
+import { Fragment as Fragment4, jsx as jsx67, jsxs as jsxs38 } from "react/jsx-runtime";
+var GAP = 8;
+var CLOSE_GRACE = 100;
+var SKIP_WINDOW = 300;
+var lastClosedAt = 0;
+var openTooltips = /* @__PURE__ */ new Set();
 function Tooltip({
   content,
   shortcut,
@@ -3672,8 +3677,8 @@ function Tooltip({
   const trigger = useRef16(null);
   const tip = useRef16(null);
   const timer = useRef16(void 0);
-  useEffect15(() => setMounted(true), []);
-  useEffect15(() => () => window.clearTimeout(timer.current), []);
+  useEffect16(() => setMounted(true), []);
+  useEffect16(() => () => window.clearTimeout(timer.current), []);
   const setOpen = (next) => {
     if (openProp === void 0) setOpenState(next);
     onOpenChange?.(next);
@@ -3693,7 +3698,7 @@ function Tooltip({
   const closeNow = useRef16(() => {
   });
   closeNow.current = () => hide(true);
-  useEffect15(() => {
+  useEffect16(() => {
     if (!open) return;
     const close2 = () => closeNow.current();
     openTooltips.forEach((other) => other());
@@ -3711,7 +3716,7 @@ function Tooltip({
     let frame = 0;
     const update = () => {
       if (!trigger.current || !tip.current) return;
-      setPosition(place(trigger.current.getBoundingClientRect(), tip.current.getBoundingClientRect(), placement, align));
+      setPosition(place(trigger.current.getBoundingClientRect(), tip.current.getBoundingClientRect(), placement, align, GAP));
     };
     const schedule = () => {
       cancelAnimationFrame(frame);
@@ -3726,7 +3731,7 @@ function Tooltip({
       window.removeEventListener("resize", schedule);
     };
   }, [open, placement, align, content, shortcut]);
-  useEffect15(() => {
+  useEffect16(() => {
     if (!open) return;
     const onKey = (event) => {
       if (event.key === "Escape") hide(true);
@@ -3783,6 +3788,201 @@ function Tooltip({
     )
   ] });
 }
+
+// src/components/Popover/Popover.tsx
+import { Children as Children2, cloneElement as cloneElement2, isValidElement as isValidElement2, useEffect as useEffect17, useId as useId5, useRef as useRef17, useState as useState18 } from "react";
+import { createPortal as createPortal5 } from "react-dom";
+import { Fragment as Fragment5, jsx as jsx68, jsxs as jsxs39 } from "react/jsx-runtime";
+var GAP2 = 8;
+var SHEET_QUERY = "(max-width: 640px)";
+var FOCUSABLE2 = 'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
+function focusables2(root) {
+  return Array.from(root.querySelectorAll(FOCUSABLE2)).filter(
+    (el) => !el.closest("[inert]") && el.getClientRects().length > 0
+  );
+}
+function usePhone(enabled) {
+  const [phone, setPhone] = useState18(false);
+  useEffect17(() => {
+    if (!enabled) {
+      setPhone(false);
+      return;
+    }
+    const query = window.matchMedia(SHEET_QUERY);
+    const update = () => setPhone(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, [enabled]);
+  return phone;
+}
+function Popover({
+  content,
+  title,
+  footer,
+  "aria-label": ariaLabel,
+  placement = "bottom",
+  align = "start",
+  width,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
+  sheet: sheetProp = true,
+  className = "",
+  children
+}) {
+  const id = `mui-popover-${useId5().replace(/:/g, "")}`;
+  const titleId = `${id}-title`;
+  const [openState, setOpenState] = useState18(defaultOpen);
+  const open = openProp ?? openState;
+  const [mounted, setMounted] = useState18(false);
+  const [position, setPosition] = useState18(null);
+  const panel = useRef17(null);
+  const sheet = usePhone(sheetProp);
+  useEffect17(() => setMounted(true), []);
+  const getTrigger = () => document.querySelector(`[data-mui-popover-trigger="${id}"]`);
+  const setOpen = (next) => {
+    if (openProp === void 0) setOpenState(next);
+    onOpenChange?.(next);
+  };
+  const close2 = (focus) => {
+    const trigger = getTrigger();
+    setOpen(false);
+    if (!trigger || focus === "none") return;
+    if (focus === "trigger") {
+      trigger.focus({ preventScroll: true });
+      return;
+    }
+    const order = focusables2(document.body).filter((el) => !panel.current?.contains(el));
+    (order[order.indexOf(trigger) + 1] ?? trigger).focus();
+  };
+  const closeRef = useRef17(close2);
+  closeRef.current = close2;
+  const api = { close: () => close2("trigger") };
+  useIsoLayoutEffect2(() => {
+    if (!open || sheet) {
+      setPosition(null);
+      return;
+    }
+    let frame = 0;
+    const update = () => {
+      const trigger = getTrigger();
+      if (!trigger || !panel.current) return;
+      setPosition(place(trigger.getBoundingClientRect(), panel.current.getBoundingClientRect(), placement, align, GAP2));
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, true);
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule, true);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [open, sheet, placement, align, width, mounted]);
+  const ready = open && mounted && (sheet || position !== null);
+  const focused = useRef17(false);
+  useEffect17(() => {
+    if (!open) {
+      focused.current = false;
+      return;
+    }
+    if (!ready || focused.current || !panel.current) return;
+    focused.current = true;
+    const root = panel.current;
+    const marked = root.querySelector("[data-autofocus], [autofocus]");
+    const first = focusables2(root).find((el) => !el.closest(".mui-popover__header"));
+    (marked ?? first ?? root).focus({ preventScroll: true });
+  }, [open, ready]);
+  useEffect17(() => {
+    if (!open) return;
+    const onKey = (event) => {
+      if (event.key !== "Escape") return;
+      event.stopPropagation();
+      closeRef.current("trigger");
+    };
+    const onPointer = (event) => {
+      const target = event.target;
+      if (panel.current?.contains(target) || getTrigger()?.contains(target)) return;
+      closeRef.current("none");
+    };
+    document.addEventListener("keydown", onKey, true);
+    document.addEventListener("pointerdown", onPointer, true);
+    const overflow = document.body.style.overflow;
+    if (sheet) document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey, true);
+      document.removeEventListener("pointerdown", onPointer, true);
+      if (sheet) document.body.style.overflow = overflow;
+    };
+  }, [open, sheet]);
+  const onPanelKeyDown = (event) => {
+    if (event.key !== "Tab" || !panel.current) return;
+    const items = focusables2(panel.current);
+    const active = document.activeElement;
+    if (!event.shiftKey && (items.length === 0 || active === items[items.length - 1])) {
+      event.preventDefault();
+      close2("after");
+    } else if (event.shiftKey && (items.length === 0 || active === items[0] || active === panel.current)) {
+      event.preventDefault();
+      close2("trigger");
+    }
+  };
+  const child = Children2.only(children);
+  if (!isValidElement2(child)) return children;
+  const props = child.props;
+  const triggerProps = {
+    "data-mui-popover-trigger": id,
+    "aria-haspopup": "dialog",
+    "aria-expanded": open,
+    "aria-controls": open ? id : void 0,
+    onClick: chain(props.onClick, (event) => {
+      if (event.defaultPrevented) return;
+      if (open) close2("none");
+      else setOpen(true);
+    })
+  };
+  const render = (slot) => typeof slot === "function" ? slot(api) : slot;
+  const size = typeof width === "number" ? `${width}px` : width;
+  return /* @__PURE__ */ jsxs39(Fragment5, { children: [
+    cloneElement2(child, triggerProps),
+    mounted && open && createPortal5(
+      /* @__PURE__ */ jsxs39(Fragment5, { children: [
+        sheet && /* @__PURE__ */ jsx68("div", { className: "mui-popover__scrim", "aria-hidden": "true" }),
+        /* @__PURE__ */ jsxs39(
+          "div",
+          {
+            ref: panel,
+            id,
+            role: "dialog",
+            "aria-labelledby": title != null ? titleId : void 0,
+            "aria-label": title != null ? void 0 : ariaLabel,
+            tabIndex: -1,
+            className: ["mui-popover", sheet && "mui-popover--sheet", className].filter(Boolean).join(" "),
+            "data-side": sheet ? void 0 : position?.side ?? placement,
+            style: {
+              ...size ? { ["--mui-popover-width"]: size } : null,
+              ...sheet ? null : position ? { top: position.top, left: position.left } : { top: 0, left: 0, visibility: "hidden" }
+            },
+            onKeyDown: onPanelKeyDown,
+            children: [
+              title != null && /* @__PURE__ */ jsxs39("div", { className: "mui-popover__header", children: [
+                /* @__PURE__ */ jsx68("h2", { className: "mui-popover__title", id: titleId, children: title }),
+                /* @__PURE__ */ jsx68("button", { type: "button", className: "mui-popover__close", "aria-label": "Close", onClick: () => close2("trigger"), children: /* @__PURE__ */ jsx68(CloseIcon, { size: 16 }) })
+              ] }),
+              /* @__PURE__ */ jsx68("div", { className: "mui-popover__body", children: render(content) }),
+              footer != null && /* @__PURE__ */ jsx68("div", { className: "mui-popover__footer", children: render(footer) })
+            ]
+          }
+        )
+      ] }),
+      document.body
+    )
+  ] });
+}
 export {
   Alert,
   AndurilIcon,
@@ -3825,6 +4025,7 @@ export {
   NodeIcon,
   OrangeIcon,
   Pill,
+  Popover,
   Progress,
   Prose,
   Radio,

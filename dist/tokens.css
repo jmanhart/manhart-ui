@@ -224,6 +224,7 @@ html.theme-transitioning *::after {
   --timeline-card-bg: var(--surface000); /* Timeline card: page white in light, raised elsewhere */
   --toast-bg: var(--surface000); /* Toast surface: page white in light, raised elsewhere */
   --tooltip-bg: var(--surface000); /* Tooltip surface: page white in light, raised elsewhere */
+  --popover-bg: var(--surface000); /* Popover surface: page white in light, raised elsewhere */
   --card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.08);
   --shadow-100: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03);
   --shadow-200: 0 2px 6px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -268,6 +269,7 @@ html.theme-transitioning *::after {
   --timeline-card-bg: var(--surface200); /* Timeline card: page white in light, raised elsewhere */
   --toast-bg: var(--surface200); /* Toast surface: page white in light, raised elsewhere */
   --tooltip-bg: var(--surface200); /* Tooltip surface: page white in light, raised elsewhere */
+  --popover-bg: var(--surface200); /* Popover surface: page white in light, raised elsewhere */
   --card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.6);
   --shadow-100: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.3);
   --shadow-200: 0 3px 8px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
@@ -325,6 +327,7 @@ html.theme-transitioning *::after {
   --timeline-card-bg: var(--surface200); /* Timeline card: page white in light, raised elsewhere */
   --toast-bg: var(--surface200); /* Toast surface: page white in light, raised elsewhere */
   --tooltip-bg: var(--surface200); /* Tooltip surface: page white in light, raised elsewhere */
+  --popover-bg: var(--surface200); /* Popover surface: page white in light, raised elsewhere */
   --card-shadow-hover: 0 4px 16px rgba(204, 68, 0, 0.4);
   --shadow-100: 0 1px 3px rgba(204, 68, 0, 0.2), 0 1px 1px rgba(204, 68, 0, 0.15);
   --shadow-200: 0 3px 8px rgba(204, 68, 0, 0.3), 0 1px 3px rgba(204, 68, 0, 0.2);
@@ -376,6 +379,7 @@ html.theme-transitioning *::after {
   --timeline-card-bg: var(--surface200); /* Timeline card: page white in light, raised elsewhere */
   --toast-bg: var(--surface200); /* Toast surface: page white in light, raised elsewhere */
   --tooltip-bg: var(--surface200); /* Tooltip surface: page white in light, raised elsewhere */
+  --popover-bg: var(--surface200); /* Popover surface: page white in light, raised elsewhere */
   --card-shadow-hover: 0 4px 16px rgba(255, 0, 0, 0.5);
   --shadow-100: 0 1px 3px rgba(255, 0, 0, 0.2), 0 1px 1px rgba(255, 0, 0, 0.15);
   --shadow-200: 0 3px 8px rgba(255, 0, 0, 0.35), 0 1px 3px rgba(255, 0, 0, 0.25);

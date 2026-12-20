@@ -1227,8 +1227,11 @@ interface ToasterProps {
  */
 declare function Toaster({ position, max, label, className }: ToasterProps): react.ReactPortal | null;
 
-type TooltipPlacement = "top" | "bottom" | "left" | "right";
-type TooltipAlign = "start" | "center" | "end";
+type AnchorSide = "top" | "bottom" | "left" | "right";
+type AnchorAlign = "start" | "center" | "end";
+
+type TooltipPlacement = AnchorSide;
+type TooltipAlign = AnchorAlign;
 interface TooltipProps {
     /** The label. Short, plain text; interactive content belongs in a Popover. */
     content: ReactNode;
@@ -1257,4 +1260,47 @@ interface TooltipProps {
  */
 declare function Tooltip({ content, shortcut, placement, align, delay, open: openProp, onOpenChange, disabled, className, children, }: TooltipProps): react.JSX.Element;
 
-export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, Tooltip, type TooltipAlign, type TooltipPlacement, type TooltipProps, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, motionTokens, sampleSuggestions, toast, useSuggestionNav };
+type PopoverPlacement = AnchorSide;
+type PopoverAlign = AnchorAlign;
+/** Passed to `content` / `footer` when they're functions. */
+interface PopoverApi {
+    /** Close the popover and return focus to the trigger. */
+    close: () => void;
+}
+type Slot = ReactNode | ((api: PopoverApi) => ReactNode);
+interface PopoverProps {
+    /** The panel body: filters, a small form, settings. A function gets `{ close }`. */
+    content: Slot;
+    /** Adds a header row with this heading and a ✕, and labels the dialog. */
+    title?: ReactNode;
+    /** Action row pinned under the body (e.g. Reset + Apply). A function gets `{ close }`. */
+    footer?: Slot;
+    /** Accessible name when there's no `title`. */
+    "aria-label"?: string;
+    /** Preferred side; flips when there's no room. Defaults to "bottom". */
+    placement?: PopoverPlacement;
+    /** Alignment along that side. Defaults to "start". */
+    align?: PopoverAlign;
+    /** Panel width (px number or any CSS length). Defaults to 20rem. */
+    width?: number | string;
+    /** Controlled open state. Leave undefined to let the Popover manage it. */
+    open?: boolean;
+    /** Initial state when uncontrolled. */
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    /** On phones (≤640px) open as a bottom sheet instead of anchored. Defaults to true. */
+    sheet?: boolean;
+    className?: string;
+    /** The trigger: one element that forwards props (Button, a native button…). */
+    children: ReactElement;
+}
+/**
+ * Popover — a click-opened panel anchored to its trigger, for filters, small
+ * forms and settings. Portalled, flips and shifts to stay on screen, follows
+ * the trigger on scroll. Non-modal: focus moves in on open, Escape / ✕ / an
+ * outside click close it, and Tab past either end leaves it (closing it) and
+ * carries on through the page. On phones it opens as a bottom sheet.
+ */
+declare function Popover({ content, title, footer, "aria-label": ariaLabel, placement, align, width, open: openProp, defaultOpen, onOpenChange, sheet: sheetProp, className, children, }: PopoverProps): react.JSX.Element;
+
+export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, BlueskyIcon, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Popover, type PopoverAlign, type PopoverApi, type PopoverPlacement, type PopoverProps, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, Tooltip, type TooltipAlign, type TooltipPlacement, type TooltipProps, TypeScriptIcon, XIcon, applyTheme, getStoredTheme, motionTokens, sampleSuggestions, toast, useSuggestionNav };
