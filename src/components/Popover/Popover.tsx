@@ -3,6 +3,7 @@ import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent, ReactElement, Rea
 import { createPortal } from "react-dom";
 import { chain, place, useIsoLayoutEffect } from "../../lib/anchor";
 import type { AnchorAlign, AnchorPosition, AnchorSide } from "../../lib/anchor";
+import { focusables } from "../../lib/focus";
 import { CloseIcon } from "../icons/CloseIcon";
 import "./popover.css";
 
@@ -46,15 +47,6 @@ export interface PopoverProps {
 
 const GAP = 8; // trigger ↔ panel
 const SHEET_QUERY = "(max-width: 640px)";
-
-const FOCUSABLE =
-  'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
-
-function focusables(root: HTMLElement): HTMLElement[] {
-  return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
-    (el) => !el.closest("[inert]") && el.getClientRects().length > 0,
-  );
-}
 
 function usePhone(enabled: boolean) {
   const [phone, setPhone] = useState(false);

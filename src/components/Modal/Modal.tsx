@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { HTMLAttributes, MouseEvent, ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { focusables } from "../../lib/focus";
 import "./modal.css";
 
 export type ModalSize = "sm" | "md" | "lg";
@@ -21,15 +22,6 @@ export type ModalProps = ModalBaseProps &
   Omit<HTMLAttributes<HTMLDivElement>, keyof ModalBaseProps>;
 
 let labelCounter = 0;
-
-const FOCUSABLE =
-  'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
-
-function focusables(root: HTMLElement): HTMLElement[] {
-  return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
-    (el) => !el.closest("[inert]") && el.getClientRects().length > 0,
-  );
-}
 
 /**
  * Modal — the shared dialog primitive. Styling is driven entirely by
