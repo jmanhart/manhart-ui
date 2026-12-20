@@ -259,13 +259,6 @@ interface SelectProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "chi
     size?: SelectSize;
 }
 type SelectSize = "small" | "medium" | "large";
-/**
- * Select — the shared single-choice picker. A field-styled trigger opens a
- * token-styled listbox (no OS menu), so it adapts across every theme the host
- * app loads. Follows the ARIA select-only combobox pattern: focus stays on the
- * trigger; arrows / Home / End / type-ahead move the active option, Enter or
- * Space picks it, Escape or Tab closes.
- */
 declare function Select({ options, placeholder, value: valueProp, defaultValue, onChange, name, required, size, invalid: invalidProp, disabled, id, className, "aria-describedby": describedByProp, onKeyDown, onBlur, ...rest }: SelectProps): react.JSX.Element;
 
 interface TabItem {

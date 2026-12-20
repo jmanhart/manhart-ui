@@ -851,7 +851,7 @@ var MANHART_THEME_ICONS = {
 };
 
 // src/components/Modal/Modal.tsx
-import { useEffect as useEffect2, useRef } from "react";
+import { useEffect as useEffect2, useRef, useState as useState2 } from "react";
 import { createPortal } from "react-dom";
 import { jsx as jsx37, jsxs as jsxs15 } from "react/jsx-runtime";
 var labelCounter = 0;
@@ -874,6 +874,8 @@ function Modal({
   ...rest
 }) {
   const panelRef = useRef(null);
+  const bodyRef = useRef(null);
+  const [scrolls, setScrolls] = useState2(false);
   const labelIdRef = useRef(void 0);
   if (labelIdRef.current == null) {
     labelCounter += 1;
@@ -892,6 +894,16 @@ function Modal({
       if (opener?.isConnected) opener.focus();
     };
   }, [open]);
+  useEffect2(() => {
+    const body = bodyRef.current;
+    if (!open || !body || typeof ResizeObserver === "undefined") return;
+    const measure = () => setScrolls(body.scrollHeight > body.clientHeight + 1);
+    const observer = new ResizeObserver(measure);
+    observer.observe(body);
+    for (const child of Array.from(body.children)) observer.observe(child);
+    measure();
+    return () => observer.disconnect();
+  }, [open, children]);
   useEffect2(() => {
     if (!open || typeof document === "undefined") return;
     function handleKeyDown(event) {
@@ -931,7 +943,12 @@ function Modal({
   function handlePanelClick(event) {
     event.stopPropagation();
   }
-  const classes = ["mui-modal__panel", `mui-modal__panel--${size}`, className].filter(Boolean).join(" ");
+  const classes = [
+    "mui-modal__panel",
+    `mui-modal__panel--${size}`,
+    scrolls && "mui-modal__panel--scrolls",
+    className
+  ].filter(Boolean).join(" ");
   return createPortal(
     /* @__PURE__ */ jsx37("div", { className: "mui-modal__backdrop", onClick: handleBackdropClick, children: /* @__PURE__ */ jsxs15(
       "div",
@@ -974,7 +991,7 @@ function Modal({
               }
             )
           ] }),
-          children,
+          /* @__PURE__ */ jsx37("div", { ref: bodyRef, className: "mui-modal__body", children }),
           footer != null && /* @__PURE__ */ jsx37("div", { className: "mui-modal__footer", children: footer })
         ]
       }
@@ -984,7 +1001,7 @@ function Modal({
 }
 
 // src/components/Dropdown/Dropdown.tsx
-import { useEffect as useEffect3, useRef as useRef2, useState as useState2 } from "react";
+import { useEffect as useEffect3, useRef as useRef2, useState as useState3 } from "react";
 import { jsx as jsx38, jsxs as jsxs16 } from "react/jsx-runtime";
 function Dropdown({
   items,
@@ -996,7 +1013,7 @@ function Dropdown({
   className = "",
   ...rest
 }) {
-  const [open, setOpen] = useState2(false);
+  const [open, setOpen] = useState3(false);
   const rootRef = useRef2(null);
   const menuRef = useRef2(null);
   useEffect3(() => {
@@ -1132,8 +1149,9 @@ function Dropdown({
 }
 
 // src/components/Select/Select.tsx
-import { useEffect as useEffect4, useId as useId2, useRef as useRef3, useState as useState3 } from "react";
+import { useEffect as useEffect4, useId as useId2, useLayoutEffect, useRef as useRef3, useState as useState4 } from "react";
 import { jsx as jsx39, jsxs as jsxs17 } from "react/jsx-runtime";
+var useIsoLayoutEffect = typeof window === "undefined" ? useEffect4 : useLayoutEffect;
 function Select({
   options,
   placeholder,
@@ -1158,14 +1176,38 @@ function Select({
   const listId = `${autoId}-list`;
   const optionId = (index) => `${autoId}-option-${index}`;
   const isControlled = valueProp !== void 0;
-  const [internalValue, setInternalValue] = useState3(defaultValue ?? "");
+  const [internalValue, setInternalValue] = useState4(defaultValue ?? "");
   const value = isControlled ? valueProp : internalValue;
   const selectedIndex = options.findIndex((option) => option.value === value);
   const selected = selectedIndex === -1 ? void 0 : options[selectedIndex];
-  const [open, setOpen] = useState3(false);
-  const [activeIndex, setActiveIndex] = useState3(-1);
+  const [open, setOpen] = useState4(false);
+  const [activeIndex, setActiveIndex] = useState4(-1);
   const rootRef = useRef3(null);
+  const menuRef = useRef3(null);
+  const [dropUp, setDropUp] = useState4(false);
   const typeahead = useRef3({ text: "", at: 0 });
+  useIsoLayoutEffect(() => {
+    if (!open) return;
+    const root = rootRef.current;
+    const menu = menuRef.current;
+    if (!root || !menu) return;
+    let top = 0;
+    let bottom = window.innerHeight;
+    for (let el = root.parentElement; el && el !== document.body; el = el.parentElement) {
+      if (/(auto|scroll|hidden|clip)/.test(getComputedStyle(el).overflowY)) {
+        const rect2 = el.getBoundingClientRect();
+        top = Math.max(top, rect2.top);
+        bottom = Math.min(bottom, rect2.bottom);
+      }
+    }
+    const trigger = root.getBoundingClientRect();
+    const rect = menu.getBoundingClientRect();
+    const gap = Math.max(rect.top - trigger.bottom, trigger.top - rect.bottom);
+    const needed = rect.height + gap;
+    const below = bottom - trigger.bottom;
+    const above = trigger.top - top;
+    setDropUp(needed > below && above > below);
+  }, [open]);
   useEffect4(() => {
     if (!open) return;
     function handlePointer(event) {
@@ -1267,6 +1309,7 @@ function Select({
     `mui-select--${size}`,
     invalid && "mui-select--invalid",
     open && "mui-select--open",
+    open && dropUp && "mui-select--up",
     className
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs17("div", { className: classes, ref: rootRef, children: [
@@ -1315,6 +1358,7 @@ function Select({
     /* @__PURE__ */ jsx39(
       "ul",
       {
+        ref: menuRef,
         id: listId,
         className: "mui-select__menu",
         role: "listbox",
@@ -1359,7 +1403,7 @@ function Select({
 }
 
 // src/components/Tabs/Tabs.tsx
-import { useRef as useRef4, useState as useState4 } from "react";
+import { useRef as useRef4, useState as useState5 } from "react";
 import { jsx as jsx40 } from "react/jsx-runtime";
 function Tabs({
   tabs,
@@ -1371,7 +1415,7 @@ function Tabs({
   ...rest
 }) {
   const isControlled = value !== void 0;
-  const [internalValue, setInternalValue] = useState4(
+  const [internalValue, setInternalValue] = useState5(
     () => defaultValue ?? tabs[0]?.value
   );
   const activeValue = isControlled ? value : internalValue;
@@ -1492,7 +1536,7 @@ function Progress({
 }
 
 // src/components/AppBar/AppBar.tsx
-import { useEffect as useEffect5, useRef as useRef5, useState as useState5 } from "react";
+import { useEffect as useEffect5, useRef as useRef5, useState as useState6 } from "react";
 import { jsx as jsx43, jsxs as jsxs19 } from "react/jsx-runtime";
 var CloseGlyph = /* @__PURE__ */ jsxs19("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
   /* @__PURE__ */ jsx43("line", { x1: "6", y1: "6", x2: "18", y2: "18" }),
@@ -1505,7 +1549,7 @@ function AppBar({
   className = "",
   ...rest
 }) {
-  const [open, setOpen] = useState5(false);
+  const [open, setOpen] = useState6(false);
   const overlayRef = useRef5(null);
   useEffect5(() => {
     if (!open || typeof document === "undefined") return;
@@ -1616,7 +1660,7 @@ function AppBar({
 }
 
 // src/components/TableOfContents/TableOfContents.tsx
-import { useEffect as useEffect6, useRef as useRef6, useState as useState6 } from "react";
+import { useEffect as useEffect6, useRef as useRef6, useState as useState7 } from "react";
 import { jsx as jsx44 } from "react/jsx-runtime";
 function TableOfContents({
   items,
@@ -1627,8 +1671,8 @@ function TableOfContents({
   className = "",
   ...rest
 }) {
-  const [collected, setCollected] = useState6(items ?? []);
-  const [activeId, setActiveId] = useState6(null);
+  const [collected, setCollected] = useState7(items ?? []);
+  const [activeId, setActiveId] = useState7(null);
   const smoothRef = useRef6(smooth);
   smoothRef.current = smooth;
   useEffect6(() => {
@@ -1781,7 +1825,7 @@ function Skeleton({
 }
 
 // src/components/Media/Media.tsx
-import { useEffect as useEffect7, useRef as useRef7, useState as useState7 } from "react";
+import { useEffect as useEffect7, useRef as useRef7, useState as useState8 } from "react";
 import { jsx as jsx48, jsxs as jsxs22 } from "react/jsx-runtime";
 var VIDEO_EXT = /\.(mp4|webm|mov|m4v|ogv|ogg)(\?|#|$)/i;
 var MAX_CONCURRENT = 3;
@@ -1860,7 +1904,7 @@ function Media({
   const isVideo = type === "video" || type !== "image" && (sources != null && sources.length > 0 || VIDEO_EXT.test(src));
   const imgRef = useRef7(null);
   const videoRef = useRef7(null);
-  const [loaded, setLoaded] = useState7(false);
+  const [loaded, setLoaded] = useState8(false);
   useEffect7(() => {
     if (isVideo) return;
     const el = imgRef.current;
@@ -1949,7 +1993,7 @@ function Media({
 }
 
 // src/components/Lightbox/Lightbox.tsx
-import { useEffect as useEffect8, useRef as useRef8, useState as useState8 } from "react";
+import { useEffect as useEffect8, useRef as useRef8, useState as useState9 } from "react";
 import { createPortal as createPortal2 } from "react-dom";
 import { Fragment, jsx as jsx49, jsxs as jsxs23 } from "react/jsx-runtime";
 var CloseGlyph2 = /* @__PURE__ */ jsxs23("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
@@ -1964,7 +2008,7 @@ function Lightbox({
   className = "",
   ...rest
 }) {
-  const [open, setOpen] = useState8(false);
+  const [open, setOpen] = useState9(false);
   const thumbRef = useRef8(null);
   const closeRef = useRef8(null);
   useEffect8(() => {
@@ -2266,7 +2310,7 @@ function Checkbox({
 import {
   createContext as createContext2,
   useContext as useContext2,
-  useState as useState9
+  useState as useState10
 } from "react";
 import { jsx as jsx53, jsxs as jsxs27 } from "react/jsx-runtime";
 var RadioGroupContext = createContext2(null);
@@ -2317,7 +2361,7 @@ function RadioGroup({
 }) {
   const { invalid, describedBy } = useFormGroupField(invalidProp, describedByProp);
   const isControlled = value !== void 0;
-  const [internalValue, setInternalValue] = useState9(defaultValue);
+  const [internalValue, setInternalValue] = useState10(defaultValue);
   const currentValue = isControlled ? value : internalValue;
   const handleChange = (next) => {
     if (!isControlled) {
@@ -2373,7 +2417,7 @@ function Switch({ label, size = "medium", className = "", ...rest }) {
 }
 
 // src/components/CopyField/CopyField.tsx
-import { useCallback as useCallback2, useEffect as useEffect10, useRef as useRef10, useState as useState10 } from "react";
+import { useCallback as useCallback2, useEffect as useEffect10, useRef as useRef10, useState as useState11 } from "react";
 import { jsx as jsx55, jsxs as jsxs29 } from "react/jsx-runtime";
 async function copyToClipboard(value) {
   if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
@@ -2409,7 +2453,7 @@ function CopyButton({
   "aria-label": ariaLabel,
   ...rest
 }) {
-  const [copied, setCopied] = useState10(false);
+  const [copied, setCopied] = useState11(false);
   const timer = useRef10(void 0);
   useEffect10(
     () => () => clearTimeout(timer.current),
@@ -2494,10 +2538,10 @@ function MaskedIcon({
 }
 
 // src/components/SearchBar/SearchBar.tsx
-import { useState as useState12, useEffect as useEffect11, useRef as useRef11, useMemo, useId as useId3 } from "react";
+import { useState as useState13, useEffect as useEffect11, useRef as useRef11, useMemo, useId as useId3 } from "react";
 
 // src/components/SearchBar/SuggestionMenu.tsx
-import { useState as useState11 } from "react";
+import { useState as useState12 } from "react";
 
 // src/components/SearchBar/SuggestionItem.tsx
 import { jsx as jsx57, jsxs as jsxs30 } from "react/jsx-runtime";
@@ -2629,7 +2673,7 @@ function SuggestionMenu({
   );
 }
 function useSuggestionNav({ count, onSelect, onClose }) {
-  const [activeIndex, setActiveIndex] = useState11(-1);
+  const [activeIndex, setActiveIndex] = useState12(-1);
   const onKeyDown = (e) => {
     if (count === 0) return;
     switch (e.key) {
@@ -2673,14 +2717,14 @@ function SearchBar({
 }) {
   const menuId = `mui-search-suggestions-${useId3().replace(/:/g, "")}`;
   const named = inputProps.id || inputProps["aria-label"] || inputProps["aria-labelledby"];
-  const [internalQuery, setInternalQuery] = useState12(keepOpen ? "test" : "");
+  const [internalQuery, setInternalQuery] = useState13(keepOpen ? "test" : "");
   const query = value !== void 0 ? value : internalQuery;
   const setQuery = (next) => {
     if (value === void 0) setInternalQuery(next);
     onValueChange?.(next);
   };
-  const [showSuggestions, setShowSuggestions] = useState12(keepOpen);
-  const [highlightedIndex, setHighlightedIndex] = useState12(-1);
+  const [showSuggestions, setShowSuggestions] = useState13(keepOpen);
+  const [highlightedIndex, setHighlightedIndex] = useState13(-1);
   const wrapperRef = useRef11(null);
   const inputRef = useRef11(null);
   const filteredSuggestions = useMemo(() => {

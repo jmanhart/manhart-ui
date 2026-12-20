@@ -482,10 +482,11 @@ a.mui-card {
 }
 .mui-modal__panel {
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-height: calc(100vh - var(--space-8));
-  overflow-y: auto;
-  padding: var(--space-5);
+  overflow: hidden;
   background-color: var(--surface000);
   border: var(--border-width) solid var(--divider);
   border-radius: var(--radius-lg);
@@ -494,6 +495,26 @@ a.mui-card {
 }
 .mui-modal__panel:focus {
   outline: none;
+}
+.mui-modal__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-5);
+}
+.mui-modal__header + .mui-modal__body {
+  padding-top: 0;
+}
+.mui-modal__panel--scrolls .mui-modal__header {
+  border-bottom: var(--border-width) solid var(--divider);
+}
+.mui-modal__panel--scrolls .mui-modal__header + .mui-modal__body {
+  padding-top: var(--space-4);
+}
+.mui-modal__panel--scrolls .mui-modal__footer {
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--divider);
 }
 .mui-modal__panel--sm {
   max-width: 24rem;
@@ -509,7 +530,8 @@ a.mui-card {
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-4);
-  margin-bottom: var(--space-4);
+  flex: none;
+  padding: var(--space-5) var(--space-5) var(--space-4);
 }
 .mui-modal__title {
   font-size: 1.25rem;
@@ -521,7 +543,8 @@ a.mui-card {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-2);
-  margin-top: var(--space-5);
+  flex: none;
+  padding: 0 var(--space-5) var(--space-5);
 }
 .mui-modal__close {
   display: inline-flex;
@@ -742,6 +765,10 @@ a.mui-card {
   border: var(--border-width) solid var(--divider);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-200);
+}
+.mui-select--up .mui-select__menu {
+  top: auto;
+  bottom: calc(100% + var(--space-2));
 }
 .mui-select__menu[hidden] {
   display: none;

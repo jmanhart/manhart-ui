@@ -60,7 +60,9 @@ Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
 - Interactive + portal → **`"use client"`** in Next.js RSC.
 - **Controlled, not self-closing:** forgetting to flip `open` to `false` in `onClose` leaves it stuck open.
-- Put action buttons in **`footer`**, not at the end of `children`, so spacing and alignment match every other dialog.
+- Put action buttons in **`footer`**, not at the end of `children`, so spacing and alignment match every other dialog — and so they stay visible when a long body scrolls.
+- **Forms:** the footer sits outside your `<form>`, so give the form an `id` and the submit button `type="submit" form="that-id"`. Enter in a field still submits. Don't wrap the whole Modal in the `<form>`: the portal moves it out.
+- `children` render inside a `.mui-modal__body` wrapper (the scroll container). A `Select` inside it opens its menu upward when there's no room below.
 - A **title-less** modal has no accessible name; add `aria-label` via `...rest`.
 - The close button only exists **when `title` is set** — for a title-less modal, provide your own close affordance (backdrop/Escape still work).
 - The scrim is a hardcoded `rgba(0,0,0,0.6)` and does not retheme.

@@ -58,8 +58,10 @@ panel (the `role="dialog"` element), so `id`, `data-*`, `style`, etc. pass throu
 | `md` *(default)* | 32rem | general dialogs, small forms |
 | `lg` | 48rem | dense forms, detail panes |
 
-The panel is always `max-height: calc(100vh - space-8)` and scrolls its own body
-when content overflows.
+The panel is always `max-height: calc(100vh - space-8)`. When the content is
+taller, **only the body scrolls**: the `title` header and the `footer` stay
+pinned, and a `--divider` rule appears under the header and above the footer
+(only while the body actually overflows). Nothing to configure.
 
 ## Behavior
 
@@ -103,7 +105,9 @@ scrim, which has no token yet.
 | Panel padding / backdrop padding | `--space-5` / `--space-4` |
 | Text | `--text-primary` |
 | Focus ring (close button) | `--link` |
-| Footer gap / top margin | `--space-2` / `--space-5` |
+| Footer button gap | `--space-2` |
+| Header / body / footer padding | `--space-5` (header bottom `--space-4`) |
+| Scroll rules (header / footer) | `--divider` (`--border-width`) |
 | Close button | `--text-secondary`; hover `--surface200` + `--text-primary` |
 | Close icon size | `--icon-md` |
 
@@ -124,7 +128,13 @@ Change the look by changing tokens — never by overriding `.mui-*` classes.
 - **Controlled, not self-closing:** forgetting to flip `open` to `false` in
   `onClose` leaves it stuck open.
 - Put action buttons in **`footer`**, not at the end of `children`, so spacing
-  and alignment match every other dialog.
+  and alignment match every other dialog — and so they stay visible when a long
+  body scrolls.
+- **Forms:** the footer sits outside your `<form>`, so give the form an `id` and
+  the submit button `type="submit" form="that-id"`. Enter in a field still
+  submits. Don't wrap the whole Modal in the `<form>`: the portal moves it out.
+- `children` render inside a `.mui-modal__body` wrapper (the scroll container).
+  A `Select` inside it opens its menu upward when there's no room below.
 - A **title-less** modal has no accessible name; add `aria-label` via `...rest`.
 - The close button only exists **when `title` is set** — for a title-less modal,
   provide your own close affordance (backdrop/Escape still work).

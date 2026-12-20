@@ -59,6 +59,11 @@ Other props (`id`, `disabled`, `aria-*`, `onBlur`, …) go to the trigger
   option shows a check.
 - A `value` that isn't in `options` shows the placeholder.
 
+- **Opens upward when needed.** On open the menu measures the space below the
+  trigger, inside the viewport and any scrolling or clipping parent (a Modal
+  body, a scroll pane). If it doesn't fit and there's more room above, it opens
+  upward instead, so options are never hidden behind a footer or the screen edge.
+
 ## Accessibility
 
 - Trigger is `role="combobox"` with `aria-expanded` / `aria-controls`; the
