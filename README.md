@@ -83,7 +83,7 @@ framework; the storage key is `"manhart-theme"`):
   bottom margin, no wrapper gap needed. For that same rhythm, put a bare
   `Checkbox` / `Switch` row in a `FormGroup` too (no `Label` needed).
 - **Sizes:** `Input`, `Select`, `Textarea`, `Checkbox`, `RadioGroup`,
-  `Switch`, `Button`, `SegmentedControl` and `Table` / `DataTable` all take
+  `Switch`, `Slider`, `Button`, `SegmentedControl` and `Table` / `DataTable` all take
   `size="small" | "medium" | "large"` (default `"medium"`). Use one size
   across a form. `SearchBar` adds `"compact"` for toolbars / filters above a
   table.
@@ -91,7 +91,7 @@ framework; the storage key is `"manhart-theme"`):
   it in your own validation. Skip native `required` on inputs.
 - **Event vs value:** `Input`, `Textarea`, `Checkbox`, `Switch` `onChange` get
   a native event; `Select`, `RadioGroup`, `SegmentedControl` `onChange` get the
-  value string.
+  value string; `Slider` `onChange` gets the value **number**.
 - **Validation:** put `noValidate` on the `<form>` and set `FormGroup` `error`
   from your own checks — otherwise native `type="email"` popups block submit
   before your errors render. `Checkbox` and `RadioGroup` inside a `FormGroup`
@@ -115,7 +115,7 @@ framework; the storage key is `"manhart-theme"`):
 
 | Area | Components |
 |---|---|
-| Forms | `FormGroup`, `Label`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` / `RadioGroup`, `Switch`, `SegmentedControl`, `SearchBar` |
+| Forms | `FormGroup`, `Label`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` / `RadioGroup`, `Switch`, `Slider`, `SegmentedControl`, `SearchBar` |
 | Actions | `Button`, `Dropdown`, `CopyField` / `CopyButton`, `TextLink` |
 | Layout | `AppBar`, `Sidebar`, `ContentLayout`, `Card`, `List` / `ListRow`, `TableOfContents`, `Tabs` |
 | Data | `DataTable`, `Table` / `TableHead` / `TableBody` / `TableRow` / `TableHeaderCell` / `TableCell` |
