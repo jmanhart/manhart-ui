@@ -19,7 +19,7 @@ themes, a11y), each its own minor release.
    - ~~**Drawer**~~ — shipped 0.57.0 (beta): 4 edges, sm/md/lg, modal or non-modal, footer, swipe to close; powers the docs' mobile nav.
 2. **Navigation / data**
    - ~~**Pagination**~~ — shipped 0.58.0 (beta). ~~**Combobox**~~ — shipped 0.59.0 (beta). ~~**Breadcrumbs**~~ — shipped 0.60.0. ~~**Avatar**~~ — shipped 0.61.0.
-   - **Table**: sorting, row selection, skeleton loading rows (see Table roadmap below).
+   - ~~**Table**~~ — shipped next minor: `DataTable` controlled sorting (`aria-sort`), checkbox row selection with an indeterminate select-all, `loading` skeleton rows.
 3. **Reliability debt** (one patch release): AppBar focus return; TableOfContents
    live re-collect + active-item-on-click bug; Skeleton default height;
    Progress indeterminate; icon `aria-label`; List `role="list"`;
@@ -58,22 +58,26 @@ themes, a11y), each its own minor release.
     Chevron fixed direction; mixed stroke vs fill drawing styles.
   · seen in: spec review, not yet in an app.
 
-- **[next] Table roadmap** — v1 (0.40.0) is primitives + `DataTable` with
+- **[watch] Table roadmap** — v1 (0.40.0) is primitives + `DataTable` with
   typed columns, sizes, sticky header, empty state, clickable / selected
-  rows. Grow `DataTable` (primitives stay as they are):
-  - *Sorting*: `sortable` per column + `sort` / `onSortChange` (controlled),
-    header button with `aria-sort`; `key` is already the sort key.
-  - *Row selection*: checkbox column via `selection` / `onSelectionChange`,
-    reusing `Checkbox` (incl. indeterminate header).
+  rows; sorting, selection and loading rows shipped (see Closed). Still open
+  for `DataTable` (primitives stay as they are):
   - *Density / zebra*: `striped` modifier if a data-heavy app asks for it.
-  - *Loading*: `loading` → `Skeleton` rows. *Pagination*: a separate
-    `Pagination` component composed under the table, not baked in.
+  - *Pagination*: compose the separate `Pagination` component under the
+    table, not baked in.
   - *Responsive*: stacked-card layout below a breakpoint (opt-in).
   - *Cell menus*: the scroll wrapper clips `Select` / `Dropdown` menus; needs
     a portal-rendered menu before in-cell pickers work.
   · first consumer: ui.manhart.io PropsTable (every Props section).
 
 ## Closed
+
+- **[done] DataTable sorting, row selection, loading rows** — `sortable`
+  columns + controlled `sort` / `onSortChange` (header buttons, `aria-sort`,
+  asc → desc → unsorted); `selection` / `onSelectionChange` add a `Checkbox`
+  column with an indeterminate select-all and `rowLabel` names; `loading`
+  renders `Skeleton` rows and sets `aria-busy`. Shipped next minor.
+  · first consumer: ui.manhart.io Table docs.
 
 - **[done] SearchBar label, CopyField native props, Lightbox focus, Pill
   status tones** — SearchBar passes input attributes through (`id` /
