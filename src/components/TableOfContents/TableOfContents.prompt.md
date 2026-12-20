@@ -15,7 +15,7 @@ Extends `HTMLAttributes<HTMLElement>`; spread onto the root `<nav>`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` | `TocItem[]` | — | `{ id: string; label: string }[]`. Omit to auto-collect from the DOM. |
+| `items` | `TocItem[]` | — | `{ id: string; label: string }[]`. Omit to auto-collect from the DOM. Updates when it changes. |
 | `selector` | `string` | `"[data-toc-title]"` | CSS selector for auto-collection (only when `items` is omitted). |
 | `rootMargin` | `string` | `"-20% 0px -60% 0px"` | IntersectionObserver `rootMargin` for active-section detection. |
 | `smooth` | `boolean` | `true` | Smooth vs instant scroll on click. |
@@ -37,7 +37,7 @@ Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
 - Auto-collected targets need an `id`; `data-toc-title` alone is silently skipped.
 - Default selector is `[data-toc-title]`, not `h2`; pass `selector="h2[id]"` to collect plain headings.
-- `items` is read only as initial state; changing it later doesn't update the list — remount with a `key` to refresh.
+- A last section too short to scroll into the band is only active after clicking it; widen `rootMargin`'s bottom if it should activate on scroll.
 - It is not sticky by itself; put it in a sticky container.
 - Sticky header covering targets? Add `scroll-margin-top` to the headings.
 - Uses effects → `"use client"` in Next.js RSC.

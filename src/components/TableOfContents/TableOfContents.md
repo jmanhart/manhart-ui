@@ -37,7 +37,7 @@ Extends `HTMLAttributes<HTMLElement>`; spread onto the root `<nav>`.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` | `TocItem[]` | — | `{ id: string; label: string }[]`. Omit to auto-collect from the DOM. |
+| `items` | `TocItem[]` | — | `{ id: string; label: string }[]`. Omit to auto-collect from the DOM. Updates when it changes. |
 | `selector` | `string` | `"[data-toc-title]"` | CSS selector for auto-collection (only when `items` is omitted). |
 | `rootMargin` | `string` | `"-20% 0px -60% 0px"` | IntersectionObserver `rootMargin` for active-section detection. |
 | `smooth` | `boolean` | `true` | Smooth vs instant scroll on click. |
@@ -45,10 +45,10 @@ Extends `HTMLAttributes<HTMLElement>`; spread onto the root `<nav>`.
 
 ## Behavior
 
-- Auto-collect runs once after mount (and when `items`/`selector` change) via `document.querySelectorAll(selector)`. Elements without an `id` are skipped. Label = `data-toc-title`, else `textContent`, else `id`.
-- Content added after mount is not picked up unless `selector` changes or the component remounts.
-- Active item: the first intersecting entry in an observer callback becomes active; it stays active until another target intersects (nothing is cleared on scroll-out). Initially none is active until a callback fires.
-- Click: if `#id` exists, prevents default, `scrollIntoView({ block: "start" })`, and sets it active immediately. URL hash is **not** updated. If the target is missing, the native anchor jump happens.
+- Auto-collect runs after mount via `document.querySelectorAll(selector)`. Elements without an `id` are skipped. Label = `data-toc-title`, else `textContent`, else `id`.
+- Stays live: a `MutationObserver` on `document.body` re-collects (coalesced to one pass per frame) when headings are added, removed, renamed, or replaced — content rendered after mount is picked up. Explicit `items` targets are re-resolved the same way.
+- Active item: the first target (in document order) inside the `rootMargin` band; if none is in the band, the last target scrolled above it; if none is above it either (scrolled above the first heading), nothing is active. Initially none is active until the observer first fires.
+- Click: if `#id` exists, prevents default, sets it active immediately, and `scrollIntoView({ block: "start" })`. The clicked item stays active while that scroll runs (until 150ms after the last scroll event), so sections passed over — or a last section too short to reach the band — don't steal it. URL hash is **not** updated. If the target is missing, the native anchor jump happens.
 - Renders `null` with zero items (including during SSR and first render when auto-collecting).
 
 ## Accessibility
@@ -74,7 +74,7 @@ announce page navigation, not tabs.
 
 - Auto-collected targets need an `id`; `data-toc-title` alone is silently skipped.
 - Default selector is `[data-toc-title]`, not `h2`; pass `selector="h2[id]"` to collect plain headings.
-- `items` is read only as initial state; changing it later doesn't update the list — remount with a `key` to refresh.
+- A last section too short to scroll into the band is only active after clicking it; widen `rootMargin`'s bottom if it should activate on scroll.
 - It is not sticky by itself; put it in a sticky container.
 - Sticky header covering targets? Add `scroll-margin-top` to the headings.
 - Uses effects → `"use client"` in Next.js RSC.

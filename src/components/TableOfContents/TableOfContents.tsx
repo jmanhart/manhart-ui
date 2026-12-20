@@ -28,6 +28,9 @@ interface TocBaseProps {
 export type TableOfContentsProps = TocBaseProps &
   Omit<HTMLAttributes<HTMLElement>, keyof TocBaseProps>;
 
+/** Quiet period after the last scroll event that ends a click's scroll lock. */
+const SCROLL_SETTLE_MS = 150;
+
 /**
  * TableOfContents — the shared scroll-spy navigation primitive. Auto-discovers
  * headings (or takes explicit `items`), highlights the section in view via an
@@ -44,49 +47,132 @@ export function TableOfContents({
   className = "",
   ...rest
 }: TableOfContentsProps) {
-  const [collected, setCollected] = useState<TocItem[]>(items ?? []);
+  const [collected, setCollected] = useState<TocItem[]>([]);
+  const [targets, setTargets] = useState<HTMLElement[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const smoothRef = useRef(smooth);
   smoothRef.current = smooth;
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
+  // Ends the scroll lock of the last click (see handleClick); null when unlocked.
+  const releaseRef = useRef<(() => void) | null>(null);
 
-  // Collect headings from the DOM when no explicit items were given.
+  const list = items ?? collected;
+  const auto = items == null;
+  const itemsKey = items?.map((item) => item.id).join("\u0000");
+
+  // Resolve the target elements — and, when auto-collecting, the items — and
+  // keep them in sync with the DOM: headings rendered, renamed or replaced
+  // after mount are picked up on the next frame.
   useEffect(() => {
-    if (items != null || typeof document === "undefined") return;
-    const found: TocItem[] = [];
-    document.querySelectorAll<HTMLElement>(selector).forEach((el) => {
-      if (!el.id) return;
-      found.push({ id: el.id, label: el.dataset.tocTitle ?? el.textContent ?? el.id });
+    if (typeof document === "undefined") return;
+    const sync = () => {
+      let els: HTMLElement[];
+      if (auto) {
+        els = Array.from(document.querySelectorAll<HTMLElement>(selector)).filter((el) => el.id);
+        const found = els.map((el) => ({
+          id: el.id,
+          label: el.dataset.tocTitle ?? el.textContent ?? el.id,
+        }));
+        setCollected((prev) =>
+          prev.length === found.length &&
+          prev.every((item, i) => item.id === found[i].id && item.label === found[i].label)
+            ? prev
+            : found,
+        );
+      } else {
+        els = (itemsRef.current ?? [])
+          .map((item) => document.getElementById(item.id))
+          .filter((el): el is HTMLElement => el != null);
+      }
+      setTargets((prev) =>
+        prev.length === els.length && prev.every((el, i) => el === els[i]) ? prev : els,
+      );
+    };
+    sync();
+    if (typeof MutationObserver === "undefined") return;
+    let frame = 0;
+    const observer = new MutationObserver(() => {
+      if (frame === 0) frame = requestAnimationFrame(() => {
+        frame = 0;
+        sync();
+      });
     });
-    setCollected(found);
-  }, [items, selector]);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ["id", "data-toc-title"],
+    });
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [auto, selector, itemsKey]);
 
-  // Highlight the section currently in view.
+  // Highlight the section being read: the first target inside the
+  // rootMargin band, else the last one scrolled above it, else none.
   useEffect(() => {
-    if (collected.length === 0 || typeof IntersectionObserver === "undefined") return;
-    const targets = collected
-      .map((item) => document.getElementById(item.id))
-      .filter((el): el is HTMLElement => el != null);
-    if (targets.length === 0) return;
+    if (targets.length === 0 || typeof IntersectionObserver === "undefined") return;
+    const ordered = [...targets].sort((a, b) =>
+      a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+    );
+    const inBand = new Set<Element>();
+    let bandTop = 0;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting);
-        if (visible) setActiveId(visible.target.id);
+        for (const entry of entries) {
+          if (entry.isIntersecting) inBand.add(entry.target);
+          else inBand.delete(entry.target);
+          if (entry.rootBounds) bandTop = entry.rootBounds.top;
+        }
+        if (releaseRef.current) return;
+        const current = ordered.find((el) => inBand.has(el));
+        if (current) {
+          setActiveId(current.id);
+          return;
+        }
+        let above: string | null = null;
+        for (const el of ordered) {
+          if (el.getBoundingClientRect().top >= bandTop) break;
+          above = el.id;
+        }
+        setActiveId(above);
       },
       { rootMargin, threshold: 0 },
     );
-    targets.forEach((el) => observer.observe(el));
+    ordered.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [collected, rootMargin]);
+  }, [targets, rootMargin]);
 
-  if (collected.length === 0) return null;
+  useEffect(() => () => releaseRef.current?.(), []);
+
+  if (list.length === 0) return null;
 
   function handleClick(event: ReactMouseEvent<HTMLAnchorElement>, id: string) {
     const target = document.getElementById(id);
     if (!target) return;
     event.preventDefault();
-    target.scrollIntoView({ behavior: smoothRef.current ? "smooth" : "auto", block: "start" });
     setActiveId(id);
+    // Hold the clicked item active until the scroll settles, so sections the
+    // scroll passes over (or one it can't reach the band of) don't steal it.
+    releaseRef.current?.();
+    let timer = 0;
+    const onScroll = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(release, SCROLL_SETTLE_MS);
+    };
+    const release = () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("scroll", onScroll, true);
+      releaseRef.current = null;
+    };
+    releaseRef.current = release;
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    onScroll();
+    target.scrollIntoView({ behavior: smoothRef.current ? "smooth" : "auto", block: "start" });
   }
 
   const classes = ["mui-toc", className].filter(Boolean).join(" ");
@@ -94,7 +180,7 @@ export function TableOfContents({
   return (
     <nav className={classes} aria-label={ariaLabel} {...rest}>
       <ul className="mui-toc__list">
-        {collected.map((item) => {
+        {list.map((item) => {
           const active = item.id === activeId;
           return (
             <li key={item.id} className="mui-toc__item">
