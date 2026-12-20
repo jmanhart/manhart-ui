@@ -117,6 +117,8 @@ export type {
   TableCellProps,
   DataTableColumn,
   DataTableProps,
+  TableSort,
+  TableSortDirection,
 } from "./components/Table/Table";
 
 export { Prose } from "./components/Prose/Prose";

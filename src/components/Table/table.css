@@ -130,3 +130,90 @@
   padding-block: var(--space-5);
   text-align: center;
 }
+
+/* ---- Sorting ---- */
+/* The header label becomes a bare button: same type as the header, so a
+   sortable column reads like any other until hovered or sorted. */
+.mui-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.mui-table__sort:hover,
+.mui-table__sort--asc,
+.mui-table__sort--desc {
+  color: var(--text-primary);
+}
+
+.mui-table__sort:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.mui-table__sort-icon {
+  flex: 0 0 auto;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+/* Unsorted: both chevrons, faint. Sorted: only the active direction. */
+.mui-table__sort-asc,
+.mui-table__sort-desc {
+  opacity: 0.45;
+}
+
+.mui-table__sort--asc .mui-table__sort-asc,
+.mui-table__sort--desc .mui-table__sort-desc {
+  opacity: 1;
+}
+
+.mui-table__sort--asc .mui-table__sort-desc,
+.mui-table__sort--desc .mui-table__sort-asc {
+  opacity: 0;
+}
+
+/* ---- Selection ---- */
+/* Shrink-to-fit checkbox column; the cell's padding also toggles the row. */
+.mui-table__select {
+  width: 1px;
+  padding-inline-end: 0;
+  line-height: 0;
+}
+
+.mui-table__body .mui-table__select {
+  cursor: pointer;
+}
+
+.mui-table__select > .mui-checkbox {
+  vertical-align: middle;
+}
+
+/* ---- Loading ---- */
+/* Placeholder bars keep the text line's height (1em + 0.1em above/below at
+   line-height 1.2), so rows don't jump when data arrives. */
+.mui-table__skeleton {
+  margin-block: 0.1em;
+}
+
+.mui-table__select .mui-table__skeleton {
+  margin-block: 0;
+}
+
+.mui-table__cell--center .mui-table__skeleton {
+  margin-inline: auto;
+}
+
+.mui-table__cell--end .mui-table__skeleton {
+  margin-inline-start: auto;
+}

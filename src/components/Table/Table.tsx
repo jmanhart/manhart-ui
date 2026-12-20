@@ -5,6 +5,8 @@ import type {
   TdHTMLAttributes,
   ThHTMLAttributes,
 } from "react";
+import { Checkbox } from "../Checkbox/Checkbox";
+import { Skeleton } from "../Skeleton/Skeleton";
 import "./table.css";
 
 export type TableSize = "small" | "medium" | "large";
@@ -133,8 +135,16 @@ export function TableCell({ align, tone, mono, className = "", ...rest }: TableC
 
 /* ---- DataTable: columns + rows in, Table out ---- */
 
+export type TableSortDirection = "asc" | "desc";
+
+/** The active sort: which column (`key`) and which way. */
+export interface TableSort {
+  key: string;
+  direction: TableSortDirection;
+}
+
 export interface DataTableColumn<T> extends CellOptions {
-  /** Stable column id (React key; future sort key). */
+  /** Stable column id: the React key, the field read when there's no `cell`, and the sort key. */
   key: string;
   /** Header content. */
   header: ReactNode;
@@ -145,6 +155,8 @@ export interface DataTableColumn<T> extends CellOptions {
   cell?: (row: T, index: number) => ReactNode;
   /** Column width (any CSS length), applied to the header cell. */
   width?: string | number;
+  /** Header becomes a sort button that reports `{ key, direction }` to `onSortChange`. */
+  sortable?: boolean;
 }
 
 export interface DataTableProps<T> extends Omit<TableProps, "children"> {
@@ -158,11 +170,57 @@ export interface DataTableProps<T> extends Omit<TableProps, "children"> {
   onRowClick?: (row: T, index: number) => void;
   /** Marks rows as selected. */
   isRowSelected?: (row: T, index: number) => boolean;
+  /** Current sort (controlled). `rows` are shown as given — sort them yourself. */
+  sort?: TableSort | null;
+  /** A sortable header was activated: asc → desc → `null` (unsorted). */
+  onSortChange?: (sort: TableSort | null) => void;
+  /** Selected row keys (controlled). Passing it adds a checkbox column. */
+  selection?: readonly Key[];
+  /** Called with the next selection when a row or the select-all checkbox toggles. */
+  onSelectionChange?: (selection: Key[]) => void;
+  /** Accessible name for a row's checkbox. Default "Select row N". */
+  rowLabel?: (row: T, index: number) => string;
+  /** Shows `Skeleton` placeholder rows instead of `rows`; marks the table `aria-busy`. */
+  loading?: boolean;
+  /** How many placeholder rows `loading` shows. */
+  loadingRows?: number;
 }
 
+function nextSort(sort: TableSort | null | undefined, key: string): TableSort | null {
+  if (sort?.key !== key) return { key, direction: "asc" };
+  return sort.direction === "asc" ? { key, direction: "desc" } : null;
+}
+
+function SortIcon() {
+  return (
+    <svg className="mui-table__sort-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        className="mui-table__sort-asc"
+        d="M5 6.5L8 3.5L11 6.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        className="mui-table__sort-desc"
+        d="M5 9.5L8 12.5L11 9.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/** Placeholder widths, cycled per cell so loading rows look like ragged text. */
+const SKELETON_WIDTHS = ["72%", "48%", "86%", "60%", "40%"];
+
 /**
- * DataTable — a `Table` generated from typed `columns` + `rows`. The growth
- * path for sorting, selection and pagination; the primitives stay unchanged.
+ * DataTable — a `Table` generated from typed `columns` + `rows`, with
+ * controlled sorting, checkbox row selection and skeleton loading rows.
+ * The primitives stay unchanged.
  */
 export function DataTable<T>({
   columns,
@@ -171,67 +229,177 @@ export function DataTable<T>({
   empty = "Nothing to show.",
   onRowClick,
   isRowSelected,
+  sort,
+  onSortChange,
+  selection,
+  onSelectionChange,
+  rowLabel,
+  loading = false,
+  loadingRows = 5,
+  size = "medium",
   ...tableProps
 }: DataTableProps<T>) {
-  const keyOf = (row: T, index: number): Key =>
+  const keys = rows.map((row, index): Key =>
     typeof rowKey === "function"
       ? rowKey(row, index)
       : rowKey != null
-        ? String(row[rowKey])
-        : index;
+        ? (row[rowKey] as Key)
+        : index,
+  );
 
-  return (
-    <Table {...tableProps}>
-      <TableHead>
-        <TableRow>
+  const selectable = selection != null;
+  const selected = new Set(selection);
+  // While loading, the visible rows are placeholders: nothing is "selected" on screen.
+  const selectedCount =
+    selectable && !loading ? keys.reduce<number>((n, key) => n + (selected.has(key) ? 1 : 0), 0) : 0;
+  const allSelected = keys.length > 0 && selectedCount === keys.length;
+  // Checkbox box sizes (Checkbox small / medium) — the loading placeholder matches them.
+  const checkboxSize = size === "large" ? "medium" : "small";
+  const checkboxBox = checkboxSize === "small" ? "1rem" : "1.375rem";
+  const span = columns.length + (selectable ? 1 : 0);
+
+  const toggleAll = () => {
+    if (!selection) return;
+    if (allSelected) {
+      const visible = new Set(keys);
+      onSelectionChange?.(selection.filter((key) => !visible.has(key)));
+    } else {
+      onSelectionChange?.([...selection, ...keys.filter((key) => !selected.has(key))]);
+    }
+  };
+
+  const toggleRow = (key: Key) => {
+    if (!selection) return;
+    onSelectionChange?.(
+      selected.has(key) ? selection.filter((k) => k !== key) : [...selection, key],
+    );
+  };
+
+  let body: ReactNode;
+  if (loading) {
+    body = Array.from({ length: loadingRows }, (_, r) => (
+      <TableRow key={r} aria-hidden="true">
+        {selectable && (
+          <TableCell className="mui-table__select">
+            <Skeleton width={checkboxBox} height={checkboxBox} className="mui-table__skeleton" />
+          </TableCell>
+        )}
+        {columns.map((column, c) => (
+          <TableCell key={column.key} align={column.align}>
+            <Skeleton
+              width={SKELETON_WIDTHS[(r + c) % SKELETON_WIDTHS.length]}
+              height="1em"
+              className="mui-table__skeleton"
+            />
+          </TableCell>
+        ))}
+      </TableRow>
+    ));
+  } else if (rows.length === 0) {
+    body = (
+      <TableRow>
+        <TableCell colSpan={span} tone="muted" className="mui-table__empty">
+          {empty}
+        </TableCell>
+      </TableRow>
+    );
+  } else {
+    body = rows.map((row, index) => {
+      const key = keys[index];
+      const checked = selectable && selected.has(key);
+      return (
+        <TableRow
+          key={key}
+          selected={checked || isRowSelected?.(row, index)}
+          interactive={onRowClick != null}
+          tabIndex={onRowClick ? 0 : undefined}
+          onClick={onRowClick && (() => onRowClick(row, index))}
+          onKeyDown={
+            onRowClick &&
+            ((event) => {
+              // Keys pressed on a control inside the row (checkbox, button) are its own.
+              if (event.target !== event.currentTarget) return;
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                onRowClick(row, index);
+              }
+            })
+          }
+        >
+          {selectable && (
+            <TableCell
+              className="mui-table__select"
+              onClick={(event) => {
+                // The checkbox cell never counts as a row click; its padding toggles too.
+                event.stopPropagation();
+                if (event.target === event.currentTarget) toggleRow(key);
+              }}
+            >
+              <Checkbox
+                size={checkboxSize}
+                aria-label={rowLabel ? rowLabel(row, index) : `Select row ${index + 1}`}
+                checked={checked}
+                onChange={() => toggleRow(key)}
+              />
+            </TableCell>
+          )}
           {columns.map((column) => (
-            <TableHeaderCell key={column.key} align={column.align} style={{ width: column.width }}>
-              {column.header}
-            </TableHeaderCell>
+            <TableCell key={column.key} align={column.align} tone={column.tone} mono={column.mono}>
+              {column.cell ? column.cell(row, index) : (row[column.key as keyof T] as ReactNode)}
+            </TableCell>
           ))}
         </TableRow>
+      );
+    });
+  }
+
+  return (
+    <Table size={size} aria-busy={loading || undefined} {...tableProps}>
+      <TableHead>
+        <TableRow>
+          {selectable && (
+            <TableHeaderCell className="mui-table__select">
+              <Checkbox
+                size={checkboxSize}
+                aria-label="Select all rows"
+                checked={allSelected}
+                indeterminate={selectedCount > 0 && !allSelected}
+                disabled={loading || keys.length === 0}
+                onChange={toggleAll}
+              />
+            </TableHeaderCell>
+          )}
+          {columns.map((column) => {
+            const direction = sort?.key === column.key ? sort.direction : undefined;
+            return (
+              <TableHeaderCell
+                key={column.key}
+                align={column.align}
+                style={{ width: column.width }}
+                aria-sort={
+                  direction === "asc" ? "ascending" : direction === "desc" ? "descending" : undefined
+                }
+              >
+                {column.sortable ? (
+                  <button
+                    type="button"
+                    className={["mui-table__sort", direction && `mui-table__sort--${direction}`]
+                      .filter(Boolean)
+                      .join(" ")}
+                    onClick={() => onSortChange?.(nextSort(sort, column.key))}
+                  >
+                    {column.header}
+                    <SortIcon />
+                  </button>
+                ) : (
+                  column.header
+                )}
+              </TableHeaderCell>
+            );
+          })}
+        </TableRow>
       </TableHead>
-      <TableBody>
-        {rows.length === 0 ? (
-          <TableRow>
-            <TableCell colSpan={columns.length} tone="muted" className="mui-table__empty">
-              {empty}
-            </TableCell>
-          </TableRow>
-        ) : (
-          rows.map((row, index) => (
-            <TableRow
-              key={keyOf(row, index)}
-              selected={isRowSelected?.(row, index)}
-              interactive={onRowClick != null}
-              tabIndex={onRowClick ? 0 : undefined}
-              onClick={onRowClick && (() => onRowClick(row, index))}
-              onKeyDown={
-                onRowClick &&
-                ((event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    onRowClick(row, index);
-                  }
-                })
-              }
-            >
-              {columns.map((column) => (
-                <TableCell
-                  key={column.key}
-                  align={column.align}
-                  tone={column.tone}
-                  mono={column.mono}
-                >
-                  {column.cell
-                    ? column.cell(row, index)
-                    : (row[column.key as keyof T] as ReactNode)}
-                </TableCell>
-              ))}
-            </TableRow>
-          ))
-        )}
-      </TableBody>
+      <TableBody>{body}</TableBody>
     </Table>
   );
 }
