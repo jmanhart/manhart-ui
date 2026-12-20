@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { HTMLAttributes, MouseEvent, ReactNode } from "react";
 import { createPortal } from "react-dom";
 import "./modal.css";
@@ -52,6 +52,8 @@ export function Modal({
   ...rest
 }: ModalProps) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
   const labelIdRef = useRef<string | undefined>(undefined);
   if (labelIdRef.current == null) {
     labelCounter += 1;
@@ -73,6 +75,18 @@ export function Modal({
       if (opener?.isConnected) opener.focus();
     };
   }, [open]);
+
+  // Track whether the body overflows, to rule off the pinned header/footer.
+  useEffect(() => {
+    const body = bodyRef.current;
+    if (!open || !body || typeof ResizeObserver === "undefined") return;
+    const measure = () => setScrolls(body.scrollHeight > body.clientHeight + 1);
+    const observer = new ResizeObserver(measure);
+    observer.observe(body);
+    for (const child of Array.from(body.children)) observer.observe(child);
+    measure();
+    return () => observer.disconnect();
+  }, [open, children]);
 
   // Escape closes; Tab / Shift+Tab cycle inside the panel.
   useEffect(() => {
@@ -118,7 +132,12 @@ export function Modal({
     event.stopPropagation();
   }
 
-  const classes = ["mui-modal__panel", `mui-modal__panel--${size}`, className]
+  const classes = [
+    "mui-modal__panel",
+    `mui-modal__panel--${size}`,
+    scrolls && "mui-modal__panel--scrolls",
+    className,
+  ]
     .filter(Boolean)
     .join(" ");
 
@@ -161,7 +180,9 @@ export function Modal({
             </button>
           </div>
         )}
-        {children}
+        <div ref={bodyRef} className="mui-modal__body">
+          {children}
+        </div>
         {footer != null && <div className="mui-modal__footer">{footer}</div>}
       </div>
     </div>,
