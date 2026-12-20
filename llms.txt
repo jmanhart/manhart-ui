@@ -625,7 +625,6 @@ Rules:
 - With `onCreate`, also add the returned option to your `options`, or its label falls back to the value after a reload.
 - `onSearch` must resolve to the full option objects; return `[]` for no results (a rejection shows the empty text).
 - Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
-- `status: beta`.
 
 ---
 
@@ -789,7 +788,7 @@ Rules:
 - It's controlled: if `onClose` doesn't set `open` to false, ✕ / Escape / swipe do nothing visible (a swipe snaps the panel off screen, then back on the next open).
 - Close it yourself on route changes in an SPA; it doesn't watch the URL.
 - Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
-- `status: beta`: no nested-drawer stacking yet; open one at a time.
+- No nested-drawer stacking yet; open one at a time.
 
 ---
 
@@ -1300,7 +1299,6 @@ Rules:
 - Controlled: it renders `page`; it never changes it. Update `page` in `onPageChange` (or from the URL in link mode).
 - Changing the page size should reset to page 1, or the current page may not exist any more.
 - `numbered` and `compact` need `pageCount`; without it only Previous / Next render.
-- `status: beta`.
 
 ---
 
@@ -1430,7 +1428,7 @@ Rules:
 - Exactly one child element.
 - A Popover opened from inside another Popover's panel closes the outer one (it's an outside press for the outer); nest a `Dropdown` instead.
 - Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
-- `status: beta`: no arrow by design; a modal (focus-trapping) mode may come later.
+- No arrow, by design.
 
 ---
 
@@ -2489,7 +2487,7 @@ Rules:
 - The child must pass `onPointerEnter`, `onPointerLeave`, `onFocus`, `onBlur`, `onPointerDown`, `onKeyDown` and `aria-describedby` through to a DOM element. Kit components and native elements do; a custom component that drops unknown props won't.
 - Exactly one child element — wrap text or several nodes in a `<span>`.
 - Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
-- `status: beta`: no arrow by design; per-instance gap / collision padding may come later.
+- No arrow, by design.
 
 ---
 

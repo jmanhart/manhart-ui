@@ -1,7 +1,7 @@
 ---
 name: Pagination
 category: Navigation
-status: beta
+status: stable
 since: 0.58.0
 import: 'import { Pagination } from "manhart-ui";'
 exports: [Pagination, paginationRange, PaginationProps, PaginationVariant, PaginationSize]
@@ -98,7 +98,6 @@ border), `--text-primary` / `--text-secondary` / `--text-tertiary`,
 - Controlled: it renders `page`; it never changes it. Update `page` in `onPageChange` (or from the URL in link mode).
 - Changing the page size should reset to page 1, or the current page may not exist any more.
 - `numbered` and `compact` need `pageCount`; without it only Previous / Next render.
-- `status: beta`.
 
 ## Example
 

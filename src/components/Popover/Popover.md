@@ -1,7 +1,7 @@
 ---
 name: Popover
 category: Overlay
-status: beta
+status: stable
 since: 0.56.0
 import: 'import { Popover } from "manhart-ui";'
 exports: [Popover, PopoverProps, PopoverPlacement, PopoverAlign, PopoverApi]
@@ -94,7 +94,7 @@ Tunable on `.mui-popover`: `--mui-popover-width` (set by `width`),
 - Exactly one child element.
 - A Popover opened from inside another Popover's panel closes the outer one (it's an outside press for the outer); nest a `Dropdown` instead.
 - Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
-- `status: beta`: no arrow by design; a modal (focus-trapping) mode may come later.
+- No arrow, by design.
 
 ## Example
 

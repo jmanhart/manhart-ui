@@ -1,7 +1,7 @@
 ---
 name: Combobox
 category: Forms
-status: beta
+status: stable
 since: 0.59.0
 import: 'import { Combobox } from "manhart-ui";'
 exports: [Combobox, ComboboxProps, ComboboxOption, ComboboxSize]
@@ -100,7 +100,6 @@ Field: `--divider` (border), `--surface000`, `--surface300` (hover border),
 - With `onCreate`, also add the returned option to your `options`, or its label falls back to the value after a reload.
 - `onSearch` must resolve to the full option objects; return `[]` for no results (a rejection shows the empty text).
 - Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
-- `status: beta`.
 
 ## Example
 

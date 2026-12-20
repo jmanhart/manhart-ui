@@ -57,4 +57,3 @@ Rules:
 - With `onCreate`, also add the returned option to your `options`, or its label falls back to the value after a reload.
 - `onSearch` must resolve to the full option objects; return `[]` for no results (a rejection shows the empty text).
 - Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
-- `status: beta`.

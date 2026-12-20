@@ -40,4 +40,4 @@ Rules:
 - The child must pass `onPointerEnter`, `onPointerLeave`, `onFocus`, `onBlur`, `onPointerDown`, `onKeyDown` and `aria-describedby` through to a DOM element. Kit components and native elements do; a custom component that drops unknown props won't.
 - Exactly one child element — wrap text or several nodes in a `<span>`.
 - Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
-- `status: beta`: no arrow by design; per-instance gap / collision padding may come later.
+- No arrow, by design.

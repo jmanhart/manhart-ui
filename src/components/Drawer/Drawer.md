@@ -1,7 +1,7 @@
 ---
 name: Drawer
 category: Overlay
-status: beta
+status: stable
 since: 0.57.0
 import: 'import { Drawer } from "manhart-ui";'
 exports: [Drawer, DrawerProps, DrawerSide, DrawerSize]
@@ -93,7 +93,7 @@ Tunable on `.mui-drawer`: `--mui-drawer-size` (overrides the `size` preset).
 - It's controlled: if `onClose` doesn't set `open` to false, ✕ / Escape / swipe do nothing visible (a swipe snaps the panel off screen, then back on the next open).
 - Close it yourself on route changes in an SPA; it doesn't watch the URL.
 - Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
-- `status: beta`: no nested-drawer stacking yet; open one at a time.
+- No nested-drawer stacking yet; open one at a time.
 
 ## Example
 
