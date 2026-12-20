@@ -116,6 +116,8 @@ accept their native element's attributes (`colSpan`, `style`, …).
 ## Accessibility
 
 - Real `<table>` semantics; header cells are `scope="col"`.
+- While the frame scrolls (wide table, or `maxHeight`), it takes focus (Tab) so
+  the keyboard can scroll it.
 - `onRowClick` rows are focusable (Tab) and activate with Enter / Space.
   Keys pressed on a control inside the row (a checkbox, a button) stay with
   that control.

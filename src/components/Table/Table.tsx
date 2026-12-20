@@ -1,7 +1,9 @@
+import { useEffect, useRef, useState } from "react";
 import type {
   HTMLAttributes,
   Key,
   ReactNode,
+  RefObject,
   TdHTMLAttributes,
   ThHTMLAttributes,
 } from "react";
@@ -23,6 +25,22 @@ export interface TableProps extends HTMLAttributes<HTMLTableElement> {
   stickyHeader?: boolean;
   /** Visible caption above the table; also names it for assistive tech. */
   caption?: ReactNode;
+}
+
+/** Whether the element's content overflows it (so it scrolls). Re-measured on resize. */
+function useOverflows(ref: RefObject<HTMLElement | null>) {
+  const [overflows, setOverflows] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const measure = () =>
+      setOverflows(el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth);
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    if (el.firstElementChild) observer.observe(el.firstElementChild);
+    return () => observer.disconnect();
+  }, [ref]);
+  return overflows;
 }
 
 /**
@@ -48,9 +66,17 @@ export function Table({
   ]
     .filter(Boolean)
     .join(" ");
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrollable = useOverflows(scrollRef);
 
   return (
-    <div className="mui-table-scroll" style={{ maxHeight }}>
+    // A frame that scrolls takes focus, so keyboard users can scroll it too.
+    <div
+      ref={scrollRef}
+      className="mui-table-scroll"
+      style={{ maxHeight }}
+      tabIndex={scrollable ? 0 : undefined}
+    >
       <table className={classes} {...rest}>
         {caption != null && <caption className="mui-table__caption">{caption}</caption>}
         {children}

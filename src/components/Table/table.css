@@ -12,6 +12,12 @@
   background-color: var(--surface000);
 }
 
+/* Focusable (Tab) only while it scrolls. */
+.mui-table-scroll:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
 /* The last row's rule would double the frame's bottom border. */
 .mui-table__body .mui-table__row:last-child > .mui-table__td {
   border-bottom: 0;
