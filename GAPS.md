@@ -20,10 +20,10 @@ themes, a11y), each its own minor release.
 2. **Navigation / data**
    - ~~**Pagination**~~ — shipped 0.58.0 (beta). ~~**Combobox**~~ — shipped 0.59.0 (beta). ~~**Breadcrumbs**~~ — shipped 0.60.0. ~~**Avatar**~~ — shipped 0.61.0.
    - ~~**Table**~~ — shipped next minor: `DataTable` controlled sorting (`aria-sort`), checkbox row selection with an indeterminate select-all, `loading` skeleton rows.
-3. **Reliability debt** (one patch release): AppBar focus return; TableOfContents
+3. ~~**Reliability debt**~~ — fixed in 0.62.0: AppBar focus return; TableOfContents
    live re-collect + active-item-on-click bug; Skeleton default height;
    Progress indeterminate; icon `aria-label`; List `role="list"`;
-   `package.json` in `exports`.
+   `package.json` in `exports`. (Shipped as a minor: Progress indeterminate is a feature.)
 4. **Trust**: visual regression + axe in CI across all four themes; CI check that
    spec examples compile; then **1.0** once one or two real apps depend on the kit
    (the Changelog rail starts listing major versions).
@@ -32,11 +32,6 @@ themes, a11y), each its own minor release.
 
 ## Open
 
-- **[todo] Expose `package.json` in `exports`** — consumers can't
-  `require('manhart-ui/package.json')` to read the version (only `.`,
-  `./tokens.css`, `./components.css`, `./scss`, `./themes.json` are exported).
-  · seen in: chess (version check in adoption script).
-
 - **[watch] ThemeToggle is coupled to the kit's own theme config** — it drives
   the kit's theme list + storage key. A consumer with its own themes / no-FOUC
   script + storage key (e.g. chess's `chess-theme`) can't drop it in without the
@@ -44,18 +39,15 @@ themes, a11y), each its own minor release.
   · to confirm when chess tries to adopt ThemeToggle.
 
 - **[todo] Component bugs surfaced while writing LLM specs (0.39.0)** — each
-  is also called out in that component's `.md` Gotchas:
-  - *AppBar*: focus not returned to the hamburger on close; `actions`
-    rendered twice while the overlay is open; no hamburger when `links` is empty.
-  - *TableOfContents*: `items` only read on mount; headings collected once;
-    active section never clears.
+  is also called out in that component's `.md` Gotchas (fixed ones moved to
+  Closed → reliability debt):
+  - *AppBar*: `actions` rendered twice while the overlay is open; no
+    hamburger when `links` is empty.
   - *Media*: failed loads still fade in; reduced-motion still plays on hover;
     videos never autoplay without `IntersectionObserver`.
-  - *Skeleton*: 0px tall without `height`. *Progress*: no indeterminate mode.
   - *ThemeToggle*: not controllable; `getStoredTheme` doesn't validate names.
-  - *List*: no `role="list"`; non-link rows get hover styles.
-  - *icons*: `aria-label` alone ignored (always `aria-hidden`); Arrow /
-    Chevron fixed direction; mixed stroke vs fill drawing styles.
+  - *List*: non-link rows get hover styles.
+  - *icons*: Arrow / Chevron fixed direction; mixed stroke vs fill drawing styles.
   · seen in: spec review, not yet in an app.
 
 - **[watch] Table roadmap** — v1 (0.40.0) is primitives + `DataTable` with
@@ -71,6 +63,16 @@ themes, a11y), each its own minor release.
   · first consumer: ui.manhart.io PropsTable (every Props section).
 
 ## Closed
+
+- **[done] Reliability debt (Road to 1.0, step 3)** — AppBar returns focus to
+  the hamburger on close; TableOfContents re-collects headings live
+  (MutationObserver), follows `items` changes, clears the active item above the
+  first heading, and keeps a clicked item active while its scroll runs;
+  Skeleton defaults to `1em` tall; `Progress` without `value` is indeterminate
+  (sweep, reduced-motion pulse, no `aria-value*`); icons with `aria-label` /
+  `aria-labelledby` become `role="img"`; `List` / `ListRow` carry
+  `role="list"` / `listitem`; `manhart-ui/package.json` is exported. Fixed in
+  0.62.0. · seen in: spec review; chess (version check).
 
 - **[done] DataTable sorting, row selection, loading rows** — `sortable`
   columns + controlled `sort` / `onSortChange` (header buttons, `aria-sort`,
