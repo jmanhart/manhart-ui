@@ -2,7 +2,7 @@
 
 Use the `ContentLayout` component from manhart-ui (already installed in this project).
 
-The page-body shell. `variant="split"` (default) puts a `sidebar` rail beside the `children` column with flex ratios (default 1:2) and an optional sticky rail; `variant="prose"` renders one centered column capped to a reading measure. Split collapses to a single column at ≤48rem.
+The page-body shell. `variant="split"` (default) is a `Split` with a `sidebar` rail beside the `children` column at a ratio (default 1:2) and an optional sticky rail; `variant="prose"` renders one centered column capped to a reading measure. Split collapses to a single column at ≤48rem.
 
 Import:
 ```tsx

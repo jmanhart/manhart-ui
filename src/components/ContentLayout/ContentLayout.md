@@ -5,15 +5,15 @@ status: stable
 since: 0.17.0
 import: 'import { ContentLayout } from "manhart-ui";'
 exports: [ContentLayout, ContentLayoutProps, ProseWidth]
-related: [TableOfContents, AppBar, Sidebar, List]
+related: [Split, Container, TableOfContents, Sidebar]
 ---
 
 # ContentLayout
 
-> The page-body shell. `variant="split"` (default) puts a `sidebar` rail
-> beside the `children` column with flex ratios (default 1:2) and an optional
-> sticky rail; `variant="prose"` renders one centered column capped to a
-> reading measure. Split collapses to a single column at ≤48rem.
+> The page-body shell. `variant="split"` (default) is a `Split` with a
+> `sidebar` rail beside the `children` column at a ratio (default 1:2) and an
+> optional sticky rail; `variant="prose"` renders one centered column capped
+> to a reading measure. Split collapses to a single column at ≤48rem.
 
 ## When to use
 
@@ -23,7 +23,8 @@ related: [TableOfContents, AppBar, Sidebar, List]
 ## When not to use
 
 - App-level navigation rail with its own chrome → **`Sidebar`**.
-- Grids of cards → plain CSS grid.
+- Two columns without a rail (a hero, media beside text) → **`Split`**.
+- Grids of cards → **`Grid`**.
 
 ## Import
 

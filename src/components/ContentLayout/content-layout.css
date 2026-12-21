@@ -1,29 +1,14 @@
 /* ContentLayout — namespaced (mui-). Token-driven, so it adapts across every
    theme. Two shapes: a sidebar+content split and a centered prose column. */
 
-/* ---- Split ---- */
-.mui-content--split {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-6);
-}
-
-.mui-content__side,
-.mui-content__main {
-  min-width: 0;
-}
-
+/* ---- Split ---- (columns, gap and stacking come from Split) */
 .mui-content__side--sticky {
   position: sticky;
   top: var(--mui-content-sticky-top, var(--space-6));
-  align-self: flex-start;
 }
 
-/* Collapse to a single column on narrow viewports. */
+/* Stacked at ≤48rem (Split's stackAt="md"): the rail scrolls with the page. */
 @media (max-width: 48rem) {
-  .mui-content--split {
-    flex-direction: column;
-  }
   .mui-content__side--sticky {
     position: static;
   }
