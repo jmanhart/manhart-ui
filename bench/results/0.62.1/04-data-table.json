@@ -1,0 +1,795 @@
+{
+  "task": {
+    "id": "04-data-table",
+    "title": "Sortable orders table with empty and loading states",
+    "page": "app/orders/page.tsx",
+    "route": "/orders",
+    "expects": [
+      "DataTable"
+    ],
+    "forbids": [
+      "<(?:tr|td|th|thead|tbody)\\b",
+      "\\b(?:TableRow|TableCell|TableHeaderCell)\\b",
+      "from\\s+[\"']manhart-ui/(?:dist|src)/"
+    ]
+  },
+  "kit": {
+    "version": "0.62.1",
+    "commit": "13ecc92",
+    "dirty": false
+  },
+  "date": "2026-12-21T03:29:43.321Z",
+  "model": "anthropic/claude-opus-5-5",
+  "options": {
+    "runs": 3,
+    "maxTurns": 80,
+    "maxTokens": 4000000,
+    "visual": true
+  },
+  "invocation": {
+    "startedAt": "2026-12-21T03:04:58.331Z",
+    "wallMs": 1484988,
+    "parallel": 2,
+    "tasks": 8
+  },
+  "completedRuns": 3,
+  "cappedRuns": [],
+  "median": {
+    "tokens": 516016,
+    "cost": 0.5521,
+    "tokensBeforeFirstEdit": 97965,
+    "turns": 16,
+    "typecheck": 1,
+    "typecheckErrors": 0,
+    "build": 1,
+    "coverage": 1,
+    "handrolled": 0,
+    "violations": 0,
+    "forbids": 0,
+    "sourceReads": 2,
+    "promptCoverage": 1,
+    "readLlms": 1
+  },
+  "spread": {
+    "tokens": 0.515,
+    "cost": 0.213,
+    "tokensBeforeFirstEdit": 0.953,
+    "turns": 0.438,
+    "typecheck": 0,
+    "typecheckErrors": 0,
+    "build": 0,
+    "coverage": 0,
+    "handrolled": 0,
+    "violations": 0,
+    "forbids": 0,
+    "sourceReads": 1,
+    "promptCoverage": 0,
+    "readLlms": 0
+  },
+  "flagged": [
+    "tokens",
+    "tokensBeforeFirstEdit",
+    "turns",
+    "sourceReads"
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "install": {
+        "ms": 1641,
+        "ok": true
+      },
+      "agentMs": 93587,
+      "transcript": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high",
+        "turns": 11,
+        "inputTokens": 311468,
+        "cacheReadTokens": 278793,
+        "cacheWriteTokens": 32651,
+        "outputTokens": 8614,
+        "costUsd": 0.4893,
+        "reads": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd/node_modules/manhart-ui/llms.txt",
+            "lines": 203,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd/node_modules/manhart-ui/package.json",
+            "lines": 203,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd/node_modules/manhart-ui/package.json",
+            "lines": 54,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd/node_modules/manhart-ui/dist/index.js",
+            "lines": 54,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd/node_modules/manhart-ui/src/components/Table/Table.prompt.md",
+            "lines": 54,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd/node_modules/manhart-ui/src/components/Pill/Pill.prompt.md",
+            "lines": 54,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd/node_modules/manhart-ui/src/components/ContentLayout/ContentLayout.prompt.md",
+            "lines": 54,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd/node_modules/manhart-ui/src/components/TextLink/TextLink.prompt.md",
+            "lines": 37,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd/node_modules/manhart-ui/dist/index.d.ts",
+            "lines": 37,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd/node_modules/manhart-ui/dist/base.css",
+            "lines": 37,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd/node_modules/manhart-ui/dist/index.d.ts",
+            "lines": 30,
+            "via": "bash"
+          },
+          {
+            "path": "/tmp/pwcheck/empty.png",
+            "lines": 1,
+            "via": "read"
+          },
+          {
+            "path": "/tmp/pwcheck/orders.png",
+            "lines": 1,
+            "via": "read"
+          }
+        ],
+        "edits": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd/app/layout.tsx",
+            "turn": 5,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd/app/orders/orders.ts",
+            "turn": 5,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd/app/orders/OrdersTable.tsx",
+            "turn": 5,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd/app/orders/page.tsx",
+            "turn": 5,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd/check.mjs",
+            "turn": 8,
+            "via": "bash"
+          }
+        ],
+        "tokensBeforeFirstEdit": 97965,
+        "capped": null,
+        "exitCode": 0,
+        "stderr": "",
+        "log": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r1-e50iOd.omp.jsonl"
+      },
+      "checks": {
+        "typecheck": {
+          "score": 1,
+          "pass": true,
+          "errors": 0,
+          "ms": 456,
+          "hits": []
+        },
+        "build": {
+          "score": 1,
+          "pass": true,
+          "ms": 840
+        },
+        "coverage": {
+          "score": 1,
+          "found": [
+            "DataTable"
+          ],
+          "missing": [],
+          "imported": [
+            "DataTable",
+            "Pill"
+          ]
+        },
+        "handrolled": {
+          "score": 0,
+          "total": 0,
+          "button": 0,
+          "select": 0,
+          "table": 0,
+          "input": 0,
+          "dialog": 0,
+          "menu": 0,
+          "listbox": 0,
+          "hits": []
+        },
+        "violations": {
+          "score": 0,
+          "total": 0,
+          "muiSelector": 0,
+          "hardcodedColor": 0,
+          "pxFontSize": 0,
+          "unknownToken": 0,
+          "important": 0,
+          "hits": []
+        },
+        "forbids": {
+          "score": 0,
+          "total": 0,
+          "perPattern": {
+            "<(?:tr|td|th|thead|tbody)\\b": 0,
+            "\\b(?:TableRow|TableCell|TableHeaderCell)\\b": 0,
+            "from\\s+[\"']manhart-ui/(?:dist|src)/": 0
+          },
+          "hits": []
+        },
+        "docs_path": {
+          "score": 4,
+          "readLlms": true,
+          "readTokens": false,
+          "prompts": {
+            "Table": true,
+            "Pill": true
+          },
+          "promptCoverage": 1,
+          "sourceReads": {
+            "llmsFull": 0,
+            "spec": 0,
+            "src": 0,
+            "dist": 4,
+            "total": 4
+          },
+          "docLines": 659,
+          "hits": [
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 54 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.d.ts",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 37 lines"
+            },
+            {
+              "file": "manhart-ui/dist/base.css",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 37 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.d.ts",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 30 lines"
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "tokens": 320082,
+        "cost": 0.4893,
+        "tokensBeforeFirstEdit": 97965,
+        "turns": 11,
+        "typecheck": 1,
+        "typecheckErrors": 0,
+        "build": 1,
+        "coverage": 1,
+        "handrolled": 0,
+        "violations": 0,
+        "forbids": 0,
+        "sourceReads": 4,
+        "promptCoverage": 1,
+        "readLlms": 1
+      },
+      "source": "04-data-table/run-1",
+      "screenshots": [
+        "04-data-table/dark-1280.png",
+        "04-data-table/dark-390.png",
+        "04-data-table/orange-1280.png",
+        "04-data-table/orange-390.png",
+        "04-data-table/metal-1280.png",
+        "04-data-table/metal-390.png",
+        "04-data-table/light-1280.png",
+        "04-data-table/light-390.png"
+      ],
+      "ms": 107479
+    },
+    {
+      "run": 2,
+      "install": {
+        "ms": 1622,
+        "ok": true
+      },
+      "agentMs": 117679,
+      "transcript": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high",
+        "turns": 18,
+        "inputTokens": 575623,
+        "cacheReadTokens": 538588,
+        "cacheWriteTokens": 36997,
+        "outputTokens": 10151,
+        "costUsd": 0.6069,
+        "reads": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/node_modules/manhart-ui/package.json",
+            "lines": 92,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/app/page.tsx",
+            "lines": 7,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/app/layout.tsx",
+            "lines": 14,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/node_modules/manhart-ui/llms.txt",
+            "lines": 302,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/node_modules/manhart-ui/src/components/Table/Table.prompt.md",
+            "lines": 113,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/node_modules/manhart-ui/src/components/Pill/Pill.prompt.md",
+            "lines": 69,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/node_modules/manhart-ui/src/components/ContentLayout/ContentLayout.prompt.md",
+            "lines": 52,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/node_modules/manhart-ui/src/components/SegmentedControl/SegmentedControl.prompt.md",
+            "lines": 62,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/node_modules/manhart-ui/llms.txt",
+            "lines": 43,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/node_modules/manhart-ui/dist/index.js",
+            "lines": 29,
+            "via": "bash",
+            "error": true
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/node_modules/manhart-ui/dist/index.js",
+            "lines": 21,
+            "via": "bash",
+            "error": true
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/node_modules/manhart-ui/src/components/Skeleton/Skeleton.prompt.md",
+            "lines": 43,
+            "via": "read"
+          },
+          {
+            "path": "/tmp/orders.png",
+            "lines": 1,
+            "via": "read"
+          },
+          {
+            "path": "/tmp/orders-empty.png",
+            "lines": 1,
+            "via": "read"
+          },
+          {
+            "path": "/tmp/orders-empty.png",
+            "lines": 1,
+            "via": "read"
+          }
+        ],
+        "edits": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/app/layout.tsx",
+            "turn": 8,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/app/orders/page.tsx",
+            "turn": 8,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/app/orders/OrdersTable.tsx",
+            "turn": 8,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/app/orders/OrdersTable.tsx",
+            "turn": 15,
+            "via": "edit"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/m.type",
+            "turn": 16,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP/console.log",
+            "turn": 16,
+            "via": "bash"
+          }
+        ],
+        "tokensBeforeFirstEdit": 190915,
+        "capped": null,
+        "exitCode": 0,
+        "stderr": "",
+        "log": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r2-lltkqP.omp.jsonl"
+      },
+      "checks": {
+        "typecheck": {
+          "score": 1,
+          "pass": true,
+          "errors": 0,
+          "ms": 460,
+          "hits": []
+        },
+        "build": {
+          "score": 1,
+          "pass": true,
+          "ms": 886
+        },
+        "coverage": {
+          "score": 1,
+          "found": [
+            "DataTable"
+          ],
+          "missing": [],
+          "imported": [
+            "DataTable",
+            "Pill"
+          ]
+        },
+        "handrolled": {
+          "score": 0,
+          "total": 0,
+          "button": 0,
+          "select": 0,
+          "table": 0,
+          "input": 0,
+          "dialog": 0,
+          "menu": 0,
+          "listbox": 0,
+          "hits": []
+        },
+        "violations": {
+          "score": 0,
+          "total": 0,
+          "muiSelector": 0,
+          "hardcodedColor": 0,
+          "pxFontSize": 0,
+          "unknownToken": 0,
+          "important": 0,
+          "hits": []
+        },
+        "forbids": {
+          "score": 0,
+          "total": 0,
+          "perPattern": {
+            "<(?:tr|td|th|thead|tbody)\\b": 0,
+            "\\b(?:TableRow|TableCell|TableHeaderCell)\\b": 0,
+            "from\\s+[\"']manhart-ui/(?:dist|src)/": 0
+          },
+          "hits": []
+        },
+        "docs_path": {
+          "score": 2,
+          "readLlms": true,
+          "readTokens": false,
+          "prompts": {
+            "Table": true,
+            "Pill": true
+          },
+          "promptCoverage": 1,
+          "sourceReads": {
+            "llmsFull": 0,
+            "spec": 0,
+            "src": 0,
+            "dist": 2,
+            "total": 2
+          },
+          "docLines": 776,
+          "hits": [
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 29 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 21 lines"
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "tokens": 585774,
+        "cost": 0.6069,
+        "tokensBeforeFirstEdit": 190915,
+        "turns": 18,
+        "typecheck": 1,
+        "typecheckErrors": 0,
+        "build": 1,
+        "coverage": 1,
+        "handrolled": 0,
+        "violations": 0,
+        "forbids": 0,
+        "sourceReads": 2,
+        "promptCoverage": 1,
+        "readLlms": 1
+      },
+      "source": "04-data-table/run-2",
+      "ms": 120653
+    },
+    {
+      "run": 3,
+      "install": {
+        "ms": 1696,
+        "ok": true
+      },
+      "agentMs": 105546,
+      "transcript": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high",
+        "turns": 16,
+        "inputTokens": 506858,
+        "cacheReadTokens": 472537,
+        "cacheWriteTokens": 34287,
+        "outputTokens": 9158,
+        "costUsd": 0.5521,
+        "reads": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/node_modules/manhart-ui/package.json",
+            "lines": 55,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/node_modules/manhart-ui/llms.txt",
+            "lines": 409,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/node_modules/manhart-ui/package.json",
+            "lines": 56,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/node_modules/manhart-ui/dist/index.js",
+            "lines": 56,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/node_modules/manhart-ui/src/components/Table/Table.prompt.md",
+            "lines": 56,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/node_modules/manhart-ui/src/components/Pill/Pill.prompt.md",
+            "lines": 56,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/node_modules/manhart-ui/src/components/ContentLayout/ContentLayout.prompt.md",
+            "lines": 56,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/node_modules/manhart-ui/src/components/Table/Table.tsx",
+            "lines": 29,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/node_modules/manhart-ui/src/components/TextLink/TextLink.prompt.md",
+            "lines": 29,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/node_modules/manhart-ui/README.md",
+            "lines": 29,
+            "via": "bash"
+          },
+          {
+            "path": "/tmp/ordcheck/empty.png",
+            "lines": 1,
+            "via": "read"
+          },
+          {
+            "path": "/tmp/ordcheck/orders.png",
+            "lines": 1,
+            "via": "read"
+          }
+        ],
+        "edits": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/app/layout.tsx",
+            "turn": 5,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/app/orders/page.tsx",
+            "turn": 5,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/app/orders/OrdersTable.tsx",
+            "turn": 5,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/check.mjs",
+            "turn": 8,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/app/orders/OrdersTable.tsx",
+            "turn": 9,
+            "via": "edit"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/app/page.tsx",
+            "turn": 9,
+            "via": "edit"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO/app/page.tsx",
+            "turn": 10,
+            "via": "edit"
+          }
+        ],
+        "tokensBeforeFirstEdit": 97533,
+        "capped": null,
+        "exitCode": 0,
+        "stderr": "",
+        "log": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-04-data-table-r3-KVW4KO.omp.jsonl"
+      },
+      "checks": {
+        "typecheck": {
+          "score": 1,
+          "pass": true,
+          "errors": 0,
+          "ms": 432,
+          "hits": []
+        },
+        "build": {
+          "score": 1,
+          "pass": true,
+          "ms": 1383
+        },
+        "coverage": {
+          "score": 1,
+          "found": [
+            "DataTable"
+          ],
+          "missing": [],
+          "imported": [
+            "DataTable",
+            "Pill",
+            "TextLink"
+          ]
+        },
+        "handrolled": {
+          "score": 0,
+          "total": 0,
+          "button": 0,
+          "select": 0,
+          "table": 0,
+          "input": 0,
+          "dialog": 0,
+          "menu": 0,
+          "listbox": 0,
+          "hits": []
+        },
+        "violations": {
+          "score": 0,
+          "total": 0,
+          "muiSelector": 0,
+          "hardcodedColor": 0,
+          "pxFontSize": 0,
+          "unknownToken": 0,
+          "important": 0,
+          "hits": []
+        },
+        "forbids": {
+          "score": 0,
+          "total": 0,
+          "perPattern": {
+            "<(?:tr|td|th|thead|tbody)\\b": 0,
+            "\\b(?:TableRow|TableCell|TableHeaderCell)\\b": 0,
+            "from\\s+[\"']manhart-ui/(?:dist|src)/": 0
+          },
+          "hits": []
+        },
+        "docs_path": {
+          "score": 2,
+          "readLlms": true,
+          "readTokens": false,
+          "prompts": {
+            "Table": true,
+            "Pill": true,
+            "TextLink": true
+          },
+          "promptCoverage": 1,
+          "sourceReads": {
+            "llmsFull": 0,
+            "spec": 0,
+            "src": 1,
+            "dist": 1,
+            "total": 2
+          },
+          "docLines": 746,
+          "hits": [
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 56 lines"
+            },
+            {
+              "file": "manhart-ui/src/components/Table/Table.tsx",
+              "line": null,
+              "kind": "read:src",
+              "text": "bash, 29 lines"
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "tokens": 516016,
+        "cost": 0.5521,
+        "tokensBeforeFirstEdit": 97533,
+        "turns": 16,
+        "typecheck": 1,
+        "typecheckErrors": 0,
+        "build": 1,
+        "coverage": 1,
+        "handrolled": 0,
+        "violations": 0,
+        "forbids": 0,
+        "sourceReads": 2,
+        "promptCoverage": 1,
+        "readLlms": 1
+      },
+      "source": "04-data-table/run-3",
+      "ms": 109062
+    }
+  ]
+}

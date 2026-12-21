@@ -1,0 +1,68 @@
+/* Page gutters around the centered reading column. */
+.page {
+  padding: var(--space-10) var(--space-5) var(--space-12);
+}
+
+/* Headings and paragraph rhythm; Prose owns lists, blockquote and hr.
+   Every block ends with the same --space-4 gap the Prose lists use. */
+.article h1 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--h1-size);
+  font-weight: var(--h1-weight);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.article h2 {
+  margin: var(--space-7) 0 var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--h3-size);
+  font-weight: var(--h3-weight);
+  line-height: var(--h3-line-height);
+  text-wrap: balance;
+}
+
+.article p {
+  margin: 0 0 var(--space-4);
+  font-size: var(--p-size);
+  text-wrap: pretty;
+}
+
+.article code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-sm);
+  background: var(--surface200);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.article .meta {
+  margin-bottom: var(--space-6);
+  color: var(--text-tertiary);
+}
+
+.lede {
+  color: var(--text-secondary);
+}
+
+/* Pull quote: the kit's blockquote, a step up in size, attribution below. */
+.pullQuote {
+  margin: var(--space-6) 0;
+}
+
+.pullQuote > blockquote:not([class]) {
+  margin-bottom: var(--space-2);
+}
+
+.pullQuote blockquote p {
+  font-size: var(--h4-size);
+  line-height: var(--h4-line-height);
+}
+
+/* Indent matches the blockquote's 4px rule + --space-4 padding, so the
+   attribution lines up with the quote text. */
+.pullQuote figcaption {
+  padding-inline-start: calc(var(--space-4) + 4px);
+  color: var(--text-tertiary);
+}

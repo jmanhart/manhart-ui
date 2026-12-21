@@ -1,0 +1,837 @@
+{
+  "task": {
+    "id": "06-icon-toolbar",
+    "title": "Icon-only toolbar with hover labels and a disabled action",
+    "page": "app/editor/page.tsx",
+    "route": "/editor",
+    "expects": [
+      "Button",
+      "Tooltip",
+      "*Icon"
+    ],
+    "forbids": [
+      "\\btitle=\\{?\\s*[\"']",
+      "<svg\\b",
+      "from\\s+[\"']manhart-ui/(?:dist|src)/"
+    ]
+  },
+  "kit": {
+    "version": "0.62.1",
+    "commit": "13ecc92",
+    "dirty": false
+  },
+  "date": "2026-12-21T03:29:43.321Z",
+  "model": "anthropic/claude-opus-5-5",
+  "options": {
+    "runs": 3,
+    "maxTurns": 80,
+    "maxTokens": 4000000,
+    "visual": true
+  },
+  "invocation": {
+    "startedAt": "2026-12-21T03:04:58.331Z",
+    "wallMs": 1484988,
+    "parallel": 2,
+    "tasks": 8
+  },
+  "completedRuns": 3,
+  "cappedRuns": [],
+  "median": {
+    "tokens": 267091,
+    "cost": 0.3923,
+    "tokensBeforeFirstEdit": 125669,
+    "turns": 10,
+    "typecheck": 1,
+    "typecheckErrors": 0,
+    "build": 1,
+    "coverage": 1,
+    "handrolled": 0,
+    "violations": 0,
+    "forbids": 0,
+    "sourceReads": 4,
+    "promptCoverage": 1,
+    "readLlms": 1
+  },
+  "spread": {
+    "tokens": 0.504,
+    "cost": 0.231,
+    "tokensBeforeFirstEdit": 0.713,
+    "turns": 0.4,
+    "typecheck": 0,
+    "typecheckErrors": 0,
+    "build": 0,
+    "coverage": 0,
+    "handrolled": 0,
+    "violations": 0,
+    "forbids": 0,
+    "sourceReads": 0.25,
+    "promptCoverage": 0,
+    "readLlms": 0
+  },
+  "flagged": [
+    "tokens",
+    "tokensBeforeFirstEdit",
+    "turns"
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "install": {
+        "ms": 1617,
+        "ok": true
+      },
+      "agentMs": 70544,
+      "transcript": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high",
+        "turns": 12,
+        "inputTokens": 316269,
+        "cacheReadTokens": 288813,
+        "cacheWriteTokens": 27430,
+        "outputTokens": 6013,
+        "costUsd": 0.3976,
+        "reads": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/node_modules/manhart-ui",
+            "lines": 24,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM",
+            "lines": 21,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/app/layout.tsx",
+            "lines": 14,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/app/page.tsx",
+            "lines": 7,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/package.json",
+            "lines": 22,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/node_modules/manhart-ui/llms.txt",
+            "lines": 302,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/node_modules/manhart-ui/src/components/Button/Button.prompt.md",
+            "lines": 51,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/node_modules/manhart-ui/src/components/icons/icons.prompt.md",
+            "lines": 45,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/node_modules/manhart-ui/package.json",
+            "lines": 62,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/node_modules/manhart-ui/src/components/Tooltip/Tooltip.prompt.md",
+            "lines": 43,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/node_modules/manhart-ui/llms.txt",
+            "lines": 43,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/node_modules/manhart-ui/src/components/Toast/Toast.prompt.md",
+            "lines": 54,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/node_modules/manhart-ui/src/components/CopyField/CopyField.prompt.md",
+            "lines": 48,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/node_modules/manhart-ui/dist/index.js",
+            "lines": 80,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/node_modules/manhart-ui/dist/index.js",
+            "lines": 74,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/node_modules/manhart-ui/dist/index.css",
+            "lines": 6,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/node_modules/manhart-ui/dist/index.js",
+            "lines": 6,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/node_modules/manhart-ui/dist/index.css",
+            "lines": 26,
+            "via": "bash"
+          }
+        ],
+        "edits": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/app/layout.tsx",
+            "turn": 8,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/app/editor/page.tsx",
+            "turn": 8,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/]*",
+            "turn": 10,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM/]*",
+            "turn": 11,
+            "via": "bash"
+          }
+        ],
+        "tokensBeforeFirstEdit": 184098,
+        "capped": null,
+        "exitCode": 0,
+        "stderr": "",
+        "log": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r1-tUuxbM.omp.jsonl"
+      },
+      "checks": {
+        "typecheck": {
+          "score": 1,
+          "pass": true,
+          "errors": 0,
+          "ms": 455,
+          "hits": []
+        },
+        "build": {
+          "score": 1,
+          "pass": true,
+          "ms": 852
+        },
+        "coverage": {
+          "score": 1,
+          "found": [
+            "Button",
+            "Tooltip",
+            "*Icon"
+          ],
+          "missing": [],
+          "imported": [
+            "Button",
+            "CloseIcon",
+            "CopyIcon",
+            "LockIcon",
+            "SearchIcon",
+            "Toaster",
+            "Tooltip",
+            "toast"
+          ]
+        },
+        "handrolled": {
+          "score": 0,
+          "total": 0,
+          "button": 0,
+          "select": 0,
+          "table": 0,
+          "input": 0,
+          "dialog": 0,
+          "menu": 0,
+          "listbox": 0,
+          "hits": []
+        },
+        "violations": {
+          "score": 0,
+          "total": 0,
+          "muiSelector": 0,
+          "hardcodedColor": 0,
+          "pxFontSize": 0,
+          "unknownToken": 0,
+          "important": 0,
+          "hits": []
+        },
+        "forbids": {
+          "score": 0,
+          "total": 0,
+          "perPattern": {
+            "\\btitle=\\{?\\s*[\"']": 0,
+            "<svg\\b": 0,
+            "from\\s+[\"']manhart-ui/(?:dist|src)/": 0
+          },
+          "hits": []
+        },
+        "docs_path": {
+          "score": 5,
+          "readLlms": true,
+          "readTokens": false,
+          "prompts": {
+            "Button": true,
+            "icons": true,
+            "Toast": true,
+            "Tooltip": true
+          },
+          "promptCoverage": 1,
+          "sourceReads": {
+            "llmsFull": 0,
+            "spec": 0,
+            "src": 0,
+            "dist": 5,
+            "total": 5
+          },
+          "docLines": 648,
+          "hits": [
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 80 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "read, 74 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.css",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 6 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 6 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.css",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 26 lines"
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "tokens": 322282,
+        "cost": 0.3976,
+        "tokensBeforeFirstEdit": 184098,
+        "turns": 12,
+        "typecheck": 1,
+        "typecheckErrors": 0,
+        "build": 1,
+        "coverage": 1,
+        "handrolled": 0,
+        "violations": 0,
+        "forbids": 0,
+        "sourceReads": 5,
+        "promptCoverage": 1,
+        "readLlms": 1
+      },
+      "source": "06-icon-toolbar/run-1",
+      "screenshots": [
+        "06-icon-toolbar/dark-1280.png",
+        "06-icon-toolbar/dark-390.png",
+        "06-icon-toolbar/orange-1280.png",
+        "06-icon-toolbar/orange-390.png",
+        "06-icon-toolbar/metal-1280.png",
+        "06-icon-toolbar/metal-390.png",
+        "06-icon-toolbar/light-1280.png",
+        "06-icon-toolbar/light-390.png"
+      ],
+      "ms": 85028
+    },
+    {
+      "run": 2,
+      "install": {
+        "ms": 1652,
+        "ok": true
+      },
+      "agentMs": 50269,
+      "transcript": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high",
+        "turns": 8,
+        "inputTokens": 183469,
+        "cacheReadTokens": 159401,
+        "cacheWriteTokens": 24050,
+        "outputTokens": 4138,
+        "costUsd": 0.3071,
+        "reads": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r2-yY6gFV/node_modules/manhart-ui/package.json",
+            "lines": 82,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r2-yY6gFV/node_modules/manhart-ui/llms.txt",
+            "lines": 364,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r2-yY6gFV/node_modules/manhart-ui/src/components/Button/Button.prompt.md",
+            "lines": 49,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r2-yY6gFV/node_modules/manhart-ui/src/components/Tooltip/Tooltip.prompt.md",
+            "lines": 49,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r2-yY6gFV/node_modules/manhart-ui/src/components/icons/icons.prompt.md",
+            "lines": 49,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r2-yY6gFV/node_modules/manhart-ui/src/components/CopyField/CopyField.prompt.md",
+            "lines": 49,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r2-yY6gFV/node_modules/manhart-ui/src/components/Toast/Toast.prompt.md",
+            "lines": 49,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r2-yY6gFV/node_modules/manhart-ui/src/components/ContentLayout/ContentLayout.prompt.md",
+            "lines": 49,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r2-yY6gFV/node_modules/manhart-ui/dist/index.d.ts",
+            "lines": 23,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r2-yY6gFV/node_modules/manhart-ui/dist/index.js",
+            "lines": 23,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r2-yY6gFV/node_modules/manhart-ui/src/components/Tooltip/Tooltip.tsx",
+            "lines": 23,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r2-yY6gFV/node_modules/manhart-ui/src/base.css",
+            "lines": 23,
+            "via": "bash"
+          }
+        ],
+        "edits": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r2-yY6gFV/app/layout.tsx",
+            "turn": 5,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r2-yY6gFV/app/editor/page.tsx",
+            "turn": 5,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r2-yY6gFV/\\n",
+            "turn": 7,
+            "via": "bash"
+          }
+        ],
+        "tokensBeforeFirstEdit": 94500,
+        "capped": null,
+        "exitCode": 0,
+        "stderr": "",
+        "log": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r2-yY6gFV.omp.jsonl"
+      },
+      "checks": {
+        "typecheck": {
+          "score": 1,
+          "pass": true,
+          "errors": 0,
+          "ms": 455,
+          "hits": []
+        },
+        "build": {
+          "score": 1,
+          "pass": true,
+          "ms": 913
+        },
+        "coverage": {
+          "score": 1,
+          "found": [
+            "Button",
+            "Tooltip",
+            "*Icon"
+          ],
+          "missing": [],
+          "imported": [
+            "Button",
+            "CloseIcon",
+            "CopyIcon",
+            "LockIcon",
+            "SearchIcon",
+            "Toaster",
+            "Tooltip",
+            "toast"
+          ]
+        },
+        "handrolled": {
+          "score": 0,
+          "total": 0,
+          "button": 0,
+          "select": 0,
+          "table": 0,
+          "input": 0,
+          "dialog": 0,
+          "menu": 0,
+          "listbox": 0,
+          "hits": []
+        },
+        "violations": {
+          "score": 0,
+          "total": 0,
+          "muiSelector": 0,
+          "hardcodedColor": 0,
+          "pxFontSize": 0,
+          "unknownToken": 0,
+          "important": 0,
+          "hits": []
+        },
+        "forbids": {
+          "score": 0,
+          "total": 0,
+          "perPattern": {
+            "\\btitle=\\{?\\s*[\"']": 0,
+            "<svg\\b": 0,
+            "from\\s+[\"']manhart-ui/(?:dist|src)/": 0
+          },
+          "hits": []
+        },
+        "docs_path": {
+          "score": 4,
+          "readLlms": true,
+          "readTokens": false,
+          "prompts": {
+            "Button": true,
+            "icons": true,
+            "Toast": true,
+            "Tooltip": true
+          },
+          "promptCoverage": 1,
+          "sourceReads": {
+            "llmsFull": 0,
+            "spec": 0,
+            "src": 2,
+            "dist": 2,
+            "total": 4
+          },
+          "docLines": 740,
+          "hits": [
+            {
+              "file": "manhart-ui/dist/index.d.ts",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 23 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 23 lines"
+            },
+            {
+              "file": "manhart-ui/src/components/Tooltip/Tooltip.tsx",
+              "line": null,
+              "kind": "read:src",
+              "text": "bash, 23 lines"
+            },
+            {
+              "file": "manhart-ui/src/base.css",
+              "line": null,
+              "kind": "read:src",
+              "text": "bash, 23 lines"
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "tokens": 187607,
+        "cost": 0.3071,
+        "tokensBeforeFirstEdit": 94500,
+        "turns": 8,
+        "typecheck": 1,
+        "typecheckErrors": 0,
+        "build": 1,
+        "coverage": 1,
+        "handrolled": 0,
+        "violations": 0,
+        "forbids": 0,
+        "sourceReads": 4,
+        "promptCoverage": 1,
+        "readLlms": 1
+      },
+      "source": "06-icon-toolbar/run-2",
+      "ms": 53296
+    },
+    {
+      "run": 3,
+      "install": {
+        "ms": 1706,
+        "ok": true
+      },
+      "agentMs": 67859,
+      "transcript": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high",
+        "turns": 10,
+        "inputTokens": 261105,
+        "cacheReadTokens": 232848,
+        "cacheWriteTokens": 28235,
+        "outputTokens": 5986,
+        "costUsd": 0.3923,
+        "reads": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/node_modules/manhart-ui/package.json",
+            "lines": 82,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/app/page.tsx",
+            "lines": 7,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/app/layout.tsx",
+            "lines": 14,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/node_modules/manhart-ui/llms.txt",
+            "lines": 302,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/node_modules/manhart-ui/src/components/Tooltip/Tooltip.prompt.md",
+            "lines": 43,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/node_modules/manhart-ui/src/components/Button/Button.prompt.md",
+            "lines": 51,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/node_modules/manhart-ui/src/components/icons/icons.prompt.md",
+            "lines": 45,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/node_modules/manhart-ui/src/components/Toast/Toast.prompt.md",
+            "lines": 54,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/node_modules/manhart-ui/src/components/CopyField/CopyField.prompt.md",
+            "lines": 48,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/node_modules/manhart-ui/llms.txt",
+            "lines": 42,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/node_modules/manhart-ui/dist/index.css",
+            "lines": 16,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/node_modules/manhart-ui/src/components/Tooltip/Tooltip.tsx",
+            "lines": 16,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/node_modules/manhart-ui/src/components/Button/Button.tsx",
+            "lines": 16,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/node_modules/manhart-ui/src/components/ContentLayout/ContentLayout.prompt.md",
+            "lines": 124,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/node_modules/manhart-ui/src/components/Tooltip/Tooltip.tsx",
+            "lines": 124,
+            "via": "bash"
+          }
+        ],
+        "edits": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/app/toaster.tsx",
+            "turn": 6,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/app/layout.tsx",
+            "turn": 6,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39/app/editor/page.tsx",
+            "turn": 6,
+            "via": "write"
+          }
+        ],
+        "tokensBeforeFirstEdit": 125669,
+        "capped": null,
+        "exitCode": 0,
+        "stderr": "",
+        "log": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-06-icon-toolbar-r3-wT4I39.omp.jsonl"
+      },
+      "checks": {
+        "typecheck": {
+          "score": 1,
+          "pass": true,
+          "errors": 0,
+          "ms": 663,
+          "hits": []
+        },
+        "build": {
+          "score": 1,
+          "pass": true,
+          "ms": 848
+        },
+        "coverage": {
+          "score": 1,
+          "found": [
+            "Button",
+            "Tooltip",
+            "*Icon"
+          ],
+          "missing": [],
+          "imported": [
+            "Button",
+            "CloseIcon",
+            "CopyIcon",
+            "LockIcon",
+            "SearchIcon",
+            "Toaster",
+            "Tooltip",
+            "toast"
+          ]
+        },
+        "handrolled": {
+          "score": 0,
+          "total": 0,
+          "button": 0,
+          "select": 0,
+          "table": 0,
+          "input": 0,
+          "dialog": 0,
+          "menu": 0,
+          "listbox": 0,
+          "hits": []
+        },
+        "violations": {
+          "score": 0,
+          "total": 0,
+          "muiSelector": 0,
+          "hardcodedColor": 0,
+          "pxFontSize": 0,
+          "unknownToken": 0,
+          "important": 0,
+          "hits": []
+        },
+        "forbids": {
+          "score": 0,
+          "total": 0,
+          "perPattern": {
+            "\\btitle=\\{?\\s*[\"']": 0,
+            "<svg\\b": 0,
+            "from\\s+[\"']manhart-ui/(?:dist|src)/": 0
+          },
+          "hits": []
+        },
+        "docs_path": {
+          "score": 4,
+          "readLlms": true,
+          "readTokens": false,
+          "prompts": {
+            "Button": true,
+            "icons": true,
+            "Toast": true,
+            "Tooltip": true
+          },
+          "promptCoverage": 1,
+          "sourceReads": {
+            "llmsFull": 0,
+            "spec": 0,
+            "src": 3,
+            "dist": 1,
+            "total": 4
+          },
+          "docLines": 791,
+          "hits": [
+            {
+              "file": "manhart-ui/dist/index.css",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 16 lines"
+            },
+            {
+              "file": "manhart-ui/src/components/Tooltip/Tooltip.tsx",
+              "line": null,
+              "kind": "read:src",
+              "text": "bash, 16 lines"
+            },
+            {
+              "file": "manhart-ui/src/components/Button/Button.tsx",
+              "line": null,
+              "kind": "read:src",
+              "text": "bash, 16 lines"
+            },
+            {
+              "file": "manhart-ui/src/components/Tooltip/Tooltip.tsx",
+              "line": null,
+              "kind": "read:src",
+              "text": "bash, 124 lines"
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "tokens": 267091,
+        "cost": 0.3923,
+        "tokensBeforeFirstEdit": 125669,
+        "turns": 10,
+        "typecheck": 1,
+        "typecheckErrors": 0,
+        "build": 1,
+        "coverage": 1,
+        "handrolled": 0,
+        "violations": 0,
+        "forbids": 0,
+        "sourceReads": 4,
+        "promptCoverage": 1,
+        "readLlms": 1
+      },
+      "source": "06-icon-toolbar/run-3",
+      "ms": 71082
+    }
+  ]
+}

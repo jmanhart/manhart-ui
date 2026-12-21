@@ -1,0 +1,88 @@
+/* Page gutters — ContentLayout adds none. */
+.page {
+  padding: var(--space-10) var(--space-5) var(--space-12);
+}
+
+/*
+ * Headings, paragraphs, inline code and the quote attribution.
+ * Prose already styles ul / ol / li / blockquote / hr; every block here
+ * uses the same --space-4 bottom margin so the rhythm stays even.
+ */
+.article {
+  color: var(--text-primary);
+  font-size: var(--p-size);
+  line-height: var(--body-line-height);
+}
+
+.article > :first-child {
+  margin-top: 0;
+}
+
+.article > :last-child {
+  margin-bottom: 0;
+}
+
+.header {
+  margin-bottom: var(--space-7);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-3);
+  color: var(--text-tertiary);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+
+.article h1 {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-heading);
+  font-size: var(--h1-size);
+  font-weight: var(--h1-weight);
+  line-height: 1.2;
+}
+
+.article h2 {
+  margin: var(--space-7) 0 var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--h3-size);
+  font-weight: var(--h3-weight);
+  line-height: var(--h3-line-height);
+}
+
+.article p {
+  margin: 0 0 var(--space-4);
+  font-size: var(--p-size);
+  font-weight: var(--p-weight);
+}
+
+.article .lede {
+  color: var(--text-secondary);
+  font-size: var(--h4-size);
+  line-height: var(--body-line-height);
+}
+
+.article code {
+  padding: 0.1em var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--surface200);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.pullQuote {
+  margin: var(--space-6) 0;
+}
+
+.pullQuote p {
+  color: var(--text-primary);
+  font-size: var(--h4-size);
+  line-height: var(--h4-line-height);
+}
+
+.pullQuote figcaption {
+  /* Align with the quote text: the blockquote's 4px rule + its --space-4 padding. */
+  padding-inline-start: calc(4px + var(--space-4));
+  color: var(--text-tertiary);
+  font-size: 0.875rem;
+}

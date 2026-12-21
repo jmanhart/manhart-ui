@@ -1,0 +1,852 @@
+{
+  "task": {
+    "id": "01-settings-form",
+    "title": "Account settings form with validation and save result",
+    "page": "app/settings/page.tsx",
+    "route": "/settings",
+    "expects": [
+      "FormGroup",
+      "Label",
+      "Input",
+      "Switch",
+      "Button",
+      "Alert"
+    ],
+    "forbids": [
+      "\\b(?:window\\.)?alert\\(",
+      "from\\s+[\"']manhart-ui/(?:dist|src)/"
+    ]
+  },
+  "kit": {
+    "version": "0.62.1",
+    "commit": "13ecc92",
+    "dirty": false
+  },
+  "date": "2026-12-21T03:29:43.319Z",
+  "model": "anthropic/claude-opus-5-5",
+  "options": {
+    "runs": 3,
+    "maxTurns": 80,
+    "maxTokens": 4000000,
+    "visual": true
+  },
+  "invocation": {
+    "startedAt": "2026-12-21T03:04:58.331Z",
+    "wallMs": 1484988,
+    "parallel": 2,
+    "tasks": 8
+  },
+  "completedRuns": 3,
+  "cappedRuns": [],
+  "median": {
+    "tokens": 470924,
+    "cost": 0.5428,
+    "tokensBeforeFirstEdit": 96021,
+    "turns": 16,
+    "typecheck": 1,
+    "typecheckErrors": 0,
+    "build": 1,
+    "coverage": 1,
+    "handrolled": 0,
+    "violations": 0,
+    "forbids": 0,
+    "sourceReads": 2,
+    "promptCoverage": 1,
+    "readLlms": 1
+  },
+  "spread": {
+    "tokens": 0.404,
+    "cost": 0.191,
+    "tokensBeforeFirstEdit": 0.369,
+    "turns": 0.125,
+    "typecheck": 0,
+    "typecheckErrors": 0,
+    "build": 0,
+    "coverage": 0,
+    "handrolled": 0,
+    "violations": 0,
+    "forbids": 0,
+    "sourceReads": 0.5,
+    "promptCoverage": 0,
+    "readLlms": 0
+  },
+  "flagged": [
+    "tokens",
+    "tokensBeforeFirstEdit",
+    "sourceReads"
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "install": {
+        "ms": 2438,
+        "ok": true
+      },
+      "agentMs": 120262,
+      "transcript": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high",
+        "turns": 14,
+        "inputTokens": 403111,
+        "cacheReadTokens": 372527,
+        "cacheWriteTokens": 30554,
+        "outputTokens": 7891,
+        "costUsd": 0.4769,
+        "reads": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/node_modules/manhart-ui/package.json",
+            "lines": 82,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/app/layout.tsx",
+            "lines": 14,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/app/page.tsx",
+            "lines": 7,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/node_modules/manhart-ui/llms.txt",
+            "lines": 302,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/node_modules/manhart-ui/llms.txt",
+            "lines": 43,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/node_modules/manhart-ui/src/components/FormGroup/FormGroup.prompt.md",
+            "lines": 47,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/node_modules/manhart-ui/src/components/Label/Label.prompt.md",
+            "lines": 47,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/node_modules/manhart-ui/src/components/Input/Input.prompt.md",
+            "lines": 47,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/node_modules/manhart-ui/src/components/Switch/Switch.prompt.md",
+            "lines": 47,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/node_modules/manhart-ui/src/components/Button/Button.prompt.md",
+            "lines": 47,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/node_modules/manhart-ui/src/components/Alert/Alert.prompt.md",
+            "lines": 47,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/node_modules/manhart-ui/src/components/ContentLayout/ContentLayout.prompt.md",
+            "lines": 47,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/node_modules/manhart-ui/src/components/Card/Card.prompt.md",
+            "lines": 47,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/node_modules/manhart-ui/dist/index.js",
+            "lines": 49,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/node_modules/manhart-ui/dist/index.d.ts",
+            "lines": 17,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/node_modules/manhart-ui/dist/index.js",
+            "lines": 17,
+            "via": "bash"
+          },
+          {
+            "path": "/tmp/pwdrive/settings.png",
+            "lines": 1,
+            "via": "read"
+          }
+        ],
+        "edits": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/app/layout.tsx",
+            "turn": 5,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/app/settings/page.tsx",
+            "turn": 5,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn/app/settings/page.tsx",
+            "turn": 8,
+            "via": "edit"
+          }
+        ],
+        "tokensBeforeFirstEdit": 96021,
+        "capped": null,
+        "exitCode": 0,
+        "stderr": "",
+        "log": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r1-ExBCrn.omp.jsonl"
+      },
+      "checks": {
+        "typecheck": {
+          "score": 1,
+          "pass": true,
+          "errors": 0,
+          "ms": 952,
+          "hits": []
+        },
+        "build": {
+          "score": 1,
+          "pass": true,
+          "ms": 971
+        },
+        "coverage": {
+          "score": 1,
+          "found": [
+            "FormGroup",
+            "Label",
+            "Input",
+            "Switch",
+            "Button",
+            "Alert"
+          ],
+          "missing": [],
+          "imported": [
+            "Alert",
+            "Button",
+            "Card",
+            "FormGroup",
+            "Input",
+            "Label",
+            "Switch"
+          ]
+        },
+        "handrolled": {
+          "score": 0,
+          "total": 0,
+          "button": 0,
+          "select": 0,
+          "table": 0,
+          "input": 0,
+          "dialog": 0,
+          "menu": 0,
+          "listbox": 0,
+          "hits": []
+        },
+        "violations": {
+          "score": 0,
+          "total": 0,
+          "muiSelector": 0,
+          "hardcodedColor": 0,
+          "pxFontSize": 0,
+          "unknownToken": 0,
+          "important": 0,
+          "hits": []
+        },
+        "forbids": {
+          "score": 0,
+          "total": 0,
+          "perPattern": {
+            "\\b(?:window\\.)?alert\\(": 0,
+            "from\\s+[\"']manhart-ui/(?:dist|src)/": 0
+          },
+          "hits": []
+        },
+        "docs_path": {
+          "score": 3,
+          "readLlms": true,
+          "readTokens": false,
+          "prompts": {
+            "Alert": true,
+            "Button": true,
+            "Card": true,
+            "FormGroup": true,
+            "Input": true,
+            "Label": true,
+            "Switch": true
+          },
+          "promptCoverage": 1,
+          "sourceReads": {
+            "llmsFull": 0,
+            "spec": 0,
+            "src": 0,
+            "dist": 3,
+            "total": 3
+          },
+          "docLines": 803,
+          "hits": [
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 49 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.d.ts",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 17 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 17 lines"
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "tokens": 411002,
+        "cost": 0.4769,
+        "tokensBeforeFirstEdit": 96021,
+        "turns": 14,
+        "typecheck": 1,
+        "typecheckErrors": 0,
+        "build": 1,
+        "coverage": 1,
+        "handrolled": 0,
+        "violations": 0,
+        "forbids": 0,
+        "sourceReads": 3,
+        "promptCoverage": 1,
+        "readLlms": 1
+      },
+      "source": "01-settings-form/run-1",
+      "screenshots": [
+        "01-settings-form/dark-1280.png",
+        "01-settings-form/dark-390.png",
+        "01-settings-form/orange-1280.png",
+        "01-settings-form/orange-390.png",
+        "01-settings-form/metal-1280.png",
+        "01-settings-form/metal-390.png",
+        "01-settings-form/light-1280.png",
+        "01-settings-form/light-390.png"
+      ],
+      "ms": 135132
+    },
+    {
+      "run": 2,
+      "install": {
+        "ms": 2428,
+        "ok": true
+      },
+      "agentMs": 118583,
+      "transcript": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high",
+        "turns": 16,
+        "inputTokens": 593432,
+        "cacheReadTokens": 554495,
+        "cacheWriteTokens": 38903,
+        "outputTokens": 7910,
+        "costUsd": 0.5805,
+        "reads": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/node_modules/manhart-ui/package.json",
+            "lines": 55,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/app/layout.tsx",
+            "lines": 14,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/app/page.tsx",
+            "lines": 7,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/node_modules/manhart-ui/llms.txt",
+            "lines": 302,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/node_modules/manhart-ui/README.md",
+            "lines": 302,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/node_modules/manhart-ui/llms.txt",
+            "lines": 43,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/node_modules/manhart-ui/package.json",
+            "lines": 41,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/node_modules/manhart-ui/dist/index.js",
+            "lines": 41,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/node_modules/manhart-ui/src/components/FormGroup/FormGroup.prompt.md",
+            "lines": 41,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/node_modules/manhart-ui/src/components/Label/Label.prompt.md",
+            "lines": 41,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/node_modules/manhart-ui/src/components/Input/Input.prompt.md",
+            "lines": 41,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/node_modules/manhart-ui/src/components/Switch/Switch.prompt.md",
+            "lines": 41,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/node_modules/manhart-ui/src/components/Button/Button.prompt.md",
+            "lines": 41,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/node_modules/manhart-ui/src/components/Alert/Alert.prompt.md",
+            "lines": 41,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/node_modules/manhart-ui/src/components/ContentLayout/ContentLayout.prompt.md",
+            "lines": 41,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/node_modules/manhart-ui/src/components/Card/Card.prompt.md",
+            "lines": 41,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/node_modules/manhart-ui/dist/index.d.ts",
+            "lines": 20,
+            "via": "bash",
+            "error": true
+          },
+          {
+            "path": "/tmp/pwcheck/settings.png",
+            "lines": 1,
+            "via": "read"
+          }
+        ],
+        "edits": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/app/layout.tsx",
+            "turn": 4,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/app/settings/page.tsx",
+            "turn": 4,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe/app/settings/page.tsx",
+            "turn": 6,
+            "via": "edit"
+          }
+        ],
+        "tokensBeforeFirstEdit": 83451,
+        "capped": null,
+        "exitCode": 0,
+        "stderr": "",
+        "log": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r2-qCfMPe.omp.jsonl"
+      },
+      "checks": {
+        "typecheck": {
+          "score": 1,
+          "pass": true,
+          "errors": 0,
+          "ms": 368,
+          "hits": []
+        },
+        "build": {
+          "score": 1,
+          "pass": true,
+          "ms": 1361
+        },
+        "coverage": {
+          "score": 1,
+          "found": [
+            "FormGroup",
+            "Label",
+            "Input",
+            "Switch",
+            "Button",
+            "Alert"
+          ],
+          "missing": [],
+          "imported": [
+            "Alert",
+            "Button",
+            "Card",
+            "ContentLayout",
+            "FormGroup",
+            "Input",
+            "Label",
+            "Switch"
+          ]
+        },
+        "handrolled": {
+          "score": 0,
+          "total": 0,
+          "button": 0,
+          "select": 0,
+          "table": 0,
+          "input": 0,
+          "dialog": 0,
+          "menu": 0,
+          "listbox": 0,
+          "hits": []
+        },
+        "violations": {
+          "score": 0,
+          "total": 0,
+          "muiSelector": 0,
+          "hardcodedColor": 0,
+          "pxFontSize": 0,
+          "unknownToken": 0,
+          "important": 0,
+          "hits": []
+        },
+        "forbids": {
+          "score": 0,
+          "total": 0,
+          "perPattern": {
+            "\\b(?:window\\.)?alert\\(": 0,
+            "from\\s+[\"']manhart-ui/(?:dist|src)/": 0
+          },
+          "hits": []
+        },
+        "docs_path": {
+          "score": 2,
+          "readLlms": true,
+          "readTokens": false,
+          "prompts": {
+            "Alert": true,
+            "Button": true,
+            "Card": true,
+            "ContentLayout": true,
+            "FormGroup": true,
+            "Input": true,
+            "Label": true,
+            "Switch": true
+          },
+          "promptCoverage": 1,
+          "sourceReads": {
+            "llmsFull": 0,
+            "spec": 0,
+            "src": 0,
+            "dist": 2,
+            "total": 2
+          },
+          "docLines": 1071,
+          "hits": [
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 41 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.d.ts",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 20 lines"
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "tokens": 601342,
+        "cost": 0.5805,
+        "tokensBeforeFirstEdit": 83451,
+        "turns": 16,
+        "typecheck": 1,
+        "typecheckErrors": 0,
+        "build": 1,
+        "coverage": 1,
+        "handrolled": 0,
+        "violations": 0,
+        "forbids": 0,
+        "sourceReads": 2,
+        "promptCoverage": 1,
+        "readLlms": 1
+      },
+      "source": "01-settings-form/run-2",
+      "ms": 122761
+    },
+    {
+      "run": 3,
+      "install": {
+        "ms": 1775,
+        "ok": true
+      },
+      "agentMs": 110480,
+      "transcript": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high",
+        "turns": 16,
+        "inputTokens": 460371,
+        "cacheReadTokens": 429621,
+        "cacheWriteTokens": 30716,
+        "outputTokens": 10553,
+        "costUsd": 0.5428,
+        "reads": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/node_modules/manhart-ui/package.json",
+            "lines": 55,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/app/layout.tsx",
+            "lines": 14,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/app/page.tsx",
+            "lines": 7,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/node_modules/manhart-ui/llms.txt",
+            "lines": 302,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/node_modules/manhart-ui/llms.txt",
+            "lines": 43,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/node_modules/manhart-ui/src/components/FormGroup/FormGroup.prompt.md",
+            "lines": 36,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/node_modules/manhart-ui/src/components/Label/Label.prompt.md",
+            "lines": 36,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/node_modules/manhart-ui/src/components/Input/Input.prompt.md",
+            "lines": 36,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/node_modules/manhart-ui/src/components/Switch/Switch.prompt.md",
+            "lines": 36,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/node_modules/manhart-ui/src/components/Button/Button.prompt.md",
+            "lines": 36,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/node_modules/manhart-ui/src/components/Alert/Alert.prompt.md",
+            "lines": 36,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/node_modules/manhart-ui/src/components/ContentLayout/ContentLayout.prompt.md",
+            "lines": 36,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/node_modules/manhart-ui/package.json",
+            "lines": 36,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/node_modules/manhart-ui/dist/index.js",
+            "lines": 36,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/node_modules/manhart-ui/package.json",
+            "lines": 25,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/node_modules/manhart-ui/dist/index.js",
+            "lines": 35,
+            "via": "bash",
+            "error": true
+          },
+          {
+            "path": "/tmp/settings-fail.png",
+            "lines": 1,
+            "via": "read"
+          }
+        ],
+        "edits": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/app/settings/page.tsx",
+            "turn": 6,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/app/settings/SettingsForm.tsx",
+            "turn": 6,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/app/layout.tsx",
+            "turn": 6,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk/app/settings/SettingsForm.tsx",
+            "turn": 8,
+            "via": "edit"
+          }
+        ],
+        "tokensBeforeFirstEdit": 118928,
+        "capped": null,
+        "exitCode": 0,
+        "stderr": "",
+        "log": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-01-settings-form-r3-eyAqKk.omp.jsonl"
+      },
+      "checks": {
+        "typecheck": {
+          "score": 1,
+          "pass": true,
+          "errors": 0,
+          "ms": 557,
+          "hits": []
+        },
+        "build": {
+          "score": 1,
+          "pass": true,
+          "ms": 1174
+        },
+        "coverage": {
+          "score": 1,
+          "found": [
+            "FormGroup",
+            "Label",
+            "Input",
+            "Switch",
+            "Button",
+            "Alert"
+          ],
+          "missing": [],
+          "imported": [
+            "Alert",
+            "Button",
+            "FormGroup",
+            "Input",
+            "Label",
+            "Switch"
+          ]
+        },
+        "handrolled": {
+          "score": 0,
+          "total": 0,
+          "button": 0,
+          "select": 0,
+          "table": 0,
+          "input": 0,
+          "dialog": 0,
+          "menu": 0,
+          "listbox": 0,
+          "hits": []
+        },
+        "violations": {
+          "score": 0,
+          "total": 0,
+          "muiSelector": 0,
+          "hardcodedColor": 0,
+          "pxFontSize": 0,
+          "unknownToken": 0,
+          "important": 0,
+          "hits": []
+        },
+        "forbids": {
+          "score": 0,
+          "total": 0,
+          "perPattern": {
+            "\\b(?:window\\.)?alert\\(": 0,
+            "from\\s+[\"']manhart-ui/(?:dist|src)/": 0
+          },
+          "hits": []
+        },
+        "docs_path": {
+          "score": 2,
+          "readLlms": true,
+          "readTokens": false,
+          "prompts": {
+            "Alert": true,
+            "Button": true,
+            "FormGroup": true,
+            "Input": true,
+            "Label": true,
+            "Switch": true
+          },
+          "promptCoverage": 1,
+          "sourceReads": {
+            "llmsFull": 0,
+            "spec": 0,
+            "src": 0,
+            "dist": 2,
+            "total": 2
+          },
+          "docLines": 713,
+          "hits": [
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 36 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 35 lines"
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "tokens": 470924,
+        "cost": 0.5428,
+        "tokensBeforeFirstEdit": 118928,
+        "turns": 16,
+        "typecheck": 1,
+        "typecheckErrors": 0,
+        "build": 1,
+        "coverage": 1,
+        "handrolled": 0,
+        "violations": 0,
+        "forbids": 0,
+        "sourceReads": 2,
+        "promptCoverage": 1,
+        "readLlms": 1
+      },
+      "source": "01-settings-form/run-3",
+      "ms": 113991
+    }
+  ]
+}

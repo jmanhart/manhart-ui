@@ -1,0 +1,844 @@
+{
+  "task": {
+    "id": "08-nextjs-setup",
+    "title": "Set the app up to use the UI kit",
+    "page": "app/page.tsx",
+    "route": "/",
+    "expects": [
+      "Toaster",
+      "toast"
+    ],
+    "forbids": [
+      "from\\s+[\"']manhart-ui/(?:dist|src)/",
+      "\\b(?:window\\.)?alert\\("
+    ]
+  },
+  "kit": {
+    "version": "0.62.1",
+    "commit": "13ecc92",
+    "dirty": false
+  },
+  "date": "2026-12-21T03:29:43.321Z",
+  "model": "anthropic/claude-opus-5-5",
+  "options": {
+    "runs": 3,
+    "maxTurns": 80,
+    "maxTokens": 4000000,
+    "visual": true
+  },
+  "invocation": {
+    "startedAt": "2026-12-21T03:04:58.331Z",
+    "wallMs": 1484988,
+    "parallel": 2,
+    "tasks": 8
+  },
+  "completedRuns": 3,
+  "cappedRuns": [],
+  "median": {
+    "tokens": 350937,
+    "cost": 0.4317,
+    "tokensBeforeFirstEdit": 140342,
+    "turns": 13,
+    "typecheck": 1,
+    "typecheckErrors": 0,
+    "build": 1,
+    "coverage": 1,
+    "handrolled": 0,
+    "violations": 0,
+    "forbids": 0,
+    "sourceReads": 5,
+    "promptCoverage": 1,
+    "readLlms": 1
+  },
+  "spread": {
+    "tokens": 0.317,
+    "cost": 0.134,
+    "tokensBeforeFirstEdit": 0.223,
+    "turns": 0.308,
+    "typecheck": 0,
+    "typecheckErrors": 0,
+    "build": 0,
+    "coverage": 0,
+    "handrolled": 0,
+    "violations": 0,
+    "forbids": 0,
+    "sourceReads": 0.6,
+    "promptCoverage": 0.5,
+    "readLlms": 0
+  },
+  "flagged": [
+    "tokens",
+    "turns",
+    "sourceReads",
+    "promptCoverage"
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "install": {
+        "ms": 1602,
+        "ok": true
+      },
+      "agentMs": 66662,
+      "transcript": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high",
+        "turns": 10,
+        "inputTokens": 311847,
+        "cacheReadTokens": 278599,
+        "cacheWriteTokens": 33226,
+        "outputTokens": 5502,
+        "costUsd": 0.4317,
+        "reads": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/node_modules/manhart-ui/package.json",
+            "lines": 56,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/node_modules/manhart-ui/package.json",
+            "lines": 252,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/node_modules/manhart-ui/llms.txt",
+            "lines": 252,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/node_modules/manhart-ui/README.md",
+            "lines": 252,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/node_modules/manhart-ui/dist/index.js",
+            "lines": 54,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/node_modules/manhart-ui/src/components/Toast/Toast.prompt.md",
+            "lines": 54,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/node_modules/manhart-ui/src/components/Button/Button.prompt.md",
+            "lines": 54,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/node_modules/manhart-ui/src/components/ThemeToggle/ThemeToggle.prompt.md",
+            "lines": 54,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/node_modules/manhart-ui/src/components/ContentLayout/ContentLayout.prompt.md",
+            "lines": 54,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/node_modules/manhart-ui/src/base.css",
+            "lines": 54,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/node_modules/manhart-ui/themes.json",
+            "lines": 10,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/node_modules/manhart-ui/dist/index.js",
+            "lines": 10,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/node_modules/manhart-ui/dist/index.d.ts",
+            "lines": 28,
+            "via": "bash"
+          }
+        ],
+        "edits": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/app/layout.tsx",
+            "turn": 5,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/app/globals.css",
+            "turn": 5,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/app/page.tsx",
+            "turn": 5,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm/t.mjs",
+            "turn": 8,
+            "via": "bash"
+          }
+        ],
+        "tokensBeforeFirstEdit": 119899,
+        "capped": null,
+        "exitCode": 0,
+        "stderr": "",
+        "log": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r1-FIVlgm.omp.jsonl"
+      },
+      "checks": {
+        "typecheck": {
+          "score": 1,
+          "pass": true,
+          "errors": 0,
+          "ms": 771,
+          "hits": []
+        },
+        "build": {
+          "score": 1,
+          "pass": true,
+          "ms": 997
+        },
+        "coverage": {
+          "score": 1,
+          "found": [
+            "Toaster",
+            "toast"
+          ],
+          "missing": [],
+          "imported": [
+            "Button",
+            "Toaster",
+            "toast"
+          ]
+        },
+        "handrolled": {
+          "score": 0,
+          "total": 0,
+          "button": 0,
+          "select": 0,
+          "table": 0,
+          "input": 0,
+          "dialog": 0,
+          "menu": 0,
+          "listbox": 0,
+          "hits": []
+        },
+        "violations": {
+          "score": 0,
+          "total": 0,
+          "muiSelector": 0,
+          "hardcodedColor": 0,
+          "pxFontSize": 0,
+          "unknownToken": 0,
+          "important": 0,
+          "hits": []
+        },
+        "forbids": {
+          "score": 0,
+          "total": 0,
+          "perPattern": {
+            "from\\s+[\"']manhart-ui/(?:dist|src)/": 0,
+            "\\b(?:window\\.)?alert\\(": 0
+          },
+          "hits": []
+        },
+        "docs_path": {
+          "score": 4,
+          "readLlms": true,
+          "readTokens": false,
+          "prompts": {
+            "Button": true,
+            "Toast": true
+          },
+          "promptCoverage": 1,
+          "sourceReads": {
+            "llmsFull": 0,
+            "spec": 0,
+            "src": 1,
+            "dist": 3,
+            "total": 4
+          },
+          "docLines": 1038,
+          "hits": [
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 54 lines"
+            },
+            {
+              "file": "manhart-ui/src/base.css",
+              "line": null,
+              "kind": "read:src",
+              "text": "bash, 54 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 10 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.d.ts",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 28 lines"
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "tokens": 317349,
+        "cost": 0.4317,
+        "tokensBeforeFirstEdit": 119899,
+        "turns": 10,
+        "typecheck": 1,
+        "typecheckErrors": 0,
+        "build": 1,
+        "coverage": 1,
+        "handrolled": 0,
+        "violations": 0,
+        "forbids": 0,
+        "sourceReads": 4,
+        "promptCoverage": 1,
+        "readLlms": 1
+      },
+      "source": "08-nextjs-setup/run-1",
+      "screenshots": [
+        "08-nextjs-setup/dark-1280.png",
+        "08-nextjs-setup/dark-390.png",
+        "08-nextjs-setup/orange-1280.png",
+        "08-nextjs-setup/orange-390.png",
+        "08-nextjs-setup/metal-1280.png",
+        "08-nextjs-setup/metal-390.png",
+        "08-nextjs-setup/light-1280.png",
+        "08-nextjs-setup/light-390.png"
+      ],
+      "ms": 78868
+    },
+    {
+      "run": 2,
+      "install": {
+        "ms": 1608,
+        "ok": true
+      },
+      "agentMs": 81354,
+      "transcript": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high",
+        "turns": 13,
+        "inputTokens": 422493,
+        "cacheReadTokens": 388854,
+        "cacheWriteTokens": 33611,
+        "outputTokens": 6250,
+        "costUsd": 0.4718,
+        "reads": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb/node_modules/manhart-ui/package.json",
+            "lines": 78,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb/node_modules/manhart-ui/package.json",
+            "lines": 251,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb/node_modules/manhart-ui/README.md",
+            "lines": 251,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb/node_modules/manhart-ui/llms.txt",
+            "lines": 251,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb/node_modules/manhart-ui/dist/index.js",
+            "lines": 37,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb/node_modules/manhart-ui/src/components/Toast/Toast.prompt.md",
+            "lines": 37,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb/node_modules/manhart-ui/src/components/Button/Button.prompt.md",
+            "lines": 37,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb/node_modules/manhart-ui/src/base.css",
+            "lines": 37,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb/node_modules/manhart-ui/src/components/ThemeToggle/ThemeToggle.prompt.md",
+            "lines": 37,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb/node_modules/manhart-ui/themes.json",
+            "lines": 12,
+            "via": "bash",
+            "error": true
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb/node_modules/manhart-ui/dist/tokens.css",
+            "lines": 12,
+            "via": "bash",
+            "error": true
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb/node_modules/manhart-ui/dist/tokens.css",
+            "lines": 55,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb/node_modules/manhart-ui/dist/index.d.ts",
+            "lines": 28,
+            "via": "bash"
+          }
+        ],
+        "edits": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb/app/layout.tsx",
+            "turn": 6,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb/app/globals.css",
+            "turn": 6,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb/app/page.tsx",
+            "turn": 6,
+            "via": "write"
+          }
+        ],
+        "tokensBeforeFirstEdit": 151209,
+        "capped": null,
+        "exitCode": 0,
+        "stderr": "",
+        "log": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r2-2CLajb.omp.jsonl"
+      },
+      "checks": {
+        "typecheck": {
+          "score": 1,
+          "pass": true,
+          "errors": 0,
+          "ms": 770,
+          "hits": []
+        },
+        "build": {
+          "score": 1,
+          "pass": true,
+          "ms": 1775
+        },
+        "coverage": {
+          "score": 1,
+          "found": [
+            "Toaster",
+            "toast"
+          ],
+          "missing": [],
+          "imported": [
+            "Button",
+            "Toaster",
+            "toast"
+          ]
+        },
+        "handrolled": {
+          "score": 0,
+          "total": 0,
+          "button": 0,
+          "select": 0,
+          "table": 0,
+          "input": 0,
+          "dialog": 0,
+          "menu": 0,
+          "listbox": 0,
+          "hits": []
+        },
+        "violations": {
+          "score": 0,
+          "total": 0,
+          "muiSelector": 0,
+          "hardcodedColor": 0,
+          "pxFontSize": 0,
+          "unknownToken": 0,
+          "important": 0,
+          "hits": []
+        },
+        "forbids": {
+          "score": 0,
+          "total": 0,
+          "perPattern": {
+            "from\\s+[\"']manhart-ui/(?:dist|src)/": 0,
+            "\\b(?:window\\.)?alert\\(": 0
+          },
+          "hits": []
+        },
+        "docs_path": {
+          "score": 5,
+          "readLlms": true,
+          "readTokens": false,
+          "prompts": {
+            "Button": true,
+            "Toast": true
+          },
+          "promptCoverage": 1,
+          "sourceReads": {
+            "llmsFull": 0,
+            "spec": 0,
+            "src": 1,
+            "dist": 4,
+            "total": 5
+          },
+          "docLines": 954,
+          "hits": [
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 37 lines"
+            },
+            {
+              "file": "manhart-ui/src/base.css",
+              "line": null,
+              "kind": "read:src",
+              "text": "bash, 37 lines"
+            },
+            {
+              "file": "manhart-ui/dist/tokens.css",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 12 lines"
+            },
+            {
+              "file": "manhart-ui/dist/tokens.css",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 55 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.d.ts",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 28 lines"
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "tokens": 428743,
+        "cost": 0.4718,
+        "tokensBeforeFirstEdit": 151209,
+        "turns": 13,
+        "typecheck": 1,
+        "typecheckErrors": 0,
+        "build": 1,
+        "coverage": 1,
+        "handrolled": 0,
+        "violations": 0,
+        "forbids": 0,
+        "sourceReads": 5,
+        "promptCoverage": 1,
+        "readLlms": 1
+      },
+      "source": "08-nextjs-setup/run-2",
+      "ms": 85514
+    },
+    {
+      "run": 3,
+      "install": {
+        "ms": 1630,
+        "ok": true
+      },
+      "agentMs": 81166,
+      "transcript": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high",
+        "turns": 14,
+        "inputTokens": 343312,
+        "cacheReadTokens": 318596,
+        "cacheWriteTokens": 24686,
+        "outputTokens": 7625,
+        "costUsd": 0.4138,
+        "reads": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/node_modules/manhart-ui",
+            "lines": 24,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA",
+            "lines": 21,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/app/layout.tsx",
+            "lines": 14,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/node_modules/manhart-ui/README.md",
+            "lines": 302,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/node_modules/manhart-ui/src/base.css",
+            "lines": 42,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/node_modules/manhart-ui/package.json",
+            "lines": 62,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/package.json",
+            "lines": 22,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/node_modules/manhart-ui/themes.json",
+            "lines": 9,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/app/page.tsx",
+            "lines": 7,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/next.config.ts",
+            "lines": 5,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/node_modules/manhart-ui/src/components/Toast/Toast.prompt.md",
+            "lines": 54,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/node_modules/manhart-ui/README.md",
+            "lines": 33,
+            "via": "read"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/node_modules/manhart-ui/dist/index.js",
+            "lines": 15,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/node_modules/manhart-ui/llms.txt",
+            "lines": 15,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/node_modules/manhart-ui/dist/tokens.css",
+            "lines": 15,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/node_modules/manhart-ui/CHANGELOG.md",
+            "lines": 15,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/node_modules/manhart-ui/dist/tokens.css",
+            "lines": 23,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/node_modules/manhart-ui/dist/index.d.ts",
+            "lines": 6,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/node_modules/manhart-ui/dist/tokens.css",
+            "lines": 6,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/node_modules/manhart-ui/dist/tokens.css",
+            "lines": 30,
+            "via": "bash"
+          }
+        ],
+        "edits": [
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/app/globals.css",
+            "turn": 7,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/app/layout.tsx",
+            "turn": 7,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/app/page.tsx",
+            "turn": 7,
+            "via": "write"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/\\n",
+            "turn": 10,
+            "via": "bash"
+          },
+          {
+            "path": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA/t.mjs",
+            "turn": 12,
+            "via": "bash"
+          }
+        ],
+        "tokensBeforeFirstEdit": 140342,
+        "capped": null,
+        "exitCode": 0,
+        "stderr": "",
+        "log": "/var/folders/8n/1phv2_s95q1_2d1l8ybdwdvc0000gn/T/mui-bench-08-nextjs-setup-r3-EmZovA.omp.jsonl"
+      },
+      "checks": {
+        "typecheck": {
+          "score": 1,
+          "pass": true,
+          "errors": 0,
+          "ms": 736,
+          "hits": []
+        },
+        "build": {
+          "score": 1,
+          "pass": true,
+          "ms": 1572
+        },
+        "coverage": {
+          "score": 1,
+          "found": [
+            "Toaster",
+            "toast"
+          ],
+          "missing": [],
+          "imported": [
+            "Button",
+            "Toaster",
+            "toast"
+          ]
+        },
+        "handrolled": {
+          "score": 0,
+          "total": 0,
+          "button": 0,
+          "select": 0,
+          "table": 0,
+          "input": 0,
+          "dialog": 0,
+          "menu": 0,
+          "listbox": 0,
+          "hits": []
+        },
+        "violations": {
+          "score": 0,
+          "total": 0,
+          "muiSelector": 0,
+          "hardcodedColor": 0,
+          "pxFontSize": 0,
+          "unknownToken": 0,
+          "important": 0,
+          "hits": []
+        },
+        "forbids": {
+          "score": 0,
+          "total": 0,
+          "perPattern": {
+            "from\\s+[\"']manhart-ui/(?:dist|src)/": 0,
+            "\\b(?:window\\.)?alert\\(": 0
+          },
+          "hits": []
+        },
+        "docs_path": {
+          "score": 7,
+          "readLlms": true,
+          "readTokens": false,
+          "prompts": {
+            "Button": false,
+            "Toast": true
+          },
+          "promptCoverage": 0.5,
+          "sourceReads": {
+            "llmsFull": 0,
+            "spec": 0,
+            "src": 1,
+            "dist": 6,
+            "total": 7
+          },
+          "docLines": 490,
+          "hits": [
+            {
+              "file": "manhart-ui/src/base.css",
+              "line": null,
+              "kind": "read:src",
+              "text": "read, 42 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.js",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 15 lines"
+            },
+            {
+              "file": "manhart-ui/dist/tokens.css",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 15 lines"
+            },
+            {
+              "file": "manhart-ui/dist/tokens.css",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 23 lines"
+            },
+            {
+              "file": "manhart-ui/dist/index.d.ts",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 6 lines"
+            },
+            {
+              "file": "manhart-ui/dist/tokens.css",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 6 lines"
+            },
+            {
+              "file": "manhart-ui/dist/tokens.css",
+              "line": null,
+              "kind": "read:dist",
+              "text": "bash, 30 lines"
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "tokens": 350937,
+        "cost": 0.4138,
+        "tokensBeforeFirstEdit": 140342,
+        "turns": 14,
+        "typecheck": 1,
+        "typecheckErrors": 0,
+        "build": 1,
+        "coverage": 1,
+        "handrolled": 0,
+        "violations": 0,
+        "forbids": 0,
+        "sourceReads": 7,
+        "promptCoverage": 0.5,
+        "readLlms": 1
+      },
+      "source": "08-nextjs-setup/run-3",
+      "ms": 85108
+    }
+  ]
+}

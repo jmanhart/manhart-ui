@@ -1,0 +1,36 @@
+.page {
+  max-width: var(--container-sm);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-5);
+}
+
+.heading {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-heading);
+  font-size: var(--h1-size);
+  font-weight: var(--h1-weight);
+}
+
+.empty {
+  color: var(--text-secondary);
+}
+
+/* The kit has no destructive Button variant: a filled --red100 button, with the
+   hover/press blend the kit's accent variant uses. `button.` outranks the
+   variant's own :hover/:active rules regardless of stylesheet order. */
+button.destructive {
+  --destructive-text: #ffffff;
+  background-color: var(--red100);
+  color: var(--destructive-text);
+}
+/* Metal's --red100 is #ff0000: white text falls below 4.5:1 there, black passes
+   (the same pairing metal uses for its red accent). */
+:global([data-theme="metal"]) button.destructive {
+  --destructive-text: #000000;
+}
+button.destructive:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--red100) 88%, var(--destructive-text));
+}
+button.destructive:active:not(:disabled) {
+  background-color: color-mix(in srgb, var(--red100) 80%, var(--destructive-text));
+}

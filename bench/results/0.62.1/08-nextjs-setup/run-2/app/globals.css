@@ -1,0 +1,20 @@
+/* Point the kit's font tokens at the next/font families (next/font renames
+   them, so the kit's literal "Work Sans" etc. would never match). */
+:root {
+  --font-sans: var(--font-work-sans), sans-serif;
+}
+
+:root:not([data-theme="metal"]) {
+  --font-display: var(--font-space-grotesk), var(--font-sans);
+}
+
+[data-theme="metal"] {
+  --font-heading: var(--font-pirata-one), cursive;
+}
+
+/* The kit doesn't style headings; use its heading tokens. */
+h1 {
+  font-family: var(--font-heading);
+  font-size: var(--h1-size);
+  font-weight: var(--h1-weight);
+}
