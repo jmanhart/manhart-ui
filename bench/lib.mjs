@@ -265,3 +265,44 @@ export function compareSemver(a, b) {
   return 0;
 }
 export const isSemver = (s) => /^\d+\.\d+\.\d+$/.test(s);
+
+// ---------------------------------------------------------------- metrics
+
+/** Per-run metrics the runner takes medians of and the report compares.
+ *  `better` says which direction is an improvement. */
+export const METRICS = [
+  { key: "tokens", label: "Tokens", better: "lower" },
+  { key: "tokensBeforeFirstEdit", label: "Tokens→1st edit", better: "lower" },
+  { key: "turns", label: "Turns", better: "lower" },
+  { key: "typecheck", label: "Typecheck", better: "higher" },
+  { key: "typecheckErrors", label: "TS errors", better: "lower" },
+  { key: "build", label: "Build", better: "higher" },
+  { key: "coverage", label: "Coverage", better: "higher" },
+  { key: "handrolled", label: "Handrolled", better: "lower" },
+  { key: "violations", label: "Violations", better: "lower" },
+  { key: "forbids", label: "Forbids", better: "lower" },
+  { key: "sourceReads", label: "Source reads", better: "lower" },
+  { key: "promptCoverage", label: "Prompts read", better: "higher" },
+  { key: "readLlms", label: "Read llms.txt", better: "higher" },
+];
+
+/** Flatten one run's transcript + checks into METRICS values (null = unavailable). */
+export function runMetrics({ transcript: t, checks: c }) {
+  const ok = (name) => c?.[name] && !c[name].error;
+  const num = (v) => (typeof v === "number" ? v : null);
+  return {
+    tokens: t ? (t.inputTokens ?? 0) + (t.outputTokens ?? 0) : null,
+    tokensBeforeFirstEdit: num(t?.tokensBeforeFirstEdit),
+    turns: num(t?.turns),
+    typecheck: ok("typecheck") ? c.typecheck.score : null,
+    typecheckErrors: ok("typecheck") ? c.typecheck.errors : null,
+    build: ok("build") ? c.build.score : null,
+    coverage: ok("coverage") ? c.coverage.score : null,
+    handrolled: ok("handrolled") ? c.handrolled.score : null,
+    violations: ok("violations") ? c.violations.score : null,
+    forbids: ok("forbids") ? c.forbids.score : null,
+    sourceReads: ok("docs_path") ? c.docs_path.score : null,
+    promptCoverage: ok("docs_path") ? c.docs_path.promptCoverage : null,
+    readLlms: ok("docs_path") ? Number(c.docs_path.readLlms) : null,
+  };
+}
