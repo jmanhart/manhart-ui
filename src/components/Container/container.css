@@ -1,0 +1,26 @@
+/* Container — namespaced (mui-). Centres content at a token width with a side
+   gutter. The gutter sits inside the max width's box, so content is never
+   wider than the cap minus the gutter, and every size lines up on one edge. */
+
+.mui-container {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--container-gutter, var(--space-5));
+}
+
+.mui-container--sm {
+  max-width: calc(var(--container-sm) + 2 * var(--container-gutter, var(--space-5)));
+}
+
+.mui-container--md {
+  max-width: calc(var(--container-md) + 2 * var(--container-gutter, var(--space-5)));
+}
+
+.mui-container--lg {
+  max-width: calc(var(--container-lg) + 2 * var(--container-gutter, var(--space-5)));
+}
+
+.mui-container--xl {
+  max-width: calc(var(--container-wide) + 2 * var(--container-gutter, var(--space-5)));
+}
