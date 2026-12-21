@@ -153,7 +153,8 @@ lines.push(
   "",
   "Every kit-source read (llms-full.txt, specs, src, dist) and every workaround the agent wrote",
   "(handrolled controls, styling violations, forbidden patterns), across all runs. Each one is a",
-  "place the docs didn't carry the agent.",
+  "place the docs didn't carry the agent. App paths are relative to the run's source snapshot,",
+  `\`bench/results/${version}/<task>/run-<n>/\`.`,
 );
 let anyGap = false;
 for (const r of records) {

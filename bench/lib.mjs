@@ -287,6 +287,23 @@ export const METRICS = [
   { key: "readLlms", label: "Read llms.txt", better: "higher" },
 ];
 
+const SPREAD_LIMIT = 0.25;
+
+/** Median per metric over scored runs, spread, and metrics whose spread exceeds 25%. */
+export function aggregate(scored) {
+  const med = {};
+  const spr = {};
+  const flagged = [];
+  for (const { key } of METRICS) {
+    const values = scored.map((r) => r.metrics[key]);
+    med[key] = median(values);
+    const s = spread(values);
+    spr[key] = s === null ? null : Number.isFinite(s) ? Math.round(s * 1000) / 1000 : "inf";
+    if (s !== null && s > SPREAD_LIMIT) flagged.push(key);
+  }
+  return { median: med, spread: spr, flagged };
+}
+
 /** Flatten one run's transcript + checks into METRICS values (null = unavailable). */
 export function runMetrics({ transcript: t, checks: c }) {
   const ok = (name) => c?.[name] && !c[name].error;

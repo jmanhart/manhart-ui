@@ -14,8 +14,8 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { runAgent } from "./agent.mjs";
 import {
-  FIXTURE_DIR, METRICS, REPO_ROOT, RESULTS_DIR,
-  kitVersion, loadTasks, median, run, runMetrics, spread, tail,
+  FIXTURE_DIR, REPO_ROOT, RESULTS_DIR,
+  aggregate, kitVersion, listSourceFiles, loadTasks, run, runMetrics, tail,
 } from "./lib.mjs";
 import typecheck from "./checks/typecheck.mjs";
 import build from "./checks/build.mjs";
@@ -30,7 +30,6 @@ export const SYSTEM_PROMPT =
 
 // Order matters: typecheck before build (next build rewrites next-env.d.ts).
 const CHECKS = { typecheck, build, coverage, handrolled, violations, forbids, docs_path: docsPath };
-const SPREAD_LIMIT = 0.25;
 
 const { values: opts } = parseArgs({
   options: {
@@ -123,6 +122,12 @@ async function runOnce(task, i) {
     }
     result.metrics = runMetrics(result);
 
+    // Keep the app the agent wrote (source only) so it can be read and re-scored later.
+    const snapshot = join(outDir, task.id, `run-${i + 1}`);
+    rmSync(snapshot, { recursive: true, force: true });
+    for (const f of listSourceFiles(dir)) cpSync(join(dir, f), join(snapshot, f));
+    result.source = `${task.id}/run-${i + 1}`;
+
     if (driver && i === 0) {
       if (result.checks.build?.pass) {
         log(task, i, `screenshots (${driver.name})`);
@@ -176,16 +181,7 @@ mkdirSync(outDir, { recursive: true });
 for (const [t, task] of tasks.entries()) {
   const taskRuns = all.slice(t * runs, (t + 1) * runs);
   const scored = taskRuns.filter((r) => r.metrics);
-  const med = {};
-  const spr = {};
-  const flagged = [];
-  for (const { key } of METRICS) {
-    const values = scored.map((r) => r.metrics[key]);
-    med[key] = median(values);
-    const s = spread(values);
-    spr[key] = s === null ? null : Number.isFinite(s) ? Math.round(s * 1000) / 1000 : "inf";
-    if (s !== null && s > SPREAD_LIMIT) flagged.push(key);
-  }
+  const { median: med, spread: spr, flagged } = aggregate(scored);
   const { body, file, ...meta } = task;
   const record = {
     task: meta,

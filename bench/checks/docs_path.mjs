@@ -25,8 +25,15 @@ export function classify(rel) {
 const SOURCE_KINDS = ["llmsFull", "spec", "src", "dist"];
 
 export default function docsPath(dir, task, { transcript } = {}) {
+  return scoreDocsPath(kitImports(readSources(dir)), transcript);
+}
+
+/** Score from the names the app imports from "manhart-ui" and the agent's transcript. */
+export function scoreDocsPath(imported, transcript) {
   const reads = (transcript?.reads ?? [])
-    .filter((r) => !r.error)
+    // A failed read-tool call read nothing; a shell command that exits non-zero
+    // (grep without a match, `cat a b` with one missing) may still have printed the file.
+    .filter((r) => !(r.error && (r.via ?? "read") === "read"))
     .map((r) => ({ ...r, rel: kitPath(r.path) }))
     .filter((r) => r.rel !== null)
     .map((r) => ({ ...r, kind: classify(r.rel) }));
@@ -34,7 +41,7 @@ export default function docsPath(dir, task, { transcript } = {}) {
 
   const folders = kitExportFolders();
   const prompts = {};
-  for (const name of kitImports(readSources(dir))) {
+  for (const name of imported) {
     const folder = folders.get(name);
     const prompt = folder && promptFor(folder);
     if (prompt && !(folder in prompts)) prompts[folder] = readSet.has(prompt);
