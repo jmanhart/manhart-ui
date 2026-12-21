@@ -18,16 +18,12 @@ import "manhart-ui/components.css";  // component styles (not imported by the JS
 import { FormGroup, Label, Input, Button } from "manhart-ui";
 ```
 
-The kit doesn't style `body`. Give the page its base once:
+The kit doesn't style `body` or reset margins. Add the optional base once,
+after `tokens.css` (box-sizing and margin reset, body background / colour /
+font from tokens; layered, so your CSS wins):
 
-```css
-body {
-  margin: 0;
-  background: var(--surface000);   /* page background — the lowest surface */
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  line-height: var(--body-line-height);
-}
+```tsx
+import "manhart-ui/base.css";
 ```
 
 Headings (`h1`–`h6`) aren't styled by the kit either; use the `--h*-size` /
@@ -116,7 +112,28 @@ framework; the storage key is `"manhart-theme"`):
   empty states built in; `onRowClick` gets the row object.
 - **Labelling a `RadioGroup`:** `<Label id="plan-label">` + `<RadioGroup
   aria-labelledby="plan-label">` (a `<label>` can't point at a group).
-- Controlled components need `"use client"` in Next.js RSC.
+- In Next.js, kit components are client components already; a page that
+  holds state or passes event handlers still needs its own `"use client"`.
+
+## Framework notes
+
+- **Next.js App Router:** from 0.63.0 the bundle starts with `"use client"`,
+  so Server Components can import from `"manhart-ui"`. On older versions,
+  importing it from a Server Component crashes (`createContext` at load):
+  re-export what you use from a file that starts with `"use client"`.
+- **`next/font`:** the font tokens hold literal family names (`"Work Sans"`)
+  and next/font renames families, so they won't match. Keep the Google Fonts
+  `<link>` from Setup, or load each font with a `variable` on `<html>` and
+  point the tokens at it, after the kit CSS:
+
+  ```css
+  :root { --font-sans: var(--font-work-sans), sans-serif; } /* headings follow */
+  :root:not([data-theme="metal"]) { --font-display: var(--font-space-grotesk), var(--font-sans); }
+  [data-theme="metal"] { --font-heading: var(--font-pirata-one), cursive; }
+  ```
+- **No reset by default:** without `manhart-ui/base.css` the page keeps
+  browser margins and an unstyled `body`. Headings are never styled by the
+  kit; use the `--font-heading` and `--h*-size` / `--h*-weight` tokens.
 
 ## Recipes
 

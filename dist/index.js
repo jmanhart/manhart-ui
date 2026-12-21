@@ -1,3 +1,5 @@
+"use client";
+
 // src/components/Button/Button.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
 function Button({

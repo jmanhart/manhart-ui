@@ -8,6 +8,10 @@ export default defineConfig({
   clean: false,
   // React is a peer dependency — never bundle it.
   external: ["react", "react-dom", "react/jsx-runtime"],
+  // Every export is a client component (state, effects, portals, context), so
+  // mark the bundle: Next.js App Router Server Components can then import from
+  // "manhart-ui" without crashing on createContext at module load.
+  banner: { js: '"use client";' },
   // Emits dist/index.js, dist/index.d.ts, and dist/index.css (bundled component
   // styles). dist/ is committed so git-install consumers need no build.
   outDir: "dist",
