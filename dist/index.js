@@ -1857,8 +1857,83 @@ function TableOfContents({
   }) }) });
 }
 
+// src/components/Section/Section.tsx
+import { jsx as jsx47 } from "react/jsx-runtime";
+function Section({
+  tone = "none",
+  spacing = "md",
+  ruled = false,
+  as: Tag = "section",
+  className = "",
+  children,
+  ...rest
+}) {
+  const classes = [
+    "mui-section",
+    `mui-section--${tone}`,
+    `mui-section--space-${spacing}`,
+    ruled && "mui-section--ruled",
+    className
+  ].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsx47(Tag, { className: classes, ...rest, children });
+}
+
+// src/components/Container/Container.tsx
+import { jsx as jsx48 } from "react/jsx-runtime";
+function Container({ size = "lg", as: Tag = "div", className = "", children, ...rest }) {
+  const classes = ["mui-container", `mui-container--${size}`, className].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsx48(Tag, { className: classes, ...rest, children });
+}
+
+// src/components/Split/Split.tsx
+import { jsx as jsx49 } from "react/jsx-runtime";
+function Split({
+  ratio = [1, 1],
+  gap = "md",
+  align = "start",
+  stackAt = "md",
+  reverseOnStack = false,
+  className = "",
+  style,
+  children,
+  ...rest
+}) {
+  const classes = [
+    "mui-split",
+    `mui-split--gap-${gap}`,
+    `mui-split--align-${align}`,
+    `mui-split--stack-${stackAt}`,
+    reverseOnStack && "mui-split--reverse",
+    className
+  ].filter(Boolean).join(" ");
+  const columns = { "--split-columns": `minmax(0, ${ratio[0]}fr) minmax(0, ${ratio[1]}fr)` };
+  return /* @__PURE__ */ jsx49("div", { className: classes, style: { ...columns, ...style }, ...rest, children });
+}
+
+// src/components/Grid/Grid.tsx
+import { jsx as jsx50 } from "react/jsx-runtime";
+function Grid({
+  cols = 3,
+  minItemWidth,
+  gap = "md",
+  as: Tag = "div",
+  className = "",
+  style,
+  children,
+  ...rest
+}) {
+  const classes = [
+    "mui-grid",
+    minItemWidth ? "mui-grid--fit" : `mui-grid--cols-${cols}`,
+    `mui-grid--gap-${gap}`,
+    className
+  ].filter(Boolean).join(" ");
+  const vars = minItemWidth ? { "--grid-min": minItemWidth } : void 0;
+  return /* @__PURE__ */ jsx50(Tag, { className: classes, style: { ...vars, ...style }, ...rest, children });
+}
+
 // src/components/ContentLayout/ContentLayout.tsx
-import { jsx as jsx47, jsxs as jsxs21 } from "react/jsx-runtime";
+import { jsx as jsx51, jsxs as jsxs21 } from "react/jsx-runtime";
 function ContentLayout({
   variant = "split",
   sidebar,
@@ -1872,19 +1947,19 @@ function ContentLayout({
 }) {
   if (variant === "prose") {
     const classes2 = ["mui-content", "mui-content--prose", `mui-content--${maxWidth}`, className].filter(Boolean).join(" ");
-    return /* @__PURE__ */ jsx47("div", { className: classes2, ...rest, children });
+    return /* @__PURE__ */ jsx51("div", { className: classes2, ...rest, children });
   }
   const classes = ["mui-content", "mui-content--split", className].filter(Boolean).join(" ");
   const sideClasses = "mui-content__side" + (stickyLeft ? " mui-content__side--sticky" : "");
-  return /* @__PURE__ */ jsxs21("div", { className: classes, ...rest, children: [
-    /* @__PURE__ */ jsx47("aside", { className: sideClasses, style: { flex: `${leftRatio} 1 0` }, children: sidebar }),
-    /* @__PURE__ */ jsx47("div", { className: "mui-content__main", style: { flex: `${rightRatio} 1 0` }, children })
+  return /* @__PURE__ */ jsxs21(Split, { ratio: [leftRatio, rightRatio], gap: "md", align: "start", stackAt: "md", className: classes, ...rest, children: [
+    /* @__PURE__ */ jsx51("aside", { className: sideClasses, children: sidebar }),
+    /* @__PURE__ */ jsx51("div", { className: "mui-content__main", children })
   ] });
 }
 
 // src/components/Sidebar/Sidebar.tsx
 import { useEffect as useEffect7, useRef as useRef7, useState as useState8 } from "react";
-import { jsx as jsx48, jsxs as jsxs22 } from "react/jsx-runtime";
+import { jsx as jsx52, jsxs as jsxs22 } from "react/jsx-runtime";
 function Sidebar({
   header,
   footer,
@@ -1919,9 +1994,9 @@ function Sidebar({
     className
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs22("aside", { className: classes, ...rest, children: [
-    header != null && /* @__PURE__ */ jsx48("div", { className: "mui-sidebar__header", children: header }),
-    /* @__PURE__ */ jsx48("nav", { ref: navRef, className: "mui-sidebar__nav", "aria-label": navLabel, children }),
-    footer != null && /* @__PURE__ */ jsx48("div", { className: "mui-sidebar__footer", children: footer })
+    header != null && /* @__PURE__ */ jsx52("div", { className: "mui-sidebar__header", children: header }),
+    /* @__PURE__ */ jsx52("nav", { ref: navRef, className: "mui-sidebar__nav", "aria-label": navLabel, children }),
+    footer != null && /* @__PURE__ */ jsx52("div", { className: "mui-sidebar__footer", children: footer })
   ] });
 }
 function SidebarGroup({
@@ -1932,7 +2007,7 @@ function SidebarGroup({
 }) {
   const classes = ["mui-sidebar__group", className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs22("div", { className: classes, ...rest, children: [
-    title != null && /* @__PURE__ */ jsx48("p", { className: "mui-sidebar__group-title", children: title }),
+    title != null && /* @__PURE__ */ jsx52("p", { className: "mui-sidebar__group-title", children: title }),
     children
   ] });
 }
@@ -1957,15 +2032,15 @@ function SidebarItem({
       "aria-current": active ? "page" : void 0,
       ...rest,
       children: [
-        icon != null && /* @__PURE__ */ jsx48("span", { className: "mui-sidebar__icon", children: icon }),
-        /* @__PURE__ */ jsx48("span", { className: "mui-sidebar__label", children })
+        icon != null && /* @__PURE__ */ jsx52("span", { className: "mui-sidebar__icon", children: icon }),
+        /* @__PURE__ */ jsx52("span", { className: "mui-sidebar__label", children })
       ]
     }
   );
 }
 
 // src/components/Skeleton/Skeleton.tsx
-import { jsx as jsx49 } from "react/jsx-runtime";
+import { jsx as jsx53 } from "react/jsx-runtime";
 function Skeleton({
   width,
   height,
@@ -1981,12 +2056,12 @@ function Skeleton({
     height,
     borderRadius: circle ? "50%" : radius
   };
-  return /* @__PURE__ */ jsx49("span", { className: classes, "aria-hidden": "true", style: { ...sizing, ...style }, ...rest });
+  return /* @__PURE__ */ jsx53("span", { className: classes, "aria-hidden": "true", style: { ...sizing, ...style }, ...rest });
 }
 
 // src/components/Media/Media.tsx
 import { useEffect as useEffect8, useRef as useRef8, useState as useState9 } from "react";
-import { jsx as jsx50, jsxs as jsxs23 } from "react/jsx-runtime";
+import { jsx as jsx54, jsxs as jsxs23 } from "react/jsx-runtime";
 var VIDEO_EXT = /\.(mp4|webm|mov|m4v|ogv|ogg)(\?|#|$)/i;
 var MAX_CONCURRENT = 3;
 var ratios = /* @__PURE__ */ new Map();
@@ -2119,8 +2194,8 @@ function Media({
   const elClass = "mui-media__el" + (loaded ? " is-loaded" : "");
   return /* @__PURE__ */ jsxs23("figure", { className: classes, style: frameStyle, ...rest, children: [
     /* @__PURE__ */ jsxs23("div", { className: "mui-media__frame", children: [
-      /* @__PURE__ */ jsx50("span", { className: "mui-media__skeleton" + (loaded ? " is-loaded" : ""), "aria-hidden": "true" }),
-      isVideo ? /* @__PURE__ */ jsx50(
+      /* @__PURE__ */ jsx54("span", { className: "mui-media__skeleton" + (loaded ? " is-loaded" : ""), "aria-hidden": "true" }),
+      isVideo ? /* @__PURE__ */ jsx54(
         "video",
         {
           ref: videoRef,
@@ -2134,9 +2209,9 @@ function Media({
           tabIndex: -1,
           disablePictureInPicture: true,
           ...sources == null || sources.length === 0 ? { src } : {},
-          children: sources?.map((s) => /* @__PURE__ */ jsx50("source", { src: s.src, type: s.type }, s.src))
+          children: sources?.map((s) => /* @__PURE__ */ jsx54("source", { src: s.src, type: s.type }, s.src))
         }
-      ) : /* @__PURE__ */ jsx50(
+      ) : /* @__PURE__ */ jsx54(
         "img",
         {
           ref: imgRef,
@@ -2148,17 +2223,17 @@ function Media({
         }
       )
     ] }),
-    caption != null && /* @__PURE__ */ jsx50("figcaption", { className: "mui-media__caption", children: caption })
+    caption != null && /* @__PURE__ */ jsx54("figcaption", { className: "mui-media__caption", children: caption })
   ] });
 }
 
 // src/components/Lightbox/Lightbox.tsx
 import { useEffect as useEffect9, useRef as useRef9, useState as useState10 } from "react";
 import { createPortal as createPortal2 } from "react-dom";
-import { Fragment, jsx as jsx51, jsxs as jsxs24 } from "react/jsx-runtime";
+import { Fragment, jsx as jsx55, jsxs as jsxs24 } from "react/jsx-runtime";
 var CloseGlyph2 = /* @__PURE__ */ jsxs24("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
-  /* @__PURE__ */ jsx51("line", { x1: "6", y1: "6", x2: "18", y2: "18" }),
-  /* @__PURE__ */ jsx51("line", { x1: "18", y1: "6", x2: "6", y2: "18" })
+  /* @__PURE__ */ jsx55("line", { x1: "6", y1: "6", x2: "18", y2: "18" }),
+  /* @__PURE__ */ jsx55("line", { x1: "18", y1: "6", x2: "6", y2: "18" })
 ] });
 function Lightbox({
   src,
@@ -2196,7 +2271,7 @@ function Lightbox({
     if (event.target === event.currentTarget) setOpen(false);
   };
   return /* @__PURE__ */ jsxs24(Fragment, { children: [
-    /* @__PURE__ */ jsx51(
+    /* @__PURE__ */ jsx55(
       "button",
       {
         ref: thumbRef,
@@ -2205,7 +2280,7 @@ function Lightbox({
         onClick: () => setOpen(true),
         "aria-haspopup": "dialog",
         ...rest,
-        children: /* @__PURE__ */ jsx51("img", { src, alt, loading: "lazy", decoding: "async" })
+        children: /* @__PURE__ */ jsx55("img", { src, alt, loading: "lazy", decoding: "async" })
       }
     ),
     open && typeof document !== "undefined" && createPortal2(
@@ -2218,7 +2293,7 @@ function Lightbox({
           "aria-label": alt,
           onClick: closeOnBackdrop,
           children: [
-            /* @__PURE__ */ jsx51(
+            /* @__PURE__ */ jsx55(
               "button",
               {
                 ref: closeRef,
@@ -2230,8 +2305,8 @@ function Lightbox({
               }
             ),
             /* @__PURE__ */ jsxs24("figure", { className: "mui-lightbox__figure", children: [
-              /* @__PURE__ */ jsx51("img", { className: "mui-lightbox__img", src: zoomSrc ?? src, alt }),
-              caption != null && /* @__PURE__ */ jsx51("figcaption", { className: "mui-lightbox__caption", children: caption })
+              /* @__PURE__ */ jsx55("img", { className: "mui-lightbox__img", src: zoomSrc ?? src, alt }),
+              caption != null && /* @__PURE__ */ jsx55("figcaption", { className: "mui-lightbox__caption", children: caption })
             ] })
           ]
         }
@@ -2246,7 +2321,7 @@ import { useEffect as useEffect11, useRef as useRef11, useState as useState11 } 
 
 // src/components/Checkbox/Checkbox.tsx
 import { useEffect as useEffect10, useRef as useRef10 } from "react";
-import { jsx as jsx52, jsxs as jsxs25 } from "react/jsx-runtime";
+import { jsx as jsx56, jsxs as jsxs25 } from "react/jsx-runtime";
 function Checkbox({
   label,
   indeterminate = false,
@@ -2272,7 +2347,7 @@ function Checkbox({
     className
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs25("label", { className: classes, children: [
-    /* @__PURE__ */ jsx52(
+    /* @__PURE__ */ jsx56(
       "input",
       {
         ref: inputRef,
@@ -2284,7 +2359,7 @@ function Checkbox({
         ...rest
       }
     ),
-    /* @__PURE__ */ jsx52("span", { className: "mui-checkbox__box", "aria-hidden": "true", children: /* @__PURE__ */ jsxs25(
+    /* @__PURE__ */ jsx56("span", { className: "mui-checkbox__box", "aria-hidden": "true", children: /* @__PURE__ */ jsxs25(
       "svg",
       {
         className: "mui-checkbox__check",
@@ -2292,7 +2367,7 @@ function Checkbox({
         fill: "none",
         xmlns: "http://www.w3.org/2000/svg",
         children: [
-          /* @__PURE__ */ jsx52(
+          /* @__PURE__ */ jsx56(
             "path",
             {
               className: "mui-checkbox__tick",
@@ -2303,7 +2378,7 @@ function Checkbox({
               strokeLinejoin: "round"
             }
           ),
-          /* @__PURE__ */ jsx52(
+          /* @__PURE__ */ jsx56(
             "path",
             {
               className: "mui-checkbox__dash",
@@ -2316,12 +2391,12 @@ function Checkbox({
         ]
       }
     ) }),
-    label != null && /* @__PURE__ */ jsx52("span", { className: "mui-checkbox__label", children: label })
+    label != null && /* @__PURE__ */ jsx56("span", { className: "mui-checkbox__label", children: label })
   ] });
 }
 
 // src/components/Table/Table.tsx
-import { jsx as jsx53, jsxs as jsxs26 } from "react/jsx-runtime";
+import { jsx as jsx57, jsxs as jsxs26 } from "react/jsx-runtime";
 function useOverflows(ref) {
   const [overflows, setOverflows] = useState11(false);
   useEffect11(() => {
@@ -2354,7 +2429,7 @@ function Table({
   const scrollable = useOverflows(scrollRef);
   return (
     // A frame that scrolls takes focus, so keyboard users can scroll it too.
-    /* @__PURE__ */ jsx53(
+    /* @__PURE__ */ jsx57(
       "div",
       {
         ref: scrollRef,
@@ -2362,7 +2437,7 @@ function Table({
         style: { maxHeight },
         tabIndex: scrollable ? 0 : void 0,
         children: /* @__PURE__ */ jsxs26("table", { className: classes, ...rest, children: [
-          caption != null && /* @__PURE__ */ jsx53("caption", { className: "mui-table__caption", children: caption }),
+          caption != null && /* @__PURE__ */ jsx57("caption", { className: "mui-table__caption", children: caption }),
           children
         ] })
       }
@@ -2370,10 +2445,10 @@ function Table({
   );
 }
 function TableHead({ className = "", ...rest }) {
-  return /* @__PURE__ */ jsx53("thead", { className: ["mui-table__head", className].filter(Boolean).join(" "), ...rest });
+  return /* @__PURE__ */ jsx57("thead", { className: ["mui-table__head", className].filter(Boolean).join(" "), ...rest });
 }
 function TableBody({ className = "", ...rest }) {
-  return /* @__PURE__ */ jsx53("tbody", { className: ["mui-table__body", className].filter(Boolean).join(" "), ...rest });
+  return /* @__PURE__ */ jsx57("tbody", { className: ["mui-table__body", className].filter(Boolean).join(" "), ...rest });
 }
 function TableRow({
   selected = false,
@@ -2387,7 +2462,7 @@ function TableRow({
     selected && "mui-table__row--selected",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx53("tr", { className: classes, "aria-selected": selected || void 0, ...rest });
+  return /* @__PURE__ */ jsx57("tr", { className: classes, "aria-selected": selected || void 0, ...rest });
 }
 function cellClass(base, { align = "start", tone = "default", mono = false }, className) {
   return [
@@ -2404,10 +2479,10 @@ function TableHeaderCell({
   className = "",
   ...rest
 }) {
-  return /* @__PURE__ */ jsx53("th", { scope, className: cellClass("mui-table__th", { align }, className), ...rest });
+  return /* @__PURE__ */ jsx57("th", { scope, className: cellClass("mui-table__th", { align }, className), ...rest });
 }
 function TableCell({ align, tone, mono, className = "", ...rest }) {
-  return /* @__PURE__ */ jsx53("td", { className: cellClass("mui-table__td", { align, tone, mono }, className), ...rest });
+  return /* @__PURE__ */ jsx57("td", { className: cellClass("mui-table__td", { align, tone, mono }, className), ...rest });
 }
 function nextSort(sort, key) {
   if (sort?.key !== key) return { key, direction: "asc" };
@@ -2415,7 +2490,7 @@ function nextSort(sort, key) {
 }
 function SortIcon() {
   return /* @__PURE__ */ jsxs26("svg", { className: "mui-table__sort-icon", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: [
-    /* @__PURE__ */ jsx53(
+    /* @__PURE__ */ jsx57(
       "path",
       {
         className: "mui-table__sort-asc",
@@ -2426,7 +2501,7 @@ function SortIcon() {
         strokeLinejoin: "round"
       }
     ),
-    /* @__PURE__ */ jsx53(
+    /* @__PURE__ */ jsx57(
       "path",
       {
         className: "mui-table__sort-desc",
@@ -2485,8 +2560,8 @@ function DataTable({
   let body;
   if (loading) {
     body = Array.from({ length: loadingRows }, (_, r) => /* @__PURE__ */ jsxs26(TableRow, { "aria-hidden": "true", children: [
-      selectable && /* @__PURE__ */ jsx53(TableCell, { className: "mui-table__select", children: /* @__PURE__ */ jsx53(Skeleton, { width: checkboxBox, height: checkboxBox, className: "mui-table__skeleton" }) }),
-      columns.map((column, c) => /* @__PURE__ */ jsx53(TableCell, { align: column.align, children: /* @__PURE__ */ jsx53(
+      selectable && /* @__PURE__ */ jsx57(TableCell, { className: "mui-table__select", children: /* @__PURE__ */ jsx57(Skeleton, { width: checkboxBox, height: checkboxBox, className: "mui-table__skeleton" }) }),
+      columns.map((column, c) => /* @__PURE__ */ jsx57(TableCell, { align: column.align, children: /* @__PURE__ */ jsx57(
         Skeleton,
         {
           width: SKELETON_WIDTHS[(r + c) % SKELETON_WIDTHS.length],
@@ -2496,7 +2571,7 @@ function DataTable({
       ) }, column.key))
     ] }, r));
   } else if (rows.length === 0) {
-    body = /* @__PURE__ */ jsx53(TableRow, { children: /* @__PURE__ */ jsx53(TableCell, { colSpan: span, tone: "muted", className: "mui-table__empty", children: empty }) });
+    body = /* @__PURE__ */ jsx57(TableRow, { children: /* @__PURE__ */ jsx57(TableCell, { colSpan: span, tone: "muted", className: "mui-table__empty", children: empty }) });
   } else {
     body = rows.map((row, index) => {
       const key = keys[index];
@@ -2516,7 +2591,7 @@ function DataTable({
             }
           }),
           children: [
-            selectable && /* @__PURE__ */ jsx53(
+            selectable && /* @__PURE__ */ jsx57(
               TableCell,
               {
                 className: "mui-table__select",
@@ -2524,7 +2599,7 @@ function DataTable({
                   event.stopPropagation();
                   if (event.target === event.currentTarget) toggleRow(key);
                 },
-                children: /* @__PURE__ */ jsx53(
+                children: /* @__PURE__ */ jsx57(
                   Checkbox,
                   {
                     size: checkboxSize,
@@ -2535,7 +2610,7 @@ function DataTable({
                 )
               }
             ),
-            columns.map((column) => /* @__PURE__ */ jsx53(TableCell, { align: column.align, tone: column.tone, mono: column.mono, children: column.cell ? column.cell(row, index) : row[column.key] }, column.key))
+            columns.map((column) => /* @__PURE__ */ jsx57(TableCell, { align: column.align, tone: column.tone, mono: column.mono, children: column.cell ? column.cell(row, index) : row[column.key] }, column.key))
           ]
         },
         key
@@ -2543,8 +2618,8 @@ function DataTable({
     });
   }
   return /* @__PURE__ */ jsxs26(Table, { size, "aria-busy": loading || void 0, ...tableProps, children: [
-    /* @__PURE__ */ jsx53(TableHead, { children: /* @__PURE__ */ jsxs26(TableRow, { children: [
-      selectable && /* @__PURE__ */ jsx53(TableHeaderCell, { className: "mui-table__select", children: /* @__PURE__ */ jsx53(
+    /* @__PURE__ */ jsx57(TableHead, { children: /* @__PURE__ */ jsxs26(TableRow, { children: [
+      selectable && /* @__PURE__ */ jsx57(TableHeaderCell, { className: "mui-table__select", children: /* @__PURE__ */ jsx57(
         Checkbox,
         {
           size: checkboxSize,
@@ -2557,7 +2632,7 @@ function DataTable({
       ) }),
       columns.map((column) => {
         const direction = sort?.key === column.key ? sort.direction : void 0;
-        return /* @__PURE__ */ jsx53(
+        return /* @__PURE__ */ jsx57(
           TableHeaderCell,
           {
             align: column.align,
@@ -2571,7 +2646,7 @@ function DataTable({
                 onClick: () => onSortChange?.(nextSort(sort, column.key)),
                 children: [
                   column.header,
-                  /* @__PURE__ */ jsx53(SortIcon, {})
+                  /* @__PURE__ */ jsx57(SortIcon, {})
                 ]
               }
             ) : column.header
@@ -2580,12 +2655,12 @@ function DataTable({
         );
       })
     ] }) }),
-    /* @__PURE__ */ jsx53(TableBody, { children: body })
+    /* @__PURE__ */ jsx57(TableBody, { children: body })
   ] });
 }
 
 // src/components/Prose/Prose.tsx
-import { jsx as jsx54 } from "react/jsx-runtime";
+import { jsx as jsx58 } from "react/jsx-runtime";
 var MARKERS = {
   disc: "disc",
   circle: "circle",
@@ -2596,7 +2671,7 @@ var MARKERS = {
 function Prose({ as: Tag = "div", marker, className = "", style, ...rest }) {
   const classes = ["mui-prose", className].filter(Boolean).join(" ");
   const markerStyle = marker ? { "--list-marker": MARKERS[marker], ...style } : style;
-  return /* @__PURE__ */ jsx54(Tag, { className: classes, style: markerStyle, ...rest });
+  return /* @__PURE__ */ jsx58(Tag, { className: classes, style: markerStyle, ...rest });
 }
 
 // src/motion.ts
@@ -2642,8 +2717,8 @@ var motionTokens = {
 
 // src/components/Slider/Slider.tsx
 import { useRef as useRef12, useState as useState12 } from "react";
-import { jsx as jsx55, jsxs as jsxs27 } from "react/jsx-runtime";
-var GRIP = /* @__PURE__ */ jsx55("svg", { className: "mui-slider__grip", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx55(
+import { jsx as jsx59, jsxs as jsxs27 } from "react/jsx-runtime";
+var GRIP = /* @__PURE__ */ jsx59("svg", { className: "mui-slider__grip", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx59(
   "path",
   {
     d: "M5.5 5v6M8 5v6M10.5 5v6",
@@ -2785,14 +2860,14 @@ function Slider({
         onPointerUp: endDrag,
         onPointerCancel: endDrag,
         children: [
-          /* @__PURE__ */ jsx55("div", { className: "mui-slider__track", "aria-hidden": "true", children: /* @__PURE__ */ jsx55(
+          /* @__PURE__ */ jsx59("div", { className: "mui-slider__track", "aria-hidden": "true", children: /* @__PURE__ */ jsx59(
             "div",
             {
               className: "mui-slider__fill",
               style: { "--mui-slider-at": fillEnd / 100 }
             }
           ) }),
-          values.map((v, index) => /* @__PURE__ */ jsx55(
+          values.map((v, index) => /* @__PURE__ */ jsx59(
             "button",
             {
               ref: (el) => {
@@ -2818,34 +2893,34 @@ function Slider({
         ]
       }
     ),
-    name != null && /* @__PURE__ */ jsx55("input", { type: "hidden", name, value: values[0] })
+    name != null && /* @__PURE__ */ jsx59("input", { type: "hidden", name, value: values[0] })
   ] });
 }
 
 // src/components/Alert/ToneIcon.tsx
-import { Fragment as Fragment2, jsx as jsx56, jsxs as jsxs28 } from "react/jsx-runtime";
+import { Fragment as Fragment2, jsx as jsx60, jsxs as jsxs28 } from "react/jsx-runtime";
 var PATHS = {
   info: /* @__PURE__ */ jsxs28(Fragment2, { children: [
-    /* @__PURE__ */ jsx56("circle", { cx: "8", cy: "8", r: "6.25" }),
-    /* @__PURE__ */ jsx56("path", { d: "M8 7.25V11" }),
-    /* @__PURE__ */ jsx56("path", { d: "M8 4.9v.1" })
+    /* @__PURE__ */ jsx60("circle", { cx: "8", cy: "8", r: "6.25" }),
+    /* @__PURE__ */ jsx60("path", { d: "M8 7.25V11" }),
+    /* @__PURE__ */ jsx60("path", { d: "M8 4.9v.1" })
   ] }),
   success: /* @__PURE__ */ jsxs28(Fragment2, { children: [
-    /* @__PURE__ */ jsx56("circle", { cx: "8", cy: "8", r: "6.25" }),
-    /* @__PURE__ */ jsx56("path", { d: "M5.25 8.25 7.1 10.1 10.75 6" })
+    /* @__PURE__ */ jsx60("circle", { cx: "8", cy: "8", r: "6.25" }),
+    /* @__PURE__ */ jsx60("path", { d: "M5.25 8.25 7.1 10.1 10.75 6" })
   ] }),
   warning: /* @__PURE__ */ jsxs28(Fragment2, { children: [
-    /* @__PURE__ */ jsx56("path", { d: "M8 2.25 14.25 13.25H1.75Z" }),
-    /* @__PURE__ */ jsx56("path", { d: "M8 6.5v3" }),
-    /* @__PURE__ */ jsx56("path", { d: "M8 11.4v.1" })
+    /* @__PURE__ */ jsx60("path", { d: "M8 2.25 14.25 13.25H1.75Z" }),
+    /* @__PURE__ */ jsx60("path", { d: "M8 6.5v3" }),
+    /* @__PURE__ */ jsx60("path", { d: "M8 11.4v.1" })
   ] }),
   error: /* @__PURE__ */ jsxs28(Fragment2, { children: [
-    /* @__PURE__ */ jsx56("circle", { cx: "8", cy: "8", r: "6.25" }),
-    /* @__PURE__ */ jsx56("path", { d: "M5.9 5.9l4.2 4.2M10.1 5.9l-4.2 4.2" })
+    /* @__PURE__ */ jsx60("circle", { cx: "8", cy: "8", r: "6.25" }),
+    /* @__PURE__ */ jsx60("path", { d: "M5.9 5.9l4.2 4.2M10.1 5.9l-4.2 4.2" })
   ] })
 };
 function ToneIcon({ tone, className }) {
-  return /* @__PURE__ */ jsx56(
+  return /* @__PURE__ */ jsx60(
     "svg",
     {
       className,
@@ -2862,13 +2937,13 @@ function ToneIcon({ tone, className }) {
 }
 
 // src/components/Alert/Alert.tsx
-import { jsx as jsx57, jsxs as jsxs29 } from "react/jsx-runtime";
+import { jsx as jsx61, jsxs as jsxs29 } from "react/jsx-runtime";
 function Alert({ tone = "info", title, className = "", children, ...rest }) {
   const classes = ["mui-alert", `mui-alert--${tone}`, className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs29("div", { className: classes, role: tone === "error" ? "alert" : "status", ...rest, children: [
-    /* @__PURE__ */ jsx57(ToneIcon, { tone, className: "mui-alert__icon" }),
+    /* @__PURE__ */ jsx61(ToneIcon, { tone, className: "mui-alert__icon" }),
     /* @__PURE__ */ jsxs29("div", { className: "mui-alert__body", children: [
-      title != null && /* @__PURE__ */ jsx57("div", { className: "mui-alert__title", children: title }),
+      title != null && /* @__PURE__ */ jsx61("div", { className: "mui-alert__title", children: title }),
       children
     ] })
   ] });
@@ -2880,7 +2955,7 @@ import {
   useContext as useContext2,
   useState as useState13
 } from "react";
-import { jsx as jsx58, jsxs as jsxs30 } from "react/jsx-runtime";
+import { jsx as jsx62, jsxs as jsxs30 } from "react/jsx-runtime";
 var RadioGroupContext = createContext2(null);
 function Radio({ label, size, className = "", checked, onChange, ...rest }) {
   const group = useContext2(RadioGroupContext);
@@ -2900,7 +2975,7 @@ function Radio({ label, size, className = "", checked, onChange, ...rest }) {
   const resolvedSize = size ?? group?.size ?? "medium";
   const classes = ["mui-radio", `mui-radio--${resolvedSize}`, className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs30("label", { className: classes, children: [
-    /* @__PURE__ */ jsx58(
+    /* @__PURE__ */ jsx62(
       "input",
       {
         type: "radio",
@@ -2911,8 +2986,8 @@ function Radio({ label, size, className = "", checked, onChange, ...rest }) {
         onChange: resolvedOnChange
       }
     ),
-    /* @__PURE__ */ jsx58("span", { className: "mui-radio__dot", "aria-hidden": "true" }),
-    label !== void 0 && /* @__PURE__ */ jsx58("span", { className: "mui-radio__label", children: label })
+    /* @__PURE__ */ jsx62("span", { className: "mui-radio__dot", "aria-hidden": "true" }),
+    label !== void 0 && /* @__PURE__ */ jsx62("span", { className: "mui-radio__label", children: label })
   ] });
 }
 function RadioGroup({
@@ -2938,7 +3013,7 @@ function RadioGroup({
     onChange?.(next);
   };
   const classes = ["mui-radio-group", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx58(RadioGroupContext.Provider, { value: { name, size, value: currentValue, onChange: handleChange }, children: /* @__PURE__ */ jsx58(
+  return /* @__PURE__ */ jsx62(RadioGroupContext.Provider, { value: { name, size, value: currentValue, onChange: handleChange }, children: /* @__PURE__ */ jsx62(
     "div",
     {
       role: "radiogroup",
@@ -2952,13 +3027,13 @@ function RadioGroup({
 }
 
 // src/components/Switch/Switch.tsx
-import { jsx as jsx59, jsxs as jsxs31 } from "react/jsx-runtime";
+import { jsx as jsx63, jsxs as jsxs31 } from "react/jsx-runtime";
 function Switch({ label, size = "medium", className = "", ...rest }) {
   const classes = ["mui-switch", `mui-switch--${size}`, className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs31("label", { className: classes, children: [
-    /* @__PURE__ */ jsx59("input", { className: "mui-switch__input", type: "checkbox", role: "switch", ...rest }),
-    /* @__PURE__ */ jsx59("span", { className: "mui-switch__track", "aria-hidden": "true", children: /* @__PURE__ */ jsx59("span", { className: "mui-switch__thumb", children: /* @__PURE__ */ jsxs31("svg", { className: "mui-switch__icon", viewBox: "0 0 16 16", fill: "none", children: [
-      /* @__PURE__ */ jsx59(
+    /* @__PURE__ */ jsx63("input", { className: "mui-switch__input", type: "checkbox", role: "switch", ...rest }),
+    /* @__PURE__ */ jsx63("span", { className: "mui-switch__track", "aria-hidden": "true", children: /* @__PURE__ */ jsx63("span", { className: "mui-switch__thumb", children: /* @__PURE__ */ jsxs31("svg", { className: "mui-switch__icon", viewBox: "0 0 16 16", fill: "none", children: [
+      /* @__PURE__ */ jsx63(
         "path",
         {
           className: "mui-switch__tick",
@@ -2969,7 +3044,7 @@ function Switch({ label, size = "medium", className = "", ...rest }) {
           strokeLinejoin: "round"
         }
       ),
-      /* @__PURE__ */ jsx59(
+      /* @__PURE__ */ jsx63(
         "path",
         {
           className: "mui-switch__x",
@@ -2980,13 +3055,13 @@ function Switch({ label, size = "medium", className = "", ...rest }) {
         }
       )
     ] }) }) }),
-    label != null && /* @__PURE__ */ jsx59("span", { className: "mui-switch__label", children: label })
+    label != null && /* @__PURE__ */ jsx63("span", { className: "mui-switch__label", children: label })
   ] });
 }
 
 // src/components/CopyField/CopyField.tsx
 import { useCallback as useCallback2, useEffect as useEffect12, useRef as useRef13, useState as useState14 } from "react";
-import { jsx as jsx60, jsxs as jsxs32 } from "react/jsx-runtime";
+import { jsx as jsx64, jsxs as jsxs32 } from "react/jsx-runtime";
 async function copyToClipboard(value) {
   if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
     try {
@@ -3040,7 +3115,7 @@ function CopyButton({
     [onClick, value]
   );
   const classes = ["mui-copy-button", copied && "mui-copy-button--copied", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx60(
+  return /* @__PURE__ */ jsx64(
     "button",
     {
       type,
@@ -3064,7 +3139,7 @@ function CopyField({
 }) {
   const classes = ["mui-copy-field", mono && "mui-copy-field--mono", className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs32("div", { className: classes, children: [
-    /* @__PURE__ */ jsx60(
+    /* @__PURE__ */ jsx64(
       "input",
       {
         "aria-label": label,
@@ -3079,12 +3154,12 @@ function CopyField({
         }
       }
     ),
-    /* @__PURE__ */ jsx60(CopyButton, { value, "aria-label": label ? `Copy ${label}` : "Copy" })
+    /* @__PURE__ */ jsx64(CopyButton, { value, "aria-label": label ? `Copy ${label}` : "Copy" })
   ] });
 }
 
 // src/components/MaskedIcon/MaskedIcon.tsx
-import { jsx as jsx61 } from "react/jsx-runtime";
+import { jsx as jsx65 } from "react/jsx-runtime";
 var toDimension = (value) => typeof value === "number" ? `${value}px` : value;
 function MaskedIcon({
   src,
@@ -3102,7 +3177,7 @@ function MaskedIcon({
     ["--mui-masked-icon-size"]: toDimension(size),
     ["--mui-masked-icon-src"]: `url("${src}")`
   };
-  return /* @__PURE__ */ jsx61("span", { className: classes, style: mergedStyle, ...a11y, ...rest, children: /* @__PURE__ */ jsx61("span", { className: "mui-masked-icon__glyph" }) });
+  return /* @__PURE__ */ jsx65("span", { className: classes, style: mergedStyle, ...a11y, ...rest, children: /* @__PURE__ */ jsx65("span", { className: "mui-masked-icon__glyph" }) });
 }
 
 // src/components/SearchBar/SearchBar.tsx
@@ -3112,7 +3187,7 @@ import { useState as useState16, useEffect as useEffect13, useRef as useRef14, u
 import { useState as useState15 } from "react";
 
 // src/components/SearchBar/SuggestionItem.tsx
-import { jsx as jsx62, jsxs as jsxs33 } from "react/jsx-runtime";
+import { jsx as jsx66, jsxs as jsxs33 } from "react/jsx-runtime";
 var TYPE_LABEL = {
   artist: "Artist",
   shop: "Shop",
@@ -3121,8 +3196,8 @@ var TYPE_LABEL = {
 function ArtistsIcon(props) {
   return /* @__PURE__ */ jsxs33("svg", { viewBox: "0 0 40 40", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: [
     /* @__PURE__ */ jsxs33("g", { clipPath: "url(#mui-sugg-artist-clip)", children: [
-      /* @__PURE__ */ jsx62("circle", { cx: "20.5", cy: "12.5", r: "9", stroke: "currentColor", strokeWidth: "3" }),
-      /* @__PURE__ */ jsx62(
+      /* @__PURE__ */ jsx66("circle", { cx: "20.5", cy: "12.5", r: "9", stroke: "currentColor", strokeWidth: "3" }),
+      /* @__PURE__ */ jsx66(
         "path",
         {
           d: "M8.24856 26.6286L5.04856 34.6286C4.78581 35.2855 5.26957 36 5.97703 36H35.023C35.7304 36 36.2142 35.2855 35.9514 34.6286L32.7514 26.6286C32.5996 26.249 32.2319 26 31.823 26H9.17703C8.76813 26 8.40042 26.249 8.24856 26.6286Z",
@@ -3132,12 +3207,12 @@ function ArtistsIcon(props) {
         }
       )
     ] }),
-    /* @__PURE__ */ jsx62("defs", { children: /* @__PURE__ */ jsx62("clipPath", { id: "mui-sugg-artist-clip", children: /* @__PURE__ */ jsx62("rect", { width: "40", height: "40", fill: "white" }) }) })
+    /* @__PURE__ */ jsx66("defs", { children: /* @__PURE__ */ jsx66("clipPath", { id: "mui-sugg-artist-clip", children: /* @__PURE__ */ jsx66("rect", { width: "40", height: "40", fill: "white" }) }) })
   ] });
 }
 function ShopsIcon(props) {
   return /* @__PURE__ */ jsxs33("svg", { viewBox: "0 0 40 40", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: [
-    /* @__PURE__ */ jsx62("g", { clipPath: "url(#mui-sugg-shop-clip)", children: /* @__PURE__ */ jsx62(
+    /* @__PURE__ */ jsx66("g", { clipPath: "url(#mui-sugg-shop-clip)", children: /* @__PURE__ */ jsx66(
       "path",
       {
         fillRule: "evenodd",
@@ -3148,11 +3223,11 @@ function ShopsIcon(props) {
         strokeLinejoin: "bevel"
       }
     ) }),
-    /* @__PURE__ */ jsx62("defs", { children: /* @__PURE__ */ jsx62("clipPath", { id: "mui-sugg-shop-clip", children: /* @__PURE__ */ jsx62("rect", { width: "40", height: "40", fill: "white" }) }) })
+    /* @__PURE__ */ jsx66("defs", { children: /* @__PURE__ */ jsx66("clipPath", { id: "mui-sugg-shop-clip", children: /* @__PURE__ */ jsx66("rect", { width: "40", height: "40", fill: "white" }) }) })
   ] });
 }
 function LocationIcon(props) {
-  return /* @__PURE__ */ jsx62("svg", { viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: /* @__PURE__ */ jsx62(
+  return /* @__PURE__ */ jsx66("svg", { viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: /* @__PURE__ */ jsx66(
     "path",
     {
       d: "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z",
@@ -3162,9 +3237,9 @@ function LocationIcon(props) {
 }
 function TypeIcon({ type }) {
   const className = "mui-suggestion-item__icon";
-  if (type === "artist") return /* @__PURE__ */ jsx62(ArtistsIcon, { className, "aria-hidden": "true" });
-  if (type === "shop") return /* @__PURE__ */ jsx62(ShopsIcon, { className, "aria-hidden": "true" });
-  return /* @__PURE__ */ jsx62(LocationIcon, { className, "aria-hidden": "true" });
+  if (type === "artist") return /* @__PURE__ */ jsx66(ArtistsIcon, { className, "aria-hidden": "true" });
+  if (type === "shop") return /* @__PURE__ */ jsx66(ShopsIcon, { className, "aria-hidden": "true" });
+  return /* @__PURE__ */ jsx66(LocationIcon, { className, "aria-hidden": "true" });
 }
 function SuggestionItem({
   suggestion,
@@ -3191,22 +3266,22 @@ function SuggestionItem({
         onSelect?.(suggestion);
       },
       children: [
-        /* @__PURE__ */ jsx62(TypeIcon, { type }),
-        /* @__PURE__ */ jsx62("span", { className: "mui-suggestion-item__label", children: label }),
-        detail && /* @__PURE__ */ jsx62("span", { className: "mui-suggestion-item__detail", children: detail }),
+        /* @__PURE__ */ jsx66(TypeIcon, { type }),
+        /* @__PURE__ */ jsx66("span", { className: "mui-suggestion-item__label", children: label }),
+        detail && /* @__PURE__ */ jsx66("span", { className: "mui-suggestion-item__detail", children: detail }),
         type === "location" && artistCount !== void 0 && /* @__PURE__ */ jsxs33("span", { className: "mui-suggestion-item__count", children: [
           artistCount,
           " ",
           artistCount === 1 ? "artist" : "artists"
         ] }),
-        showTypeBadge && /* @__PURE__ */ jsx62("span", { className: "mui-suggestion-item__badge", children: TYPE_LABEL[type] })
+        showTypeBadge && /* @__PURE__ */ jsx66("span", { className: "mui-suggestion-item__badge", children: TYPE_LABEL[type] })
       ]
     }
   );
 }
 
 // src/components/SearchBar/SuggestionMenu.tsx
-import { jsx as jsx63 } from "react/jsx-runtime";
+import { jsx as jsx67 } from "react/jsx-runtime";
 function SuggestionMenu({
   items,
   activeIndex = -1,
@@ -3219,16 +3294,16 @@ function SuggestionMenu({
   "aria-label": ariaLabel = "Suggestions"
 }) {
   if (items.length === 0) {
-    return emptyLabel ? /* @__PURE__ */ jsx63("div", { className: "mui-suggestion-menu__empty", role: "status", children: emptyLabel }) : null;
+    return emptyLabel ? /* @__PURE__ */ jsx67("div", { className: "mui-suggestion-menu__empty", role: "status", children: emptyLabel }) : null;
   }
-  return /* @__PURE__ */ jsx63(
+  return /* @__PURE__ */ jsx67(
     "ul",
     {
       id,
       role: "listbox",
       "aria-label": ariaLabel,
       className: `mui-suggestion-menu${className ? ` ${className}` : ""}`,
-      children: items.map((suggestion, index) => /* @__PURE__ */ jsx63(
+      children: items.map((suggestion, index) => /* @__PURE__ */ jsx67(
         SuggestionItem,
         {
           id: `${itemIdPrefix}-${index}`,
@@ -3271,7 +3346,7 @@ function useSuggestionNav({ count, onSelect, onClose }) {
 }
 
 // src/components/SearchBar/SearchBar.tsx
-import { jsx as jsx64, jsxs as jsxs34 } from "react/jsx-runtime";
+import { jsx as jsx68, jsxs as jsxs34 } from "react/jsx-runtime";
 function SearchBar({
   onSearch,
   suggestions = [],
@@ -3416,7 +3491,7 @@ function SearchBar({
     keepOpen && "mui-search-bar--keep-open",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx64(
+  return /* @__PURE__ */ jsx68(
     "div",
     {
       className: classes,
@@ -3425,15 +3500,15 @@ function SearchBar({
       "data-keep-open": keepOpen ? "true" : void 0,
       "data-testid": "search-bar",
       children: /* @__PURE__ */ jsxs34("div", { className: "mui-search-bar__wrapper", children: [
-        /* @__PURE__ */ jsx64(
+        /* @__PURE__ */ jsx68(
           "span",
           {
             className: `mui-search-bar__icon mui-search-bar__icon--${size}`,
             "aria-hidden": "true",
-            children: /* @__PURE__ */ jsx64(SearchIcon, {})
+            children: /* @__PURE__ */ jsx68(SearchIcon, {})
           }
         ),
-        /* @__PURE__ */ jsx64(
+        /* @__PURE__ */ jsx68(
           "input",
           {
             "aria-label": named ? void 0 : "Search",
@@ -3454,7 +3529,7 @@ function SearchBar({
             "data-testid": "search-input"
           }
         ),
-        query && /* @__PURE__ */ jsx64(
+        query && /* @__PURE__ */ jsx68(
           "button",
           {
             className: "mui-search-bar__clear",
@@ -3475,14 +3550,14 @@ function SearchBar({
                 strokeWidth: "1.5",
                 strokeLinecap: "round",
                 children: [
-                  /* @__PURE__ */ jsx64("line", { x1: "4", y1: "4", x2: "12", y2: "12" }),
-                  /* @__PURE__ */ jsx64("line", { x1: "12", y1: "4", x2: "4", y2: "12" })
+                  /* @__PURE__ */ jsx68("line", { x1: "4", y1: "4", x2: "12", y2: "12" }),
+                  /* @__PURE__ */ jsx68("line", { x1: "12", y1: "4", x2: "4", y2: "12" })
                 ]
               }
             )
           }
         ),
-        showSuggestions && filteredSuggestions.length > 0 && /* @__PURE__ */ jsx64(
+        showSuggestions && filteredSuggestions.length > 0 && /* @__PURE__ */ jsx68(
           SuggestionMenu,
           {
             id: menuId,
@@ -3512,9 +3587,9 @@ var sampleSuggestions = [
 ];
 
 // src/components/List/List.tsx
-import { Fragment as Fragment3, jsx as jsx65, jsxs as jsxs35 } from "react/jsx-runtime";
+import { Fragment as Fragment3, jsx as jsx69, jsxs as jsxs35 } from "react/jsx-runtime";
 function List({ className = "", children, ...rest }) {
-  return /* @__PURE__ */ jsx65("div", { role: "list", className: ["mui-list", className].filter(Boolean).join(" "), ...rest, children });
+  return /* @__PURE__ */ jsx69("div", { role: "list", className: ["mui-list", className].filter(Boolean).join(" "), ...rest, children });
 }
 function ListRow({
   variant = "compact",
@@ -3535,10 +3610,10 @@ function ListRow({
     className
   ].filter(Boolean).join(" ");
   const inner = /* @__PURE__ */ jsxs35(Fragment3, { children: [
-    start != null && /* @__PURE__ */ jsx65("div", { className: "mui-list-row__start", children: start }),
+    start != null && /* @__PURE__ */ jsx69("div", { className: "mui-list-row__start", children: start }),
     /* @__PURE__ */ jsxs35("div", { className: "mui-list-row__text", children: [
-      /* @__PURE__ */ jsx65("span", { className: "mui-list-row__title", children: title }),
-      description != null && /* @__PURE__ */ jsx65("span", { className: "mui-list-row__description", children: description })
+      /* @__PURE__ */ jsx69("span", { className: "mui-list-row__title", children: title }),
+      description != null && /* @__PURE__ */ jsx69("span", { className: "mui-list-row__description", children: description })
     ] }),
     (end != null || children != null) && /* @__PURE__ */ jsxs35("div", { className: "mui-list-row__end", children: [
       end,
@@ -3546,7 +3621,7 @@ function ListRow({
     ] })
   ] });
   if (href != null) {
-    return /* @__PURE__ */ jsx65("div", { role: "listitem", children: /* @__PURE__ */ jsx65(
+    return /* @__PURE__ */ jsx69("div", { role: "listitem", children: /* @__PURE__ */ jsx69(
       "a",
       {
         className: classes,
@@ -3557,12 +3632,12 @@ function ListRow({
       }
     ) });
   }
-  return /* @__PURE__ */ jsx65("div", { role: "listitem", className: classes, ...rest, children: inner });
+  return /* @__PURE__ */ jsx69("div", { role: "listitem", className: classes, ...rest, children: inner });
 }
 
 // src/components/SegmentedControl/SegmentedControl.tsx
 import { useRef as useRef15 } from "react";
-import { jsx as jsx66, jsxs as jsxs36 } from "react/jsx-runtime";
+import { jsx as jsx70, jsxs as jsxs36 } from "react/jsx-runtime";
 function SegmentedControl({
   options,
   value,
@@ -3608,7 +3683,7 @@ function SegmentedControl({
     fullWidth && "mui-segmented--full",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx66("div", { className: classes, role: "radiogroup", "aria-label": ariaLabel, children: options.map((opt, i) => {
+  return /* @__PURE__ */ jsx70("div", { className: classes, role: "radiogroup", "aria-label": ariaLabel, children: options.map((opt, i) => {
     const selected = opt.value === value;
     const tabbable = selected || selectedIndex === -1 && i === 0;
     return /* @__PURE__ */ jsxs36(
@@ -3625,8 +3700,8 @@ function SegmentedControl({
         onClick: () => onChange(opt.value),
         onKeyDown: (e) => onKeyDown(e, i),
         children: [
-          opt.icon != null && /* @__PURE__ */ jsx66("span", { className: "mui-segmented__icon", "aria-hidden": "true", children: opt.icon }),
-          /* @__PURE__ */ jsx66("span", { className: "mui-segmented__label", children: opt.label })
+          opt.icon != null && /* @__PURE__ */ jsx70("span", { className: "mui-segmented__icon", "aria-hidden": "true", children: opt.icon }),
+          /* @__PURE__ */ jsx70("span", { className: "mui-segmented__label", children: opt.label })
         ]
       },
       opt.value
@@ -3639,7 +3714,7 @@ import {
   useEffect as useEffect14,
   useRef as useRef16
 } from "react";
-import { jsx as jsx67, jsxs as jsxs37 } from "react/jsx-runtime";
+import { jsx as jsx71, jsxs as jsxs37 } from "react/jsx-runtime";
 function Timeline({
   variant = "rail",
   card = false,
@@ -3714,7 +3789,7 @@ function Timeline({
   const classes = ["mui-timeline", `mui-timeline--${variant}`, card && "mui-timeline--card", progress && "mui-timeline--progress", className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs37("ol", { ref, className: classes, ...rest, children: [
     children,
-    endCap && /* @__PURE__ */ jsx67("li", { className: "mui-timeline__cap", "aria-hidden": "true", children: /* @__PURE__ */ jsx67("span", { className: "mui-timeline__dot mui-timeline__dot--minor" }) })
+    endCap && /* @__PURE__ */ jsx71("li", { className: "mui-timeline__cap", "aria-hidden": "true", children: /* @__PURE__ */ jsx71("span", { className: "mui-timeline__dot mui-timeline__dot--minor" }) })
   ] });
 }
 function TimelineItem({
@@ -3730,11 +3805,11 @@ function TimelineItem({
 }) {
   const classes = ["mui-timeline__item", `mui-timeline__item--${weight}`, className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs37("li", { className: classes, ...rest, children: [
-    /* @__PURE__ */ jsx67("span", { className: `mui-timeline__dot mui-timeline__dot--${weight}`, "aria-hidden": "true", children: weight === "major" && icon }),
+    /* @__PURE__ */ jsx71("span", { className: `mui-timeline__dot mui-timeline__dot--${weight}`, "aria-hidden": "true", children: weight === "major" && icon }),
     /* @__PURE__ */ jsxs37("div", { className: "mui-timeline__content", children: [
-      /* @__PURE__ */ jsx67(Title, { className: "mui-timeline__title", children: href ? /* @__PURE__ */ jsx67("a", { className: "mui-timeline__link", href, children: title }) : title }),
-      meta != null && /* @__PURE__ */ jsx67("p", { className: "mui-timeline__meta", children: meta }),
-      children != null && /* @__PURE__ */ jsx67("div", { className: "mui-timeline__body", children })
+      /* @__PURE__ */ jsx71(Title, { className: "mui-timeline__title", children: href ? /* @__PURE__ */ jsx71("a", { className: "mui-timeline__link", href, children: title }) : title }),
+      meta != null && /* @__PURE__ */ jsx71("p", { className: "mui-timeline__meta", children: meta }),
+      children != null && /* @__PURE__ */ jsx71("div", { className: "mui-timeline__body", children })
     ] })
   ] });
 }
@@ -3742,7 +3817,7 @@ function TimelineItem({
 // src/components/Toast/Toast.tsx
 import { useEffect as useEffect15, useState as useState17, useSyncExternalStore } from "react";
 import { createPortal as createPortal3 } from "react-dom";
-import { jsx as jsx68, jsxs as jsxs38 } from "react/jsx-runtime";
+import { jsx as jsx72, jsxs as jsxs38 } from "react/jsx-runtime";
 var STORE_KEY = "__manhartUiToastStore";
 var store = globalThis[STORE_KEY] ?? (globalThis[STORE_KEY] = { records: [], counter: 0, listeners: /* @__PURE__ */ new Set() });
 var EMPTY = [];
@@ -3833,9 +3908,9 @@ function Toaster({ position = "bottom-right", max = 3, label = "Notifications", 
   }, []);
   if (!mounted) return null;
   return createPortal3(
-    /* @__PURE__ */ jsx68("section", { className: ["mui-toaster", className].filter(Boolean).join(" "), "aria-label": label, children: POSITIONS.map((pos) => {
+    /* @__PURE__ */ jsx72("section", { className: ["mui-toaster", className].filter(Boolean).join(" "), "aria-label": label, children: POSITIONS.map((pos) => {
       const visible = items.filter((r) => (narrow ? "bottom-center" : r.position ?? position) === pos).slice(0, max);
-      return /* @__PURE__ */ jsx68(
+      return /* @__PURE__ */ jsx72(
         "ol",
         {
           className: `mui-toaster__list mui-toaster__list--${pos}`,
@@ -3849,7 +3924,7 @@ function Toaster({ position = "bottom-right", max = 3, label = "Notifications", 
             if (!event.currentTarget.contains(event.relatedTarget) && !event.currentTarget.matches(":hover"))
               setPausedAt((p) => p === pos ? null : p);
           },
-          children: visible.map((record) => /* @__PURE__ */ jsx68(ToastItem, { record, paused: hidden || pausedAt === pos }, record.id))
+          children: visible.map((record) => /* @__PURE__ */ jsx72(ToastItem, { record, paused: hidden || pausedAt === pos }, record.id))
         },
         pos
       );
@@ -3867,10 +3942,10 @@ function ToastItem({ record, paused }) {
     const timer = window.setTimeout(() => remove(id), 400);
     return () => window.clearTimeout(timer);
   }, [closing, id]);
-  const glyph = icon === false ? null : icon !== void 0 ? /* @__PURE__ */ jsx68("span", { className: "mui-toast__icon", "aria-hidden": "true", children: icon }) : tone === "loading" ? /* @__PURE__ */ jsxs38("svg", { className: "mui-toast__icon mui-toast__spinner", viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", "aria-hidden": "true", children: [
-    /* @__PURE__ */ jsx68("circle", { cx: "8", cy: "8", r: "6.25", opacity: "0.25" }),
-    /* @__PURE__ */ jsx68("path", { d: "M8 1.75A6.25 6.25 0 0 1 14.25 8" })
-  ] }) : tone === "neutral" ? null : /* @__PURE__ */ jsx68(ToneIcon, { tone, className: "mui-toast__icon" });
+  const glyph = icon === false ? null : icon !== void 0 ? /* @__PURE__ */ jsx72("span", { className: "mui-toast__icon", "aria-hidden": "true", children: icon }) : tone === "loading" ? /* @__PURE__ */ jsxs38("svg", { className: "mui-toast__icon mui-toast__spinner", viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsx72("circle", { cx: "8", cy: "8", r: "6.25", opacity: "0.25" }),
+    /* @__PURE__ */ jsx72("path", { d: "M8 1.75A6.25 6.25 0 0 1 14.25 8" })
+  ] }) : tone === "neutral" ? null : /* @__PURE__ */ jsx72(ToneIcon, { tone, className: "mui-toast__icon" });
   const classes = ["mui-toast", `mui-toast--${tone}`, closing && "mui-toast--closing"].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsxs38(
     "li",
@@ -3885,12 +3960,12 @@ function ToastItem({ record, paused }) {
       children: [
         glyph,
         /* @__PURE__ */ jsxs38("div", { className: "mui-toast__body", children: [
-          /* @__PURE__ */ jsx68("div", { className: "mui-toast__message", children: message }),
-          description != null && /* @__PURE__ */ jsx68("div", { className: "mui-toast__description", children: description })
+          /* @__PURE__ */ jsx72("div", { className: "mui-toast__message", children: message }),
+          description != null && /* @__PURE__ */ jsx72("div", { className: "mui-toast__description", children: description })
         ] }),
         (link || action) && /* @__PURE__ */ jsxs38("div", { className: "mui-toast__actions", children: [
-          link && /* @__PURE__ */ jsx68(TextLink, { className: "mui-toast__link", href: link.href, target: link.target, rel: link.rel ?? (link.target === "_blank" ? "noopener noreferrer" : void 0), children: link.label }),
-          action && /* @__PURE__ */ jsx68(
+          link && /* @__PURE__ */ jsx72(TextLink, { className: "mui-toast__link", href: link.href, target: link.target, rel: link.rel ?? (link.target === "_blank" ? "noopener noreferrer" : void 0), children: link.label }),
+          action && /* @__PURE__ */ jsx72(
             Button,
             {
               size: "small",
@@ -3903,9 +3978,9 @@ function ToastItem({ record, paused }) {
             }
           )
         ] }),
-        dismissible && /* @__PURE__ */ jsx68("button", { type: "button", className: "mui-toast__close", "aria-label": "Dismiss notification", onClick: () => close(id, "close"), children: /* @__PURE__ */ jsx68(CloseIcon, { size: 14 }) }),
+        dismissible && /* @__PURE__ */ jsx72("button", { type: "button", className: "mui-toast__close", "aria-label": "Dismiss notification", onClick: () => close(id, "close"), children: /* @__PURE__ */ jsx72(CloseIcon, { size: 14 }) }),
         timed && !closing && // The timer *is* this animation: pausing it pauses the toast, its end closes it.
-        /* @__PURE__ */ jsx68(
+        /* @__PURE__ */ jsx72(
           "span",
           {
             className: ["mui-toast__timer", countdown && "mui-toast__timer--visible"].filter(Boolean).join(" "),
@@ -3953,7 +4028,7 @@ var chain = (theirs, ours) => (event) => {
 };
 
 // src/components/Tooltip/Tooltip.tsx
-import { Fragment as Fragment4, jsx as jsx69, jsxs as jsxs39 } from "react/jsx-runtime";
+import { Fragment as Fragment4, jsx as jsx73, jsxs as jsxs39 } from "react/jsx-runtime";
 var GAP = 8;
 var CLOSE_GRACE = 100;
 var SKIP_WINDOW = 300;
@@ -4081,8 +4156,8 @@ function Tooltip({
           onPointerEnter: () => window.clearTimeout(timer.current),
           onPointerLeave: () => hide(false),
           children: [
-            /* @__PURE__ */ jsx69("span", { className: "mui-tooltip__label", children: content }),
-            shortcut != null && /* @__PURE__ */ jsx69("kbd", { className: "mui-tooltip__shortcut", children: shortcut })
+            /* @__PURE__ */ jsx73("span", { className: "mui-tooltip__label", children: content }),
+            shortcut != null && /* @__PURE__ */ jsx73("kbd", { className: "mui-tooltip__shortcut", children: shortcut })
           ]
         }
       ),
@@ -4094,7 +4169,7 @@ function Tooltip({
 // src/components/Popover/Popover.tsx
 import { Children as Children2, cloneElement as cloneElement2, isValidElement as isValidElement2, useEffect as useEffect18, useId as useId5, useRef as useRef18, useState as useState19 } from "react";
 import { createPortal as createPortal5 } from "react-dom";
-import { Fragment as Fragment5, jsx as jsx70, jsxs as jsxs40 } from "react/jsx-runtime";
+import { Fragment as Fragment5, jsx as jsx74, jsxs as jsxs40 } from "react/jsx-runtime";
 var GAP2 = 8;
 var SHEET_QUERY = "(max-width: 640px)";
 function usePhone(enabled) {
@@ -4247,7 +4322,7 @@ function Popover({
     cloneElement2(child, triggerProps),
     mounted && open && createPortal5(
       /* @__PURE__ */ jsxs40(Fragment5, { children: [
-        sheet && /* @__PURE__ */ jsx70("div", { className: "mui-popover__scrim", "aria-hidden": "true" }),
+        sheet && /* @__PURE__ */ jsx74("div", { className: "mui-popover__scrim", "aria-hidden": "true" }),
         /* @__PURE__ */ jsxs40(
           "div",
           {
@@ -4266,11 +4341,11 @@ function Popover({
             onKeyDown: onPanelKeyDown,
             children: [
               title != null && /* @__PURE__ */ jsxs40("div", { className: "mui-popover__header", children: [
-                /* @__PURE__ */ jsx70("h2", { className: "mui-popover__title", id: titleId, children: title }),
-                /* @__PURE__ */ jsx70("button", { type: "button", className: "mui-popover__close", "aria-label": "Close", onClick: () => close2("trigger"), children: /* @__PURE__ */ jsx70(CloseIcon, { size: 16 }) })
+                /* @__PURE__ */ jsx74("h2", { className: "mui-popover__title", id: titleId, children: title }),
+                /* @__PURE__ */ jsx74("button", { type: "button", className: "mui-popover__close", "aria-label": "Close", onClick: () => close2("trigger"), children: /* @__PURE__ */ jsx74(CloseIcon, { size: 16 }) })
               ] }),
-              /* @__PURE__ */ jsx70("div", { className: "mui-popover__body", children: render(content) }),
-              footer != null && /* @__PURE__ */ jsx70("div", { className: "mui-popover__footer", children: render(footer) })
+              /* @__PURE__ */ jsx74("div", { className: "mui-popover__body", children: render(content) }),
+              footer != null && /* @__PURE__ */ jsx74("div", { className: "mui-popover__footer", children: render(footer) })
             ]
           }
         )
@@ -4283,7 +4358,7 @@ function Popover({
 // src/components/Drawer/Drawer.tsx
 import { useEffect as useEffect19, useId as useId6, useRef as useRef19, useState as useState20 } from "react";
 import { createPortal as createPortal6 } from "react-dom";
-import { Fragment as Fragment6, jsx as jsx71, jsxs as jsxs41 } from "react/jsx-runtime";
+import { Fragment as Fragment6, jsx as jsx75, jsxs as jsxs41 } from "react/jsx-runtime";
 var SWIPE_START = 10;
 var SWIPE_CLOSE = 0.3;
 var SWIPE_FLICK = 0.5;
@@ -4444,7 +4519,7 @@ function Drawer({
   ].filter(Boolean).join(" ");
   return createPortal6(
     /* @__PURE__ */ jsxs41(Fragment6, { children: [
-      modal && /* @__PURE__ */ jsx71(
+      modal && /* @__PURE__ */ jsx75(
         "div",
         {
           className: "mui-drawer__backdrop",
@@ -4472,13 +4547,13 @@ function Drawer({
           onPointerCancel: onPointerEnd,
           ...rest,
           children: [
-            swipe && vertical && /* @__PURE__ */ jsx71("div", { className: "mui-drawer__handle", "aria-hidden": "true" }),
+            swipe && vertical && /* @__PURE__ */ jsx75("div", { className: "mui-drawer__handle", "aria-hidden": "true" }),
             title != null && /* @__PURE__ */ jsxs41("div", { className: "mui-drawer__header", children: [
-              /* @__PURE__ */ jsx71("h2", { className: "mui-drawer__title", id: titleId, children: title }),
-              /* @__PURE__ */ jsx71("button", { type: "button", className: "mui-drawer__close", "aria-label": "Close", onClick: onClose, children: /* @__PURE__ */ jsx71(CloseIcon, { size: 18 }) })
+              /* @__PURE__ */ jsx75("h2", { className: "mui-drawer__title", id: titleId, children: title }),
+              /* @__PURE__ */ jsx75("button", { type: "button", className: "mui-drawer__close", "aria-label": "Close", onClick: onClose, children: /* @__PURE__ */ jsx75(CloseIcon, { size: 18 }) })
             ] }),
-            /* @__PURE__ */ jsx71("div", { className: "mui-drawer__body", children }),
-            footer != null && /* @__PURE__ */ jsx71("div", { className: "mui-drawer__footer", children: footer })
+            /* @__PURE__ */ jsx75("div", { className: "mui-drawer__body", children }),
+            footer != null && /* @__PURE__ */ jsx75("div", { className: "mui-drawer__footer", children: footer })
           ]
         }
       )
@@ -4489,7 +4564,7 @@ function Drawer({
 
 // src/components/Pagination/Pagination.tsx
 import { useId as useId7 } from "react";
-import { Fragment as Fragment7, jsx as jsx72, jsxs as jsxs42 } from "react/jsx-runtime";
+import { Fragment as Fragment7, jsx as jsx76, jsxs as jsxs42 } from "react/jsx-runtime";
 function paginationRange(page, pageCount, siblings = 1) {
   const slots = siblings * 2 + 5;
   if (pageCount <= slots) return Array.from({ length: pageCount }, (_, i) => i + 1);
@@ -4532,28 +4607,28 @@ function Pagination({
     const classes = ["mui-pagination__item", extra.className, extra.current && "mui-pagination__item--current"].filter(Boolean).join(" ");
     const shared = { className: classes, "aria-label": extra.label, "aria-current": extra.current ? "page" : void 0 };
     if (!enabled) {
-      return href ? /* @__PURE__ */ jsx72("span", { ...shared, "aria-disabled": "true", className: `${classes} mui-pagination__item--disabled`, children: content }) : /* @__PURE__ */ jsx72("button", { type: "button", ...shared, disabled: true, children: content });
+      return href ? /* @__PURE__ */ jsx76("span", { ...shared, "aria-disabled": "true", className: `${classes} mui-pagination__item--disabled`, children: content }) : /* @__PURE__ */ jsx76("button", { type: "button", ...shared, disabled: true, children: content });
     }
     if (href) {
-      return /* @__PURE__ */ jsx72(LinkAs, { ...shared, ...{ [linkProp]: href(target) }, children: content });
+      return /* @__PURE__ */ jsx76(LinkAs, { ...shared, ...{ [linkProp]: href(target) }, children: content });
     }
-    return /* @__PURE__ */ jsx72("button", { type: "button", ...shared, onClick: () => !extra.current && onPageChange?.(target), children: content });
+    return /* @__PURE__ */ jsx76("button", { type: "button", ...shared, onClick: () => !extra.current && onPageChange?.(target), children: content });
   };
   const chevron = (dir, double = false) => /* @__PURE__ */ jsxs42("span", { className: `mui-pagination__chevron mui-pagination__chevron--${dir}`, "aria-hidden": "true", children: [
-    /* @__PURE__ */ jsx72(ChevronIcon, { size: 12 }),
-    double && /* @__PURE__ */ jsx72(ChevronIcon, { size: 12 })
+    /* @__PURE__ */ jsx76(ChevronIcon, { size: 12 }),
+    double && /* @__PURE__ */ jsx76(ChevronIcon, { size: 12 })
   ] });
-  const first = showFirstLast && pageCount != null && /* @__PURE__ */ jsx72("li", { children: control(1, canPrev, chevron("prev", true), { className: "mui-pagination__edge", label: "First page" }) });
-  const lastCtl = showFirstLast && pageCount != null && /* @__PURE__ */ jsx72("li", { children: control(pageCount, canNext, chevron("next", true), { className: "mui-pagination__edge", label: "Last page" }) });
-  const prev = /* @__PURE__ */ jsx72("li", { children: control(current - 1, canPrev, /* @__PURE__ */ jsxs42(Fragment7, { children: [
+  const first = showFirstLast && pageCount != null && /* @__PURE__ */ jsx76("li", { children: control(1, canPrev, chevron("prev", true), { className: "mui-pagination__edge", label: "First page" }) });
+  const lastCtl = showFirstLast && pageCount != null && /* @__PURE__ */ jsx76("li", { children: control(pageCount, canNext, chevron("next", true), { className: "mui-pagination__edge", label: "Last page" }) });
+  const prev = /* @__PURE__ */ jsx76("li", { children: control(current - 1, canPrev, /* @__PURE__ */ jsxs42(Fragment7, { children: [
     chevron("prev"),
-    /* @__PURE__ */ jsx72("span", { className: "mui-pagination__step-label", children: prevLabel })
+    /* @__PURE__ */ jsx76("span", { className: "mui-pagination__step-label", children: prevLabel })
   ] }), {
     className: "mui-pagination__step",
     label: typeof prevLabel === "string" ? void 0 : "Previous page"
   }) });
-  const next = /* @__PURE__ */ jsx72("li", { children: control(current + 1, canNext, /* @__PURE__ */ jsxs42(Fragment7, { children: [
-    /* @__PURE__ */ jsx72("span", { className: "mui-pagination__step-label", children: nextLabel }),
+  const next = /* @__PURE__ */ jsx76("li", { children: control(current + 1, canNext, /* @__PURE__ */ jsxs42(Fragment7, { children: [
+    /* @__PURE__ */ jsx76("span", { className: "mui-pagination__step-label", children: nextLabel }),
     chevron("next")
   ] }), {
     className: "mui-pagination__step",
@@ -4566,7 +4641,7 @@ function Pagination({
     pageCount
   ] });
   const pages = pageCount != null && paginationRange(current, pageCount, siblings).map(
-    (item) => typeof item === "number" ? /* @__PURE__ */ jsx72("li", { className: "mui-pagination__page", children: control(item, true, item, { className: "", label: `Page ${item}`, current: item === current }) }, item) : /* @__PURE__ */ jsx72("li", { className: "mui-pagination__page mui-pagination__ellipsis", "aria-hidden": "true", children: "\u2026" }, item)
+    (item) => typeof item === "number" ? /* @__PURE__ */ jsx76("li", { className: "mui-pagination__page", children: control(item, true, item, { className: "", label: `Page ${item}`, current: item === current }) }, item) : /* @__PURE__ */ jsx76("li", { className: "mui-pagination__page mui-pagination__ellipsis", "aria-hidden": "true", children: "\u2026" }, item)
   );
   const from = total != null && pageSize ? Math.min((current - 1) * pageSize + 1, total) : null;
   const to = total != null && pageSize ? Math.min(current * pageSize, total) : null;
@@ -4577,7 +4652,7 @@ function Pagination({
       className: ["mui-pagination", `mui-pagination--${variant}`, `mui-pagination--${size}`, className].filter(Boolean).join(" "),
       ...rest,
       children: [
-        total != null && from != null && /* @__PURE__ */ jsx72("p", { className: "mui-pagination__summary", children: total === 0 ? "No results" : /* @__PURE__ */ jsxs42(Fragment7, { children: [
+        total != null && from != null && /* @__PURE__ */ jsx76("p", { className: "mui-pagination__summary", children: total === 0 ? "No results" : /* @__PURE__ */ jsxs42(Fragment7, { children: [
           "Showing ",
           from,
           "\u2013",
@@ -4594,8 +4669,8 @@ function Pagination({
           lastCtl
         ] }),
         pageSizeOptions && onPageSizeChange && pageSize != null && /* @__PURE__ */ jsxs42("div", { className: "mui-pagination__size", children: [
-          /* @__PURE__ */ jsx72("span", { id: sizeLabelId, className: "mui-pagination__size-label", children: "Rows per page" }),
-          /* @__PURE__ */ jsx72(
+          /* @__PURE__ */ jsx76("span", { id: sizeLabelId, className: "mui-pagination__size-label", children: "Rows per page" }),
+          /* @__PURE__ */ jsx76(
             Select,
             {
               "aria-labelledby": sizeLabelId,
@@ -4614,7 +4689,7 @@ function Pagination({
 // src/components/Combobox/Combobox.tsx
 import { Fragment as Fragment8, useEffect as useEffect20, useId as useId8, useMemo as useMemo2, useRef as useRef20, useState as useState21 } from "react";
 import { createPortal as createPortal7 } from "react-dom";
-import { Fragment as Fragment9, jsx as jsx73, jsxs as jsxs43 } from "react/jsx-runtime";
+import { Fragment as Fragment9, jsx as jsx77, jsxs as jsxs43 } from "react/jsx-runtime";
 var PHONE = "(max-width: 640px)";
 var fold = (s) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 function highlight(label, query) {
@@ -4623,7 +4698,7 @@ function highlight(label, query) {
   if (at < 0) return label;
   return /* @__PURE__ */ jsxs43(Fragment9, { children: [
     label.slice(0, at),
-    /* @__PURE__ */ jsx73("mark", { className: "mui-combobox__match", children: label.slice(at, at + query.length) }),
+    /* @__PURE__ */ jsx77("mark", { className: "mui-combobox__match", children: label.slice(at, at + query.length) }),
     label.slice(at + query.length)
   ] });
 }
@@ -4639,7 +4714,7 @@ function usePhone2(enabled) {
   }, [enabled]);
   return phone;
 }
-var Check = () => /* @__PURE__ */ jsx73("svg", { width: "14", height: "14", viewBox: "0 0 14 14", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx73("path", { d: "M2.5 7.5 5.5 10.5 11.5 3.5", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "round", strokeLinejoin: "round" }) });
+var Check = () => /* @__PURE__ */ jsx77("svg", { width: "14", height: "14", viewBox: "0 0 14 14", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx77("path", { d: "M2.5 7.5 5.5 10.5 11.5 3.5", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "round", strokeLinejoin: "round" }) });
 function Combobox(props) {
   const {
     options,
@@ -4878,10 +4953,10 @@ function Combobox(props) {
         onPointerMove: () => !option.disabled && active !== i && setActive(i),
         onClick: () => choose(option),
         children: [
-          /* @__PURE__ */ jsx73("span", { className: "mui-combobox__check", children: selected && /* @__PURE__ */ jsx73(Check, {}) }),
+          /* @__PURE__ */ jsx77("span", { className: "mui-combobox__check", children: selected && /* @__PURE__ */ jsx77(Check, {}) }),
           /* @__PURE__ */ jsxs43("span", { className: "mui-combobox__text", children: [
-            /* @__PURE__ */ jsx73("span", { className: "mui-combobox__label", children: highlight(option.label, filter) }),
-            option.description && /* @__PURE__ */ jsx73("span", { className: "mui-combobox__description", children: highlight(option.description, filter) })
+            /* @__PURE__ */ jsx77("span", { className: "mui-combobox__label", children: highlight(option.label, filter) }),
+            option.description && /* @__PURE__ */ jsx77("span", { className: "mui-combobox__description", children: highlight(option.description, filter) })
           ] })
         ]
       },
@@ -4903,7 +4978,7 @@ function Combobox(props) {
       children: [
         ordered.ungrouped.map(renderOption),
         ordered.groups.map(([group, items]) => /* @__PURE__ */ jsxs43(Fragment8, { children: [
-          /* @__PURE__ */ jsx73("li", { role: "presentation", className: "mui-combobox__group", id: `mui-combobox-${uid}-g-${group}`, children: group }),
+          /* @__PURE__ */ jsx77("li", { role: "presentation", className: "mui-combobox__group", id: `mui-combobox-${uid}-g-${group}`, children: group }),
           items.map(renderOption)
         ] }, group)),
         canCreate && /* @__PURE__ */ jsxs43(
@@ -4917,7 +4992,7 @@ function Combobox(props) {
             onPointerMove: () => setActive(flat.length),
             onClick: create,
             children: [
-              /* @__PURE__ */ jsx73("span", { className: "mui-combobox__check", children: "+" }),
+              /* @__PURE__ */ jsx77("span", { className: "mui-combobox__check", children: "+" }),
               /* @__PURE__ */ jsxs43("span", { className: "mui-combobox__label", children: [
                 "Create \u201C",
                 trimmed,
@@ -4927,10 +5002,10 @@ function Combobox(props) {
           }
         ),
         loading && /* @__PURE__ */ jsxs43("li", { role: "presentation", className: "mui-combobox__status", children: [
-          /* @__PURE__ */ jsx73("span", { className: "mui-combobox__spinner", "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx77("span", { className: "mui-combobox__spinner", "aria-hidden": "true" }),
           " Searching\u2026"
         ] }),
-        !loading && count === 0 && /* @__PURE__ */ jsx73("li", { role: "presentation", className: "mui-combobox__status", children: emptyText })
+        !loading && count === 0 && /* @__PURE__ */ jsx77("li", { role: "presentation", className: "mui-combobox__status", children: emptyText })
       ]
     }
   );
@@ -4944,9 +5019,9 @@ function Combobox(props) {
     spellCheck: false,
     onKeyDown
   };
-  const tags = multiple && hasValue && /* @__PURE__ */ jsx73("ul", { className: "mui-combobox__tags", "aria-label": "Selected", children: values.map((value) => /* @__PURE__ */ jsxs43("li", { className: "mui-combobox__tag", children: [
-    /* @__PURE__ */ jsx73("span", { className: "mui-combobox__tag-label", children: labelOf(value) }),
-    /* @__PURE__ */ jsx73(
+  const tags = multiple && hasValue && /* @__PURE__ */ jsx77("ul", { className: "mui-combobox__tags", "aria-label": "Selected", children: values.map((value) => /* @__PURE__ */ jsxs43("li", { className: "mui-combobox__tag", children: [
+    /* @__PURE__ */ jsx77("span", { className: "mui-combobox__tag-label", children: labelOf(value) }),
+    /* @__PURE__ */ jsx77(
       "button",
       {
         type: "button",
@@ -4954,7 +5029,7 @@ function Combobox(props) {
         "aria-label": `Remove ${labelOf(value)}`,
         disabled,
         onClick: () => commit(values.filter((v) => v !== value)),
-        children: /* @__PURE__ */ jsx73(CloseIcon, { size: 12 })
+        children: /* @__PURE__ */ jsx77(CloseIcon, { size: 12 })
       }
     )
   ] }, value)) });
@@ -4973,7 +5048,7 @@ function Combobox(props) {
       children: [
         /* @__PURE__ */ jsxs43("div", { ref: field, className: "mui-combobox__field", onClick: () => !disabled && input.current?.focus(), children: [
           tags,
-          /* @__PURE__ */ jsx73(
+          /* @__PURE__ */ jsx77(
             "input",
             {
               ref: input,
@@ -4995,10 +5070,10 @@ function Combobox(props) {
               onClick: () => !open && setOpen(true)
             }
           ),
-          clearable && hasValue && !disabled && /* @__PURE__ */ jsx73("button", { type: "button", className: "mui-combobox__clear", "aria-label": "Clear", onClick: clear, children: /* @__PURE__ */ jsx73(CloseIcon, { size: 14 }) }),
-          /* @__PURE__ */ jsx73("span", { className: "mui-combobox__chevron", "aria-hidden": "true", children: /* @__PURE__ */ jsx73("svg", { width: "12", height: "12", viewBox: "0 0 12 12", fill: "none", children: /* @__PURE__ */ jsx73("path", { d: "M3 4.5 6 7.5 9 4.5", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" }) }) })
+          clearable && hasValue && !disabled && /* @__PURE__ */ jsx77("button", { type: "button", className: "mui-combobox__clear", "aria-label": "Clear", onClick: clear, children: /* @__PURE__ */ jsx77(CloseIcon, { size: 14 }) }),
+          /* @__PURE__ */ jsx77("span", { className: "mui-combobox__chevron", "aria-hidden": "true", children: /* @__PURE__ */ jsx77("svg", { width: "12", height: "12", viewBox: "0 0 12 12", fill: "none", children: /* @__PURE__ */ jsx77("path", { d: "M3 4.5 6 7.5 9 4.5", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" }) }) })
         ] }),
-        name && values.map((value) => /* @__PURE__ */ jsx73("input", { type: "hidden", name, value }, value)),
+        name && values.map((value) => /* @__PURE__ */ jsx77("input", { type: "hidden", name, value }, value)),
         mounted && open && !phone && createPortal7(listbox, document.body),
         phone && /* @__PURE__ */ jsxs43(
           Drawer,
@@ -5009,9 +5084,9 @@ function Combobox(props) {
             size: "lg",
             title: sheetTitle ?? ariaLabel ?? placeholder ?? "Choose",
             className: "mui-combobox__sheet",
-            footer: multiple ? /* @__PURE__ */ jsx73(Button, { onClick: close2, children: "Done" }) : void 0,
+            footer: multiple ? /* @__PURE__ */ jsx77(Button, { onClick: close2, children: "Done" }) : void 0,
             children: [
-              /* @__PURE__ */ jsx73(
+              /* @__PURE__ */ jsx77(
                 "input",
                 {
                   ref: sheetInput,
@@ -5034,8 +5109,8 @@ function Combobox(props) {
 }
 
 // src/components/Breadcrumbs/Breadcrumbs.tsx
-import { jsx as jsx74, jsxs as jsxs44 } from "react/jsx-runtime";
-var Separator = () => /* @__PURE__ */ jsx74("span", { className: "mui-breadcrumbs__separator", "aria-hidden": "true", children: /* @__PURE__ */ jsx74(ChevronIcon, { size: 10 }) });
+import { jsx as jsx78, jsxs as jsxs44 } from "react/jsx-runtime";
+var Separator = () => /* @__PURE__ */ jsx78("span", { className: "mui-breadcrumbs__separator", "aria-hidden": "true", children: /* @__PURE__ */ jsx78(ChevronIcon, { size: 10 }) });
 function Breadcrumbs({
   items,
   maxItems = 4,
@@ -5048,7 +5123,7 @@ function Breadcrumbs({
   ...rest
 }) {
   if (items.length === 0) return null;
-  const link = (item, className2, onClick) => item.href != null ? /* @__PURE__ */ jsx74(LinkAs, { className: className2, onClick, ...{ [linkProp]: item.href }, children: item.label }) : /* @__PURE__ */ jsx74("span", { className: `${className2} mui-breadcrumbs__text`, children: item.label });
+  const link = (item, className2, onClick) => item.href != null ? /* @__PURE__ */ jsx78(LinkAs, { className: className2, onClick, ...{ [linkProp]: item.href }, children: item.label }) : /* @__PURE__ */ jsx78("span", { className: `${className2} mui-breadcrumbs__text`, children: item.label });
   const last = items.length - 1;
   const collapse = items.length > maxItems && maxItems >= 3;
   const tail = Math.max(1, maxItems - 2);
@@ -5056,8 +5131,8 @@ function Breadcrumbs({
   const shown = collapse ? [{ item: items[0], index: 0 }, ...items.slice(items.length - tail).map((item, i) => ({ item, index: items.length - tail + i }))] : items.map((item, index) => ({ item, index }));
   const parent = [...items.slice(0, last)].reverse().find((item) => item.href != null);
   const crumb = ({ item, index }) => /* @__PURE__ */ jsxs44("li", { className: "mui-breadcrumbs__item", children: [
-    index > 0 && /* @__PURE__ */ jsx74(Separator, {}),
-    index === last ? /* @__PURE__ */ jsx74("span", { className: "mui-breadcrumbs__current", "aria-current": "page", children: item.label }) : link(item, "mui-breadcrumbs__link")
+    index > 0 && /* @__PURE__ */ jsx78(Separator, {}),
+    index === last ? /* @__PURE__ */ jsx78("span", { className: "mui-breadcrumbs__current", "aria-current": "page", children: item.label }) : link(item, "mui-breadcrumbs__link")
   ] }, index);
   return /* @__PURE__ */ jsxs44(
     "nav",
@@ -5074,8 +5149,8 @@ function Breadcrumbs({
         /* @__PURE__ */ jsxs44("ol", { className: "mui-breadcrumbs__list", children: [
           crumb(shown[0]),
           collapse && /* @__PURE__ */ jsxs44("li", { className: "mui-breadcrumbs__item", children: [
-            /* @__PURE__ */ jsx74(Separator, {}),
-            /* @__PURE__ */ jsx74(
+            /* @__PURE__ */ jsx78(Separator, {}),
+            /* @__PURE__ */ jsx78(
               Popover,
               {
                 "aria-label": "Hidden levels",
@@ -5083,16 +5158,16 @@ function Breadcrumbs({
                 sheet: false,
                 content: ({ close: close2 }) => (
                   // Close on follow: in-app routes and hash links don't unmount the trail.
-                  /* @__PURE__ */ jsx74("ul", { className: "mui-breadcrumbs__menu", children: hidden.map((item, i) => /* @__PURE__ */ jsx74("li", { children: link(item, "mui-breadcrumbs__menu-link", close2) }, i)) })
+                  /* @__PURE__ */ jsx78("ul", { className: "mui-breadcrumbs__menu", children: hidden.map((item, i) => /* @__PURE__ */ jsx78("li", { children: link(item, "mui-breadcrumbs__menu-link", close2) }, i)) })
                 ),
-                children: /* @__PURE__ */ jsx74("button", { type: "button", className: "mui-breadcrumbs__more", "aria-label": `Show ${hidden.length} more levels`, children: "\u2026" })
+                children: /* @__PURE__ */ jsx78("button", { type: "button", className: "mui-breadcrumbs__more", "aria-label": `Show ${hidden.length} more levels`, children: "\u2026" })
               }
             )
           ] }),
           shown.slice(1).map(crumb)
         ] }),
         backOnMobile && parent && /* @__PURE__ */ jsxs44(LinkAs, { className: "mui-breadcrumbs__back", ...{ [linkProp]: parent.href }, children: [
-          /* @__PURE__ */ jsx74("span", { className: "mui-breadcrumbs__back-chevron", "aria-hidden": "true", children: /* @__PURE__ */ jsx74(ChevronIcon, { size: 10 }) }),
+          /* @__PURE__ */ jsx78("span", { className: "mui-breadcrumbs__back-chevron", "aria-hidden": "true", children: /* @__PURE__ */ jsx78(ChevronIcon, { size: 10 }) }),
           parent.label
         ] })
       ]
@@ -5102,7 +5177,7 @@ function Breadcrumbs({
 
 // src/components/Avatar/Avatar.tsx
 import { Children as Children3, cloneElement as cloneElement3, isValidElement as isValidElement3, useEffect as useEffect21, useState as useState22 } from "react";
-import { jsx as jsx75, jsxs as jsxs45 } from "react/jsx-runtime";
+import { jsx as jsx79, jsxs as jsxs45 } from "react/jsx-runtime";
 var STATUS_LABEL = { online: "online", away: "away", busy: "busy", offline: "offline" };
 function avatarInitials(name) {
   const words = name.trim().split(/\s+/).filter(Boolean);
@@ -5145,12 +5220,12 @@ function Avatar({
       "data-hue": showImage ? void 0 : hueOf(name),
       ...rest,
       children: [
-        showImage ? /* @__PURE__ */ jsx75("img", { className: "mui-avatar__image", src, alt: "", draggable: false, onError: () => setFailed(true) }) : /* @__PURE__ */ jsx75("span", { className: "mui-avatar__initials", "aria-hidden": "true", children: size === "xs" ? initials.slice(0, 1) : initials }),
-        status && /* @__PURE__ */ jsx75("span", { className: `mui-avatar__status mui-avatar__status--${status}`, "aria-hidden": "true" })
+        showImage ? /* @__PURE__ */ jsx79("img", { className: "mui-avatar__image", src, alt: "", draggable: false, onError: () => setFailed(true) }) : /* @__PURE__ */ jsx79("span", { className: "mui-avatar__initials", "aria-hidden": "true", children: size === "xs" ? initials.slice(0, 1) : initials }),
+        status && /* @__PURE__ */ jsx79("span", { className: `mui-avatar__status mui-avatar__status--${status}`, "aria-hidden": "true" })
       ]
     }
   );
-  return tooltip ? /* @__PURE__ */ jsx75(Tooltip, { content: name, children: avatar }) : avatar;
+  return tooltip ? /* @__PURE__ */ jsx79(Tooltip, { content: name, children: avatar }) : avatar;
 }
 function AvatarGroup({ max = 4, size = "md", className = "", children, ...rest }) {
   const avatars = Children3.toArray(children).filter(isValidElement3);
@@ -5166,7 +5241,7 @@ function AvatarGroup({ max = 4, size = "md", className = "", children, ...rest }
       ...rest,
       children: [
         visible.map((avatar, i) => cloneElement3(avatar, { key: avatar.key ?? i, size })),
-        overflow && /* @__PURE__ */ jsx75(Tooltip, { content: hidden.map((a) => a.props.name).join(", "), children: /* @__PURE__ */ jsx75(
+        overflow && /* @__PURE__ */ jsx79(Tooltip, { content: hidden.map((a) => a.props.name).join(", "), children: /* @__PURE__ */ jsx79(
           "span",
           {
             role: "img",
@@ -5201,6 +5276,7 @@ export {
   ChevronIcon,
   CloseIcon,
   Combobox,
+  Container,
   ContentLayout,
   CopyButton,
   CopyField,
@@ -5214,6 +5290,7 @@ export {
   GarminIcon,
   GithubIcon,
   GlobeIcon,
+  Grid,
   Input,
   Label,
   Lightbox,
@@ -5242,6 +5319,7 @@ export {
   SassIcon,
   SearchBar,
   SearchIcon,
+  Section,
   SegmentedControl,
   Select,
   SentryIcon,
@@ -5250,6 +5328,7 @@ export {
   SidebarItem,
   Skeleton,
   Slider,
+  Split,
   SuggestionItem,
   SuggestionMenu,
   SunIcon,

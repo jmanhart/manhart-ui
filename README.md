@@ -239,6 +239,10 @@ linked prompts have the props and full examples.
 | **Layout** | | | |
 | Card | Card | The shared surface primitive — a plain, token-driven container with a background, border, radius and padding. | src/components/Card/Card.prompt.md |
 | Background | Background | A decorative texture behind its children: a dot grid, paper grain, or a diagonal cross-hatch, at three intensities. | src/components/Background/Background.prompt.md |
+| Section | Section | A full-width band of the page: a surface colour, vertical padding and an optional rule above and below. | src/components/Section/Section.prompt.md |
+| Container | Container | Centres content at a max width with a side gutter. | src/components/Container/Container.prompt.md |
+| Split | Split | Two columns side by side at a ratio, stacking into one column on narrow screens. | src/components/Split/Split.prompt.md |
+| Grid | Grid | Equal-width responsive columns for a set of like items: cards, tiles, thumbnails. | src/components/Grid/Grid.prompt.md |
 | ContentLayout | ContentLayout | The page-body shell. | src/components/ContentLayout/ContentLayout.prompt.md |
 | List | List, ListRow | A ruled vertical stack of rows. | src/components/List/List.prompt.md |
 | **Data** | | | |

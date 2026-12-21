@@ -401,6 +401,88 @@ type TableOfContentsProps = TocBaseProps & Omit<HTMLAttributes<HTMLElement>, key
  */
 declare function TableOfContents({ items, selector, rootMargin, smooth, ariaLabel, className, ...rest }: TableOfContentsProps): react.JSX.Element | null;
 
+type SectionTone = "none" | "page" | "raised";
+type SectionSpacing = "none" | "sm" | "md" | "lg";
+type SectionElement = "section" | "div" | "header" | "footer" | "main" | "aside";
+interface SectionProps extends HTMLAttributes<HTMLElement> {
+    /** Band colour: `none` is transparent, `page` the page surface, `raised` one step up. */
+    tone?: SectionTone;
+    /** Vertical padding: 0 / 32 / 64 / 96px. */
+    spacing?: SectionSpacing;
+    /** A divider rule above and below the band. */
+    ruled?: boolean;
+    /** The element to render. */
+    as?: SectionElement;
+    children?: ReactNode;
+}
+/**
+ * Section — a full-width band of the page: a surface colour, vertical rhythm
+ * and an optional rule above and below. Put a `Container` inside for the
+ * content width, and wrap the content in `Background` for a texture.
+ */
+declare function Section({ tone, spacing, ruled, as: Tag, className, children, ...rest }: SectionProps): react.JSX.Element;
+
+type ContainerSize = "sm" | "md" | "lg" | "xl" | "full";
+type ContainerElement = "div" | "section" | "header" | "footer" | "main" | "article" | "nav" | "aside";
+interface ContainerProps extends HTMLAttributes<HTMLElement> {
+    /** Max content width: 640 / 820 / 1024 / 1200px, or `full` for no cap. */
+    size?: ContainerSize;
+    /** The element to render. */
+    as?: ContainerElement;
+    children?: ReactNode;
+}
+/**
+ * Container — centres content at a max width with a side gutter. The width
+ * comes from the `--container-*` tokens; the gutter is `--container-gutter`
+ * (default `--space-5`), so every container on a page lines up.
+ */
+declare function Container({ size, as: Tag, className, children, ...rest }: ContainerProps): react.JSX.Element;
+
+type SplitGap = "sm" | "md" | "lg";
+type SplitAlign = "start" | "center" | "end" | "stretch";
+type SplitStackAt = "sm" | "md" | "lg" | "never";
+interface SplitProps extends HTMLAttributes<HTMLDivElement> {
+    /** Column widths as fr weights, e.g. `[1, 2]` for a one-third / two-thirds split. */
+    ratio?: [number, number];
+    /** Space between the columns (and between them once stacked): 16 / 32 / 64px. */
+    gap?: SplitGap;
+    /** Vertical alignment of the two columns against each other. */
+    align?: SplitAlign;
+    /** Viewport width at or below which the columns stack: 40 / 48 / 64rem, or `never`. */
+    stackAt?: SplitStackAt;
+    /** When stacked, show the second column first. */
+    reverseOnStack?: boolean;
+    /** Exactly two children: the first and second column. */
+    children?: ReactNode;
+}
+/**
+ * Split — two columns side by side at a ratio, stacking into one column on
+ * narrow screens. The base two-column layout: heroes, sidebar pages, media
+ * beside text. `ContentLayout` is built on it.
+ */
+declare function Split({ ratio, gap, align, stackAt, reverseOnStack, className, style, children, ...rest }: SplitProps): react.JSX.Element;
+
+type GridCols = 1 | 2 | 3 | 4 | 5 | 6;
+type GridGap = "sm" | "md" | "lg";
+type GridElement = "div" | "ul" | "ol" | "section";
+interface GridProps extends HTMLAttributes<HTMLElement> {
+    /** Columns at full width. Steps down to 2 at ≤64rem and 1 at ≤40rem. Ignored when `minItemWidth` is set. */
+    cols?: GridCols;
+    /** Fit as many columns as hold items at least this wide, e.g. `"16rem"`. Overrides `cols`. */
+    minItemWidth?: string;
+    /** Space between items: 16 / 24 / 32px. */
+    gap?: GridGap;
+    /** The element to render. Use `ul`/`ol` for a list of items. */
+    as?: GridElement;
+    children?: ReactNode;
+}
+/**
+ * Grid — equal-width responsive columns for a set of like items: cards,
+ * tiles, thumbnails. Either a fixed column count that steps down on narrow
+ * screens, or as many columns as fit a minimum item width.
+ */
+declare function Grid({ cols, minItemWidth, gap, as: Tag, className, style, children, ...rest }: GridProps): react.JSX.Element;
+
 type ProseWidth = "narrow" | "standard" | "medium" | "wide";
 interface ContentLayoutBaseProps {
     /** `"split"` = sidebar + content; `"prose"` = single centered column. */
@@ -419,12 +501,10 @@ interface ContentLayoutBaseProps {
 }
 type ContentLayoutProps = ContentLayoutBaseProps & Omit<HTMLAttributes<HTMLDivElement>, keyof ContentLayoutBaseProps>;
 /**
- * ContentLayout — the shared page-body primitive. `variant="split"` renders a
- * sidebar rail beside a content column (with an optional sticky rail and
- * adjustable ratios); `variant="prose"` renders a single centered reading
- * column capped to a comfortable measure. Collapses to one column on narrow
- * viewports. Token-driven; app-specific content composes into `sidebar` and
- * `children`.
+ * ContentLayout — the page-body shell. `variant="split"` is a `Split` with a
+ * sidebar rail beside the content column (optional sticky rail, adjustable
+ * ratios); `variant="prose"` renders a single centered reading column capped
+ * to a comfortable measure. Collapses to one column on narrow viewports.
  */
 declare function ContentLayout({ variant, sidebar, leftRatio, rightRatio, stickyLeft, maxWidth, className, children, ...rest }: ContentLayoutProps): react.JSX.Element;
 
@@ -1590,4 +1670,4 @@ interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
  */
 declare function AvatarGroup({ max, size, className, children, ...rest }: AvatarGroupProps): react.JSX.Element;
 
-export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Avatar, AvatarGroup, type AvatarGroupProps, type AvatarProps, type AvatarShape, type AvatarSize, type AvatarStatus, Background, type BackgroundIntensity, type BackgroundPattern, type BackgroundProps, BlueskyIcon, type BreadcrumbItem, Breadcrumbs, type BreadcrumbsProps, type BreadcrumbsSize, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, Combobox, type ComboboxOption, type ComboboxProps, type ComboboxSize, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, CopyIcon, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Drawer, type DrawerProps, type DrawerSide, type DrawerSize, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pagination, type PaginationProps, type PaginationSize, type PaginationVariant, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Popover, type PopoverAlign, type PopoverApi, type PopoverPlacement, type PopoverProps, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, type TableSort, type TableSortDirection, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, Tooltip, type TooltipAlign, type TooltipPlacement, type TooltipProps, TypeScriptIcon, XIcon, applyTheme, avatarInitials, getStoredTheme, motionTokens, paginationRange, sampleSuggestions, toast, useSuggestionNav };
+export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Avatar, AvatarGroup, type AvatarGroupProps, type AvatarProps, type AvatarShape, type AvatarSize, type AvatarStatus, Background, type BackgroundIntensity, type BackgroundPattern, type BackgroundProps, BlueskyIcon, type BreadcrumbItem, Breadcrumbs, type BreadcrumbsProps, type BreadcrumbsSize, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, Combobox, type ComboboxOption, type ComboboxProps, type ComboboxSize, Container, type ContainerElement, type ContainerProps, type ContainerSize, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, CopyIcon, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Drawer, type DrawerProps, type DrawerSide, type DrawerSize, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, Grid, type GridCols, type GridElement, type GridGap, type GridProps, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pagination, type PaginationProps, type PaginationSize, type PaginationVariant, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Popover, type PopoverAlign, type PopoverApi, type PopoverPlacement, type PopoverProps, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, Section, type SectionElement, type SectionProps, type SectionSpacing, type SectionTone, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, Split, type SplitAlign, type SplitGap, type SplitProps, type SplitStackAt, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, type TableSort, type TableSortDirection, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, Tooltip, type TooltipAlign, type TooltipPlacement, type TooltipProps, TypeScriptIcon, XIcon, applyTheme, avatarInitials, getStoredTheme, motionTokens, paginationRange, sampleSuggestions, toast, useSuggestionNav };

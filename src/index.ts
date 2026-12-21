@@ -83,6 +83,18 @@ export type {
   TocItem,
 } from "./components/TableOfContents/TableOfContents";
 
+export { Section } from "./components/Section/Section";
+export type { SectionProps, SectionTone, SectionSpacing, SectionElement } from "./components/Section/Section";
+
+export { Container } from "./components/Container/Container";
+export type { ContainerProps, ContainerSize, ContainerElement } from "./components/Container/Container";
+
+export { Split } from "./components/Split/Split";
+export type { SplitProps, SplitGap, SplitAlign, SplitStackAt } from "./components/Split/Split";
+
+export { Grid } from "./components/Grid/Grid";
+export type { GridProps, GridCols, GridGap, GridElement } from "./components/Grid/Grid";
+
 export { ContentLayout } from "./components/ContentLayout/ContentLayout";
 export type {
   ContentLayoutProps,

@@ -229,6 +229,10 @@ One row per folder; every export is listed so a search for `Toaster` or `DataTab
 | **Layout** | | | |
 | Card | Card | The shared surface primitive — a plain, token-driven container with a background, border, radius and padding. | src/components/Card/Card.prompt.md |
 | Background | Background | A decorative texture behind its children: a dot grid, paper grain, or a diagonal cross-hatch, at three intensities. | src/components/Background/Background.prompt.md |
+| Section | Section | A full-width band of the page: a surface colour, vertical padding and an optional rule above and below. | src/components/Section/Section.prompt.md |
+| Container | Container | Centres content at a max width with a side gutter. | src/components/Container/Container.prompt.md |
+| Split | Split | Two columns side by side at a ratio, stacking into one column on narrow screens. | src/components/Split/Split.prompt.md |
+| Grid | Grid | Equal-width responsive columns for a set of like items: cards, tiles, thumbnails. | src/components/Grid/Grid.prompt.md |
 | ContentLayout | ContentLayout | The page-body shell. | src/components/ContentLayout/ContentLayout.prompt.md |
 | List | List, ListRow | A ruled vertical stack of rows. | src/components/List/List.prompt.md |
 | **Data** | | | |
@@ -320,7 +324,7 @@ Every token that exists, with its base (light) value; themes override colours. U
 ### Sizing
 
 - `--icon-sm` 12px · `--icon-md` 16px · `--icon-lg` 24px
-- `--container-sm` 640px · `--container-md` 820px · `--container-lg` 1024px
+- `--container-sm` 640px · `--container-md` 820px · `--container-lg` 1024px · `--container-wide` 1200px
 
 ### Motion (durations drop to 0ms under prefers-reduced-motion)
 
@@ -1265,11 +1269,207 @@ Rules:
 - Uses effects → `"use client"` in Next.js RSC.
 - Style via tokens; don't override `.mui-toc*` classes.
 
+## Section
+
+Use the `Section` component from manhart-ui (already installed in this project).
+
+A full-width band of the page: a surface colour, vertical padding and an optional rule above and below. It owns the band, not the content width; put a `Container` inside it for that.
+
+Import:
+```tsx
+import { Section } from "manhart-ui";
+```
+
+Props:
+
+`SectionProps` extends the native element attributes, so `className`,
+`style`, `id` and `aria-*` pass straight through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `tone` | `"none" \| "page" \| "raised"` | `"none"` | Band colour: transparent, the page surface (`--surface000`), or one step up (`--surface100`). |
+| `spacing` | `"none" \| "sm" \| "md" \| "lg"` | `"md"` | Vertical padding: 0 / 32 / 64 / 96px. |
+| `ruled` | `boolean` | `false` | A divider rule above and below the band. |
+| `as` | `"section" \| "div" \| "header" \| "footer" \| "main" \| "aside"` | `"section"` | The element to render. |
+| `children` | `ReactNode` | — | The band's content, usually a `Container`. |
+
+Example:
+```tsx
+import { Background, Container, Grid, Section } from "manhart-ui";
+
+function Landing() {
+  return (
+    <>
+      <Section tone="page" spacing="lg">
+        <Background intensity="medium">
+          <Container size="xl">
+            <h1>Records</h1>
+          </Container>
+        </Background>
+      </Section>
+      <Section tone="raised" ruled aria-labelledby="new">
+        <Container size="xl">
+          <h2 id="new">New this week</h2>
+          <Grid cols={4}>{/* cards */}</Grid>
+        </Container>
+      </Section>
+    </>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- It doesn't limit the content width. Without a `Container` inside, text runs edge to edge.
+- `tone="none"` is transparent: the band shows whatever the page behind it is.
+- Setting the `background` shorthand on it in CSS overrides `--section-bg`; retint with `--section-bg` instead.
+
+## Container
+
+Use the `Container` component from manhart-ui (already installed in this project).
+
+Centres content at a max width with a side gutter. Every size shares one gutter, so containers of different widths on a page line up on the same left edge.
+
+Import:
+```tsx
+import { Container } from "manhart-ui";
+```
+
+Props:
+
+`ContainerProps` extends the native element attributes, so `className`,
+`style`, `id` and `aria-*` pass straight through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `"sm" \| "md" \| "lg" \| "xl" \| "full"` | `"lg"` | Content width: 640 / 820 / 1024 / 1200px, or `full` for no cap. |
+| `as` | `"div" \| "section" \| "header" \| "footer" \| "main" \| "article" \| "nav" \| "aside"` | `"div"` | The element to render. |
+| `children` | `ReactNode` | — | The content. |
+
+Example:
+```tsx
+import { Container, Section } from "manhart-ui";
+
+function Page() {
+  return (
+    <Section>
+      <Container size="xl" as="main">
+        <h1>Records</h1>
+      </Container>
+    </Section>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `xl` reads `--container-wide`, not `--container-xl`. Tailwind v4 reads `--container-*` for `max-w-*`, so the kit avoids `--container-xl`.
+- It adds horizontal padding. Nesting one Container in another doubles the gutter; nest a `Split` or `Grid` instead.
+
+## Split
+
+Use the `Split` component from manhart-ui (already installed in this project).
+
+Two columns side by side at a ratio, stacking into one column on narrow screens. The base two-column layout: a hero with copy beside a demo, media beside text, a sidebar beside content.
+
+Import:
+```tsx
+import { Split } from "manhart-ui";
+```
+
+Props:
+
+`SplitProps` extends the native `<div>` attributes, so `className`, `style`,
+`id` and `aria-*` pass straight through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `ratio` | `[number, number]` | `[1, 1]` | Column widths as fr weights, e.g. `[1, 2]` for one-third / two-thirds. |
+| `gap` | `"sm" \| "md" \| "lg"` | `"md"` | Space between the columns, and between them once stacked: 16 / 32 / 64px. |
+| `align` | `"start" \| "center" \| "end" \| "stretch"` | `"start"` | Vertical alignment of the two columns against each other. |
+| `stackAt` | `"sm" \| "md" \| "lg" \| "never"` | `"md"` | Viewport width at or below which the columns stack: 40 / 48 / 64rem, or never. |
+| `reverseOnStack` | `boolean` | `false` | When stacked, show the second column first. |
+| `children` | `ReactNode` | — | Exactly two children: the first and second column. |
+
+Example:
+```tsx
+import { Container, Section, Split } from "manhart-ui";
+
+function Hero() {
+  return (
+    <Section spacing="lg">
+      <Container size="xl">
+        <Split ratio={[1.1, 1]} gap="lg" align="center">
+          <div>
+            <h1>Records</h1>
+            <p>Everything on the shelf.</p>
+          </div>
+          <img src="/shelf.jpg" alt="The record shelf" />
+        </Split>
+      </Container>
+    </Section>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Exactly two children. A third child wraps onto a new row.
+- `ratio` is fr weights, not percentages: `[1, 2]`, never `["33%", "67%"]`.
+- Breakpoints follow the viewport, not the Split's own width; a Split in a narrow sidebar still sits side by side until the viewport narrows.
+
+## Grid
+
+Use the `Grid` component from manhart-ui (already installed in this project).
+
+Equal-width responsive columns for a set of like items: cards, tiles, thumbnails. Either a fixed column count that steps down on narrow screens, or as many columns as fit a minimum item width.
+
+Import:
+```tsx
+import { Grid } from "manhart-ui";
+```
+
+Props:
+
+`GridProps` extends the native element attributes, so `className`, `style`,
+`id` and `aria-*` pass straight through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `cols` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | Columns at full width. Steps down to 2 at ≤64rem and 1 at ≤40rem. Ignored when `minItemWidth` is set. |
+| `minItemWidth` | `string` | — | Fit as many columns as hold items at least this wide, e.g. `"16rem"`. Overrides `cols`. |
+| `gap` | `"sm" \| "md" \| "lg"` | `"md"` | Space between items: 16 / 24 / 32px. |
+| `as` | `"div" \| "ul" \| "ol" \| "section"` | `"div"` | The element to render. Use `ul`/`ol` for a list of items. |
+| `children` | `ReactNode` | — | The items, one per cell. |
+
+Example:
+```tsx
+import { Card, Grid } from "manhart-ui";
+
+function Collection({ records }: { records: { id: string; title: string }[] }) {
+  return (
+    <Grid as="ul" cols={4}>
+      {records.map((r) => (
+        <li key={r.id}>
+          <Card>{r.title}</Card>
+        </li>
+      ))}
+    </Grid>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Steps follow the viewport, not the Grid's own width.
+- `minItemWidth` takes a CSS length string (`"16rem"`), not a number.
+- With `as="ul"`, the children must be `<li>`.
+
 ## ContentLayout
 
 Use the `ContentLayout` component from manhart-ui (already installed in this project).
 
-The page-body shell. `variant="split"` (default) puts a `sidebar` rail beside the `children` column with flex ratios (default 1:2) and an optional sticky rail; `variant="prose"` renders one centered column capped to a reading measure. Split collapses to a single column at ≤48rem.
+The page-body shell. `variant="split"` (default) is a `Split` with a `sidebar` rail beside the `children` column at a ratio (default 1:2) and an optional sticky rail; `variant="prose"` renders one centered column capped to a reading measure. Split collapses to a single column at ≤48rem.
 
 Import:
 ```tsx
