@@ -18,6 +18,9 @@
   --container-sm: 640px;
   --container-md: 820px;
   --container-lg: 1024px;
+  /* Not --container-xl: Tailwind v4 reads --container-* for max-w-*, so an
+     unlayered --container-xl would turn every max-w-xl into 1200px. */
+  --container-wide: 1200px;
 
   /* Side-panel widths: Drawer sizes (left / right). sm is also the docs sidebar. */
   --drawer-sm: 260px;

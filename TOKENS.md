@@ -176,6 +176,7 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--container-sm` | `640px` |  |  |  |
 | `--container-md` | `820px` |  |  |  |
 | `--container-lg` | `1024px` |  |  |  |
+| `--container-wide` | `1200px` |  |  |  |
 
 ## Motion (durations drop to 0ms under prefers-reduced-motion)
 
