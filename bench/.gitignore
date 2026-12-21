@@ -1,0 +1,4 @@
+node_modules/
+.next/
+*.tsbuildinfo
+fixture/pnpm-lock.yaml
