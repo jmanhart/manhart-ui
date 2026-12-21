@@ -8,8 +8,11 @@
 - **React components** — token-driven, zero runtime deps, SSR-safe. Every
   component has a spec (`src/components/<Name>/<Name>.md`) and a drop-in LLM
   prompt (`<Name>.prompt.md`).
-- **[`llms.txt`](./llms.txt)** — one prompt for the whole kit (setup, rules,
-  every component). Hand it to an LLM before asking it to build anything.
+- **[`llms.txt`](./llms.txt)** — the agent entry point: setup, rules,
+  framework notes, recipes, the component index and every token, in a few
+  hundred lines. An agent reads it once, then only the `<Name>.prompt.md`
+  files it needs. [`llms-full.txt`](./llms-full.txt) inlines every component
+  prompt too, for tools that can't read files.
 
 ## Quick start (React)
 
@@ -66,7 +69,8 @@ framework; the storage key is `"manhart-theme"`):
 ## Building with the kit (humans and LLMs)
 
 - **Use the components first.** Before writing a button, field, menu or card,
-  check the index below; read its `<Name>.md` spec (props, behavior, gotchas).
+  check the index below; read its `<Name>.prompt.md` (props, example, rules).
+  The `<Name>.md` specs are for maintaining the kit, not for building with it.
 - **Style with tokens, never by overriding `.mui-*` classes.** Layout around
   components with the spacing scale (`--space-1` 4px … `--space-6` 32px),
   colours with the numbered surfaces (`--surface000` page → `--surface500`
@@ -126,16 +130,65 @@ framework; the storage key is `"manhart-theme"`):
 
 ## Components
 
-| Area | Components |
-|---|---|
-| Forms | `FormGroup`, `Label`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` / `RadioGroup`, `Switch`, `Slider`, `SegmentedControl`, `SearchBar` |
-| Actions | `Button`, `Dropdown`, `CopyField` / `CopyButton`, `TextLink` |
-| Layout | `AppBar`, `Sidebar`, `ContentLayout`, `Card`, `List` / `ListRow`, `TableOfContents`, `Tabs` |
-| Data | `Timeline` / `TimelineItem`, `DataTable`, `Table` / `TableHead` / `TableBody` / `TableRow` / `TableHeaderCell` / `TableCell` |
-| Typography | `Prose` (long-form `ul` / `ol` / `blockquote` / `hr`) |
-| Feedback | `Alert`, `Pill`, `Progress`, `Skeleton`, `Modal` |
-| Media | `Media`, `Lightbox`, `MaskedIcon`, icons |
-| Theme | `ThemeToggle` |
+<!-- components:start (generated from src/index.ts — run `pnpm build:llms`) -->
+
+| Folder | Exports | Use it for | Prompt |
+|---|---|---|---|
+| **Forms** | | | |
+| Input | Input | The shared text-field primitive — a single-line `<input>` with a token-driven border, background and focus treatment ported from manhart.io's form fields. | src/components/Input/Input.prompt.md |
+| Textarea | Textarea | The multi-line sibling of `Input` — a native `<textarea>` with the same border, focus, invalid and size treatment, so the two sit together in a form without drift. | src/components/Textarea/Textarea.prompt.md |
+| Label | Label | The form-field title — a native `<label>` in the secondary text colour, with an optional required asterisk. | src/components/Label/Label.prompt.md |
+| FormGroup | FormGroup | The labelled form row. | src/components/FormGroup/FormGroup.prompt.md |
+| Select | Select | The single-choice form field. | src/components/Select/Select.prompt.md |
+| Slider | Slider | Pick a number in a range by dragging a knob, clicking the track or using the keyboard. | src/components/Slider/Slider.prompt.md |
+| Checkbox | Checkbox | A boolean (or mixed) choice with its own label. | src/components/Checkbox/Checkbox.prompt.md |
+| Radio | Radio, RadioGroup | One choice from a small, always-visible set. | src/components/Radio/Radio.prompt.md |
+| Switch | Switch | An on/off toggle with its own label. | src/components/Switch/Switch.prompt.md |
+| SearchBar | SearchBar, SuggestionMenu, useSuggestionNav, SuggestionItem, sampleSuggestions | A combobox search field with a grouped, keyboard-navigable suggestions menu (artists → shops → locations). | src/components/SearchBar/SearchBar.prompt.md |
+| SegmentedControl | SegmentedControl | A single-select control styled as a row of chips. | src/components/SegmentedControl/SegmentedControl.prompt.md |
+| Combobox | Combobox | A select you can type into: filter a long list as you type, then pick with the arrow keys and Enter or a click. | src/components/Combobox/Combobox.prompt.md |
+| **Actions** | | | |
+| Button | Button | The shared action primitive. | src/components/Button/Button.prompt.md |
+| Dropdown | Dropdown | A menu primitive: a trigger button toggles an absolutely-positioned popover of selectable items. | src/components/Dropdown/Dropdown.prompt.md |
+| TextLink | TextLink | The shared inline link primitive, matching manhart.io's `.internal-link`: a tertiary-coloured link with an animated underline that thickens and darkens on hover/active while the text shifts tertiary → primary. | src/components/TextLink/TextLink.prompt.md |
+| CopyField | CopyField, CopyButton | Copy-to-clipboard primitives. | src/components/CopyField/CopyField.prompt.md |
+| **Navigation** | | | |
+| Tabs | Tabs | The shared tablist primitive — an accessible, roving-tabindex row (or column) of tabs. | src/components/Tabs/Tabs.prompt.md |
+| AppBar | AppBar | The sticky site header. | src/components/AppBar/AppBar.prompt.md |
+| TableOfContents | TableOfContents | Scroll-spy in-page navigation. | src/components/TableOfContents/TableOfContents.prompt.md |
+| Sidebar | Sidebar, SidebarGroup, SidebarItem | The shared vertical navigation shell. | src/components/Sidebar/Sidebar.prompt.md |
+| Pagination | Pagination, paginationRange | Moves through pages of a list or table. | src/components/Pagination/Pagination.prompt.md |
+| Breadcrumbs | Breadcrumbs | Where the current page sits: Home › Components › Combobox. | src/components/Breadcrumbs/Breadcrumbs.prompt.md |
+| **Layout** | | | |
+| Card | Card | The shared surface primitive — a plain, token-driven container with a background, border, radius and padding. | src/components/Card/Card.prompt.md |
+| ContentLayout | ContentLayout | The page-body shell. | src/components/ContentLayout/ContentLayout.prompt.md |
+| List | List, ListRow | A ruled vertical stack of rows. | src/components/List/List.prompt.md |
+| **Data** | | | |
+| Table | Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell, DataTable | Ruled data tables. | src/components/Table/Table.prompt.md |
+| Timeline | Timeline, TimelineItem | A vertical line of dated events, ported from manhart.io. | src/components/Timeline/Timeline.prompt.md |
+| **Overlays** | | | |
+| Modal | Modal | A headless, dependency-free dialog primitive. | src/components/Modal/Modal.prompt.md |
+| Tooltip | Tooltip | A short label for the element it wraps, shown on hover (after a short delay) and on keyboard focus. | src/components/Tooltip/Tooltip.prompt.md |
+| Popover | Popover | A click-opened panel anchored to its trigger, for filters, small forms and settings: richer than a `Dropdown` menu, lighter than a `Modal`. | src/components/Popover/Popover.prompt.md |
+| Drawer | Drawer | A panel that slides in from an edge of the screen: navigation, a record's details, settings, a cart. | src/components/Drawer/Drawer.prompt.md |
+| **Feedback** | | | |
+| Pill | Pill | The single chip primitive, ported from manhart.io's `Pill.astro`. | src/components/Pill/Pill.prompt.md |
+| Progress | Progress | A slim meter: a pill track with a fill whose width is `value / max` as a percentage. | src/components/Progress/Progress.prompt.md |
+| Skeleton | Skeleton | A shimmering placeholder block shown in place of content while it loads. | src/components/Skeleton/Skeleton.prompt.md |
+| Alert | Alert | An inline status message: "Settings saved.", "Couldn't save.", a heads-up. | src/components/Alert/Alert.prompt.md |
+| Toast | Toaster, toast | Short-lived notifications that rise from the bottom of the screen: "Saved", "Link copied", "Upload failed — Retry", "Deleted 3 items — Undo". | src/components/Toast/Toast.prompt.md |
+| **Typography** | | | |
+| Prose | Prose | Typographic styles for long-form content whose markup you don't control — Markdown, CMS output, case studies, release notes. | src/components/Prose/Prose.prompt.md |
+| **Media** | | | |
+| Media | Media | The image/video primitive. | src/components/Media/Media.prompt.md |
+| Lightbox | Lightbox | Click-to-zoom image. | src/components/Lightbox/Lightbox.prompt.md |
+| MaskedIcon | MaskedIcon | Renders any SVG/image **URL** as a CSS mask filled with `currentColor`, so an external icon file tints to the surrounding text color. | src/components/MaskedIcon/MaskedIcon.prompt.md |
+| icons | ArrowIcon, ChevronIcon, MenuIcon, CloseIcon, GithubIcon, GlobeIcon, SearchIcon, CheckIcon, CopyIcon, ReactIcon, TypeScriptIcon, SupabaseIcon, AstroIcon, SassIcon, NodeIcon, SwiftIcon, BlueskyIcon, DiscordIcon, XIcon, LockIcon, SunIcon, MoonIcon, MetalIcon, OrangeIcon, SentryIcon, AndurilIcon, GarminIcon, MarlinIcon | Inline SVG icon components. | src/components/icons/icons.prompt.md |
+| Avatar | Avatar, AvatarGroup, avatarInitials | A person's or organisation's picture. | src/components/Avatar/Avatar.prompt.md |
+| **Theme** | | | |
+| ThemeToggle | ThemeToggle, MANHART_THEMES, DEFAULT_THEME, THEME_STORAGE_KEY, applyTheme, getStoredTheme, MANHART_THEME_ICONS | A button that cycles the document through themes by setting `data-theme` on `<html>` and persisting the choice to `localStorage`. | src/components/ThemeToggle/ThemeToggle.prompt.md |
+
+<!-- components:end -->
 
 Live docs and examples: https://ui.manhart.io
 

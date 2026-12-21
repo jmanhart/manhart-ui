@@ -1,0 +1,2626 @@
+Everything in one file, for tools that can't read files. If you can, read `llms.txt` and the per-component prompts instead — it's a fraction of the size.
+
+# manhart-ui 0.62.1 — build with this kit
+
+You are building UI with manhart-ui, a token-driven React design system. Use its components and tokens instead of writing your own buttons, fields, menus, cards or colours.
+
+## Setup
+
+```bash
+pnpm add github:jmanhart/manhart-ui
+```
+
+```tsx
+// once, at the app root — BOTH stylesheets are required
+import "manhart-ui/tokens.css";      // design tokens + themes
+import "manhart-ui/components.css";  // component styles (not imported by the JS)
+
+import { FormGroup, Label, Input, Button } from "manhart-ui";
+```
+
+The kit doesn't style `body`. Give the page its base once:
+
+```css
+body {
+  margin: 0;
+  background: var(--surface000);   /* page background — the lowest surface */
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: var(--body-line-height);
+}
+```
+
+Headings (`h1`–`h6`) aren't styled by the kit either; use the `--h*-size` /
+`--h*-weight` / `--font-heading` tokens for them.
+
+**Themes** are `data-theme` on `<html>`: `"dark"` (the product default — start
+here), `"orange"`, `"metal"`, `"light"`. Don't set it by hand: drop in
+`<ThemeToggle />`, or call `applyTheme(name)` (sets the attribute, persists to
+localStorage) and list choices from `MANHART_THEMES` — an array of
+`{ name, label }`. A picker is a `SegmentedControl` (or `Select`) with
+`options={MANHART_THEMES.map((t) => ({ value: t.name, label: t.label }))}`,
+`value` starting at `getStoredTheme() ?? DEFAULT_THEME` (`getStoredTheme():
+string | null`) and `onChange={(name) => { applyTheme(name); setTheme(name); }}`.
+Restore before first paint with this inline script in `<head>` (any
+framework; the storage key is `"manhart-theme"`):
+
+```html
+<script>document.documentElement.dataset.theme = localStorage.getItem("manhart-theme") || "dark";</script>
+```
+
+**Fonts** aren't bundled. Add to `<head>`:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Pirata+One&display=swap" rel="stylesheet" />
+```
+
+## Rules
+
+- **Use the components first.** Before writing a button, field, menu or card,
+  check the index below; read its `## <Name>` section below.
+  The `<Name>.md` specs are for maintaining the kit, not for building with it.
+- **Style with tokens, never by overriding `.mui-*` classes.** Layout around
+  components with the spacing scale (`--space-1` 4px … `--space-6` 32px),
+  colours with the numbered surfaces (`--surface000` page → `--surface500`
+  strongest) and `--text-primary` / `--text-secondary`. Every token name is
+  real and listed in the token cheat sheet; there is no bare `--surface` or
+  `--space` — an unknown `var()` fails silently.
+- **Forms:** each text field (`Input`, `Select`, `Textarea`) is a
+  `FormGroup` > `Label htmlFor` + field. `Checkbox` / `Switch` use their own
+  `label` prop; wrap them in a `FormGroup` only when they need a hint / error.
+  A `RadioGroup` goes in a `FormGroup` under `<Label id>` with
+  `aria-labelledby`. Hints and errors are `FormGroup`'s `hint` / `error` (shown
+  under the field, wired to `aria-describedby`, field turns red; `error`
+  replaces `hint` while set). Stack `FormGroup`s directly — each has a 16px
+  bottom margin, no wrapper gap needed. For that same rhythm, put a bare
+  `Checkbox` / `Switch` row in a `FormGroup` too (no `Label` needed).
+- **Sizes:** `Input`, `Select`, `Textarea`, `Checkbox`, `RadioGroup`,
+  `Switch`, `Slider`, `Button`, `SegmentedControl` and `Table` / `DataTable` all take
+  `size="small" | "medium" | "large"` (default `"medium"`). Use one size
+  across a form. `SearchBar` adds `"compact"` for toolbars / filters above a
+  table.
+- **Required fields:** show it with `<Label required>` (asterisk) and enforce
+  it in your own validation. Skip native `required` on inputs.
+- **Event vs value:** `Input`, `Textarea`, `Checkbox`, `Switch` `onChange` get
+  a native event; `Select`, `RadioGroup`, `SegmentedControl` `onChange` get the
+  value string; `Slider` `onChange` gets the value **number**.
+- **Validation:** put `noValidate` on the `<form>` and set `FormGroup` `error`
+  from your own checks — otherwise native `type="email"` popups block submit
+  before your errors render. `Checkbox` and `RadioGroup` inside a `FormGroup`
+  pick up `error` too.
+- **Form-level result** ("Saved", "Couldn't save"): `<Alert tone="success" |
+  "error">` at the top of the form, rendered conditionally. It has no outer
+  margin — give it `style={{ marginBottom: "var(--space-4)" }}` (it takes
+  `className` / `style`). Validation-failure copy: "Fix the highlighted
+  fields, then save again." Custom status styling uses `--success` /
+  `--warning` / `--red100`.
+- **Status chips** (Shipped / Pending / Failed): `<Pill tone="success" |
+  "warning" | "error">`, never a hand-coloured span.
+- **Motion:** transitions use `--duration-fast` (180ms, state changes) /
+  `--duration-medium` (300ms, enter / exit) / `--duration-slow` (400ms) and
+  `--ease-standard` / `--ease-out` (entering) / `--ease-in` (leaving) /
+  `--ease-in-out` (moving) / `--ease-spring` (light overshoot). Never hard-code a duration; the tokens drop to 0
+  under `prefers-reduced-motion`. Framer Motion is optional and not a kit
+  dependency: if the app uses it, pass `motionTokens.enter` / `.exit` /
+  `.state` / `.move` / `.spring` (from "manhart-ui") as `transition`, inside
+  `<MotionConfig reducedMotion="user">`.
+- **Long-form content** (Markdown, case studies, release notes): wrap it in
+  `<Prose>` (or `class="mui-prose"`) so plain `ul` / `ol` / `blockquote` / `hr`
+  get the kit's styles. Bullets default to `disc` (`--list-marker`); pick
+  another per block with `marker="circle" | "square" | "dash" | "none"`. Don't
+  hand-style list bullets or indents.
+- **Tabular data:** `DataTable` with typed `columns` + `rows` — never a
+  hand-written `<table>`. It's framed, themed and has hover / selected /
+  empty states built in; `onRowClick` gets the row object.
+- **Labelling a `RadioGroup`:** `<Label id="plan-label">` + `<RadioGroup
+  aria-labelledby="plan-label">` (a `<label>` can't point at a group).
+- Controlled components need `"use client"` in Next.js RSC.
+
+## Components
+
+One row per folder; every export is listed so a search for `Toaster` or `DataTable` lands on the right prompt. Prompt paths are relative to `node_modules/manhart-ui/`.
+
+| Folder | Exports | Use it for | Prompt |
+|---|---|---|---|
+| **Forms** | | | |
+| Input | Input | The shared text-field primitive — a single-line `<input>` with a token-driven border, background and focus treatment ported from manhart.io's form fields. | src/components/Input/Input.prompt.md |
+| Textarea | Textarea | The multi-line sibling of `Input` — a native `<textarea>` with the same border, focus, invalid and size treatment, so the two sit together in a form without drift. | src/components/Textarea/Textarea.prompt.md |
+| Label | Label | The form-field title — a native `<label>` in the secondary text colour, with an optional required asterisk. | src/components/Label/Label.prompt.md |
+| FormGroup | FormGroup | The labelled form row. | src/components/FormGroup/FormGroup.prompt.md |
+| Select | Select | The single-choice form field. | src/components/Select/Select.prompt.md |
+| Slider | Slider | Pick a number in a range by dragging a knob, clicking the track or using the keyboard. | src/components/Slider/Slider.prompt.md |
+| Checkbox | Checkbox | A boolean (or mixed) choice with its own label. | src/components/Checkbox/Checkbox.prompt.md |
+| Radio | Radio, RadioGroup | One choice from a small, always-visible set. | src/components/Radio/Radio.prompt.md |
+| Switch | Switch | An on/off toggle with its own label. | src/components/Switch/Switch.prompt.md |
+| SearchBar | SearchBar, SuggestionMenu, useSuggestionNav, SuggestionItem, sampleSuggestions | A combobox search field with a grouped, keyboard-navigable suggestions menu (artists → shops → locations). | src/components/SearchBar/SearchBar.prompt.md |
+| SegmentedControl | SegmentedControl | A single-select control styled as a row of chips. | src/components/SegmentedControl/SegmentedControl.prompt.md |
+| Combobox | Combobox | A select you can type into: filter a long list as you type, then pick with the arrow keys and Enter or a click. | src/components/Combobox/Combobox.prompt.md |
+| **Actions** | | | |
+| Button | Button | The shared action primitive. | src/components/Button/Button.prompt.md |
+| Dropdown | Dropdown | A menu primitive: a trigger button toggles an absolutely-positioned popover of selectable items. | src/components/Dropdown/Dropdown.prompt.md |
+| TextLink | TextLink | The shared inline link primitive, matching manhart.io's `.internal-link`: a tertiary-coloured link with an animated underline that thickens and darkens on hover/active while the text shifts tertiary → primary. | src/components/TextLink/TextLink.prompt.md |
+| CopyField | CopyField, CopyButton | Copy-to-clipboard primitives. | src/components/CopyField/CopyField.prompt.md |
+| **Navigation** | | | |
+| Tabs | Tabs | The shared tablist primitive — an accessible, roving-tabindex row (or column) of tabs. | src/components/Tabs/Tabs.prompt.md |
+| AppBar | AppBar | The sticky site header. | src/components/AppBar/AppBar.prompt.md |
+| TableOfContents | TableOfContents | Scroll-spy in-page navigation. | src/components/TableOfContents/TableOfContents.prompt.md |
+| Sidebar | Sidebar, SidebarGroup, SidebarItem | The shared vertical navigation shell. | src/components/Sidebar/Sidebar.prompt.md |
+| Pagination | Pagination, paginationRange | Moves through pages of a list or table. | src/components/Pagination/Pagination.prompt.md |
+| Breadcrumbs | Breadcrumbs | Where the current page sits: Home › Components › Combobox. | src/components/Breadcrumbs/Breadcrumbs.prompt.md |
+| **Layout** | | | |
+| Card | Card | The shared surface primitive — a plain, token-driven container with a background, border, radius and padding. | src/components/Card/Card.prompt.md |
+| ContentLayout | ContentLayout | The page-body shell. | src/components/ContentLayout/ContentLayout.prompt.md |
+| List | List, ListRow | A ruled vertical stack of rows. | src/components/List/List.prompt.md |
+| **Data** | | | |
+| Table | Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell, DataTable | Ruled data tables. | src/components/Table/Table.prompt.md |
+| Timeline | Timeline, TimelineItem | A vertical line of dated events, ported from manhart.io. | src/components/Timeline/Timeline.prompt.md |
+| **Overlays** | | | |
+| Modal | Modal | A headless, dependency-free dialog primitive. | src/components/Modal/Modal.prompt.md |
+| Tooltip | Tooltip | A short label for the element it wraps, shown on hover (after a short delay) and on keyboard focus. | src/components/Tooltip/Tooltip.prompt.md |
+| Popover | Popover | A click-opened panel anchored to its trigger, for filters, small forms and settings: richer than a `Dropdown` menu, lighter than a `Modal`. | src/components/Popover/Popover.prompt.md |
+| Drawer | Drawer | A panel that slides in from an edge of the screen: navigation, a record's details, settings, a cart. | src/components/Drawer/Drawer.prompt.md |
+| **Feedback** | | | |
+| Pill | Pill | The single chip primitive, ported from manhart.io's `Pill.astro`. | src/components/Pill/Pill.prompt.md |
+| Progress | Progress | A slim meter: a pill track with a fill whose width is `value / max` as a percentage. | src/components/Progress/Progress.prompt.md |
+| Skeleton | Skeleton | A shimmering placeholder block shown in place of content while it loads. | src/components/Skeleton/Skeleton.prompt.md |
+| Alert | Alert | An inline status message: "Settings saved.", "Couldn't save.", a heads-up. | src/components/Alert/Alert.prompt.md |
+| Toast | Toaster, toast | Short-lived notifications that rise from the bottom of the screen: "Saved", "Link copied", "Upload failed — Retry", "Deleted 3 items — Undo". | src/components/Toast/Toast.prompt.md |
+| **Typography** | | | |
+| Prose | Prose | Typographic styles for long-form content whose markup you don't control — Markdown, CMS output, case studies, release notes. | src/components/Prose/Prose.prompt.md |
+| **Media** | | | |
+| Media | Media | The image/video primitive. | src/components/Media/Media.prompt.md |
+| Lightbox | Lightbox | Click-to-zoom image. | src/components/Lightbox/Lightbox.prompt.md |
+| MaskedIcon | MaskedIcon | Renders any SVG/image **URL** as a CSS mask filled with `currentColor`, so an external icon file tints to the surrounding text color. | src/components/MaskedIcon/MaskedIcon.prompt.md |
+| icons | ArrowIcon, ChevronIcon, MenuIcon, CloseIcon, GithubIcon, GlobeIcon, SearchIcon, CheckIcon, CopyIcon, ReactIcon, TypeScriptIcon, SupabaseIcon, AstroIcon, SassIcon, NodeIcon, SwiftIcon, BlueskyIcon, DiscordIcon, XIcon, LockIcon, SunIcon, MoonIcon, MetalIcon, OrangeIcon, SentryIcon, AndurilIcon, GarminIcon, MarlinIcon | Inline SVG icon components. | src/components/icons/icons.prompt.md |
+| Avatar | Avatar, AvatarGroup, avatarInitials | A person's or organisation's picture. | src/components/Avatar/Avatar.prompt.md |
+| **Theme** | | | |
+| ThemeToggle | ThemeToggle, MANHART_THEMES, DEFAULT_THEME, THEME_STORAGE_KEY, applyTheme, getStoredTheme, MANHART_THEME_ICONS | A button that cycles the document through themes by setting `data-theme` on `<html>` and persisting the choice to `localStorage`. | src/components/ThemeToggle/ThemeToggle.prompt.md |
+
+## Token cheat sheet
+
+Every token that exists, with its base (light) value; themes override colours. Use only these names. Per-theme values: `node_modules/manhart-ui/TOKENS.md`.
+
+### Surfaces & text
+
+- `--media-filter` none
+- `--surface000` #ffffff · `--surface100` #f6f6f6 · `--surface200` #eeeeee · `--surface300` #e9e8e8 · `--surface400` #c4c4c4 · `--surface500` #acacac · `--surface010` initial
+- `--text-primary` #222222 · `--text-secondary` #4c4c4c · `--text-tertiary` #7c7c7c
+- `--inverse` #000000
+- `--divider` #d1d1d1
+- `--link` #444444 · `--link-hover` #000000
+- `--card-text` #222222 · `--card-shadow` 0 0 1px rgba(0, 0, 0, 0.04) · `--card-shadow-hover` 0 4px 16px rgba(0, 0, 0, 0.08)
+- `--knob-surface` initial · `--knob-track` initial · `--knob-shadow` initial · `--knob-border-hover` initial
+
+### Accent & status
+
+- `--red100` #c60202 · `--red200` #ff8484 · `--red300` #ffb3b3
+- `--success` var(--green100)
+- `--warning` var(--amber100)
+- `--accent` var(--orange100) · `--accent-text` #ffffff
+
+### Utility palette (theme-agnostic)
+
+- `--orange100` #ea580c · `--orange200` #fb923c · `--orange300` #fdba74
+- `--amber100` #d97706 · `--amber200` #fbbf24 · `--amber300` #fcd34d
+- `--yellow100` #ca8a04 · `--yellow200` #facc15 · `--yellow300` #fde047
+- `--lime100` #65a30d · `--lime200` #a3e635 · `--lime300` #bef264
+- `--green100` #16a34a · `--green200` #4ade80 · `--green300` #86efac
+- `--emerald100` #059669 · `--emerald200` #34d399 · `--emerald300` #6ee7b7
+- `--teal100` #0d9488 · `--teal200` #2dd4bf · `--teal300` #5eead4
+- `--cyan100` #0891b2 · `--cyan200` #22d3ee · `--cyan300` #67e8f9
+- `--sky100` #0284c7 · `--sky200` #38bdf8 · `--sky300` #7dd3fc
+- `--blue100` #2563eb · `--blue200` #60a5fa · `--blue300` #93c5fd
+- `--indigo100` #4f46e5 · `--indigo200` #818cf8 · `--indigo300` #a5b4fc
+- `--violet100` #7c3aed · `--violet200` #a78bfa · `--violet300` #c4b5fd
+- `--purple100` #9333ea · `--purple200` #c084fc · `--purple300` #d8b4fe
+- `--fuchsia100` #c026d3 · `--fuchsia200` #e879f9 · `--fuchsia300` #f0abfc
+- `--pink100` #db2777 · `--pink200` #f472b6 · `--pink300` #f9a8d4
+- `--rose100` #e11d48 · `--rose200` #fb7185 · `--rose300` #fda4af
+- `--brown100` #7c4a2d · `--brown200` #a9714b · `--brown300` #cfa07a
+
+### Typography
+
+- `--font-sans` "Work Sans", sans-serif · `--font-mono` ui-monospace, "SFMono-Regular", Menlo, monospace · `--font-heading` var(--font-sans) · `--font-display` "Space Grotesk", var(--font-sans)
+- `--h1-size` 2.5rem · `--h1-weight` 400 · `--h2-size` 2rem · `--h2-weight` 400 · `--h2-line-height` 2.75rem · `--h3-size` 1.5rem · `--h3-weight` 400 · `--h3-line-height` 2rem · `--h4-size` 1.25rem · `--h4-weight` 400 · `--h4-line-height` 2rem · `--h5-size` 1rem · `--h5-weight` 400 · `--h5-line-height` 2rem · `--h6-size` 1rem · `--h6-weight` 400 · `--h6-line-height` 2rem
+- `--p-size` 1rem · `--p-weight` 400
+- `--body-line-height` 1.5
+- `--label-size` 0.75rem · `--label-tracking` 0.05em
+- `--list-marker` disc · `--list-marker-nested` circle · `--list-marker-ordered` decimal · `--list-indent` 1.5em · `--list-item-gap` 0.5em
+
+### Spacing
+
+- `--space-0` 0 · `--space-1` 0.25rem · `--space-2` 0.5rem · `--space-3` 0.75rem · `--space-4` 1rem · `--space-5` 1.5rem · `--space-6` 2rem · `--space-7` 2.5rem · `--space-8` 3rem · `--space-10` 4rem · `--space-12` 6rem
+
+### Radius, borders, shadows
+
+- `--radius-sm` 4px · `--radius-md` 8px · `--radius-lg` 12px · `--radius-pill` 999px
+- `--border-width` 1px
+- `--shadow-100` 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03) · `--shadow-200` 0 2px 6px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05) · `--shadow-300` 0 6px 16px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06)
+
+### Sizing
+
+- `--icon-sm` 12px · `--icon-md` 16px · `--icon-lg` 24px
+- `--container-sm` 640px · `--container-md` 820px · `--container-lg` 1024px
+
+### Motion (durations drop to 0ms under prefers-reduced-motion)
+
+- `--duration-fast` 180ms · `--duration-medium` 300ms · `--duration-slow` 400ms · `--duration-spin` 0.8s · `--duration-shimmer` 1.5s
+- `--ease-standard` ease · `--ease-out` cubic-bezier(0.16, 1, 0.3, 1) · `--ease-in` cubic-bezier(0.7, 0, 0.84, 0) · `--ease-in-out` cubic-bezier(0.65, 0, 0.35, 1) · `--ease-spring` cubic-bezier(0.34, 1.4, 0.64, 1)
+
+### Scrollbar
+
+- `--sb-track` #f6f6f6 · `--sb-thumb` #c4c4c4 · `--sb-hover` #444444
+
+### Other
+
+- `--drawer-sm` 260px · `--drawer-md` 448px · `--drawer-lg` 640px
+- `--timeline-card-bg` var(--surface000)
+- `--toast-bg` var(--surface000)
+- `--tooltip-bg` var(--surface000)
+- `--popover-bg` var(--surface000)
+- `--avatar-1` var(--blue100) · `--avatar-2` var(--green100) · `--avatar-3` var(--violet100) · `--avatar-4` var(--amber100) · `--avatar-5` var(--rose100) · `--avatar-6` var(--teal100)
+- `--scroll-shade` initial
+
+# Component prompts
+
+## Button
+
+Use the `Button` component from manhart-ui (already installed in this project).
+
+The shared action primitive. Three visual weights (primary / secondary / tertiary), three sizes, optional leading/trailing icons, and a built-in loading spinner. Every value is a manhart-ui token, so it adapts to every theme the host app loads.
+
+Import:
+```tsx
+import { Button } from "manhart-ui";
+```
+
+Props:
+
+Extends `ButtonHTMLAttributes<HTMLButtonElement>`, so `onClick`, `type`,
+`aria-*`, `form`, and every native button attribute pass straight through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `"primary" \| "secondary" \| "tertiary" \| "accent"` | `"primary"` | Visual weight. |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Visual size. |
+| `iconLeft` | `ReactNode` | — | Node rendered before the label. |
+| `iconRight` | `ReactNode` | — | Node rendered after the label. |
+| `loading` | `boolean` | `false` | Hide the label, show a spinner, and disable the button. |
+| `disabled` | `boolean` | `false` | Native disabled state (also set implicitly by `loading`). |
+| `children` | `ReactNode` | — | The label. Optional — an icon-only button is valid. |
+| `className` | `string` | `""` | Extra class on the root for parent overrides. |
+
+Example:
+```tsx
+import { Button } from "manhart-ui";
+
+function SaveBar({ onSave, saving }: { onSave: () => void; saving: boolean }) {
+  return (
+    <div style={{ display: "flex", gap: "0.75rem" }}>
+      <Button variant="tertiary">Cancel</Button>
+      <Button variant="primary" loading={saving} onClick={onSave}>
+        Save changes
+      </Button>
+    </div>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- No default `type`: inside a `<form>` a Button submits. Pass `type="button"` for non-submit actions and `type="submit"` explicitly on the submit.
+- Interactive → **`"use client"`** in Next.js RSC.
+- **`loading` disables the button** — don't rely on `onClick` firing while loading.
+- **Icon-only buttons need an `aria-label`** — there's no text to name them.
+- It's always a `<button>`. To navigate, use **`TextLink`**, not a Button with an onClick router push.
+- `loading` sets `color: transparent`, so a colored icon inside a loading button still hides — the spinner is the only visible content.
+
+## Pill
+
+Use the `Pill` component from manhart-ui (already installed in this project).
+
+The single chip primitive, ported from manhart.io's `Pill.astro`. One component covers plain chips, stat `label`+`value` pairs, status chips, filter buttons, and links. Fully token-driven, so it adapts to every theme.
+
+Import:
+```tsx
+import { Pill } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLElement>`, so `onClick`, `aria-*`, `title`, etc. pass
+through to the rendered element.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `text` | `string` | — | Plain chip text. Alias for `children`. |
+| `label` | `string` | — | Stat label, e.g. `"Posts"` — pair with `value`. |
+| `value` | `string \| number` | — | Stat value, e.g. `23`. |
+| `valueKey` | `string` | — | Sets `data-stat-key` on the value span (live re-count hook). |
+| `icon` | `ReactNode` | — | Leading icon node. |
+| `variant` | `"default" \| "primary" \| "secondary" \| "tertiary"` | `"default"` | Visual weight. |
+| `tone` | `"neutral" \| "success" \| "warning" \| "error"` | `"neutral"` | Status colour (Shipped / Pending / Failed), the same tokens as `Alert`. Overrides the variant's colours; tone chips don't hover-restyle. |
+| `size` | `"small" \| "medium"` | `"small"` | Visual size. |
+| `interactive` | `boolean` | `true` | When `false`, renders a static, non-hoverable chip (stats, status). |
+| `selected` | `boolean` | `false` | Filled/active state — selected filter or active status. |
+| `href` | `string` | — | Renders the pill as an `<a>`. |
+| `external` | `boolean` | `false` | Open the link in a new tab (adds `target="_blank"` + `rel`). |
+| `as` | `"span" \| "a" \| "button"` | `"span"` | Element override. `href` always wins to `"a"`. |
+| `children` | `ReactNode` | — | Same as `text`. |
+| `className` | `string` | `""` | Extra class on the root. |
+
+Example:
+```tsx
+import { Pill } from "manhart-ui";
+
+function PostCardMeta({ tags, active, onToggle }: {
+  tags: string[]; active: string | null; onToggle: (t: string) => void;
+}) {
+  return (
+    <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+      <Pill label="Posts" value={23} interactive={false} />
+      <Pill tone="success" interactive={false}>Published</Pill>
+      {tags.map((t) => (
+        <Pill
+          key={t}
+          as="button"
+          text={t}
+          selected={t === active}
+          onClick={() => onToggle(t)}
+        />
+      ))}
+    </div>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- **Renamed from `Badge` in 0.47.0** (props unchanged): `Badge` → `Pill`, `BadgeProps` / `BadgeVariant` / `BadgeSize` / `BadgeTone` → `Pill*`, classes `mui-badge*` → `mui-pill*`.
+- Interactive (`onClick`, `href` with a client router) → **`"use client"`** in Next.js RSC.
+- **A clickable `span` isn't accessible** — use `as="button"` or `href`, not an `onClick` on the default span.
+- **`href` overrides `as`** — passing both `as="button"` and `href` still renders an `<a>`.
+- `text` and `children` are the same slot (`text` wins); don't pass both.
+- Hover styling is suppressed for `interactive={false}` and for icon-only chips — a static stat pill intentionally won't react to the pointer.
+- Small `text` is auto-UPPERCASED + letter-spaced; pre-formatted casing will be overridden at `size="small"`.
+- Status colour is `tone`, not `variant` (`variant` is visual weight only). Pair a tone with readable text: colour alone doesn't carry meaning, and the metal theme renders every tone in its single red. Use `Alert` when the status itself is the message.
+
+## Card
+
+Use the `Card` component from manhart-ui (already installed in this project).
+
+The shared surface primitive — a plain, token-driven container with a background, border, radius and padding. Renders as a `<div>` by default, or an `<a>` when `href` is set. Intentionally generic: titles, tags, imagery and stats compose inside via `children`.
+
+Import:
+```tsx
+import { Card } from "manhart-ui";
+```
+
+Props:
+
+`CardProps` extends the native element attributes, so any `HTMLAttributes`
+(`onClick`, `style`, `id`, `aria-*`) pass straight through. When `href` is set,
+`target` / `rel` / `download` are also accepted.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `"default" \| "interactive"` | `"default"` | `interactive` adds hover elevation. Implied whenever `href` is set. |
+| `href` | `string` | — | When set, the card renders as an `<a>` (and becomes interactive). |
+| `children` | `ReactNode` | — | Card content — composed by you. |
+| `className` | `string` | — | Extra class on the root for parent overrides. |
+| `target` / `rel` / `download` | anchor attrs | — | Forwarded only when `href` is set. |
+
+Example:
+```tsx
+import { Card, Pill } from "manhart-ui";
+
+interface Artist { id: string; name: string; avatar: string; city: string }
+
+// Static panel.
+function StatPanel() {
+  return (
+    <Card>
+      <h3>Monthly visitors</h3>
+      <p className="stat">12,480</p>
+    </Card>
+  );
+}
+
+// Navigational tile — anchor card with hover elevation.
+function ArtistCard({ artist }: { artist: Artist }) {
+  return (
+    <Card href={`/artist/${artist.id}`}>
+      <img src={artist.avatar} alt="" />
+      <h3>{artist.name}</h3>
+      <Pill>{artist.city}</Pill>
+    </Card>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Interactive (`onClick`) → **`"use client"`** in Next.js RSC.
+- A `<div>` card with `onClick` is **not accessible** — no focus, no keyboard, no role. Use `href`, or add `role`/`tabIndex`/key handling.
+- `target` / `rel` / `download` are only forwarded on anchor cards; they're dropped on a `<div>` card.
+- `variant="default"` is ignored when `href` is set — a link card is always interactive.
+- Padding is fixed at `--space-5`. For edge-to-edge media, offset it in your child layout (e.g. negative margins) rather than fighting the class.
+- Card does not clip (`overflow` is visible), so a `Select` / `Dropdown` menu opened inside it overflows the card correctly. Don't add `overflow: hidden` to a card that contains one.
+
+## Input
+
+Use the `Input` component from manhart-ui (already installed in this project).
+
+The shared text-field primitive — a single-line `<input>` with a token-driven border, background and focus treatment ported from manhart.io's form fields. A thin wrapper over the native element: every `<input>` attribute passes through, plus `size` and an `invalid` flag. Put it in a `FormGroup` with a `Label`; the group renders the hint / error below it.
+
+Import:
+```tsx
+import { Input } from "manhart-ui";
+```
+
+Props:
+
+`InputProps` extends `InputHTMLAttributes<HTMLInputElement>` (minus the native
+numeric `size`), so every native input prop (`value`, `onChange`,
+`placeholder`, `disabled`, `readOnly`, `required`, `name`, `type`, `min`,
+`max`, `pattern`, `ref`…) passes straight through. Additions:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | 40 / 52 / 64px tall (14 / 16 / 18px type). Matches `Select` and `Textarea` at the same size. |
+| `invalid` | `boolean` | `false` | Red border + faint red tint; sets `aria-invalid`. Automatic inside a `FormGroup` with `error`. |
+| `type` | `string` | `"text"` | Native input type. Defaulted to `"text"`. |
+| `className` | `string` | — | Extra class on the input for parent overrides. |
+
+Example:
+```tsx
+import { FormGroup, Label, Input } from "manhart-ui";
+
+interface EmailFieldProps { value: string; onChange: (value: string) => void; error?: string }
+
+function EmailField({ value, onChange, error }: EmailFieldProps) {
+  return (
+    <FormGroup hint="We never share it." error={error}>
+      <Label htmlFor="email" required>Email</Label>
+      <Input
+        id="email"
+        type="email"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder="you@example.com"
+      />
+    </FormGroup>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Controlled inputs (`value` + `onChange`) → **`"use client"`** in Next.js RSC.
+- Show errors with **`<FormGroup error="…">`**, not your own `<p>` — the group places it under the field, turns the field red, and wires `aria-describedby`.
+- **`invalid` / `error` are visual + ARIA only** — they don't block submission or validate. Drive them from your own validation state.
+- `size` is the visual size (`"small" | "medium" | "large"`), not the native character-width attribute.
+- Use the same `size` on every field in a form; mixing sizes in one form looks broken.
+- *Filled* styling keys off `:placeholder-shown`, so the "has content" border only shows when a `placeholder` is present.
+
+## Textarea
+
+Use the `Textarea` component from manhart-ui (already installed in this project).
+
+The multi-line sibling of `Input` — a native `<textarea>` with the same border, focus, invalid and size treatment, so the two sit together in a form without drift. Every `<textarea>` attribute passes through.
+
+Import:
+```tsx
+import { Textarea } from "manhart-ui";
+```
+
+Props:
+
+Extends `TextareaHTMLAttributes<HTMLTextAreaElement>` — `value`, `onChange`,
+`placeholder`, `maxLength`, `name`, `ref`… pass through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `rows` | `number` | `3` | Visible text rows (initial height). |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Padding + type matching `Input` at the same size. |
+| `invalid` | `boolean` | `false` | Red border + tint; sets `aria-invalid`. Automatic inside a `FormGroup` with `error`. |
+
+Example:
+```tsx
+import { FormGroup, Label, Textarea } from "manhart-ui";
+
+<FormGroup hint="A sentence or two.">
+  <Label htmlFor="bio">Bio</Label>
+  <Textarea id="bio" rows={4} value={bio} onChange={(e) => setBio(e.target.value)} />
+</FormGroup>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Height comes from `rows` (plus user resize), not `size` — `size` only sets padding and type.
+- Show errors with `<FormGroup error="…">`, not a hand-rolled message.
+- Controlled usage → `"use client"` in Next.js RSC.
+
+## Label
+
+Use the `Label` component from manhart-ui (already installed in this project).
+
+The form-field title — a native `<label>` in the secondary text colour, with an optional required asterisk. Goes first inside a `FormGroup`, above the field.
+
+Import:
+```tsx
+import { Label } from "manhart-ui";
+```
+
+Props:
+
+Extends `LabelHTMLAttributes<HTMLLabelElement>` (`htmlFor`, `id`, …).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `required` | `boolean` | `false` | Appends a red ` *`. Visual only. |
+
+Example:
+```tsx
+import { FormGroup, Label, Input } from "manhart-ui";
+
+<FormGroup>
+  <Label htmlFor="name" required>Name</Label>
+  <Input id="name" />
+</FormGroup>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Always pair `htmlFor` with the field's `id`, or the field has no accessible name.
+- `required` only draws the asterisk; validate the field yourself and show the message with `<FormGroup error>` (no native `required` on inputs).
+
+## FormGroup
+
+Use the `FormGroup` component from manhart-ui (already installed in this project).
+
+The labelled form row. Stacks a `Label`, one field, and an optional hint or error message under the field, with fixed spacing. Passing `error` turns the field red and wires the message to it via `aria-describedby` — no extra props on the field.
+
+Import:
+```tsx
+import { FormGroup } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `hint` | `ReactNode` | — | Helper text under the field. |
+| `error` | `ReactNode` | — | Error text under the field; replaces `hint` and marks the field invalid. |
+
+Example:
+```tsx
+import { FormGroup, Label, Input } from "manhart-ui";
+
+<FormGroup hint="Letters, numbers and dashes." error={usernameTaken ? "That username is taken." : undefined}>
+  <Label htmlFor="username" required>Username</Label>
+  <Input id="username" value={username} onChange={(e) => setUsername(e.target.value)} />
+</FormGroup>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Pass error text via `error`; don't render your own error element and don't also set `invalid` on the field.
+- Exactly one field per `FormGroup`; with two, both get marked invalid and described by the same message.
+- Keep `error` `undefined` when valid — an empty string still counts as an error.
+- Put `noValidate` on the `<form>` when you validate yourself; otherwise the browser's `required` / `type="email"` popups block submit before your `error`s render.
+- Works around `Checkbox` and `RadioGroup` too: `error` marks them invalid and describes them.
+
+## ThemeToggle
+
+Use the `ThemeToggle` component from manhart-ui (already installed in this project).
+
+A button that cycles the document through themes by setting `data-theme` on `<html>` and persisting the choice to `localStorage`. Ships with the theme helpers (`applyTheme`, `getStoredTheme`, constants) so apps can apply the stored theme before hydration and avoid a flash.
+
+Import:
+```tsx
+import { ThemeToggle } from "manhart-ui";
+```
+
+Props:
+
+Extends `ButtonHTMLAttributes<HTMLButtonElement>` minus `onClick` and `type`
+(always `type="button"`, click always cycles). Rest is spread on the
+`<button>` after `aria-label`, so `aria-label` is overridable.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `themes` | `ThemeOption[]` | `MANHART_THEMES` | Cycle order. `{ name, label }[]`. |
+| `defaultTheme` | `string` | `DEFAULT_THEME` (`"dark"`) | Used when nothing valid is stored; also the SSR/first-render theme. |
+| `storageKey` | `string` | `THEME_STORAGE_KEY` (`"manhart-theme"`) | localStorage key. |
+| `onThemeChange` | `(theme: string) => void` | — | Receives the new theme **name** (not an event) after each click. |
+| `renderLabel` | `(theme: ThemeOption) => ReactNode` | — | Custom content for the active theme; wins over `icons`. |
+| `icons` | `Record<string, ReactNode>` | — | Theme name → glyph; shows the active icon instead of the label. Pass `MANHART_THEME_ICONS` for the default set. |
+| `className` | `string` | `""` | Appended to `mui-theme-toggle`. |
+
+Example:
+```tsx
+"use client";
+import { ThemeToggle, MANHART_THEME_ICONS } from "manhart-ui";
+
+export function Header() {
+  return (
+    <header>
+      <ThemeToggle
+        icons={MANHART_THEME_ICONS}
+        onThemeChange={(name) => console.log("theme", name)}
+      />
+    </header>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Without the inline `<head>` theme script (README quick start), pages first paint in light (`:root`) then jump to the stored theme — a flash.
+- `DEFAULT_THEME` is `"dark"` but CSS with no `data-theme` is light; don't assume they agree.
+- No `onClick`/`value` props: you can't control the theme from outside; use `applyTheme` for custom UIs.
+- `onThemeChange` receives the theme name string, not an event.
+- If you change `storageKey`/`defaultTheme`, pass the same values to `getStoredTheme`/your head script.
+- `getStoredTheme` may return a stale/unknown name; validate it if your `themes` differ.
+- In Next.js RSC, render it from a `"use client"` boundary.
+
+## Modal
+
+Use the `Modal` component from manhart-ui (already installed in this project).
+
+A headless, dependency-free dialog primitive. Renders a scrim-backed panel into a portal on `document.body`, with backdrop-click, Escape, focus and body-scroll handling built in. Every value is a manhart-ui token, so it adapts to every theme. App content composes inside via `children`.
+
+Import:
+```tsx
+import { Modal } from "manhart-ui";
+```
+
+Props:
+
+`ModalProps` also spreads the remaining `HTMLAttributes<HTMLDivElement>` onto the
+panel (the `role="dialog"` element), so `id`, `data-*`, `style`, etc. pass through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `open` | `boolean` | — | Controls visibility. When `false`, the component renders `null`. |
+| `onClose` | `() => void` | — | Called on backdrop click, Escape, and the header close button. You own `open`. |
+| `title` | `ReactNode` | — | Optional header title. When set, a header row + close button render and the panel is `aria-labelledby` it. |
+| `children` | `ReactNode` | — | Panel body content. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Max-width of the panel. |
+| `closeOnBackdrop` | `boolean` | `true` | Whether clicking the scrim calls `onClose`. |
+| `closeOnEscape` | `boolean` | `true` | Whether pressing Escape calls `onClose`. |
+| `footer` | `ReactNode` | — | Action row under the body, right-aligned with `--space-2` gaps (e.g. Cancel + Confirm `Button`s). |
+| `className` | `string` | — | Extra class on the panel for parent overrides. |
+
+Example:
+```tsx
+"use client";
+import { useState } from "react";
+import { Modal, Button } from "manhart-ui";
+
+function DeleteDialog() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Delete…</Button>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Delete project?"
+        size="sm"
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="primary" onClick={() => setOpen(false)}>Delete</Button>
+          </>
+        }
+      >
+        <p>This can't be undone.</p>
+      </Modal>
+    </>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Interactive + portal → **`"use client"`** in Next.js RSC.
+- **Controlled, not self-closing:** forgetting to flip `open` to `false` in `onClose` leaves it stuck open.
+- Put action buttons in **`footer`**, not at the end of `children`, so spacing and alignment match every other dialog — and so they stay visible when a long body scrolls.
+- **Forms:** the footer sits outside your `<form>`, so give the form an `id` and the submit button `type="submit" form="that-id"`. Enter in a field still submits. Don't wrap the whole Modal in the `<form>`: the portal moves it out.
+- `children` render inside a `.mui-modal__body` wrapper (the scroll container). A `Select` inside it opens its menu upward when there's no room below.
+- A **title-less** modal has no accessible name; add `aria-label` via `...rest`.
+- The close button only exists **when `title` is set** — for a title-less modal, provide your own close affordance (backdrop/Escape still work).
+- The scrim is a hardcoded `rgba(0,0,0,0.6)` and does not retheme.
+
+## Dropdown
+
+Use the `Dropdown` component from manhart-ui (already installed in this project).
+
+A menu primitive: a trigger button toggles an absolutely-positioned popover of selectable items. Dependency-free — open state, outside-click/Escape dismissal and arrow-key navigation are handled internally. Every value is a manhart-ui token, so it adapts to every theme.
+
+Import:
+```tsx
+import { Dropdown } from "manhart-ui";
+```
+
+Props:
+
+`DropdownProps` also spreads the remaining `HTMLAttributes<HTMLDivElement>` onto
+the root `<div>`, so `id`, `data-*`, `style`, etc. pass through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `DropdownItem[]` | — | The menu options. |
+| `value` | `string` | — | The selected item's `value`. Marks the matching row checked and seeds the default trigger label. |
+| `onSelect` | `(value: string) => void` | — | Fired when a (non-disabled) item is chosen; the menu then closes. |
+| `trigger` | `ReactNode` | — | Custom trigger content. Overrides the derived label. |
+| `label` | `ReactNode` | — | Fallback trigger label when no item is active and no `trigger` is given. |
+| `align` | `"start" \| "end"` | `"start"` | Which edge the menu aligns to (left vs. right). |
+| `children` | `ReactNode` | — | Accepted by the prop type but **not rendered** — menu content comes from `items`. |
+| `className` | `string` | — | Extra class on the root for parent overrides. |
+
+### `DropdownItem`
+
+| Field | Type | Notes |
+|---|---|---|
+| `value` | `string` | Unique key + the value passed to `onSelect`. |
+| `label` | `ReactNode` | Row content; also used as the trigger label when active. |
+| `disabled` | `boolean?` | Non-selectable, skipped by keyboard nav. |
+
+Example:
+```tsx
+"use client";
+import { useState } from "react";
+import { Dropdown, type DropdownItem } from "manhart-ui";
+
+const items: DropdownItem[] = [
+  { value: "recent", label: "Most recent" },
+  { value: "popular", label: "Most popular" },
+  { value: "az", label: "A → Z" },
+  { value: "archived", label: "Archived", disabled: true },
+];
+
+function SortMenu() {
+  const [sort, setSort] = useState("recent");
+  return (
+    <Dropdown items={items} value={sort} onSelect={setSort} align="end" label="Sort" />
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Interactive → **`"use client"`** in Next.js RSC.
+- **`children` is ignored** — put options in `items`, not between the tags.
+- **Absolutely positioned, not portaled:** the menu lives inside the root, so a clipping ancestor (`overflow: hidden`, a `transform`) can crop it. Use **`Modal`** or give the menu room if that bites.
+- **Single-select semantics only** (`menuitemradio`); there's no multi-select or grouping.
+- Opening does not auto-focus the menu; keyboard users Tab in before arrowing.
+- The trigger label falls back to literal `"Select"` when `trigger`, the active item, and `label` are all absent.
+
+## Select
+
+Use the `Select` component from manhart-ui (already installed in this project).
+
+The single-choice form field. A field that looks exactly like `Input` opens a token-styled listbox (not the OS menu). `onChange` receives the **value string**, not an event. Keyboard and screen-reader behavior follow the ARIA select-only combobox pattern.
+
+Import:
+```tsx
+import { Select } from "manhart-ui";
+```
+
+Props:
+
+Other props (`id`, `disabled`, `aria-*`, `onBlur`, …) go to the trigger
+`<button>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `options` | `SelectOption[]` | — | `{ value: string; label: string; disabled?: boolean }[]`. |
+| `value` | `string` | — | Controlled value. Use `""` for "nothing selected". |
+| `defaultValue` | `string` | — | Uncontrolled initial value. |
+| `onChange` | `(value: string) => void` | — | Fires with the picked option's `value` (only when it changes). |
+| `placeholder` | `string` | — | Shown (dimmed) while no option matches `value`. |
+| `name` | `string` | — | Submits the value with a `<form>` via a hidden input. |
+| `required` | `boolean` | — | Sets `aria-required`. Does **not** block native form submit. |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | 40 / 52 / 64px, matching `Input`. |
+| `invalid` | `boolean` | `false` | Red border; automatic inside a `FormGroup` with `error`. |
+
+Example:
+```tsx
+import { FormGroup, Label, Select } from "manhart-ui";
+
+const [role, setRole] = useState("");
+
+<FormGroup error={submitted && !role ? "Pick a role." : undefined}>
+  <Label htmlFor="role" required>Role</Label>
+  <Select
+    id="role"
+    name="role"
+    placeholder="Select a role"
+    value={role}
+    onChange={setRole}
+    options={[
+      { value: "design", label: "Design" },
+      { value: "eng", label: "Engineering" },
+    ]}
+  />
+</FormGroup>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `onChange` gets the value string: `onChange={setRole}` — NOT `(e) => setRole(e.target.value)`.
+- There are no `<option>` children; pass `options={[{ value, label }]}`.
+- `required` is ARIA only; validate yourself and show the message with `<FormGroup error>`.
+- The menu is absolutely positioned; an ancestor with `overflow: hidden` will clip it.
+- Controlled usage → `"use client"` in Next.js RSC.
+
+## Tabs
+
+Use the `Tabs` component from manhart-ui (already installed in this project).
+
+The shared tablist primitive — an accessible, roving-tabindex row (or column) of tabs. It owns the tablist, not the panels: you render content from the active value surfaced via `onChange`. Horizontal or vertical, controlled or uncontrolled, fully token-driven.
+
+Import:
+```tsx
+import { Tabs } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>` (minus the keys below and `onChange`);
+extra props spread onto the root `role="tablist"` div.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `tabs` | `TabItem[]` | — | The tabs to render, in order. Required. |
+| `value` | `string` | — | Controlled active value. When set, the component does not manage its own state. |
+| `defaultValue` | `string` | first tab's `value` | Initial active value in uncontrolled mode. |
+| `onChange` | `(value: string) => void` | — | Fired whenever a tab is selected (click or keyboard). |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Lays the tablist out as a row or a column; also swaps the arrow-key axis. |
+| `className` | `string` | `""` | Extra class on the root for parent overrides. |
+
+### `TabItem`
+
+| Field | Type | Notes |
+|---|---|---|
+| `value` | `string` | Stable identity; the string passed to `onChange` and compared against `value` / `defaultValue`. |
+| `label` | `ReactNode` | The tab's visible content (text, or text + icon). |
+| `disabled` | `boolean?` | Renders the tab non-interactive and skips it in arrow-key navigation. |
+
+Example:
+```tsx
+import { useState, type ReactNode } from "react";
+import { Tabs } from "manhart-ui";
+
+// Your panels.
+declare function Overview(): ReactNode;
+declare function Activity(): ReactNode;
+
+const tabs = [
+  { value: "overview", label: "Overview" },
+  { value: "activity", label: "Activity" },
+  { value: "files", label: "Files", disabled: true },
+];
+
+function DetailView() {
+  const [tab, setTab] = useState("overview");
+  return (
+    <>
+      <Tabs tabs={tabs} value={tab} onChange={setTab} />
+      <section role="tabpanel">
+        {tab === "overview" && <Overview />}
+        {tab === "activity" && <Activity />}
+      </section>
+    </>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Interactive → **`"use client"`** in Next.js RSC.
+- **Automatic activation:** arrow keys select as they move focus. If a tab does expensive work on selection, debounce in your handler or gate on a commit step.
+- **`value` compares by string.** Duplicate `value`s collide; keep them unique.
+- An all-`disabled` `tabs` array leaves nothing focusable — keyboard nav no-ops.
+- No panel is rendered — forgetting to switch content on `onChange` yields tabs that visibly move but change nothing.
+
+## TextLink
+
+Use the `TextLink` component from manhart-ui (already installed in this project).
+
+The shared inline link primitive, matching manhart.io's `.internal-link`: a tertiary-coloured link with an animated underline that thickens and darkens on hover/active while the text shifts tertiary → primary. It's a plain `<a>`, so every native anchor attribute passes straight through.
+
+Import:
+```tsx
+import { TextLink } from "manhart-ui";
+```
+
+Props:
+
+Extends `AnchorHTMLAttributes<HTMLAnchorElement>` — `href`, `target`, `rel`,
+`onClick`, `aria-*`, etc. all pass through to the underlying `<a>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `active` | `boolean` | `false` | Marks the current/selected link — applies the hover treatment and sets `aria-current="page"`. |
+| `size` | `"small" \| "medium" \| "large"` | — | Type-scale size. Omit to inherit the surrounding font-size. |
+| `arrow` | `boolean` | `false` | Add a trailing arrow glyph that slides on hover. |
+| `arrowDirection` | `"right" \| "up-right"` | `"right"` | Which arrow — `→` (same page) or `↗` (external / new context). |
+| `className` | `string` | — | Extra class on the anchor for parent overrides. |
+| `children` | `ReactNode` | — | Link text. |
+
+Example:
+```tsx
+import { TextLink } from "manhart-ui";
+
+function Nav({ pathname }: { pathname: string }) {
+  return (
+    <nav>
+      <TextLink size="medium" href="/" active={pathname === "/"}>
+        Home
+      </TextLink>
+      <TextLink size="medium" href="/work" active={pathname === "/work"}>
+        Work
+      </TextLink>
+      <TextLink size="medium" href="https://github.com/manhart" target="_blank"
+        rel="noopener" arrow arrowDirection="up-right">
+        GitHub
+      </TextLink>
+    </nav>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Has an `onClick`/interactive surface → **`"use client"`** in Next.js RSC if you attach handlers.
+- **No `href` → not keyboard-focusable.** For a button-like action, prefer **`Button`**; use `TextLink` for real navigation.
+- Omitting `size` inherits the parent font-size **on purpose** — set it only when you want to break from the surrounding scale.
+- The arrow is `aria-hidden`; `arrowDirection="up-right"` is a visual hint, not an accessible "opens in new tab" announcement. Add `rel="noopener"` + context yourself for external links.
+- `active` is cosmetic + `aria-current`; it does not stop navigation or change `href`.
+
+## Progress
+
+Use the `Progress` component from manhart-ui (already installed in this project).
+
+A slim meter: a pill track with a fill whose width is `value / max` as a percentage. `value` is clamped to `0…max`. Omit `value` for an indeterminate bar — a segment sweeps the track. No built-in text.
+
+Import:
+```tsx
+import { Progress } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>`; extra props (`id`, `style`,
+`aria-*`, …) go to the outer `role="progressbar"` `<div>` and are spread last,
+so they can override the ARIA attributes below.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `number` | — | Current amount, clamped to `[0, max]`. Omit (or `undefined`) for indeterminate. |
+| `max` | `number` | `100` | Upper bound. `max <= 0` renders an empty fill. Ignored when indeterminate. |
+| `label` | `string` | — | Becomes `aria-label`. |
+| `className` | `string` | `""` | Appended to `mui-progress`. |
+
+Example:
+```tsx
+import { Progress } from "manhart-ui";
+
+<>
+  <div>
+    <p>Step {step} of 5</p>
+    <Progress value={step} max={5} label="Onboarding progress" />
+  </div>
+
+  {/* Unknown duration: omit value. */}
+  <Progress label="Connecting" />
+</>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- There's no `indeterminate` prop — omit `value`. `value={0}` is a determinate, empty bar.
+- `value` is in units of `max`, not a percentage unless `max` is 100.
+- No visible label; `label` is screen-reader only.
+- Size/color via tokens only; don't override `.mui-progress*` classes.
+
+## AppBar
+
+Use the `AppBar` component from manhart-ui (already installed in this project).
+
+The sticky site header. Three zones — `brand` (left), `links` (inline nav), `actions` (right) — plus a hamburger that opens a full-screen overlay menu at ≤768px. Links are passed as data (`links={[{ label, href }]}`), not children. The overlay locks body scroll, traps focus, and closes on Escape, backdrop click, or link click.
+
+Import:
+```tsx
+import { AppBar } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLElement>` (`id`, `className`, `style`, `aria-*`, …);
+spread onto the root `<header>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `brand` | `ReactNode` | — | Logo / wordmark, left side. Not rendered when `null`/`undefined`. |
+| `links` | `AppBarLink[]` | `[]` | `{ label: ReactNode; href: string; active?: boolean; external?: boolean }[]`. Rendered in the desktop row and the mobile overlay. |
+| `actions` | `ReactNode` | — | Trailing content (e.g. `ThemeToggle`). Also rendered at the bottom of the mobile overlay. |
+
+`AppBarLink`: `active` sets `aria-current="page"` (highlighted); `external`
+adds `target="_blank" rel="noopener noreferrer"`.
+
+Example:
+```tsx
+import { AppBar, ThemeToggle } from "manhart-ui";
+
+<AppBar
+  brand={<a href="/">manhart</a>}
+  links={[
+    { label: "Coding", href: "/coding", active: true },
+    { label: "Words", href: "/words" },
+    { label: "GitHub", href: "https://github.com/manhart", external: true },
+  ]}
+  actions={<ThemeToggle />}
+/>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Pass nav as `links={[{ label, href }]}`; AppBar takes no `children` for nav.
+- Mark the current page with `active: true`; the bar doesn't read the URL.
+- Links are plain `<a href>` — no router `Link` integration; client-side routing needs a click handler upstream or full navigation.
+- Without `links`, there is no hamburger, so `actions` are the only thing on mobile.
+- Link `href`s are used as React keys; keep them unique.
+- Uses state/effects → `"use client"` in Next.js RSC.
+- Style via tokens; don't override `.mui-app-bar*` classes.
+
+## TableOfContents
+
+Use the `TableOfContents` component from manhart-ui (already installed in this project).
+
+Scroll-spy in-page navigation. Takes explicit `items` or auto-collects elements matching `selector` (default `[data-toc-title]`) that have an `id`, highlights the section in view via IntersectionObserver, and smooth-scrolls on click. Renders `null` when there are no items. Positioning is the layout's job.
+
+Import:
+```tsx
+import { TableOfContents } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLElement>`; spread onto the root `<nav>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `TocItem[]` | — | `{ id: string; label: string }[]`. Omit to auto-collect from the DOM. Updates when it changes. |
+| `selector` | `string` | `"[data-toc-title]"` | CSS selector for auto-collection (only when `items` is omitted). |
+| `rootMargin` | `string` | `"-20% 0px -60% 0px"` | IntersectionObserver `rootMargin` for active-section detection. |
+| `smooth` | `boolean` | `true` | Smooth vs instant scroll on click. |
+| `ariaLabel` | `string` | `"Table of contents"` | `aria-label` of the `<nav>`. |
+
+Example:
+```tsx
+import { ContentLayout, TableOfContents } from "manhart-ui";
+
+<ContentLayout sidebar={<TableOfContents smooth />} stickyLeft>
+  <h2 id="install" data-toc-title="Install">Installation</h2>
+  <p>…</p>
+  <h2 id="usage" data-toc-title="Usage">Using the kit</h2>
+  <p>…</p>
+</ContentLayout>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Auto-collected targets need an `id`; `data-toc-title` alone is silently skipped.
+- Default selector is `[data-toc-title]`, not `h2`; pass `selector="h2[id]"` to collect plain headings.
+- A last section too short to scroll into the band is only active after clicking it; widen `rootMargin`'s bottom if it should activate on scroll.
+- It is not sticky by itself; put it in a sticky container.
+- Sticky header covering targets? Add `scroll-margin-top` to the headings.
+- Uses effects → `"use client"` in Next.js RSC.
+- Style via tokens; don't override `.mui-toc*` classes.
+
+## ContentLayout
+
+Use the `ContentLayout` component from manhart-ui (already installed in this project).
+
+The page-body shell. `variant="split"` (default) puts a `sidebar` rail beside the `children` column with flex ratios (default 1:2) and an optional sticky rail; `variant="prose"` renders one centered column capped to a reading measure. Split collapses to a single column at ≤48rem.
+
+Import:
+```tsx
+import { ContentLayout } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>`; spread onto the root `<div>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `"split" \| "prose"` | `"split"` | Sidebar + content, or a single centered column. |
+| `sidebar` | `ReactNode` | — | Left-rail content. Split only. |
+| `leftRatio` | `number` | `1` | Sidebar flex-grow (`flex: <n> 1 0`). Split only. |
+| `rightRatio` | `number` | `2` | Content flex-grow. Split only. |
+| `stickyLeft` | `boolean` | `false` | Sidebar sticks while content scrolls. Split only. |
+| `maxWidth` | `"narrow" \| "standard" \| "medium" \| "wide"` (`ProseWidth`) | `"standard"` | Prose column cap: 48ch / 68ch / 90ch / `--container-lg`. Prose only. |
+| `children` | `ReactNode` | — | Main content. |
+
+Example:
+```tsx
+import type { CSSProperties } from "react";
+import { ContentLayout, TableOfContents } from "manhart-ui";
+
+<ContentLayout
+  sidebar={<TableOfContents />}
+  stickyLeft
+  leftRatio={1}
+  rightRatio={3}
+  style={{ "--mui-content-sticky-top": "5rem" } as CSSProperties}
+>
+  <article>
+    <h2 id="intro" data-toc-title="Intro">Introduction</h2>
+    <p>…</p>
+  </article>
+</ContentLayout>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Prose width is `maxWidth="narrow|standard|medium|wide"`, not a CSS length.
+- `sidebar` is a prop, not the first child; `children` is always the main column.
+- Ratios are flex-grow numbers (`leftRatio={1} rightRatio={3}`), not percentages.
+- Sticky only works if no ancestor has `overflow: hidden/auto`.
+- No padding is added; provide page gutters yourself.
+- Style via tokens / `--mui-content-sticky-top`; don't override `.mui-content*` classes.
+
+## Sidebar
+
+Use the `Sidebar` component from manhart-ui (already installed in this project).
+
+The shared vertical navigation shell. A bordered panel with optional pinned header and footer and a scrolling, grouped nav body. Routing-agnostic: compose it from `SidebarGroup` + `SidebarItem`, where the item is polymorphic (`as`), so you drop in a router `Link` or a plain anchor. Token-driven.
+
+Import:
+```tsx
+import { Sidebar } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLElement>`; extra props spread onto the root
+`<aside>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `header` | `ReactNode` | — | Region pinned at the top (brand, actions, a ThemeToggle). Omitted entirely when nullish. |
+| `footer` | `ReactNode` | — | Region pinned at the bottom (version, links, credits), above a full-bleed top divider. Omitted when nullish. |
+| `navLabel` | `string` | `"Sidebar"` | Accessible name for the `<nav>` landmark. |
+| `children` | `ReactNode` | — | The grouped nav content — `SidebarGroup` / `SidebarItem`. |
+| `className` | `string` | `""` | Extra class on the root `<aside>`. |
+
+### `SidebarGroupProps`
+
+Extends `HTMLAttributes<HTMLDivElement>` (minus `title`).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `ReactNode` | — | Optional uppercase section label, rendered above the items. |
+| `children` | `ReactNode` | — | The group's `SidebarItem`s. |
+| `className` | `string` | `""` | Extra class on the group. |
+
+### `SidebarItemProps`
+
+Also accepts arbitrary extra props (`Record<string, unknown>`) — `href`, `to`,
+`onClick`, etc. — spread onto the rendered element.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `as` | `ElementType` | `"a"` | Element/component to render. Pass a router `Link` here. |
+| `active` | `boolean` | `false` | Marks the item current — active highlight + `aria-current="page"`. |
+| `icon` | `ReactNode` | — | Optional leading glyph. |
+| `children` | `ReactNode` | — | The item's label. |
+| `className` | `string` | `""` | Extra class on the item. |
+
+Example:
+```tsx
+import { Sidebar, SidebarGroup, SidebarItem } from "manhart-ui";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+
+// Your app's brand mark and icon.
+declare function Brand(): ReactNode;
+declare function HomeIcon(): ReactNode;
+
+function AppNav() {
+  const path = usePathname();
+  return (
+    <Sidebar
+      navLabel="Main"
+      header={<Brand />}
+      footer={<span>v2.4.0</span>}
+      style={{ height: "100vh" }}
+    >
+      <SidebarGroup title="Overview">
+        <SidebarItem as={Link} href="/" active={path === "/"} icon={<HomeIcon />}>
+          Home
+        </SidebarItem>
+        <SidebarItem as={Link} href="/stats" active={path === "/stats"}>
+          Stats
+        </SidebarItem>
+      </SidebarGroup>
+      <SidebarGroup title="Account">
+        <SidebarItem as={Link} href="/settings" active={path === "/settings"}>
+          Settings
+        </SidebarItem>
+      </SidebarGroup>
+    </Sidebar>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Interactive (polymorphic links, router `Link`) → **`"use client"`** in Next.js RSC when the `as` target needs it.
+- **Pinning needs a bounded height.** Without one from your layout, the header and footer don't pin and the whole shell grows — nothing scrolls.
+- **`active` is yours to compute.** Sidebar does no route matching; derive `active` from the current path and pass it per item.
+- **`as` must forward `className`.** The component passes `className` to the rendered element; a custom component that drops it loses all item styling.
+- Give each `<nav>` a distinct `navLabel` when a page has more than one sidebar, so the landmarks are distinguishable.
+
+## Skeleton
+
+Use the `Skeleton` component from manhart-ui (already installed in this project).
+
+A shimmering placeholder block shown in place of content while it loads. Size it to match the content it stands in for. Always `aria-hidden`.
+
+Import:
+```tsx
+import { Skeleton } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLSpanElement>` (minus the props below); rest is
+spread on the `<span>`. `style` is merged after the sizing styles, so it wins.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `width` | `number \| string` | — | Inline `width` (numbers = px). Unset → fills the line (it's `display: block`). |
+| `height` | `number \| string` | `1em` | Inline `height`. Unset → `1em`, one text line at the current font size. |
+| `radius` | `number \| string` | — | Inline `border-radius`; else `--radius-sm`. Ignored when `circle`. |
+| `circle` | `boolean` | `false` | `border-radius: 50%`. Give equal `width`/`height`. |
+| `className` | `string` | `""` | Appended to `mui-skeleton`. |
+
+Example:
+```tsx
+import { Skeleton } from "manhart-ui";
+
+<div aria-busy="true" style={{ display: "flex", gap: 12, alignItems: "center" }}>
+  <Skeleton circle width={40} height={40} />
+  <div style={{ flex: 1, display: "grid", gap: 8 }}>
+    <Skeleton height={14} width="60%" />
+    <Skeleton height={14} />
+  </div>
+</div>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Without `height` it's `1em` tall — fine for a text line; pass `height` for anything else (avatars, cards, thumbnails).
+- It's a block `<span>`; don't put it inside inline text expecting inline flow.
+- `circle` needs matching `width` and `height`, otherwise it's an ellipse.
+- Has no children; don't wrap content in it.
+
+## Media
+
+Use the `Media` component from manhart-ui (already installed in this project).
+
+The image/video primitive. Renders an `<img>` or a muted, looping, controls-free `<video>` inside a fixed-aspect frame with a surface-colored placeholder (no layout shift), fading in once loaded. Videos autoplay only while visible, are capped at 3 concurrent clips page-wide, and respect `prefers-reduced-motion`.
+
+Import:
+```tsx
+import { Media } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLElement>` (minus the props below); `className`,
+`style`, `id`, `data-*`, handlers go to the outer `<figure>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `src` | `string` | — | Required. Image or video URL. Ignored for video when `sources` is non-empty. |
+| `alt` | `string` | — | Required. `<img alt>`; for video becomes `aria-label`. |
+| `type` | `"image" \| "video"` | auto | Force the element kind. Auto: video if `sources` non-empty or `src` ends in `.mp4/.webm/.mov/.m4v/.ogv/.ogg` (query/hash allowed). |
+| `sources` | `{ src: string; type?: string }[]` | — | Video `<source>` list (for extension-less CDN URLs). Non-empty ⇒ video. |
+| `poster` | `string` | — | Video poster frame. Ignored for images. |
+| `aspectRatio` | `string \| number` | `"16 / 9"` | CSS `aspect-ratio` of the frame, e.g. `"4 / 3"`, `1`. |
+| `maxWidth` | `string` | `"100%"` | CSS `max-width` of the figure. |
+| `fit` | `MediaFit` = `"cover" \| "contain"` | `"cover"` | `object-fit` of the media inside the frame. |
+| `rounded` | `boolean` | `true` | `--radius-sm` frame corners. |
+| `caption` | `ReactNode` | — | Renders a centered `<figcaption>` below the frame. |
+
+Example:
+```tsx
+import { Media } from "manhart-ui";
+
+<Media
+  src="https://cdn.example.com/clips/demo"
+  type="video"
+  poster="/demo-poster.jpg"
+  alt="Dragging a card between columns"
+  aspectRatio="4 / 3"
+  maxWidth="640px"
+  caption="Drag-and-drop reordering"
+/>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Extension-less video URLs render as `<img>` unless you pass `type="video"` or `sources`.
+- `alt` is required even for videos.
+- There are no `controls`, `autoPlay`, or sound props; video is always muted and scheduler-driven.
+- Size via `aspectRatio` / `maxWidth`, not `width`/`height` on the media; `style` goes on the `<figure>`.
+- Don't override `.mui-media*` classes; theme via tokens.
+- Uses effects/refs → client component (`"use client"` in Next.js RSC).
+
+## Lightbox
+
+Use the `Lightbox` component from manhart-ui (already installed in this project).
+
+Click-to-zoom image. Renders a full-width thumbnail button; clicking opens the full image in a dark scrim overlay portalled to `document.body`. Self-contained — open state is internal, no props to control it.
+
+Import:
+```tsx
+import { Lightbox } from "manhart-ui";
+```
+
+Props:
+
+Extends `ButtonHTMLAttributes<HTMLButtonElement>` minus `onClick` and `type`;
+remaining props (`className`, `style`, `disabled`, `aria-*`…) go to the
+thumbnail `<button>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `src` | `string` | — | Required. Thumbnail image URL. |
+| `alt` | `string` | — | Required. Alt text for both images (it names the thumbnail button) and the dialog `aria-label`. |
+| `zoomSrc` | `string` | `src` | Larger image shown in the overlay. |
+| `caption` | `ReactNode` | — | Shown under the zoomed image only (not under the thumbnail). |
+
+Example:
+```tsx
+import { Lightbox } from "manhart-ui";
+
+<div style={{ maxWidth: 480 }}>
+  <Lightbox
+    src="/shots/dashboard-small.png"
+    zoomSrc="/shots/dashboard-full.png"
+    alt="Analytics dashboard with weekly traffic chart"
+    caption="Weekly traffic, broken down by source."
+  />
+</div>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Passing `onClick` or `type` is a type error — the button's click is owned by the component.
+- `caption` is not visible until opened; add your own caption under the thumbnail if needed.
+- Thumbnail is images only; for video use `Media`.
+- Body scroll lock writes inline `overflow` on `<body>`; don't fight it in CSS.
+- Don't override `.mui-lightbox*` classes; theme via tokens.
+- Uses state/portal → client component (`"use client"` in Next.js RSC).
+
+## Table
+
+Use the `Table` component from manhart-ui (already installed in this project).
+
+Ruled data tables. `DataTable` builds one from typed `columns` + `rows` — start there; it also does controlled sorting, checkbox row selection and skeleton loading rows. The primitives (`Table`, `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell`, `TableCell`) are thin wrappers over the native elements for layouts DataTable doesn't model. Rows are ruled with `--divider`, the header is a small uppercase tertiary label, body text is secondary.
+
+Import:
+```tsx
+import { DataTable, type DataTableColumn, type TableSort, Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from "manhart-ui";
+```
+
+Props:
+
+Plus every `TableProps` prop below (`size`, `maxHeight`, `stickyHeader`, `caption`) and `<table>` attributes such as `aria-label` — all passed to `Table`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `columns` | `DataTableColumn<T>[]` | — | Column definitions (below). |
+| `rows` | `T[]` | — | The data. |
+| `rowKey` | `keyof T \| (row, index) => Key` | index | Row identity — pass a unique field. |
+| `empty` | `ReactNode` | `"Nothing to show."` | Shown in one full-width row when `rows` is empty. |
+| `onRowClick` | `(row: T, index: number) => void` | — | Rows become interactive: hover, focusable, Enter / Space / click call it with the **row**. |
+| `isRowSelected` | `(row: T, index: number) => boolean` | — | Highlights matching rows; sets `aria-selected`. |
+| `sort` | `TableSort \| null` | — | Current sort, `{ key, direction: "asc" \| "desc" }` (controlled). Sets `aria-sort` on that column's header. Rows are **not** reordered for you. |
+| `onSortChange` | `(sort: TableSort \| null) => void` | — | A `sortable` header was activated. Cycles a column asc → desc → `null`; another column starts at asc. |
+| `selection` | `readonly Key[]` | — | Selected row keys (the `rowKey` values, controlled). Passing it adds a leading checkbox column. |
+| `onSelectionChange` | `(selection: Key[]) => void` | — | The next selection after a row checkbox or the select-all header toggles. |
+| `rowLabel` | `(row: T, index: number) => string` | `"Select row N"` | Accessible name of each row's checkbox — name the row (`` `Select ${row.name}` ``). |
+| `loading` | `boolean` | `false` | Renders `loadingRows` `Skeleton` rows instead of `rows`; sets `aria-busy` and disables select-all. |
+| `loadingRows` | `number` | `5` | How many placeholder rows `loading` shows. |
+
+`DataTableColumn<T>`:
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `key` | `string` | — | Column id; the field read when there's no `cell`, and the sort key reported to `onSortChange`. |
+| `header` | `ReactNode` | — | Header content. |
+| `cell` | `(row: T, index: number) => ReactNode` | `row[key]` | Custom cell content. |
+| `width` | `string \| number` | — | Column width (on the header cell). |
+| `align` | `"start" \| "center" \| "end"` | `"start"` | `end` for numbers (also tabular figures). |
+| `tone` | `"default" \| "strong" \| "muted"` | `"default"` | `strong` = primary text (identifiers), `muted` = tertiary. |
+| `mono` | `boolean` | `false` | Monospace — code, ids, versions. |
+| `sortable` | `boolean` | `false` | Header becomes a sort button (needs `sort` + `onSortChange`). |
+
+`TableProps` (extends `<table>` attributes):
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Cell padding + type (13 / 14 / 16px). |
+| `maxHeight` | `string \| number` | — | Caps the height: a CSS length (`"20rem"`) or a number of px (`320`). The table scrolls vertically past it. |
+| `stickyHeader` | `boolean` | `false` | Header stays visible while the table scrolls. Needs `maxHeight`. |
+| `caption` | `ReactNode` | — | Visible caption above; names the table. |
+
+`TableRow`: `selected`, `interactive` (hover + pointer only). `TableHeaderCell`:
+`align` (`scope="col"` by default). `TableCell`: `align`, `tone`, `mono`. All
+accept their native element's attributes (`colSpan`, `style`, …).
+
+Example:
+```tsx
+import { useMemo, useState, type Key } from "react";
+import { Pill, DataTable, type DataTableColumn, type TableSort } from "manhart-ui";
+
+interface Member { id: string; name: string; role: string; seats: number }
+// From your data hook: `members` is [] until loaded, `isLoading` while fetching.
+declare const members: Member[];
+declare const isLoading: boolean;
+
+const columns: DataTableColumn<Member>[] = [
+  { key: "name", header: "Name", tone: "strong", sortable: true },
+  { key: "role", header: "Role", cell: (m) => <Pill text={m.role} size="small" /> },
+  { key: "seats", header: "Seats", align: "end", sortable: true },
+];
+
+const [sort, setSort] = useState<TableSort | null>({ key: "name", direction: "asc" });
+const [selection, setSelection] = useState<Key[]>([]);
+
+const sorted = useMemo(() => {
+  if (!sort) return members;
+  const k = sort.key as "name" | "seats";
+  const sign = sort.direction === "asc" ? 1 : -1;
+  return [...members].sort((a, b) =>
+    sign * (k === "seats" ? a.seats - b.seats : a.name.localeCompare(b.name)),
+  );
+}, [members, sort]);
+
+<DataTable
+  columns={columns}
+  rows={sorted}
+  rowKey="id"
+  empty="No members yet."
+  loading={isLoading}
+  maxHeight="20rem"
+  stickyHeader
+  sort={sort}
+  onSortChange={setSort}
+  selection={selection}
+  onSelectionChange={setSelection}
+  rowLabel={(m) => `Select ${m.name}`}
+/>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Start with `DataTable`; drop to the primitives only for layouts it can't express (row groups, spans).
+- Pass `rowKey` with a unique field; the index default breaks when rows reorder.
+- `onRowClick` receives the row object, not an event. There is no `selectedKey`: highlight with `isRowSelected={(row) => row.id === selectedId}`.
+- `sort` doesn't reorder anything — pass the rows already sorted (`useMemo` on `sort`). Setting `sortable` without `onSortChange` gives a button that does nothing.
+- `selection` holds `rowKey` values with their original type (`rowKey="id"` with numeric ids → numbers). With the index default, keys shift when rows sort or page — always pass `rowKey` with `selection`.
+- Multi-row checkbox selection (`selection`) and single "current row" highlight (`isRowSelected`) are separate; both use the selected tint.
+- Don't put a `Select` / `Dropdown` in a cell — the scroll wrapper clips its menu.
+- `stickyHeader` only sticks when the table itself scrolls: set `maxHeight` too.
+- Don't put a Table inside a `Card` — the borders double up.
+- `TableRow interactive` is visual only; add your own keyboard handling (DataTable's `onRowClick` already does).
+
+## Prose
+
+Use the `Prose` component from manhart-ui (already installed in this project).
+
+Typographic styles for long-form content whose markup you don't control — Markdown, CMS output, case studies, release notes. Wrap it and plain `ul`, `ol`, `li`, nested lists, `blockquote` and `hr` pick up the kit's styles (borrowed from manhart.io): hanging markers, tokenised spacing, tertiary markers. Also available as the `mui-prose` class for non-React apps.
+
+Import:
+```tsx
+import { Prose } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLElement>` (`id`, `className`, `style`…).
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `as` | `ElementType` | `"div"` | Element to render (`"article"`, `"section"`…). |
+| `marker` | `"disc" \| "circle" \| "square" \| "dash" \| "none"` | — (token: disc) | Bullet style for this block's top-level `ul`s. |
+
+Example:
+```tsx
+import { Prose } from "manhart-ui";
+
+function ReleaseNotes() {
+  return (
+    <Prose as="article">
+      <h2>0.48.0</h2>
+      <ul>
+        <li>New: Prose for long-form content.</li>
+        <li>
+          Lists:
+          <ul>
+            <li>hanging disc markers</li>
+            <li>nested circles</li>
+          </ul>
+        </li>
+      </ul>
+      <blockquote>
+        <p>Make it work, make it right, make it fast.</p>
+      </blockquote>
+    </Prose>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- A list **with a class** is ignored on purpose. To style your own classed list like prose, drop the class or style it yourself.
+- `marker` only changes top-level bullets; nested ones still use `--list-marker-nested`.
+- `status: beta`: more bullet styles (custom glyphs, icons) are planned; the `marker` prop and tokens above won't change.
+
+## Slider
+
+Use the `Slider` component from manhart-ui (already installed in this project).
+
+Pick a number in a range by dragging a knob, clicking the track or using the keyboard. The knob is the Switch knob (same size, border, radius, shadow) with a ||| grip; the track and fill use the Switch's off / on colours, so it follows every theme. Each knob is a `<button role="slider">`.
+
+Import:
+```tsx
+import { Slider } from "manhart-ui";
+```
+
+Props:
+
+Other `ButtonHTMLAttributes` (`id`, `aria-label`, `aria-labelledby`,
+`aria-valuetext`, `onBlur`, `onFocus`…) land on the knob, the focusable
+`role="slider"` element. `className` / `style` go on the outer wrapper.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `number` | — | Controlled value. Pair with `onChange`. |
+| `defaultValue` | `number` | `min` | Uncontrolled starting value. |
+| `onChange` | `(value: number) => void` | — | New value on drag, track click and keys. **A number, not an event.** |
+| `min` | `number` | `0` | Lowest value. |
+| `max` | `number` | `100` | Highest value. |
+| `step` | `number` | `1` | Increment the value snaps to. Decimals work (`0.05`). |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Knob 16 / 22 / 28px — same as Switch knob and Checkbox box. |
+| `name` | `string` | — | Submits the value in a native form (hidden input). |
+| `invalid` | `boolean` | `false` | Red track border + fill, `aria-invalid`. Also set by a `FormGroup` `error`. |
+| `disabled` | `boolean` | `false` | Dims to 50% and ignores pointer + keys. |
+
+Example:
+```tsx
+"use client";
+import { useState } from "react";
+import { FormGroup, Label, Slider } from "manhart-ui";
+
+function VolumeField() {
+  const [volume, setVolume] = useState(40);
+  return (
+    <FormGroup>
+      <div style={{ display: "flex", justifyContent: "space-between" }}>
+        <Label htmlFor="volume">Volume</Label>
+        <span>{volume}%</span>
+      </div>
+      <Slider id="volume" value={volume} onChange={setVolume} aria-valuetext={`${volume}%`} />
+    </FormGroup>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `onChange` gets a **number**: `onChange={setVolume}`, not `onChange={(e) => setVolume(e.target.value)}`.
+- Controlled without `onChange` = frozen knob.
+- Interactive → **`"use client"`** in Next.js RSC.
+- `status: beta`: single value only for now. Multiple knobs (ranges), marked stops and an axis are planned; the single-value API above won't change.
+
+## Alert
+
+Use the `Alert` component from manhart-ui (already installed in this project).
+
+An inline status message: "Settings saved.", "Couldn't save.", a heads-up. The tone colours the icon, border and a faint tint; body text stays `--text-primary` so it reads on every theme. Errors are announced to screen readers immediately, info / success politely.
+
+Import:
+```tsx
+import { Alert } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>` (minus `title`): `id`, `className`,
+`aria-*`… pass through.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `tone` | `"info" \| "success" \| "warning" \| "error"` | `"info"` | Colour, icon (ⓘ / ✓ / ⚠ / ×) and ARIA role. |
+| `title` | `ReactNode` | — | Optional bold first line. |
+| `children` | `ReactNode` | — | The message. |
+
+Example:
+```tsx
+import { Alert } from "manhart-ui";
+
+{status === "saved" && <Alert tone="success">Settings saved.</Alert>}
+{status === "error" && (
+  <Alert tone="error" title="Couldn't save">
+    Check your connection and try again.
+  </Alert>
+)}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Field-level errors go in `<FormGroup error>`; use Alert only for the form-level result.
+- Render it conditionally (`{saved && <Alert …>}`) so screen readers announce it; don't toggle visibility with CSS.
+- No `onClose` / dismiss prop — remove it from your state instead.
+- Use `--success` (not a raw green) for any custom success styling, so it stays readable in every theme.
+
+## Checkbox
+
+Use the `Checkbox` component from manhart-ui (already installed in this project).
+
+A boolean (or mixed) choice with its own label. A visually hidden native `<input type="checkbox">` drives a token-styled box: filled with the accent and a tick when checked. Box size matches the `Switch` knob, so the two line up.
+
+Import:
+```tsx
+import { Checkbox } from "manhart-ui";
+```
+
+Props:
+
+Extends `InputHTMLAttributes<HTMLInputElement>` (minus `type` and native
+`size`): `checked`, `defaultChecked`, `onChange`, `disabled`, `required`,
+`name`, `value`… pass to the input.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | — | Text beside the box (the whole row is clickable). |
+| `indeterminate` | `boolean` | `false` | Mixed state — shows a dash. |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Box 16 / 22 / 28px. |
+| `invalid` | `boolean` | `false` | Red box + `aria-invalid`; automatic inside a `FormGroup` with `error`. |
+
+Example:
+```tsx
+import { Checkbox, FormGroup } from "manhart-ui";
+
+<FormGroup error={submitted && !terms ? "You must accept the terms." : undefined}>
+  <Checkbox
+    label="I agree to the terms"
+    checked={terms}
+    onChange={(e) => setTerms(e.target.checked)}
+  />
+</FormGroup>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Use the `label` prop for its text, not a `Label`.
+- To show a "must accept" error, wrap it in `<FormGroup error="…">` — the box turns red and the message is wired to it. With your own validation, put `noValidate` on the form instead of relying on native `required`.
+- `onChange` is an event: `onChange={(e) => setTerms(e.target.checked)}`.
+- `indeterminate` is visual; it doesn't change `checked`.
+
+## Radio
+
+Use the `Radio` component from manhart-ui (already installed in this project).
+
+One choice from a small, always-visible set. `RadioGroup` owns the `name`, the selected value and the `size`, and hands them to each `Radio` child. Selected dots fill with the accent and show the `Switch`'s inset knob.
+
+Import:
+```tsx
+import { Radio, RadioGroup } from "manhart-ui";
+```
+
+Props:
+
+`RadioGroupProps`:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `name` | `string` | — | Shared input name (required). |
+| `value` | `string` | — | Controlled selected value. |
+| `defaultValue` | `string` | — | Uncontrolled initial value. |
+| `onChange` | `(value: string) => void` | — | Fires with the picked value. |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Dot 16 / 22 / 28px for every child. |
+| `invalid` | `boolean` | `false` | `aria-invalid` + red dots; automatic inside a `FormGroup` with `error`. |
+| …div attributes | | | `aria-label`, `aria-labelledby`, `id`, `className`… go on the group. |
+
+`RadioProps` (extends input attributes minus `type` / native `size`):
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `string` | — | This option's value. |
+| `label` | `ReactNode` | — | Text beside the dot. |
+| `size` | `"small" \| "medium" \| "large"` | group's | Overrides the group size. |
+
+Example:
+```tsx
+import { FormGroup, Label, Radio, RadioGroup } from "manhart-ui";
+
+<FormGroup>
+  <Label id="plan-label">Plan</Label>
+  <RadioGroup name="plan" aria-labelledby="plan-label" value={plan} onChange={setPlan}>
+    <Radio value="free" label="Free" />
+    <Radio value="pro" label="Pro" />
+    <Radio value="team" label="Team" />
+  </RadioGroup>
+</FormGroup>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `RadioGroup.onChange` gets the value string (`onChange={setPlan}`); a standalone `Radio`'s `onChange` is a native event.
+- Give every `Radio` in a group a `value`; don't pass `name` or `checked` to them.
+- Label the group with `aria-labelledby` pointing at a `Label`'s `id`, not `Label htmlFor`.
+
+## Switch
+
+Use the `Switch` component from manhart-ui (already installed in this project).
+
+An on/off toggle with its own label. A chunky rounded-rect track holds an inset knob that shows × when off and ✓ when on; on, the track fills with the accent. Built on a native checkbox with `role="switch"`.
+
+Import:
+```tsx
+import { Switch } from "manhart-ui";
+```
+
+Props:
+
+Extends `InputHTMLAttributes<HTMLInputElement>` (minus `type` and native
+`size`): `checked`, `defaultChecked`, `onChange`, `disabled`, `name`…
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | — | Text beside the toggle (whole row clickable). |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Knob 16 / 22 / 28px; track 40×24 / 52×30 / 64×36. |
+
+Example:
+```tsx
+import { Switch } from "manhart-ui";
+
+<Switch
+  label="Email me product updates"
+  checked={notify}
+  onChange={(e) => setNotify(e.target.checked)}
+/>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `onChange` is an event: `onChange={(e) => setOn(e.target.checked)}`.
+- Use `label`, not a separate `Label`, for the toggle's text.
+
+## CopyField
+
+Use the `CopyField` component from manhart-ui (already installed in this project).
+
+Copy-to-clipboard primitives. `CopyField` is a bordered read-only text field with a trailing `CopyButton`. `CopyButton` alone copies its `value` and shows "Copied" for 1.5s.
+
+Import:
+```tsx
+import { CopyField, CopyButton } from "manhart-ui";
+```
+
+Props:
+
+Extends the input's native attributes (minus `type` / `value` / `className`):
+`id`, `name`, `onChange`, `style`, `aria-*`, … pass to the `<input>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `string` | — | Required. Shown in the input and copied. |
+| `label` | `string` | — | `aria-label` of the input; button gets `"Copy <label>"` (else `"Copy"`). |
+| `readOnly` | `boolean` | `true` | Input `readOnly`. With `false`, also pass `onChange` and update `value`. |
+| `id` | `string` | — | Input id, so `<Label htmlFor>` can name it (then `label` is optional). |
+| `mono` | `boolean` | `false` | Monospace font (Monaco/Menlo/Ubuntu Mono). |
+| `className` | `string` | `""` | Appended to the wrapper `mui-copy-field`. |
+
+Example:
+```tsx
+import { CopyButton, CopyField, FormGroup, Label } from "manhart-ui";
+
+<>
+<FormGroup>
+  <Label htmlFor="api-key">API key</Label>
+  <CopyField id="api-key" value={apiKey} mono />
+</FormGroup>
+
+<div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+  <code>npm i manhart-ui</code>
+  <CopyButton value="npm i manhart-ui" />
+</div>
+</>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `readOnly={false}` with no `onChange` is a frozen controlled input — pass `onChange` too, or leave it read-only.
+- `CopyButton` `onClick` gets the click event, not the copied value; there is no success callback.
+- The "Copied" text is hard-coded English; `children` only sets the resting label.
+- Clipboard APIs need a secure context (HTTPS/localhost); failures are silent.
+
+## MaskedIcon
+
+Use the `MaskedIcon` component from manhart-ui (already installed in this project).
+
+Renders any SVG/image **URL** as a CSS mask filled with `currentColor`, so an external icon file tints to the surrounding text color. Optional circular badge.
+
+Import:
+```tsx
+import { MaskedIcon } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLSpanElement>`; rest props go to the outer `<span>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `src` | `string` | — | Required. URL used as `mask-image`. |
+| `size` | `number \| string` | `24` | Glyph width/height; a number means px, a string is any CSS length. |
+| `badge` | `boolean` | `false` | Wrap the glyph in a bordered pill/circle; badge grows around the `size` glyph. |
+| `label` | `string` | — | Accessible name. Set ⇒ `role="img"` + `aria-label`; unset ⇒ `aria-hidden`. |
+
+Example:
+```tsx
+import { MaskedIcon } from "manhart-ui";
+
+<a href="https://figma.com/@manhart" style={{ color: "var(--text-secondary)" }}>
+  <MaskedIcon src="/icons/figma.svg" size={20} badge label="Figma" />
+</a>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `src` is a URL, not a React component or SVG markup.
+- Cross-origin `src` needs CORS headers or the mask won't render.
+- Always single-color; source colors are discarded.
+- `aria-hidden` is the default — pass `label` for standalone meaningful icons.
+- Don't override `.mui-masked-icon*` classes; tint via `color`, theme via tokens.
+
+## icons
+
+Use the `icons` component from manhart-ui (already installed in this project).
+
+Inline SVG icon components. Every icon shares one contract — `IconProps`: `size` (default `"1em"`, so it scales with font size), color from `currentColor`, decorative (`aria-hidden`) unless given an `aria-label`. All other SVG props pass through.
+
+Import:
+```tsx
+import { GithubIcon } from "manhart-ui";
+```
+
+Props:
+
+Extends `SVGProps<SVGSVGElement>`; everything else (`className`, `style`,
+`color`, `strokeWidth`, `aria-label`, `role`, …) is spread onto the `<svg>`
+last and overrides defaults.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `number \| string` | `"1em"` | Sets both `width` and `height`. Number = px. |
+| `aria-label` | `string` | — | Names a meaningful standalone icon: it is then exposed as `role="img"` instead of `aria-hidden`. `aria-labelledby` works the same. |
+| `aria-hidden` | `boolean \| "true" \| "false"` | `true` unless labelled | Explicit value always wins over the default. |
+
+Example:
+```tsx
+import { GithubIcon, SearchIcon } from "manhart-ui";
+
+<>
+  <a href="https://github.com/manhart" aria-label="GitHub" style={{ color: "var(--text-secondary)" }}>
+    <GithubIcon size={20} />
+  </a>
+  <span style={{ display: "inline-flex", gap: 8, alignItems: "center" }}>
+    <SearchIcon />
+    Search
+  </span>
+</>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `ArrowIcon` and `ChevronIcon` point **left**; rotate with `style={{ transform: "rotate(180deg)" }}` (etc.) for other directions — there is no `direction` prop.
+- Color via `color`/`currentColor`, not `fill` — overriding `fill` on stroke icons fills their shapes.
+- `size` sets width and height together; don't pass both `width`/`height` unless you want non-square.
+- Don't label an icon that sits inside an already-labelled button or link — it would be announced twice.
+- Import from `"manhart-ui"`, not from internal `components/icons` paths.
+
+## SearchBar
+
+Use the `SearchBar` component from manhart-ui (already installed in this project).
+
+A combobox search field with a grouped, keyboard-navigable suggestions menu (artists → shops → locations). Works uncontrolled (typeahead) or controlled (live filter). Ported 1:1 from the manhart.io / trad-directory search; every value is a manhart-ui token, so it adapts to every theme.
+
+Import:
+```tsx
+import { SearchBar } from "manhart-ui";
+```
+
+Props:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `suggestions` | `Suggestion[]` | `[]` | List to filter + group. Build these in your app. |
+| `onSearch` | `(query: string) => void` | — | Fired on Enter with no selected row, or on a selection when `onSelectSuggestion` is unset. |
+| `onSelectSuggestion` | `(s: Suggestion) => void` | — | Fired when a suggestion row is chosen. Takes precedence over `onSearch` for selections. |
+| `value` | `string` | — | Controlled value. When set, the field is a controlled filter input. |
+| `onValueChange` | `(query: string) => void` | — | Fires on every keystroke, and on clear/select. Use for live filtering. |
+| `size` | `"small" \| "medium" \| "large" \| "compact"` | `"medium"` | Visual size. |
+| `placeholder` | `string` | `"Search by artist, shop, city, or country…"` | Input placeholder. |
+| `debug` | `boolean` | `false` | Show the per-row type badge (Artist / Shop / Location). |
+| `keepOpen` | `boolean` | `false` | Keep the menu open for styling/testing; disables auto-close. Not for production. |
+| `className` | `string` | — | Extra class on the root for parent overrides. |
+| `id`, `aria-label`, `aria-labelledby`, `name`, … | input attributes | — | Passed to the `<input>`. Give it an `id` + `<Label htmlFor>` or an `aria-label`; otherwise its accessible name falls back to "Search". |
+
+### `Suggestion`
+
+| Field | Type | Notes |
+|---|---|---|
+| `label` | `string` | The row's main text; matched against the query. |
+| `type` | `"artist" \| "shop" \| "location"` | Drives the row icon + grouping order. |
+| `detail` | `string?` | Secondary text (e.g. an @handle or city); also matched against the query. |
+| `id` | `number?` | Stable key. |
+| `artistCount` | `number?` | Rendered on `location` rows as "N artists". |
+
+Example:
+```tsx
+import { useState } from "react";
+import { SearchBar, type Suggestion } from "manhart-ui";
+
+// Your router's navigate.
+declare function navigate(to: string): void;
+
+// Typeahead — pass suggestions, react to a pick.
+function HeaderSearch({ suggestions }: { suggestions: Suggestion[] }) {
+  return (
+    <SearchBar
+      size="large"
+      suggestions={suggestions}
+      onSelectSuggestion={(s) => navigate(`/${s.type}/${s.id}`)}
+      onSearch={(q) => navigate(`/search?q=${encodeURIComponent(q)}`)}
+    />
+  );
+}
+
+// Filter mode — controlled value, no suggestions, named for screen readers.
+function TableFilter() {
+  const [q, setQ] = useState("");
+  return (
+    <SearchBar
+      size="compact"
+      value={q}
+      onValueChange={setQ}
+      placeholder="Filter…"
+      aria-label="Filter releases"
+    />
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Interactive → **`"use client"`** in Next.js RSC.
+- **Location rows use `artistCount`, not `detail`.** Giving a location a long `detail` plus a 3-digit count can starve the (ellipsizing) label in a narrow menu — the shipped sample data gives locations `label` + `artistCount` only.
+- A long `label` next to a long `detail` truncates: the label ellipsizes; `detail` does not shrink.
+- The query **strips a leading `@`**, so `@handle` and `handle` match the same.
+- **`keepOpen` is a styling/testing aid, not a production flag** — when uncontrolled it seeds the query with `"test"`.
+- `onSelectSuggestion` **wins over** `onSearch` for selections; `onSearch` still fires for a bare Enter with no highlighted row.
+
+## List
+
+Use the `List` component from manhart-ui (already installed in this project).
+
+A ruled vertical stack of rows. `List` is the container (top rule); each `ListRow` adds a bottom rule and lays out `start` · `title` / `description` · `end`. A row renders as `<a>` when `href` is set, otherwise `<div>`. Three variants: `compact` (default), `detailed`, `dense`. Exposed as a list (`role="list"` / `listitem`).
+
+Import:
+```tsx
+import { List, ListRow } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLDivElement>`; spread onto the root `<div>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | `ListRow`s. |
+
+Example:
+```tsx
+import { Pill, List, ListRow } from "manhart-ui";
+
+<List>
+  <ListRow
+    variant="detailed"
+    href="/coding/manhart-ui"
+    title="manhart-ui"
+    description="Token-driven React component kit."
+    end={<Pill>React</Pill>}
+    active
+  />
+  <ListRow href="/words/tokens" title="On design tokens" end="Dec 2026" />
+</List>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `title` is required; content goes in `title`/`description`/`end`, not children (children land in the trailing slot).
+- Rows go inside `List`; without it the top rule is missing and each row is an orphan `listitem`.
+- Don't pass `role` to `ListRow`: on link rows it lands on the `<a>`, on plain rows it replaces `listitem`.
+- Don't nest links/buttons inside an `href` row — the row is already an `<a>`.
+- External links: pass `target="_blank" rel="noopener noreferrer"` yourself; nothing is added automatically.
+- `onClick` on a non-`href` row gives a clickable `<div>` with no keyboard access; prefer `href`.
+- Resting title is `--text-tertiary` (muted) in `compact`/`detailed`; that's by design.
+- Style via tokens; don't override `.mui-list*` classes.
+
+## SegmentedControl
+
+Use the `SegmentedControl` component from manhart-ui (already installed in this project).
+
+A single-select control styled as a row of chips. The picked segment lifts onto the lightest surface with a soft shadow; the rest sit flat on the track. It is a `radiogroup` with roving focus and arrow-key nav, and it shares the Pill vocabulary — surfaces, radius, small type — so it reads as part of the same family across every theme.
+
+Import:
+```tsx
+import { SegmentedControl } from "manhart-ui";
+```
+
+Props:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `options` | `SegmentedOption<T>[]` | — | The segments, in order. |
+| `value` | `T` | — | The currently-selected value. Controlled — always pass it. |
+| `onChange` | `(value: T) => void` | — | Called with the picked value. |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | Visual size. |
+| `fullWidth` | `boolean` | `false` | Stretch to fill the container; options share the width equally. |
+| `aria-label` | `string` | — | Accessible name for the group. |
+| `className` | `string` | — | Extra class on the root for parent overrides. |
+
+### `SegmentedOption<T>`
+
+| Field | Type | Notes |
+|---|---|---|
+| `value` | `T` | Reported to `onChange` when this segment is picked; also the React key. |
+| `label` | `ReactNode` | Visible label. |
+| `icon` | `ReactNode?` | Optional leading glyph. |
+
+Example:
+```tsx
+import { useState } from "react";
+import { SegmentedControl } from "manhart-ui";
+
+type View = "list" | "grid" | "map";
+
+function ViewToggle() {
+  const [view, setView] = useState<View>("list");
+  return (
+    <SegmentedControl<View>
+      aria-label="Results view"
+      value={view}
+      onChange={setView}
+      options={[
+        { value: "list", label: "List" },
+        { value: "grid", label: "Grid" },
+        { value: "map", label: "Map" },
+      ]}
+    />
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Interactive → **`"use client"`** in Next.js RSC.
+- **Fully controlled** — forget to update `value` in `onChange` and the selection won't move.
+- Arrow keys **select as they move**; if you need focus-without-commit semantics, this isn't it (it follows the native radiogroup pattern on purpose).
+- `value` matching no option leaves nothing checked, and the **first** segment becomes the tab stop. Keep `value` inside `options`.
+- Labels don't wrap (`white-space: nowrap`). Long labels without `fullWidth` can overflow a narrow container — keep them short.
+
+## Timeline
+
+Use the `Timeline` component from manhart-ui (already installed in this project).
+
+A vertical line of dated events, ported from manhart.io. `Timeline` is an `<ol>`; each `TimelineItem` is an `<li>` with a dot on the line, a title, an optional `meta` line and a body. Two variants: `rail` (default — the line down the left, as on the resume) and `alternating` (a centred line with items swapping sides, as on the main page).
+
+Import:
+```tsx
+import { Timeline, TimelineItem } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLOListElement>`; spread onto the root `<ol>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `"rail" \| "alternating"` (`TimelineVariant`) | `"rail"` | Line down the left / centred line with alternating sides. |
+| `card` | `boolean` | `false` | Each item's content sits on a card (`--timeline-card-bg`: page white in light, `--surface200` in the other themes; divider border, `--radius-md`); dots still centre on the titles. |
+| `endCap` | `boolean` | `false` | A small dot closing the line below the last item. |
+| `progress` | `boolean` | `false` | Scroll-linked: the line fills to the viewport's midline and the dots it passes turn solid. |
+| `reveal` | `boolean` | `false` | Items below the fold fade up as they scroll in. Skipped under reduced motion. |
+| `children` | `ReactNode` | — | `TimelineItem`s. |
+
+Example:
+```tsx
+import { GlobeIcon, Prose, Timeline, TimelineItem } from "manhart-ui";
+
+<Timeline endCap>
+  <TimelineItem title="Jurassic Park" weight="major" icon={<GlobeIcon />} meta="1993 · Universal Pictures">
+    <h4>Director</h4>
+    <Prose>
+      <ul>
+        <li>A theme park of cloned dinosaurs.</li>
+      </ul>
+    </Prose>
+  </TimelineItem>
+  <TimelineItem title="Jaws" meta="1975 · Universal Pictures">
+    <Prose><ul><li>A shark, a beach town, a bigger boat.</li></ul></Prose>
+  </TimelineItem>
+</Timeline>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `progress` / `reveal` attach listeners → **`"use client"`** in Next.js RSC when you turn them on.
+- The line runs between items, so wrap nothing else inside `<Timeline>` but `TimelineItem`s.
+- `status: beta`: per-item side overrides and media helpers may come later.
+
+## Toast
+
+Use the `Toast` component from manhart-ui (already installed in this project).
+
+Short-lived notifications that rise from the bottom of the screen: "Saved", "Link copied", "Upload failed — Retry", "Deleted 3 items — Undo". Mount one `<Toaster />`, then call `toast()` from anywhere — an event handler, an effect, code outside React. Each toast is an optional icon, a message (plus an optional description), an optional link or button, and a ✕.
+
+Import:
+```tsx
+import { Toaster, toast } from "manhart-ui";
+```
+
+Props:
+
+Mount once, near the app root.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `position` | `"bottom-left" \| "bottom-center" \| "bottom-right"` (`ToastPosition`) | `"bottom-right"` | Where toasts stack, from the bottom of the screen. A toast's own `position` overrides it. |
+| `max` | `number` | `3` | Most toasts visible per position; the rest wait their turn (first in, first shown). |
+| `label` | `string` | `"Notifications"` | Accessible name of the notification region. |
+| `className` | `string` | — | Added to the region. |
+
+Example:
+```tsx
+import { Toaster, toast, Button } from "manhart-ui";
+
+// Your data actions.
+declare function restoreItems(): void;
+declare function deleteItems(): void;
+
+export function App() {
+  return (
+    <>
+      <Button
+        onClick={() =>
+          toast("Deleted 3 items", {
+            action: { label: "Undo", onClick: restoreItems },
+            onDismiss: (reason) => reason !== "action" && deleteItems(),
+          })
+        }
+      >
+        Delete
+      </Button>
+      <Toaster position="bottom-right" />
+    </>
+  );
+}
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Mount **one** `<Toaster />`; two would render every toast twice.
+- `toast()` before the Toaster mounts is kept and shown once it does.
+- Module state + portal → the Toaster is a client component (**`"use client"`** in Next.js RSC). `toast()` itself can be imported anywhere.
+
+## Tooltip
+
+Use the `Tooltip` component from manhart-ui (already installed in this project).
+
+A short label for the element it wraps, shown on hover (after a short delay) and on keyboard focus. Wrap exactly one element; Tooltip adds its listeners and `aria-describedby` to it — no extra wrapper in the DOM. The label renders in a portal, flips to the other side when there's no room, slides along to stay on screen and follows the trigger on scroll.
+
+Import:
+```tsx
+import { Tooltip } from "manhart-ui";
+```
+
+Props:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `content` | `ReactNode` | — | **Required.** The label. Short, plain text. |
+| `shortcut` | `ReactNode` | — | Key hint after the label, in a `<kbd>`: `"⌘K"`. |
+| `placement` | `"top" \| "bottom" \| "left" \| "right"` (`TooltipPlacement`) | `"top"` | Preferred side; flips to the opposite side when it doesn't fit. |
+| `align` | `"start" \| "center" \| "end"` (`TooltipAlign`) | `"center"` | Alignment along that side. Always shifted to stay 8px inside the viewport. |
+| `delay` | `number` (ms) | `300` | Hover time before opening. |
+| `open` | `boolean` | — | Controlled open state. |
+| `onOpenChange` | `(open: boolean) => void` | — | Called when hover / focus / Escape would open or close it. |
+| `disabled` | `boolean` | `false` | Never show. |
+| `className` | `string` | — | Added to the tooltip element. |
+| `children` | `ReactElement` | — | **Required.** Exactly one element that accepts pointer and focus handlers. |
+
+Example:
+```tsx
+import { Button, GithubIcon, Tooltip } from "manhart-ui";
+
+<Tooltip content="View source on GitHub" placement="bottom">
+  <Button variant="tertiary" aria-label="GitHub">
+    <GithubIcon />
+  </Button>
+</Tooltip>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- The child must pass `onPointerEnter`, `onPointerLeave`, `onFocus`, `onBlur`, `onPointerDown`, `onKeyDown` and `aria-describedby` through to a DOM element. Kit components and native elements do; a custom component that drops unknown props won't.
+- Exactly one child element — wrap text or several nodes in a `<span>`.
+- Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
+- No arrow, by design.
+
+## Popover
+
+Use the `Popover` component from manhart-ui (already installed in this project).
+
+A click-opened panel anchored to its trigger, for filters, small forms and settings: richer than a `Dropdown` menu, lighter than a `Modal`. Wrap exactly one element; Popover adds the click handler and ARIA to it, with no extra wrapper. The panel renders in a portal, flips and shifts to stay on screen and follows the trigger on scroll. On phones it opens as a bottom sheet.
+
+Import:
+```tsx
+import { Popover } from "manhart-ui";
+```
+
+Props:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `content` | `ReactNode \| ({ close }) => ReactNode` | — | **Required.** The panel body. As a function it gets `close()`. |
+| `title` | `ReactNode` | — | Adds a header row with this heading and a ✕, and labels the dialog. |
+| `footer` | `ReactNode \| ({ close }) => ReactNode` | — | Action row pinned under the body, right-aligned, ruled off. |
+| `aria-label` | `string` | — | Accessible name when there's no `title`. |
+| `placement` | `"top" \| "bottom" \| "left" \| "right"` (`PopoverPlacement`) | `"bottom"` | Preferred side; flips to the opposite side when it doesn't fit. |
+| `align` | `"start" \| "center" \| "end"` (`PopoverAlign`) | `"start"` | Alignment along that side. Always shifted to stay 8px inside the viewport. |
+| `width` | `number \| string` | `20rem` | Panel width: px number or any CSS length. Capped at the viewport. |
+| `open` | `boolean` | — | Controlled open state. |
+| `defaultOpen` | `boolean` | `false` | Initial state when uncontrolled. |
+| `onOpenChange` | `(open: boolean) => void` | — | Called on every open / close (trigger click, ✕, Escape, outside press, Tab out, `close()`). |
+| `sheet` | `boolean` | `true` | At ≤640px, open as a bottom sheet with a scrim instead of anchored. |
+| `className` | `string` | — | Added to the panel. |
+| `children` | `ReactElement` | — | **Required.** Exactly one element that forwards `onClick` and ARIA props. |
+
+Example:
+```tsx
+import { Button, Checkbox, Popover } from "manhart-ui";
+
+<Popover
+  title="Filters"
+  content={
+    <>
+      <Checkbox label="Open" defaultChecked />
+      <Checkbox label="Closed" />
+    </>
+  }
+  footer={({ close }) => (
+    <>
+      <Button variant="secondary" onClick={close}>Reset</Button>
+      <Button onClick={close}>Apply</Button>
+    </>
+  )}
+>
+  <Button variant="secondary">Filters</Button>
+</Popover>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- The child must pass `onClick`, `aria-haspopup`, `aria-expanded`, `aria-controls` and `data-mui-popover-trigger` through to a DOM element. Kit components and native elements do; a custom component that drops unknown props won't.
+- Exactly one child element.
+- A Popover opened from inside another Popover's panel closes the outer one (it's an outside press for the outer); nest a `Dropdown` instead.
+- Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
+- No arrow, by design.
+
+## Drawer
+
+Use the `Drawer` component from manhart-ui (already installed in this project).
+
+A panel that slides in from an edge of the screen: navigation, a record's details, settings, a cart. Modal by default (backdrop, focus kept inside, page scroll locked); `modal={false}` slides over the page and leaves it usable. Escape, ✕, a backdrop press and, on touch, a swipe toward the edge close it. Controlled: you own `open` and set it false in `onClose`.
+
+Import:
+```tsx
+import { Drawer } from "manhart-ui";
+```
+
+Props:
+
+Also accepts any `HTMLAttributes<HTMLDivElement>` (e.g. `aria-label`, `id`), spread on the panel.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `open` | `boolean` | — | **Required.** Whether it's open. Closing plays the exit slide before unmounting. |
+| `onClose` | `() => void` | — | **Required.** Called by ✕, Escape, a backdrop press or a swipe. Set `open` to false here. |
+| `side` | `"left" \| "right" \| "top" \| "bottom"` (`DrawerSide`) | `"right"` | The edge it slides in from. |
+| `size` | `"sm" \| "md" \| "lg"` (`DrawerSize`) | `"md"` | Left / right width: `--drawer-sm` / `--drawer-md` / `--drawer-lg` (260 / 448 / 640px). Top / bottom height: 16 / 24 / 36rem. Always leaves a 3rem strip of page showing. |
+| `title` | `ReactNode` | — | Adds a header with this heading and a ✕, and labels the dialog. Without it, pass `aria-label`. |
+| `footer` | `ReactNode` | — | Action row pinned under the body, right-aligned, ruled off. |
+| `modal` | `boolean` | `true` | `false`: no backdrop, no focus trap, no scroll lock; Escape closes only while focus is inside. |
+| `closeOnBackdrop` | `boolean` | `true` | Close on a backdrop press (modal only). |
+| `closeOnEscape` | `boolean` | `true` | Close on Escape. |
+| `swipe` | `boolean` | `true` | Touch: swipe toward the edge to close. Top / bottom drawers show a grab handle. |
+| `className` | `string` | — | Added to the panel. |
+| `children` | `ReactNode` | — | The body. Scrolls; header and footer stay put. |
+
+Example:
+```tsx
+import { Button, Drawer } from "manhart-ui";
+
+const [open, setOpen] = useState(false);
+
+<Button aria-expanded={open} aria-controls="order-drawer" onClick={() => setOpen(true)}>
+  View order
+</Button>
+<Drawer
+  id="order-drawer"
+  open={open}
+  onClose={() => setOpen(false)}
+  title="Order #4120"
+  footer={
+    <>
+      <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
+      <Button onClick={() => setOpen(false)}>Save</Button>
+    </>
+  }
+>
+  …
+</Drawer>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- It's controlled: if `onClose` doesn't set `open` to false, ✕ / Escape / swipe do nothing visible (a swipe snaps the panel off screen, then back on the next open).
+- Close it yourself on route changes in an SPA; it doesn't watch the URL.
+- Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
+- No nested-drawer stacking yet; open one at a time.
+
+## Pagination
+
+Use the `Pagination` component from manhart-ui (already installed in this project).
+
+Moves through pages of a list or table. Buttons that call `onPageChange`, or real links from `href(page)` (with `linkAs` for a router). Three layouts: numbered (collapses to compact on narrow screens), compact ("Page 5 of 20") and simple (previous / next only). Optional First / Last, a "Showing x–y of n" summary and a rows-per-page Select. Pages are 1-based; you own `page`.
+
+Import:
+```tsx
+import { Pagination } from "manhart-ui";
+```
+
+Props:
+
+Also accepts any `HTMLAttributes<HTMLElement>`, spread on the `<nav>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `page` | `number` | — | **Required.** The current page, 1-based. Clamped to `1…pageCount`. |
+| `pageCount` | `number` | — | Total pages. Required for `numbered` / `compact`; optional for `simple`. |
+| `onPageChange` | `(page: number) => void` | — | Button mode: called with the page to go to. |
+| `href` | `(page: number) => string` | — | Link mode: every control is a link to `href(page)`. |
+| `linkAs` | `ElementType` | `"a"` | Link component in link mode, e.g. React Router's `Link`. |
+| `linkProp` | `string` | `"href"` | Which prop `linkAs` takes the URL in; `"to"` for React Router. |
+| `variant` | `"numbered" \| "compact" \| "simple"` (`PaginationVariant`) | `"numbered"` | Layout; see Behavior. |
+| `siblings` | `number` | `1` | Pages either side of the current one (numbered). |
+| `showFirstLast` | `boolean` | `false` | Add « First and Last » controls (needs `pageCount`). |
+| `hasNext` | `boolean` | — | `simple` without `pageCount`: whether Next is enabled. |
+| `prevLabel` / `nextLabel` | `ReactNode` | `"Previous"` / `"Next"` | Step labels, e.g. `"Newer"` / `"Older"`. |
+| `total` | `number` | — | Total items; with `pageSize` shows "Showing 41–50 of 312" ("No results" at 0). |
+| `pageSize` | `number` | — | Items per page, for the summary and the size Select. |
+| `pageSizeOptions` | `number[]` | — | With `onPageSizeChange`, adds a "Rows per page" Select. |
+| `onPageSizeChange` | `(size: number) => void` | — | Called with the new page size. Reset `page` to 1 in it. |
+| `size` | `"small" \| "medium"` (`PaginationSize`) | `"medium"` | Control height 30 / 36px. |
+| `aria-label` | `string` | `"Pagination"` | Names the nav landmark; change it when a page has two. |
+
+`paginationRange(page, pageCount, siblings?)` is exported too: the page
+numbers and ellipses the numbered layout shows, for custom renderings.
+
+Example:
+```tsx
+import { Pagination } from "manhart-ui";
+
+const [page, setPage] = useState(1);
+const [size, setSize] = useState(10);
+
+<Pagination
+  page={page}
+  pageCount={Math.ceil(rows.length / size)}
+  onPageChange={setPage}
+  total={rows.length}
+  pageSize={size}
+  pageSizeOptions={[10, 25, 50]}
+  onPageSizeChange={(n) => {
+    setSize(n);
+    setPage(1);
+  }}
+/>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Controlled: it renders `page`; it never changes it. Update `page` in `onPageChange` (or from the URL in link mode).
+- Changing the page size should reset to page 1, or the current page may not exist any more.
+- `numbered` and `compact` need `pageCount`; without it only Previous / Next render.
+
+## Combobox
+
+Use the `Combobox` component from manhart-ui (already installed in this project).
+
+A select you can type into: filter a long list as you type, then pick with the arrow keys and Enter or a click. One value or `multiple` (shown as removable tags); local "contains" filtering with the match highlighted, or `onSearch` for server results; optional groups, descriptions and "Create". The list is portalled and flips above the field when there's no room; on phones it opens a full-screen picker.
+
+Import:
+```tsx
+import { Combobox } from "manhart-ui";
+```
+
+Props:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `options` | `ComboboxOption[]` | — | **Required.** `{ value, label, description?, group?, disabled? }`. With `onSearch`, shown before anything is typed. |
+| `value` | `string \| null` (`string[]` with `multiple`) | — | Controlled value. |
+| `defaultValue` | `string \| null` (`string[]` with `multiple`) | — | Initial value when uncontrolled. |
+| `onChange` | `(value: string \| null) => void` (`string[]` with `multiple`) | — | Called on pick, remove, clear and Escape-clear. |
+| `multiple` | `boolean` | `false` | Pick several; they show as tags. |
+| `onSearch` | `(query: string) => Promise<ComboboxOption[]>` | — | Server search: debounced, stale responses ignored, "Searching…" while pending. |
+| `debounce` | `number` (ms) | `250` | Delay before `onSearch`. |
+| `onCreate` | `(query: string) => ComboboxOption \| void` | — | Adds a "Create “query”" row when nothing matches exactly. Return the new option to select it. |
+| `placeholder` | `string` | — | Empty-field text. |
+| `emptyText` | `ReactNode` | `"No results"` | Shown when nothing matches. |
+| `size` | `"small" \| "medium" \| "large"` (`ComboboxSize`) | `"medium"` | Field height 40 / 52 / 64px, matching `Input` / `Select`. |
+| `clearable` | `boolean` | `true` | Show a ✕ that clears the value. |
+| `sheet` | `boolean` | `true` | At ≤640px, open a full-screen picker (a bottom `Drawer`) instead of the dropdown. |
+| `sheetTitle` | `string` | `aria-label` → `placeholder` | Phone picker heading. |
+| `name` | `string` | — | Form field name: one hidden input per selected value. |
+| `invalid` | `boolean` | `false` | Error border. |
+| `disabled` | `boolean` | `false` | Not interactive. |
+| `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | | — | Passed to the input. Give it a name. |
+| `className` | `string` | — | Added to the root. |
+
+Example:
+```tsx
+import { Combobox } from "manhart-ui";
+
+const [value, setValue] = useState<string | null>(null);
+
+<Combobox
+  aria-label="Fruit"
+  placeholder="Pick a fruit"
+  options={[
+    { value: "apple", label: "Apple" },
+    { value: "mango", label: "Mango" },
+  ]}
+  value={value}
+  onChange={setValue}
+/>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Always name it (`aria-label` or `aria-labelledby`); there's no built-in label.
+- With `onCreate`, also add the returned option to your `options`, or its label falls back to the value after a reload.
+- `onSearch` must resolve to the full option objects; return `[]` for no results (a rejection shows the empty text).
+- Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
+
+## Breadcrumbs
+
+Use the `Breadcrumbs` component from manhart-ui (already installed in this project).
+
+Where the current page sits: Home › Components › Combobox. A `nav` with an ordered list; the last item is the current page. Past `maxItems` the middle levels collapse into a "…" menu of links; on phones only a "‹ Parent" back link shows. Router-friendly via `linkAs` + `linkProp`.
+
+Import:
+```tsx
+import { Breadcrumbs } from "manhart-ui";
+```
+
+Props:
+
+Also accepts any `HTMLAttributes<HTMLElement>`, spread on the `<nav>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `BreadcrumbItem[]` (`{ label: ReactNode; href?: string }`) | — | **Required.** The trail, root first; the last item is the current page. |
+| `maxItems` | `number` | `4` | Past this many, keep the root and the last `maxItems − 2`; the rest go in a "…" menu. |
+| `linkAs` | `ElementType` | `"a"` | Link component, e.g. React Router's `Link`. |
+| `linkProp` | `string` | `"href"` | Which prop `linkAs` takes the URL in; `"to"` for React Router. |
+| `backOnMobile` | `boolean` | `true` | At ≤640px show only "‹ Parent" (the nearest ancestor with an `href`). |
+| `size` | `"small" \| "medium"` (`BreadcrumbsSize`) | `"medium"` | Text 13 / 15px. |
+| `aria-label` | `string` | `"Breadcrumb"` | Names the landmark. |
+
+Example:
+```tsx
+import { Breadcrumbs } from "manhart-ui";
+
+<Breadcrumbs
+  items={[
+    { label: "Home", href: "/" },
+    { label: "Components", href: "/components" },
+    { label: "Breadcrumbs" },
+  ]}
+/>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Pass the current page as the last item; Breadcrumbs doesn't read the URL.
+- `maxItems` below 3 disables collapsing (there'd be nothing to show around "…").
+- The "…" menu uses Popover → **`"use client"`** in Next.js RSC.
+
+## Avatar
+
+Use the `Avatar` component from manhart-ui (already installed in this project).
+
+A person's or organisation's picture. With no `src`, or one that fails to load, it shows initials on a colour picked from the name: the same name always gets the same colour, and every colour reads in every theme. Circle or square, five sizes, an optional presence dot and name tooltip. `AvatarGroup` stacks several with a "+N".
+
+Import:
+```tsx
+import { Avatar, AvatarGroup } from "manhart-ui";
+```
+
+Props:
+
+Also accepts any `HTMLAttributes<HTMLSpanElement>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `name` | `string` | — | **Required.** Accessible name, initials, and the fallback colour. |
+| `src` | `string` | — | Image URL. Initials when missing, empty or broken. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` (`AvatarSize`) | `"md"` | 20 / 24 / 32 / 40 / 56px. |
+| `shape` | `"circle" \| "square"` (`AvatarShape`) | `"circle"` | Square (rounded) for orgs and apps. |
+| `status` | `"online" \| "away" \| "busy" \| "offline"` (`AvatarStatus`) | — | Presence dot, bottom-right. |
+| `tooltip` | `boolean` | `false` | Show `name` in a `Tooltip` on hover. |
+
+Example:
+```tsx
+import { Avatar, AvatarGroup } from "manhart-ui";
+
+// Your data.
+declare const team: { id: string; name: string; image?: string }[];
+
+<Avatar name="Ada Lovelace" src="/ada.jpg" status="online" />
+
+<AvatarGroup max={4}>
+  {team.map((person) => (
+    <Avatar key={person.id} name={person.name} src={person.image} tooltip />
+  ))}
+</AvatarGroup>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Always pass `name`, even with `src`: it's the accessible name and the fallback.
+- On a non-page background, set `--mui-avatar-ring` so group rings and status rings match it.
+- With `tooltip`, the Tooltip makes it a client component → **`"use client"`** in Next.js RSC.
