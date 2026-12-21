@@ -6,7 +6,8 @@
  *  surfaces/text/red tokens, they do NOT change per theme. A theme may still
  *  override any of them if it wants a tuned value.
  * =========================================== */
-:root {
+:root,
+[data-theme="light"] {
   --orange100: #ea580c;
   --orange200: #fb923c;
   --orange300: #fdba74;

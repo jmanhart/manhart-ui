@@ -3,7 +3,8 @@
  *  Font families are named here; apps load the actual webfonts.
  *  Themes may override any of these (e.g. metal swaps --font-heading).
  * =========================================== */
-:root {
+:root,
+[data-theme="light"] {
   --font-sans: "Work Sans", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
   --font-heading: var(--font-sans);

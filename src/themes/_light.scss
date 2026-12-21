@@ -1,7 +1,9 @@
 /* ===========================================
- *  LIGHT THEME (default, applied at :root)
+ *  LIGHT THEME (default, applied at :root; data-theme="light" re-applies it
+ *  to a subtree inside another theme)
  * =========================================== */
-:root {
+:root,
+[data-theme="light"] {
   --media-filter: none;
 
   --surface000: #ffffff;
@@ -54,4 +56,13 @@
   --sb-track: #f6f6f6;
   --sb-thumb: #c4c4c4;
   --sb-hover: #444444;
+
+  /* Vars only the other themes set. `initial` drops a value inherited from an
+     outer theme, so components fall back to their light defaults. */
+  --knob-surface: initial;
+  --knob-track: initial;
+  --knob-shadow: initial;
+  --knob-border-hover: initial;
+  --scroll-shade: initial;
+  --surface010: initial;
 }
