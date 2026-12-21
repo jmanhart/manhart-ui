@@ -118,6 +118,66 @@ framework; the storage key is `"manhart-theme"`):
   aria-labelledby="plan-label">` (a `<label>` can't point at a group).
 - Controlled components need `"use client"` in Next.js RSC.
 
+## Recipes
+
+"I need X → use these." Each names the components and the one gotcha; the
+linked prompts have the props and full examples.
+
+- **Next.js app setup** — in `app/layout.tsx`: import `manhart-ui/tokens.css`
+  and `manhart-ui/components.css` (both), load fonts with `next/font` and map
+  them onto the font tokens (see Framework notes), put the theme-restore
+  `<script>` in `<head>` with `suppressHydrationWarning` on `<html>`, and mount
+  one [`<Toaster />`](src/components/Toast/Toast.prompt.md) in `<body>`.
+- **Settings form with validation** — `<form noValidate>` > a
+  [`FormGroup`](src/components/FormGroup/FormGroup.prompt.md) per field
+  (`Label htmlFor` + [`Input`](src/components/Input/Input.prompt.md)), a
+  [`Switch`](src/components/Switch/Switch.prompt.md) row in its own
+  `FormGroup`, a submit [`Button`](src/components/Button/Button.prompt.md)
+  with `loading` while saving. Errors go in `FormGroup` `error`; the result is
+  an [`Alert`](src/components/Alert/Alert.prompt.md) `tone="success" | "error"`
+  at the top (it has no margin; add `--space-4` below it).
+- **Confirm dialog** — [`Modal`](src/components/Modal/Modal.prompt.md) with
+  `open` / `onClose` / `title` and `footer={<>Cancel + Confirm Buttons</>}`.
+  You own `open`; `onClose` fires on Escape, backdrop and ✕, so close there
+  and only act on Confirm.
+- **Filterable list or library** — a
+  [`Sidebar`](src/components/Sidebar/Sidebar.prompt.md) of `SidebarItem`s for
+  filters, an [`Input`](src/components/Input/Input.prompt.md) (or
+  [`SearchBar`](src/components/SearchBar/SearchBar.prompt.md)
+  `size="compact"`) to search, a
+  [`Dropdown`](src/components/Dropdown/Dropdown.prompt.md) to sort, then
+  [`List`](src/components/List/List.prompt.md) > `ListRow` with a
+  [`Pill tone`](src/components/Pill/Pill.prompt.md) in `end` for status. While
+  loading, render [`Skeleton`](src/components/Skeleton/Skeleton.prompt.md)
+  rows with an explicit `height`. Sidebar does no route matching: compute
+  `active` yourself, and give it a bounded height or nothing pins.
+- **Data table** — [`DataTable`](src/components/Table/Table.prompt.md) with
+  typed `columns` + `rows` and a unique `rowKey`. Sorting is controlled:
+  `sortable` columns plus `sort` / `onSortChange`, and you reorder `rows`
+  yourself. `loading` shows skeleton rows; `empty` replaces the empty row.
+- **Notifications after an action** — mount one
+  [`<Toaster />`](src/components/Toast/Toast.prompt.md) near the root, then
+  call `toast.success("Saved")` / `toast.error(…)` from handlers (or
+  `toast.loading` then `toast.update(id, …)`). Undo is an `action`; never
+  render toasts inline.
+- **Site header with nav and theme toggle** —
+  [`AppBar`](src/components/AppBar/AppBar.prompt.md) with `brand`,
+  `links={[{ label, href, active }]}` and
+  [`<ThemeToggle />`](src/components/ThemeToggle/ThemeToggle.prompt.md) in
+  `actions`. Links are plain `<a href>` (no router `Link`), and `active` is
+  yours to set from the current path.
+- **Icon toolbar** — icon-only
+  [`Button`](src/components/Button/Button.prompt.md)s, each with an
+  `aria-label`, each wrapped in a
+  [`Tooltip`](src/components/Tooltip/Tooltip.prompt.md) (exactly one child).
+  A disabled button gets no pointer or focus events, so its tooltip never
+  shows: put the `Tooltip` on a `<span tabIndex={0}>` around it.
+- **Long-form content page** — wrap the content in
+  [`Prose`](src/components/Prose/Prose.prompt.md). It styles `ul` / `ol` /
+  `li` / `blockquote` / `hr` (and ignores lists that have a class); headings
+  and paragraph rhythm come from your base styles and the `--h*` / `--p-*`
+  tokens.
+
 ## Components
 
 One row per folder; every export is listed so a search for `Toaster` or `DataTable` lands on the right prompt. Prompt paths are relative to `node_modules/manhart-ui/`.
