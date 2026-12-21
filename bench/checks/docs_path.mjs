@@ -26,6 +26,7 @@ const SOURCE_KINDS = ["llmsFull", "spec", "src", "dist"];
 
 export default function docsPath(dir, task, { transcript } = {}) {
   const reads = (transcript?.reads ?? [])
+    .filter((r) => !r.error)
     .map((r) => ({ ...r, rel: kitPath(r.path) }))
     .filter((r) => r.rel !== null)
     .map((r) => ({ ...r, kind: classify(r.rel) }));
@@ -45,7 +46,10 @@ export default function docsPath(dir, task, { transcript } = {}) {
   const total = Object.values(sourceReads).reduce((a, b) => a + b, 0);
   const hits = reads
     .filter((r) => SOURCE_KINDS.includes(r.kind))
-    .map((r) => ({ file: `manhart-ui/${r.rel}`, line: null, kind: `read:${r.kind}`, text: r.lines ? `${r.lines} lines` : "" }));
+    .map((r) => ({
+      file: `manhart-ui/${r.rel}`, line: null, kind: `read:${r.kind}`,
+      text: [r.via, r.lines ? `${r.lines} lines` : ""].filter(Boolean).join(", "),
+    }));
 
   return {
     score: total,

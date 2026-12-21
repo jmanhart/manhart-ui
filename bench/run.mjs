@@ -2,7 +2,7 @@
 // Docs benchmark: can a fresh agent with only the kit's docs build correct UI cheaply?
 //
 //   pnpm bench [--task 03] [--runs 3] [--parallel 1] [--visual] [--keep]
-//              [--max-turns 60] [--max-tokens 600000]
+//              [--max-turns 80] [--max-tokens 4000000]
 //
 // Per task × run: copy bench/fixture to a temp dir, point its manhart-ui dep at
 // this repo, `pnpm install`, hand the brief to bench/agent.mjs, then score the
@@ -39,8 +39,8 @@ const { values: opts } = parseArgs({
     parallel: { type: "string", default: "1" },
     visual: { type: "boolean", default: false },
     keep: { type: "boolean", default: false },
-    "max-turns": { type: "string", default: "60" },
-    "max-tokens": { type: "string", default: "600000" },
+    "max-turns": { type: "string", default: "80" },
+    "max-tokens": { type: "string", default: "4000000" },
     help: { type: "boolean", short: "h", default: false },
   },
 });
@@ -145,7 +145,10 @@ async function runOnce(task, i) {
   } finally {
     result.ms = Date.now() - t0;
     if (opts.keep) result.dir = dir;
-    else rmSync(dir, { recursive: true, force: true });
+    else {
+      rmSync(dir, { recursive: true, force: true });
+      if (result.transcript?.log) rmSync(result.transcript.log, { force: true });
+    }
   }
 }
 
@@ -163,9 +166,11 @@ async function pool(jobs, limit) {
   return out;
 }
 
+const startedAt = new Date();
 const jobs = tasks.flatMap((task) => Array.from({ length: runs }, (_, i) => () => runOnce(task, i)));
 console.error(`bench: manhart-ui ${version} (${kit.commit}${kit.dirty ? ", dirty" : ""}) — ${tasks.length} task(s) × ${runs} run(s), parallel ${parallel}`);
 const all = await pool(jobs, parallel);
+const invocation = { startedAt: startedAt.toISOString(), wallMs: Date.now() - startedAt.getTime(), parallel, tasks: tasks.length };
 
 mkdirSync(outDir, { recursive: true });
 for (const [t, task] of tasks.entries()) {
@@ -186,9 +191,11 @@ for (const [t, task] of tasks.entries()) {
     task: meta,
     kit,
     date: new Date().toISOString(),
-    stub: taskRuns.some((r) => r.transcript?.stub),
+    model: [...new Set(taskRuns.map((r) => r.transcript?.model).filter(Boolean))].join(", ") || null,
     options: { runs, ...budget, visual: opts.visual },
+    invocation,
     completedRuns: scored.length,
+    cappedRuns: taskRuns.filter((r) => r.transcript?.capped).map((r) => ({ run: r.run, capped: r.transcript.capped })),
     median: med,
     spread: spr,
     flagged,
@@ -198,12 +205,15 @@ for (const [t, task] of tasks.entries()) {
   writeFileSync(jsonFile, `${JSON.stringify(record, null, 2)}\n`);
   const show = (k) => (med[k] === null ? "–" : med[k]);
   console.log(
-    `${task.id}: ${scored.length}/${runs} runs · tokens ${show("tokens")} · typecheck ${show("typecheck")} · build ${show("build")} · ` +
+    `${task.id}: ${scored.length}/${runs} runs · tokens ${show("tokens")} · $${show("cost")} · typecheck ${show("typecheck")} · build ${show("build")} · ` +
       `coverage ${show("coverage")} · handrolled ${show("handrolled")} · violations ${show("violations")} · ` +
       `forbids ${show("forbids")} · source reads ${show("sourceReads")}` +
       (flagged.length ? ` · ⚠ spread >25%: ${flagged.join(", ")}` : "") +
+      (record.cappedRuns.length ? ` · capped: ${record.cappedRuns.map((c) => `#${c.run} ${c.capped}`).join(", ")}` : "") +
       `\n  → ${jsonFile.slice(REPO_ROOT.length + 1)}`,
   );
 }
+const spent = all.reduce((a, r) => ({ tokens: a.tokens + (r.metrics?.tokens ?? 0), cost: a.cost + (r.transcript?.costUsd ?? 0) }), { tokens: 0, cost: 0 });
+console.log(`Spent ${spent.tokens} tokens, $${spent.cost.toFixed(2)}, wall ${Math.round(invocation.wallMs / 1000)}s.`);
 console.log("Next: pnpm bench:report");
 if (all.some((r) => !r.metrics)) process.exitCode = 1;

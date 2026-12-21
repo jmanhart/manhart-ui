@@ -272,6 +272,7 @@ export const isSemver = (s) => /^\d+\.\d+\.\d+$/.test(s);
  *  `better` says which direction is an improvement. */
 export const METRICS = [
   { key: "tokens", label: "Tokens", better: "lower" },
+  { key: "cost", label: "Cost", better: "lower" },
   { key: "tokensBeforeFirstEdit", label: "Tokens→1st edit", better: "lower" },
   { key: "turns", label: "Turns", better: "lower" },
   { key: "typecheck", label: "Typecheck", better: "higher" },
@@ -292,6 +293,7 @@ export function runMetrics({ transcript: t, checks: c }) {
   const num = (v) => (typeof v === "number" ? v : null);
   return {
     tokens: t ? (t.inputTokens ?? 0) + (t.outputTokens ?? 0) : null,
+    cost: num(t?.costUsd),
     tokensBeforeFirstEdit: num(t?.tokensBeforeFirstEdit),
     turns: num(t?.turns),
     typecheck: ok("typecheck") ? c.typecheck.score : null,

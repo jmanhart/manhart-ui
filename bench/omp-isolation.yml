@@ -1,0 +1,13 @@
+# Config overlay for benchmark agents (omp --config): a fresh agent with no
+# memory, learned lessons, skills or checkpoints from this machine.
+memory:
+  backend: off
+mnemopi:
+  autoRecall: false
+  autoRetain: false
+autolearn:
+  enabled: false
+skills:
+  enabled: false
+checkpoint:
+  enabled: false
