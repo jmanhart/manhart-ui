@@ -7,6 +7,7 @@ export { GithubIcon } from "./GithubIcon";
 export { GlobeIcon } from "./GlobeIcon";
 export { SearchIcon } from "./SearchIcon";
 export { CheckIcon } from "./CheckIcon";
+export { CopyIcon } from "./CopyIcon";
 export { ReactIcon } from "./ReactIcon";
 export { TypeScriptIcon } from "./TypeScriptIcon";
 export { SupabaseIcon } from "./SupabaseIcon";
