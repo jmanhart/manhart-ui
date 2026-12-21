@@ -53,6 +53,15 @@ breaking change (commit type with `!`, e.g. `refactor!:`, lands under
 > user the recommended bump. **Don't release until they say so.** Don't hand-bump
 > `package.json` anymore.
 
+**Docs benchmark.** Per release (not per commit), after `pnpm release`, run
+`pnpm bench` then `pnpm bench:report` and put the summary's deltas vs the
+previous version (`bench/results/<version>/summary.md`) in the release notes.
+It measures whether a fresh agent with only the docs builds the eight
+`bench/tasks/` correctly and cheaply; its Gaps list (source reads, handrolled
+controls, styling workarounds) is the docs to-do list. Fix docs for the
+general gap, never to win one task — and never edit a task file once it has
+results (add a `-v2` task instead).
+
 ## Ship workflow
 
 ```bash
