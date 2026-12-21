@@ -1,0 +1,42 @@
+/* ===========================================
+ *  manhart-ui/base.css — optional page base.
+ *  A tiny reset plus the body styles every app re-types. Import it after
+ *  tokens.css. Both layers sit below unlayered CSS, so the kit's component
+ *  styles and your own always win over them.
+ * =========================================== */
+
+@layer reset, base;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer base {
+  body {
+    background: var(--surface000);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: var(--body-line-height);
+  }
+}
