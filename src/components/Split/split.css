@@ -1,0 +1,67 @@
+/* Split — namespaced (mui-). Two grid columns at an fr ratio (set inline as
+   --split-columns), stacking to one column at a breakpoint. Breakpoints are
+   fixed rem values: media queries can't read custom properties. */
+
+.mui-split {
+  display: grid;
+  grid-template-columns: var(--split-columns, minmax(0, 1fr) minmax(0, 1fr));
+}
+
+.mui-split > * {
+  min-width: 0;
+}
+
+.mui-split--gap-sm {
+  gap: var(--space-4);
+}
+
+.mui-split--gap-md {
+  gap: var(--space-6);
+}
+
+.mui-split--gap-lg {
+  gap: var(--space-10);
+}
+
+.mui-split--align-start {
+  align-items: start;
+}
+
+.mui-split--align-center {
+  align-items: center;
+}
+
+.mui-split--align-end {
+  align-items: end;
+}
+
+.mui-split--align-stretch {
+  align-items: stretch;
+}
+
+@media (max-width: 40rem) {
+  .mui-split--stack-sm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mui-split--stack-sm.mui-split--reverse > :first-child {
+    order: 1;
+  }
+}
+
+@media (max-width: 48rem) {
+  .mui-split--stack-md {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mui-split--stack-md.mui-split--reverse > :first-child {
+    order: 1;
+  }
+}
+
+@media (max-width: 64rem) {
+  .mui-split--stack-lg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mui-split--stack-lg.mui-split--reverse > :first-child {
+    order: 1;
+  }
+}
