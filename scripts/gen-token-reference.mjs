@@ -16,8 +16,9 @@ const css = readFileSync(join(root, "dist", "tokens.css"), "utf8")
 const { themes } = JSON.parse(readFileSync(join(root, "themes.json"), "utf8"));
 const themeNames = themes.map((t) => t.name).filter((n) => n !== "light");
 
-// scope -> Map(token -> value). Base = :root; theme = a block whose selector
-// mentions [data-theme=<name>].
+// scope -> Map(token -> value). Base = any rule with `:root` among its
+// comma-separated selectors (the light block is `:root, [data-theme=light]`);
+// theme = a block whose selector mentions [data-theme=<name>].
 const base = new Map();
 const perTheme = Object.fromEntries(themeNames.map((n) => [n, new Map()]));
 
@@ -27,7 +28,8 @@ for (const [, rawSelector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
   const decls = [...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)];
   if (!decls.length) continue;
   const theme = themeNames.find((n) => new RegExp(`data-theme="?${n}"?\\]`).test(selector));
-  const target = theme ? perTheme[theme] : selector.trim() === ":root" ? base : null;
+  const isBase = selector.split(",").some((part) => part.trim() === ":root");
+  const target = theme ? perTheme[theme] : isBase ? base : null;
   if (!target) continue;
   for (const [, name, value] of decls) target.set(name, value.trim());
 }
