@@ -1,0 +1,47 @@
+/* Section — namespaced (mui-). A full-width page band. The colour reads
+   --section-bg, so one band can be retinted (or flipped per theme by the app)
+   without touching theme tokens. */
+
+.mui-section {
+  box-sizing: border-box;
+  width: 100%;
+  background-color: var(--section-bg);
+  color: var(--text-primary);
+}
+
+.mui-section--none {
+  --section-bg: transparent;
+}
+
+.mui-section--page {
+  --section-bg: var(--surface000);
+}
+
+.mui-section--raised {
+  --section-bg: var(--surface100);
+}
+
+.mui-section--ruled {
+  border-block: var(--border-width) solid var(--divider);
+}
+
+/* Adjacent ruled bands share one rule instead of stacking two. */
+.mui-section--ruled + .mui-section--ruled {
+  border-top: 0;
+}
+
+.mui-section--space-none {
+  padding-block: 0;
+}
+
+.mui-section--space-sm {
+  padding-block: var(--space-6);
+}
+
+.mui-section--space-md {
+  padding-block: var(--space-10);
+}
+
+.mui-section--space-lg {
+  padding-block: var(--space-12);
+}
