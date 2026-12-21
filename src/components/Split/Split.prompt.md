@@ -2,7 +2,7 @@
 
 Use the `Split` component from manhart-ui (already installed in this project).
 
-Two columns side by side at a ratio, stacking into one column on narrow screens. The base two-column layout: a hero with copy beside a demo, media beside text, a sidebar beside content.
+Two columns side by side at a ratio, stacking into one column on narrow screens. The base two-column layout: a hero with copy beside its visual, media beside text, a sidebar beside content.
 
 Import:
 ```tsx

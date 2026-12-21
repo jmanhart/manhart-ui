@@ -11,7 +11,7 @@ related: [ContentLayout, Grid, Container, Section]
 # Split
 
 > Two columns side by side at a ratio, stacking into one column on narrow
-> screens. The base two-column layout: a hero with copy beside a demo, media
+> screens. The base two-column layout: a hero with copy beside its visual, media
 > beside text, a sidebar beside content.
 
 ## When to use
