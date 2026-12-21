@@ -1,0 +1,57 @@
+/* Grid — namespaced (mui-). Equal responsive columns. A fixed count steps
+   down to 2 at 64rem and 1 at 40rem; the fit mode fills the row with as many
+   columns as hold --grid-min. List markers are reset so ul/ol work as-is. */
+
+.mui-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols, 3), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mui-grid > * {
+  min-width: 0;
+}
+
+.mui-grid--cols-1 { --grid-cols: 1; }
+.mui-grid--cols-2 { --grid-cols: 2; }
+.mui-grid--cols-3 { --grid-cols: 3; }
+.mui-grid--cols-4 { --grid-cols: 4; }
+.mui-grid--cols-5 { --grid-cols: 5; }
+.mui-grid--cols-6 { --grid-cols: 6; }
+
+.mui-grid--fit {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min)), 1fr));
+}
+
+.mui-grid--gap-sm {
+  gap: var(--space-4);
+}
+
+.mui-grid--gap-md {
+  gap: var(--space-5);
+}
+
+.mui-grid--gap-lg {
+  gap: var(--space-6);
+}
+
+@media (max-width: 64rem) {
+  .mui-grid--cols-3,
+  .mui-grid--cols-4,
+  .mui-grid--cols-5,
+  .mui-grid--cols-6 {
+    --grid-cols: 2;
+  }
+}
+
+@media (max-width: 40rem) {
+  .mui-grid--cols-2,
+  .mui-grid--cols-3,
+  .mui-grid--cols-4,
+  .mui-grid--cols-5,
+  .mui-grid--cols-6 {
+    --grid-cols: 1;
+  }
+}
