@@ -134,24 +134,24 @@ Every token that exists (base = light value; themes override colours). Use only 
 
 ### Surfaces & text
 
-- `--media-filter`: none
-- `--surface000`: #ffffff
-- `--surface100`: #f6f6f6
-- `--surface200`: #eeeeee
-- `--surface300`: #e9e8e8
-- `--surface400`: #c4c4c4
-- `--surface500`: #acacac
-- `--text-primary`: #222222
-- `--text-secondary`: #4c4c4c
-- `--text-tertiary`: #7c7c7c
-- `--inverse`: #000000
-- `--divider`: #d1d1d1
-- `--link`: #444444
-- `--link-hover`: #000000
-- `--card-text`: #222222
-- `--card-shadow`: 0 0 1px rgba(0, 0, 0, 0.04)
-- `--card-shadow-hover`: 0 4px 16px rgba(0, 0, 0, 0.08)
+- `--media-filter`: (theme-only; no light value)
 - `--surface010`: (theme-only; no light value)
+- `--surface000`: (theme-only; no light value)
+- `--surface100`: (theme-only; no light value)
+- `--surface200`: (theme-only; no light value)
+- `--surface300`: (theme-only; no light value)
+- `--surface400`: (theme-only; no light value)
+- `--surface500`: (theme-only; no light value)
+- `--text-primary`: (theme-only; no light value)
+- `--text-secondary`: (theme-only; no light value)
+- `--text-tertiary`: (theme-only; no light value)
+- `--inverse`: (theme-only; no light value)
+- `--divider`: (theme-only; no light value)
+- `--link`: (theme-only; no light value)
+- `--link-hover`: (theme-only; no light value)
+- `--card-text`: (theme-only; no light value)
+- `--card-shadow`: (theme-only; no light value)
+- `--card-shadow-hover`: (theme-only; no light value)
 - `--knob-surface`: (theme-only; no light value)
 - `--knob-track`: (theme-only; no light value)
 - `--knob-shadow`: (theme-only; no light value)
@@ -159,101 +159,30 @@ Every token that exists (base = light value; themes override colours). Use only 
 
 ### Accent & status
 
-- `--red100`: #c60202
-- `--red200`: #ff8484
-- `--red300`: #ffb3b3
-- `--success`: var(--green100)
-- `--warning`: var(--amber100)
-- `--accent`: var(--orange100)
-- `--accent-text`: #ffffff
-
-### Utility palette (theme-agnostic)
-
-- `--orange100`: #ea580c
-- `--orange200`: #fb923c
-- `--orange300`: #fdba74
-- `--amber100`: #d97706
-- `--amber200`: #fbbf24
-- `--amber300`: #fcd34d
-- `--yellow100`: #ca8a04
-- `--yellow200`: #facc15
-- `--yellow300`: #fde047
-- `--lime100`: #65a30d
-- `--lime200`: #a3e635
-- `--lime300`: #bef264
-- `--green100`: #16a34a
-- `--green200`: #4ade80
-- `--green300`: #86efac
-- `--emerald100`: #059669
-- `--emerald200`: #34d399
-- `--emerald300`: #6ee7b7
-- `--teal100`: #0d9488
-- `--teal200`: #2dd4bf
-- `--teal300`: #5eead4
-- `--cyan100`: #0891b2
-- `--cyan200`: #22d3ee
-- `--cyan300`: #67e8f9
-- `--sky100`: #0284c7
-- `--sky200`: #38bdf8
-- `--sky300`: #7dd3fc
-- `--blue100`: #2563eb
-- `--blue200`: #60a5fa
-- `--blue300`: #93c5fd
-- `--indigo100`: #4f46e5
-- `--indigo200`: #818cf8
-- `--indigo300`: #a5b4fc
-- `--violet100`: #7c3aed
-- `--violet200`: #a78bfa
-- `--violet300`: #c4b5fd
-- `--purple100`: #9333ea
-- `--purple200`: #c084fc
-- `--purple300`: #d8b4fe
-- `--fuchsia100`: #c026d3
-- `--fuchsia200`: #e879f9
-- `--fuchsia300`: #f0abfc
-- `--pink100`: #db2777
-- `--pink200`: #f472b6
-- `--pink300`: #f9a8d4
-- `--rose100`: #e11d48
-- `--rose200`: #fb7185
-- `--rose300`: #fda4af
-- `--brown100`: #7c4a2d
-- `--brown200`: #a9714b
-- `--brown300`: #cfa07a
+- `--red100`: (theme-only; no light value)
+- `--red200`: (theme-only; no light value)
+- `--red300`: (theme-only; no light value)
+- `--success`: (theme-only; no light value)
+- `--warning`: (theme-only; no light value)
+- `--accent`: (theme-only; no light value)
+- `--accent-text`: (theme-only; no light value)
 
 ### Typography
 
-- `--font-sans`: "Work Sans", sans-serif
-- `--font-mono`: ui-monospace, "SFMono-Regular", Menlo, monospace
-- `--font-heading`: var(--font-sans)
-- `--font-display`: "Space Grotesk", var(--font-sans)
-- `--h1-size`: 2.5rem
-- `--h1-weight`: 400
-- `--h2-size`: 2rem
-- `--h2-weight`: 400
-- `--h2-line-height`: 2.75rem
-- `--h3-size`: 1.5rem
-- `--h3-weight`: 400
-- `--h3-line-height`: 2rem
-- `--h4-size`: 1.25rem
-- `--h4-weight`: 400
-- `--h4-line-height`: 2rem
-- `--h5-size`: 1rem
-- `--h5-weight`: 400
-- `--h5-line-height`: 2rem
-- `--h6-size`: 1rem
-- `--h6-weight`: 400
-- `--h6-line-height`: 2rem
-- `--p-size`: 1rem
-- `--p-weight`: 400
-- `--body-line-height`: 1.5
-- `--label-size`: 0.75rem
-- `--label-tracking`: 0.05em
-- `--list-marker`: disc
-- `--list-marker-nested`: circle
-- `--list-marker-ordered`: decimal
-- `--list-indent`: 1.5em
-- `--list-item-gap`: 0.5em
+- `--h1-weight`: (theme-only; no light value)
+- `--h2-weight`: (theme-only; no light value)
+- `--h3-weight`: (theme-only; no light value)
+- `--h4-weight`: (theme-only; no light value)
+- `--h5-weight`: (theme-only; no light value)
+- `--h6-weight`: (theme-only; no light value)
+- `--p-weight`: (theme-only; no light value)
+- `--font-heading`: (theme-only; no light value)
+- `--font-display`: (theme-only; no light value)
+- `--h1-size`: (theme-only; no light value)
+- `--h2-size`: (theme-only; no light value)
+- `--h2-line-height`: (theme-only; no light value)
+- `--h3-size`: (theme-only; no light value)
+- `--h4-size`: (theme-only; no light value)
 
 ### Spacing
 
@@ -276,9 +205,9 @@ Every token that exists (base = light value; themes override colours). Use only 
 - `--radius-lg`: 12px
 - `--radius-pill`: 999px
 - `--border-width`: 1px
-- `--shadow-100`: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03)
-- `--shadow-200`: 0 2px 6px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05)
-- `--shadow-300`: 0 6px 16px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06)
+- `--shadow-100`: (theme-only; no light value)
+- `--shadow-200`: (theme-only; no light value)
+- `--shadow-300`: (theme-only; no light value)
 
 ### Sizing
 
@@ -304,25 +233,25 @@ Every token that exists (base = light value; themes override colours). Use only 
 
 ### Scrollbar
 
-- `--sb-track`: #f6f6f6
-- `--sb-thumb`: #c4c4c4
-- `--sb-hover`: #444444
+- `--sb-track`: (theme-only; no light value)
+- `--sb-thumb`: (theme-only; no light value)
+- `--sb-hover`: (theme-only; no light value)
 
 ### Other
 
 - `--drawer-sm`: 260px
 - `--drawer-md`: 448px
 - `--drawer-lg`: 640px
-- `--timeline-card-bg`: var(--surface000)
-- `--toast-bg`: var(--surface000)
-- `--tooltip-bg`: var(--surface000)
-- `--popover-bg`: var(--surface000)
-- `--avatar-1`: var(--blue100)
-- `--avatar-2`: var(--green100)
-- `--avatar-3`: var(--violet100)
-- `--avatar-4`: var(--amber100)
-- `--avatar-5`: var(--rose100)
-- `--avatar-6`: var(--teal100)
+- `--timeline-card-bg`: (theme-only; no light value)
+- `--toast-bg`: (theme-only; no light value)
+- `--tooltip-bg`: (theme-only; no light value)
+- `--popover-bg`: (theme-only; no light value)
+- `--avatar-1`: (theme-only; no light value)
+- `--avatar-2`: (theme-only; no light value)
+- `--avatar-3`: (theme-only; no light value)
+- `--avatar-4`: (theme-only; no light value)
+- `--avatar-5`: (theme-only; no light value)
+- `--avatar-6`: (theme-only; no light value)
 - `--scroll-shade`: (theme-only; no light value)
 
 Optional, if you can read files: per-theme values in `node_modules/manhart-ui/TOKENS.md`; full per-component specs in `node_modules/manhart-ui/src/components/<Name>/<Name>.md`. Everything needed to build is in this file.
