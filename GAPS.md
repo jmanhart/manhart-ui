@@ -32,6 +32,20 @@ themes, a11y), each its own minor release.
 
 ## Open
 
+- **[next] Home page components** — ui.manhart.io's splash (`src/pages/Home.tsx`)
+  runs on page-only stand-ins for these. Ship each into the kit, then swap the
+  stand-in out. Order:
+  1. `Button` `href` (CTA links; today a `Link` with `mui-button` classes).
+  2. `Kbd` (⌘K and key hints; today `.home-kbd`).
+  3. `CodeBlock` (code panel with Copy; promote the docs' `lib/Example.tsx`
+     version, highlighter optional so the kit stays zero-dep).
+  4. `Footer` (column links + fine print).
+  5. Bento / `Grid` layout (spanning tiles that stack on phones).
+  6. `BrowserFrame` (screenshots for "Where it lives").
+  7. `CommandPalette` (promote the docs' ⌘K search).
+  Also: display type sizes (the hero runs a page-level `clamp()`).
+  · seen in: ui.manhart.io home.
+
 - **[watch] ThemeToggle is coupled to the kit's own theme config** — it drives
   the kit's theme list + storage key. A consumer with its own themes / no-FOUC
   script + storage key (e.g. chess's `chess-theme`) can't drop it in without the
