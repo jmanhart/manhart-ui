@@ -228,6 +228,7 @@ One row per folder; every export is listed so a search for `Toaster` or `DataTab
 | Breadcrumbs | Breadcrumbs | Where the current page sits: Home › Components › Combobox. | src/components/Breadcrumbs/Breadcrumbs.prompt.md |
 | **Layout** | | | |
 | Card | Card | The shared surface primitive — a plain, token-driven container with a background, border, radius and padding. | src/components/Card/Card.prompt.md |
+| Background | Background | A decorative texture behind its children: a dot grid, paper grain, or a diagonal cross-hatch, at three intensities. | src/components/Background/Background.prompt.md |
 | ContentLayout | ContentLayout | The page-body shell. | src/components/ContentLayout/ContentLayout.prompt.md |
 | List | List, ListRow | A ruled vertical stack of rows. | src/components/List/List.prompt.md |
 | **Data** | | | |

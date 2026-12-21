@@ -20,6 +20,13 @@ export type {
 export { Card } from "./components/Card/Card";
 export type { CardProps, CardVariant } from "./components/Card/Card";
 
+export { Background } from "./components/Background/Background";
+export type {
+  BackgroundProps,
+  BackgroundPattern,
+  BackgroundIntensity,
+} from "./components/Background/Background";
+
 export { Input } from "./components/Input/Input";
 export type { InputProps, InputSize } from "./components/Input/Input";
 export { Textarea } from "./components/Textarea/Textarea";

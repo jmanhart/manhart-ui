@@ -39,7 +39,7 @@ const AREAS = {
   Forms: ["FormGroup", "Label", "Input", "Textarea", "Select", "Combobox", "Checkbox", "Radio", "Switch", "Slider", "SegmentedControl", "SearchBar"],
   Actions: ["Button", "Dropdown", "CopyField", "TextLink"],
   Navigation: ["AppBar", "Sidebar", "Tabs", "Breadcrumbs", "Pagination", "TableOfContents"],
-  Layout: ["ContentLayout", "Card", "List"],
+  Layout: ["ContentLayout", "Card", "Background", "List"],
   Data: ["Table", "Timeline"],
   Overlays: ["Modal", "Drawer", "Popover", "Tooltip"],
   Feedback: ["Alert", "Toast", "Pill", "Progress", "Skeleton"],

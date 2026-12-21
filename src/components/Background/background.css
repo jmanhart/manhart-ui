@@ -1,0 +1,109 @@
+/* Background — namespaced (mui-) decorative texture. Paints only
+   background-image (never the `background` shorthand), so a background-color
+   from the host element or a parent class survives underneath.
+
+   Ink: --background-ink → --divider, mixed toward transparent by intensity.
+   Spacing: --background-gap. Both are per-instance overrides. */
+
+.mui-background {
+  --_ink: var(--background-ink, var(--divider));
+  --_gap: var(--background-gap, 16px);
+  --_mix: 30%;
+  --_r: 1px;
+  --_dot: color-mix(in srgb, var(--_ink) var(--_mix), transparent);
+  --_size: var(--_gap) var(--_gap);
+  --_pos: 0 0;
+
+  background-image: var(--_pattern);
+  background-size: var(--_size);
+  background-position: var(--_pos);
+}
+
+/* ---- Intensity ---- */
+.mui-background--subtle {
+  --_mix: 30%;
+}
+
+.mui-background--medium {
+  --_mix: 65%;
+}
+
+.mui-background--strong {
+  --_mix: 100%;
+  --_r: 1.5px;
+}
+
+/* ---- Patterns ---- */
+
+/* Even dot grid — the docs-preview texture. */
+.mui-background--dots {
+  --_pattern: radial-gradient(
+    circle at var(--_r) var(--_r),
+    var(--_dot) var(--_r),
+    transparent 0
+  );
+}
+
+/* Paper grain — three offset dot grids at falling strength, so the dots
+   never line up into rows. */
+.mui-background--grain {
+  --_pattern:
+    radial-gradient(circle at var(--_r) var(--_r), var(--_dot) var(--_r), transparent 0),
+    radial-gradient(
+      circle at var(--_r) var(--_r),
+      color-mix(in srgb, var(--_ink) calc(var(--_mix) * 0.6), transparent) var(--_r),
+      transparent 0
+    ),
+    radial-gradient(
+      circle at var(--_r) var(--_r),
+      color-mix(in srgb, var(--_ink) calc(var(--_mix) * 0.35), transparent) var(--_r),
+      transparent 0
+    );
+  --_size:
+    var(--_gap) var(--_gap),
+    calc(var(--_gap) * 1.25) calc(var(--_gap) * 1.25),
+    calc(var(--_gap) * 1.5) calc(var(--_gap) * 1.5);
+  --_pos:
+    0 0,
+    calc(var(--_gap) / 2) calc(var(--_gap) / 2),
+    calc(var(--_gap) * 0.75) calc(var(--_gap) * 0.75);
+}
+
+/* Diagonal cross-hatch — the metal-theme X texture. Each square tile draws
+   both diagonals corner to corner, so lines join across tiles. A whole-pixel
+   tile keeps every line antialiased the same way; a repeating gradient along
+   the 45° axis lands on fractional pixels and renders alternate lines thicker.
+   Lines stay 1px at every intensity for the same reason. */
+.mui-background--cross {
+  --_gap: var(--background-gap, 20px);
+  --_line: 1px;
+  --_hatch:
+    transparent calc(50% - var(--_line) / 2),
+    var(--_dot) calc(50% - var(--_line) / 2) calc(50% + var(--_line) / 2),
+    transparent calc(50% + var(--_line) / 2);
+  --_pattern:
+    linear-gradient(45deg, var(--_hatch)),
+    linear-gradient(-45deg, var(--_hatch));
+}
+
+/* ---- Fixed ----
+   The texture moves to a viewport-pinned layer. A fixed pseudo-element is its
+   own compositor layer, so fine 1px dots don't jitter on scroll the way
+   background-attachment: fixed does. isolation keeps the layer behind this
+   element's content but above its own background-color. */
+.mui-background--fixed {
+  isolation: isolate;
+  background-image: none;
+}
+
+.mui-background--fixed::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--_pattern);
+  background-size: var(--_size);
+  background-position: var(--_pos);
+  transform: translateZ(0);
+}
