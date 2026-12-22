@@ -52,6 +52,21 @@ export const weekday = (iso: string) => utc(iso).getUTCDay();
 /** First day of the month containing `iso`. */
 export const startOfMonth = (iso: string) => `${iso.slice(0, 7)}-01`;
 
+/** Last day of the month containing `iso`. */
+export const endOfMonth = (iso: string) => addDays(addMonths(startOfMonth(iso), 1), -1);
+
+/** Whole days from `a` to `b` (negative when `b` is earlier). */
+export const daysBetween = (a: string, b: string) => Math.round((utc(b).getTime() - utc(a).getTime()) / 86_400_000);
+
+/** ISO 8601 week number (weeks start Monday; week 1 holds the first Thursday). */
+export function isoWeek(iso: string): number {
+  const date = utc(iso);
+  const day = date.getUTCDay() || 7;
+  date.setUTCDate(date.getUTCDate() + 4 - day); // the Thursday of this week
+  const yearStart = Date.UTC(date.getUTCFullYear(), 0, 1);
+  return Math.ceil(((date.getTime() - yearStart) / 86_400_000 + 1) / 7);
+}
+
 /** Today in the user's own time zone. */
 export function today(): string {
   const now = new Date();
@@ -108,9 +123,9 @@ export function formatRangeISO(start: string, end: string, locale: string | unde
  * ("12/21/2026" en-US, "21.12.2026" de), or with a month name
  * ("Dec 21, 2026", "21 December 2026"). Missing parts come from `fallback`
  * (a range's end "28" or "Jan 4" borrows the start's month / year), else
- * this year.
+ * this year — or, with `year: "upcoming"`, the next time that date comes round.
  */
-export function parseTyped(text: string, locale?: string, fallback?: YMD): string | null {
+export function parseTyped(text: string, locale?: string, fallback?: YMD, year: "current" | "upcoming" = "current"): string | null {
   const trimmed = text.trim();
   if (!trimmed) return null;
   if (parseISO(trimmed)) return trimmed;
@@ -146,9 +161,11 @@ export function parseTyped(text: string, locale?: string, fallback?: YMD): strin
     ({ y, m, d } = parts);
   }
 
+  const guessed = y === undefined && !fallback;
   if (y === undefined) y = fallback?.y ?? thisYear;
   else if (y < 100) y += 2000;
   if (!m || !d) return null;
+  if (guessed && year === "upcoming" && parseISO(toISO({ y, m, d })) && toISO({ y, m, d }) < today()) y += 1;
   return parseISO(toISO({ y, m, d })) ? toISO({ y, m, d }) : null;
 }
 
@@ -174,3 +191,17 @@ function monthFromWord(word: string, locale?: string): number | undefined {
   }
   return undefined;
 }
+
+/**
+ * The date helpers the kit uses, for building presets and limits with the
+ * same "YYYY-MM-DD" strings: `dates.addDays(dates.today(), -6)`.
+ */
+export const dates = {
+  today,
+  addDays,
+  addMonths,
+  startOfMonth,
+  endOfMonth,
+  daysBetween,
+  isValid: (value: string | null | undefined) => parseISO(value) !== null,
+};
