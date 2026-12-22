@@ -4,7 +4,7 @@ category: Media
 status: stable
 since: 0.19.0
 import: 'import { GithubIcon } from "manhart-ui";'
-exports: [IconProps, ArrowIcon, ChevronIcon, MenuIcon, CloseIcon, GithubIcon, GlobeIcon, SearchIcon, CheckIcon, CopyIcon, CalendarIcon, ReactIcon, TypeScriptIcon, SupabaseIcon, AstroIcon, SassIcon, NodeIcon, SwiftIcon, BlueskyIcon, DiscordIcon, XIcon, LockIcon, SunIcon, MoonIcon, MetalIcon, OrangeIcon, SentryIcon, AndurilIcon, GarminIcon, MarlinIcon]
+exports: [IconProps, ArrowIcon, ChevronIcon, MenuIcon, CloseIcon, GithubIcon, GlobeIcon, SearchIcon, CheckIcon, CopyIcon, CalendarIcon, ClockIcon, ReactIcon, TypeScriptIcon, SupabaseIcon, AstroIcon, SassIcon, NodeIcon, SwiftIcon, BlueskyIcon, DiscordIcon, XIcon, LockIcon, SunIcon, MoonIcon, MetalIcon, OrangeIcon, SentryIcon, AndurilIcon, GarminIcon, MarlinIcon]
 related: [MaskedIcon, ThemeToggle, Button]
 ---
 
@@ -44,7 +44,7 @@ last and overrides defaults.
 
 ## Exported icons
 
-- UI: `ArrowIcon` (points left), `ChevronIcon` (points left), `MenuIcon`, `CloseIcon`, `SearchIcon`, `CheckIcon`, `CopyIcon`, `CalendarIcon`, `LockIcon`, `GlobeIcon`.
+- UI: `ArrowIcon` (points left), `ChevronIcon` (points left), `MenuIcon`, `CloseIcon`, `SearchIcon`, `CheckIcon`, `CopyIcon`, `CalendarIcon`, `ClockIcon`, `LockIcon`, `GlobeIcon`.
 - Social: `GithubIcon`, `BlueskyIcon`, `DiscordIcon`, `XIcon`.
 - Tech: `ReactIcon`, `TypeScriptIcon`, `SupabaseIcon`, `AstroIcon`, `SassIcon`, `NodeIcon`, `SwiftIcon`.
 - Theme glyphs (pair with `ThemeToggle`): `SunIcon`, `MoonIcon`, `MetalIcon`, `OrangeIcon`.
@@ -54,7 +54,7 @@ last and overrides defaults.
 
 - Each renders one `<svg>` with `width={size} height={size}` and a fixed `viewBox`.
 - Unlabelled → `aria-hidden="true"`. With `aria-label` or `aria-labelledby` → `role="img"` and no `aria-hidden`. Explicit `aria-hidden` / `role` props override either default.
-- Stroke icons (`fill="none" stroke="currentColor" strokeWidth="2"`): `ArrowIcon`, `CalendarIcon`, `CheckIcon`, `CloseIcon`, `CopyIcon`, `GithubIcon`, `GlobeIcon`, `LockIcon`, `SearchIcon`, `SunIcon`; `OrangeIcon` mixes a stroked circle with paths. All others are `fill="currentColor"`.
+- Stroke icons (`fill="none" stroke="currentColor" strokeWidth="2"`): `ArrowIcon`, `CalendarIcon`, `CheckIcon`, `ClockIcon`, `CloseIcon`, `CopyIcon`, `GithubIcon`, `GlobeIcon`, `LockIcon`, `SearchIcon`, `SunIcon`; `OrangeIcon` mixes a stroked circle with paths. All others are `fill="currentColor"`.
 - No CSS file, no state — safe in server components.
 
 ## Accessibility

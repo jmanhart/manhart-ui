@@ -9,6 +9,7 @@ export { SearchIcon } from "./SearchIcon";
 export { CheckIcon } from "./CheckIcon";
 export { CopyIcon } from "./CopyIcon";
 export { CalendarIcon } from "./CalendarIcon";
+export { ClockIcon } from "./ClockIcon";
 export { ReactIcon } from "./ReactIcon";
 export { TypeScriptIcon } from "./TypeScriptIcon";
 export { SupabaseIcon } from "./SupabaseIcon";
