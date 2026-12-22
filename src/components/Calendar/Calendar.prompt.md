@@ -29,6 +29,11 @@ Props:
 | `showOutsideDays` | `boolean` | `true` with 1 month, `false` with 2 | Fill the first and last weeks with the neighbouring months' days. |
 | `name` | `string` | — | Form field: posts `"YYYY-MM-DD"`, or `"start/end"` for a range (empty until both are picked). |
 | `autoFocus` | `boolean` | `false` | Focus the active day on mount (marks it `data-autofocus` for Popover / Modal). |
+| `showWeekNumbers` | `boolean` | `false` | An ISO week-number column (ISO weeks start Monday, whatever the first column). |
+| `renderDay` | `(date: string) => ReactNode` | — | Tiny content under a day's number: a dot, a count, a price. |
+| `dayLabel` | `(date: string) => string \| undefined` | — | Words added to a day's accessible name ("3 events"), to match `renderDay`. |
+| `minDays` / `maxDays` | `number` | — | Range: shortest / longest pick in days, counting both ends. Days that would break it dim while picking. |
+| `allowBlockedInRange` | `boolean` | `false` | Range: let a span cross blocked days. Off, the far end stops at the nearest blocked day. |
 | `aria-label` | `string` | — | Name for the whole calendar group. |
 | `className` | `string` | — | Added to the root. |
 
@@ -52,6 +57,7 @@ const [stay, setStay] = useState<DateRange | null>(null);
 Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
 - Values are strings, not `Date`s. Build one with `new Date(value + "T00:00")` if you need it; `new Date(value)` alone parses as UTC midnight and can show the day before.
-- `isDateDisabled` blocks the ends of a range, not the days between them; check the span yourself if blocked days can't be inside it.
+- A range won't cross a blocked day unless `allowBlockedInRange`; the check looks up to a year (or `maxDays`) either way.
+- `renderDay` content has ~10px under a 40px cell; a dot or two digits, not words. Use `dayLabel` so screen readers get the same information.
 - Controlled range: store the partial `{ start, end: null }` too, or the first click is lost.
 - Uses state and effects → **`"use client"`** in Next.js RSC.

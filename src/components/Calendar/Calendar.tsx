@@ -1,11 +1,14 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import type { KeyboardEvent as ReactKeyboardEvent } from "react";
+import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from "react";
 import {
   addDays,
   addMonths,
   clampISO,
   dayNumber,
+  daysBetween,
+  endOfMonth,
   formatISO,
+  isoWeek,
   localeWeekStart,
   parseISO,
   startOfMonth,
@@ -13,6 +16,7 @@ import {
   weekday,
 } from "../../lib/date";
 import { ChevronIcon } from "../icons/ChevronIcon";
+import { PeriodGrid } from "./PeriodGrid";
 import "./calendar.css";
 
 export type CalendarSize = "small" | "medium";
@@ -50,6 +54,18 @@ interface CalendarBaseProps {
   name?: string;
   /** Move focus to the active day on mount (set by DatePicker). */
   autoFocus?: boolean;
+  /** Add an ISO week-number column (weeks start Monday in ISO, whatever the first column). */
+  showWeekNumbers?: boolean;
+  /** Extra content under a day's number: a dot, a count, a price. Keep it tiny. */
+  renderDay?: (date: string) => ReactNode;
+  /** Words added to a day's accessible name ("3 events"), to match what renderDay shows. */
+  dayLabel?: (date: string) => string | undefined;
+  /** Range: shortest pick, in days counting both ends (2 = at least one night). */
+  minDays?: number;
+  /** Range: longest pick, in days counting both ends. */
+  maxDays?: number;
+  /** Range: let a span run across blocked days. Defaults to false: the far end stops at the first blocked day. */
+  allowBlockedInRange?: boolean;
   /** Accessible name for the whole calendar. */
   "aria-label"?: string;
   className?: string;
@@ -79,9 +95,9 @@ type Value = string | DateRange | null;
 
 const monthOf = (iso: string) => iso.slice(0, 7);
 const firstOf = (month: string) => `${month}-01`;
-/** Last day of the month containing `iso`. */
-const endOfMonth = (iso: string) => addDays(addMonths(startOfMonth(iso), 1), -1);
 const SUNDAY = "2026-01-04";
+/** How far to look for a blocked day when bounding a range (a year either way). */
+const SCAN = 366;
 const monthsBetween = (from: string, to: string) =>
   Number(to.slice(0, 4)) * 12 + Number(to.slice(5, 7)) - (Number(from.slice(0, 4)) * 12 + Number(from.slice(5, 7)));
 
@@ -107,6 +123,12 @@ export function Calendar(props: CalendarProps) {
     showOutsideDays = months === 1,
     name,
     autoFocus = false,
+    showWeekNumbers = false,
+    renderDay,
+    dayLabel,
+    minDays,
+    maxDays,
+    allowBlockedInRange = false,
     "aria-label": ariaLabel,
     className = "",
   } = props;
@@ -128,7 +150,17 @@ export function Calendar(props: CalendarProps) {
   // ---- visible month + roving focus ----
   const today = todayISO();
   const initialFocus = clampISO(single ?? rangeValue?.start ?? today, min, max);
-  const [monthState, setMonthState] = useState(() => defaultMonth ?? monthOf(initialFocus));
+  // With two months, open on the pair that ends at max's month rather than
+  // showing a month that's all out of range.
+  const [monthState, setMonthState] = useState(() => {
+    if (defaultMonth) return defaultMonth;
+    const start = monthOf(initialFocus);
+    if (months > 1 && max) {
+      const latest = monthOf(addMonths(startOfMonth(max), -(months - 1)));
+      if (start > latest) return min && latest < monthOf(min) ? start : latest;
+    }
+    return start;
+  });
   const month = monthProp ?? monthState;
   const setMonth = (next: string) => {
     if (next === month) return;
@@ -148,7 +180,44 @@ export function Calendar(props: CalendarProps) {
   const moveFocus = useRef(false);
 
   const weekStart = weekStartProp ?? localeWeekStart(locale);
-  const disabled = (iso: string) => (min !== undefined && iso < min) || (max !== undefined && iso > max) || Boolean(isDateDisabled?.(iso));
+  const blocked = (iso: string) => (min !== undefined && iso < min) || (max !== undefined && iso > max) || Boolean(isDateDisabled?.(iso));
+
+  // While a range is half-picked, the far end has to respect minDays /
+  // maxDays and (unless allowed) stop short of the nearest blocked day.
+  const reach = useMemo(() => {
+    if (!anchor) return null;
+    const limit = maxDays ? maxDays - 1 : SCAN;
+    let lo = addDays(anchor, -limit);
+    let hi = addDays(anchor, limit);
+    if (!allowBlockedInRange) {
+      for (let i = 1; i <= limit; i++) {
+        if (blocked(addDays(anchor, i))) {
+          hi = addDays(anchor, i - 1);
+          break;
+        }
+      }
+      for (let i = 1; i <= limit; i++) {
+        if (blocked(addDays(anchor, -i))) {
+          lo = addDays(anchor, -(i - 1));
+          break;
+        }
+      }
+    }
+    return { lo, hi, near: minDays && minDays > 1 ? minDays - 1 : 0 };
+    // `blocked` closes over min / max / isDateDisabled.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [anchor, maxDays, minDays, allowBlockedInRange, min, max, isDateDisabled]);
+  const outOfReach = (iso: string) => {
+    if (!reach || !anchor) return false;
+    if (iso < reach.lo || iso > reach.hi) return true;
+    const gap = Math.abs(daysBetween(anchor, iso));
+    return reach.near > 0 && gap < reach.near && iso !== anchor;
+  };
+  const disabled = (iso: string) => blocked(iso) || outOfReach(iso);
+
+  // Month / year jump: the title opens a 3 × 4 grid of months, then years.
+  const [view, setView] = useState<"days" | "months" | "years">("days");
+  const [viewYear, setViewYear] = useState(Number(month.slice(0, 4)));
 
   const go = (iso: string) => {
     const target = clampISO(iso, min, max);
@@ -225,6 +294,7 @@ export function Calendar(props: CalendarProps) {
 
   const renderMonth = (index: number) => {
     const monthFirst = addMonths(first, index);
+    const title = formatISO(monthFirst, locale, { month: "long", year: "numeric" });
     const monthLast = endOfMonth(monthFirst);
     const gridStart = addDays(monthFirst, -((weekday(monthFirst) - weekStart + 7) % 7));
     const titleId = `${id}-title-${index}`;
@@ -246,9 +316,25 @@ export function Calendar(props: CalendarProps) {
           ) : (
             <span className="mui-calendar__nav-spacer" aria-hidden="true" />
           )}
-          <div className="mui-calendar__title" id={titleId} aria-live="polite">
-            {formatISO(monthFirst, locale, { month: "long", year: "numeric" })}
-          </div>
+          {index === 0 ? (
+            <button
+              type="button"
+              className="mui-calendar__title mui-calendar__title--button"
+              id={titleId}
+              aria-live="polite"
+              aria-label={`${title}, choose a month`}
+              onClick={() => {
+                setViewYear(Number(month.slice(0, 4)));
+                setView("months");
+              }}
+            >
+              {title}
+            </button>
+          ) : (
+            <div className="mui-calendar__title" id={titleId} aria-live="polite">
+              {title}
+            </div>
+          )}
           {index === months - 1 ? (
             <button
               type="button"
@@ -266,6 +352,11 @@ export function Calendar(props: CalendarProps) {
         <table className="mui-calendar__grid" role="grid" aria-labelledby={titleId} aria-multiselectable={range || undefined}>
           <thead>
             <tr>
+              {showWeekNumbers && (
+                <th scope="col" className="mui-calendar__weekday mui-calendar__weekday--week">
+                  <abbr title="Week">{size === "small" ? "#" : "Wk"}</abbr>
+                </th>
+              )}
               {labels.map((label) => (
                 <th key={label.long} scope="col" className="mui-calendar__weekday">
                   <abbr title={label.long}>{label.short}</abbr>
@@ -276,6 +367,11 @@ export function Calendar(props: CalendarProps) {
           <tbody onPointerLeave={() => setHover(null)}>
             {weeks.map((week) => (
               <tr key={week[0]}>
+                {showWeekNumbers && (
+                  <th scope="row" className="mui-calendar__week">
+                    {isoWeek(week[0])}
+                  </th>
+                )}
                 {week.map((iso) => {
                   const outside = iso < monthFirst || iso > monthLast;
                   if (outside && !showOutsideDays) return <td key={iso} className="mui-calendar__cell" role="presentation" />;
@@ -295,6 +391,7 @@ export function Calendar(props: CalendarProps) {
                     range && isStart && span!.start !== span!.end && "mui-calendar__cell--range-start",
                     range && isEnd && span!.start !== span!.end && "mui-calendar__cell--range-end",
                     range && anchor && preview && inSpan && "mui-calendar__cell--preview",
+                    renderDay && "mui-calendar__cell--meta",
                   ]
                     .filter(Boolean)
                     .join(" ");
@@ -308,7 +405,12 @@ export function Calendar(props: CalendarProps) {
                         data-outside={outside || undefined}
                         data-autofocus={autoFocus && tabbable ? "" : undefined}
                         tabIndex={tabbable ? 0 : -1}
-                        aria-label={formatISO(iso, locale, { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
+                        aria-label={[
+                          formatISO(iso, locale, { weekday: "long", year: "numeric", month: "long", day: "numeric" }),
+                          dayLabel?.(iso),
+                        ]
+                          .filter(Boolean)
+                          .join(", ")}
                         aria-current={iso === today ? "date" : undefined}
                         aria-disabled={off || undefined}
                         onClick={() => pick(iso)}
@@ -319,7 +421,8 @@ export function Calendar(props: CalendarProps) {
                         }}
                         onPointerEnter={() => anchor && !off && setHover(iso)}
                       >
-                        {dayNumber(iso, locale)}
+                        <span className="mui-calendar__num">{dayNumber(iso, locale)}</span>
+                        {renderDay && <span className="mui-calendar__meta">{renderDay(iso)}</span>}
                       </button>
                     </td>
                   );
@@ -335,11 +438,46 @@ export function Calendar(props: CalendarProps) {
   return (
     <div
       ref={root}
-      className={["mui-calendar", `mui-calendar--${size}`, months > 1 && "mui-calendar--multi", className].filter(Boolean).join(" ")}
+      className={[
+        "mui-calendar",
+        `mui-calendar--${size}`,
+        months > 1 && "mui-calendar--multi",
+        showWeekNumbers && "mui-calendar--weeks",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
       role="group"
       aria-label={ariaLabel}
     >
-      {Array.from({ length: months }, (_, i) => renderMonth(i))}
+      {view === "days" ? (
+        Array.from({ length: months }, (_, i) => renderMonth(i))
+      ) : (
+        <PeriodGrid
+          key={view}
+          view={view}
+          year={viewYear}
+          onYearChange={setViewYear}
+          selected={view === "months" ? month : month.slice(0, 4)}
+          min={min}
+          max={max}
+          locale={locale}
+          autoFocus
+          width={`calc(${showWeekNumbers ? 8 : 7} * var(--mui-calendar-cell))`}
+          onTitle={view === "months" ? () => setView("years") : undefined}
+          onPick={(picked) => {
+            if (view === "years") {
+              setViewYear(Number(picked));
+              setView("months");
+              return;
+            }
+            setMonth(picked);
+            setFocusState(clampISO(addMonths(focused, monthsBetween(monthOf(focused), picked)), min, max));
+            setView("days");
+            moveFocus.current = true;
+          }}
+        />
+      )}
       {name && <input type="hidden" name={name} value={formValue ?? ""} />}
     </div>
   );

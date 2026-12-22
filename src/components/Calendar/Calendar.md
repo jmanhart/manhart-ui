@@ -54,6 +54,11 @@ import { Calendar } from "manhart-ui";
 | `showOutsideDays` | `boolean` | `true` with 1 month, `false` with 2 | Fill the first and last weeks with the neighbouring months' days. |
 | `name` | `string` | — | Form field: posts `"YYYY-MM-DD"`, or `"start/end"` for a range (empty until both are picked). |
 | `autoFocus` | `boolean` | `false` | Focus the active day on mount (marks it `data-autofocus` for Popover / Modal). |
+| `showWeekNumbers` | `boolean` | `false` | An ISO week-number column (ISO weeks start Monday, whatever the first column). |
+| `renderDay` | `(date: string) => ReactNode` | — | Tiny content under a day's number: a dot, a count, a price. |
+| `dayLabel` | `(date: string) => string \| undefined` | — | Words added to a day's accessible name ("3 events"), to match `renderDay`. |
+| `minDays` / `maxDays` | `number` | — | Range: shortest / longest pick in days, counting both ends. Days that would break it dim while picking. |
+| `allowBlockedInRange` | `boolean` | `false` | Range: let a span cross blocked days. Off, the far end stops at the nearest blocked day. |
 | `aria-label` | `string` | — | Name for the whole calendar group. |
 | `className` | `string` | — | Added to the root. |
 
@@ -61,6 +66,8 @@ import { Calendar } from "manhart-ui";
 
 - **Picking:** click a day. Outside days pick and page to their month. Range: the first click sets the start, the second the end (swapped if it's earlier); hovering or arrowing between them previews the span with a lighter band and an outlined end. A third click starts a new range.
 - **Paging:** ‹ › change the month; Page Up / Down too, Shift for a year. Disabled at `min` / `max`.
+- **Jumping:** the (first) month title is a button: it opens a 3 × 4 grid of months; that grid's title opens twelve years. Pick a year → its months → its days. Arrows, Home / End and Page Up / Down work in both grids.
+- **Range rules:** after the first click, days the end can't reach dim and can't be picked: beyond `maxDays`, closer than `minDays`, or past the nearest blocked day (unless `allowBlockedInRange`).
 - **Keys** (on a day): ← → a day, ↑ ↓ a week, Home / End the start / end of the week, Page Up / Down a month (Shift: a year), Enter / Space pick. Moving past the visible months pages along; moves stop at `min` / `max`.
 - **Roving focus:** only one day is tabbable (the selection, else today, clamped into range). Paging carries it to the same day in the new month.
 - **Grid:** always six weeks, so the height never jumps between months.
@@ -68,6 +75,8 @@ import { Calendar } from "manhart-ui";
 
 ## Accessibility
 
+- The month title button is named "December 2026, choose a month"; the month and year grids are `role="grid"` with full names ("January 2027").
+- Week numbers are row headers (`<th scope="row">`).
 - Each month is a `role="grid"` table labelled by its "December 2026" title, which is `aria-live="polite"` so paging is announced.
 - Weekday headers are `<th scope="col">` with the full name in `<abbr title>`.
 - Days are buttons labelled with the full date ("Monday, December 21, 2026"); today has `aria-current="date"`, blocked days `aria-disabled`, picked cells `aria-selected` (the whole span in a range, `aria-multiselectable` on the grid).
@@ -84,14 +93,16 @@ Motion: `--duration-fast`, `--ease-standard`.
 
 ## Composition
 
-- Booking sidebar: `<Card>` › `<Calendar mode="range" months={2} min={today} isDateDisabled={booked} />`.
+- Booking sidebar: `<Card>` › `<Calendar mode="range" months={2} min={today} isDateDisabled={booked} minDays={2} />` (at least one night; won't cross a booked night).
+- Availability: `renderDay={(d) => slots[d] ? <Dot /> : null}` + `dayLabel={(d) => slots[d] && \`${slots[d]} slots\`}`.
 - Slim filter: `<Calendar size="small" />` in a `Sidebar` or toolbar `Popover`.
 - In a form: `name="date"`; a range posts `"2026-12-21/2026-12-28"` (ISO 8601 interval).
 
 ## Gotchas
 
 - Values are strings, not `Date`s. Build one with `new Date(value + "T00:00")` if you need it; `new Date(value)` alone parses as UTC midnight and can show the day before.
-- `isDateDisabled` blocks the ends of a range, not the days between them; check the span yourself if blocked days can't be inside it.
+- A range won't cross a blocked day unless `allowBlockedInRange`; the check looks up to a year (or `maxDays`) either way.
+- `renderDay` content has ~10px under a 40px cell; a dot or two digits, not words. Use `dayLabel` so screen readers get the same information.
 - Controlled range: store the partial `{ start, end: null }` too, or the first click is lost.
 - Uses state and effects → **`"use client"`** in Next.js RSC.
 
