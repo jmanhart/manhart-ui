@@ -3052,7 +3052,7 @@ Rules:
 
 Use the `TimePicker` component from manhart-ui (already installed in this project).
 
-A time field: type a time ("2:30 pm", "1430", "noon") or pick from a list every `step` minutes. One time, or a start–end range on the same day where the end list shows durations ("3:00 PM 30 min") and moving the start keeps the length. Values are `"HH:mm"` (24-hour); the field shows them in the user's locale, 12- or 24-hour. `variant="trigger"` is the compact button.
+A time field: type a time ("2:30 pm", "1430", "noon") or pick from a list every `step` minutes. One time, or a start–end range on the same day where the end list shows durations ("3:00 PM 30 min") and moving the start keeps the length. Values are `"HH:mm"` (24-hour); the field shows them in the user's locale, 12- or 24-hour. `variant="trigger"` is the compact button; `picker="clock"` swaps the list for an analog clock face.
 
 Import:
 ```tsx
@@ -3064,6 +3064,7 @@ Props:
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `variant` | `"field" \| "trigger"` (`TimePickerVariant`) | `"field"` | `field`: a text input you can type into, with the list under it. `trigger`: a compact button that opens the list. |
+| `picker` | `"list" \| "clock"` (`TimePickerPicker`) | `"list"` | What opens: rows every `step` minutes, or a clock face in a popover (hours, then minutes) with Cancel / Set. |
 | `mode` | `"single" \| "range"` | `"single"` | One time, or a start and an end on the same day. |
 | `value` | `string \| null` (`TimeRange \| null` with `range`) | — | Controlled value, `"HH:mm"` / `{ start, end }`. |
 | `defaultValue` | same as `value` | — | Initial value when uncontrolled. |

@@ -6171,7 +6171,7 @@ function MonthPicker({
 }
 
 // src/components/TimePicker/TimePicker.tsx
-import { useEffect as useEffect25, useId as useId12, useMemo as useMemo4, useRef as useRef25, useState as useState27 } from "react";
+import { useEffect as useEffect26, useId as useId13, useMemo as useMemo4, useRef as useRef26, useState as useState29 } from "react";
 
 // src/lib/time.ts
 var HM = /^([01]\d|2[0-3]):([0-5]\d)$/;
@@ -6193,6 +6193,11 @@ function timeFormatter(locale, hour12) {
     formatters2.set(key, fmt);
   }
   return fmt;
+}
+function localeHour12(locale) {
+  const resolved = new Intl.DateTimeFormat(locale, { hour: "numeric" }).resolvedOptions();
+  const cycle = "hourCycle" in resolved ? resolved.hourCycle : void 0;
+  return cycle === "h11" || cycle === "h12";
 }
 var formatTime = (value, locale, hour12) => timeFormatter(locale, hour12).format(at(toMinutes(value)));
 function formatTimeRange(start, end, locale, hour12) {
@@ -6243,10 +6248,306 @@ function parseTypedTime(text, locale) {
   return fromMinutes(h * 60 + m);
 }
 
-// src/components/TimePicker/TimeList.tsx
-import { useEffect as useEffect24, useRef as useRef24, useState as useState26 } from "react";
-import { createPortal as createPortal8 } from "react-dom";
+// src/components/TimePicker/ClockPopover.tsx
+import { useEffect as useEffect24, useState as useState27 } from "react";
+
+// src/components/TimePicker/ClockDial.tsx
+import { useId as useId12, useRef as useRef24, useState as useState26 } from "react";
 import { jsx as jsx84, jsxs as jsxs50 } from "react/jsx-runtime";
+var SIZE = 240;
+var C = SIZE / 2;
+var OUTER = 96;
+var INNER = 64;
+var polar = (deg, r) => {
+  const rad = (deg - 90) * Math.PI / 180;
+  return { x: C + r * Math.cos(rad), y: C + r * Math.sin(rad) };
+};
+function ClockDial({ value, onChange, hour12, step, locale, allowed: allowed2, onCommit, autoFocus = false }) {
+  const id = useId12().replace(/:/g, "");
+  const total = toMinutes(value) ?? 0;
+  const h24 = Math.floor(total / 60);
+  const minute = total % 60;
+  const pm = h24 >= 12;
+  const [mode, setMode] = useState26("hours");
+  const face = useRef24(null);
+  const dragging = useRef24(false);
+  const snap = step < 60 && 60 % step === 0 ? step : 1;
+  const set = (h, m) => onChange(fromMinutes((h + 24) % 24 * 60 + (m + 60) % 60));
+  const hourOn12 = h24 % 12 === 0 ? 12 : h24 % 12;
+  const innerRing = !hour12 && (h24 === 0 || h24 > 12);
+  const handDeg = mode === "hours" ? h24 % 12 * 30 : minute * 6;
+  const handR = mode === "hours" && innerRing ? INNER : OUTER;
+  const tip = polar(handDeg, handR);
+  const anyMinute = (h) => {
+    for (let m = 0; m < 60; m += snap) if (allowed2(fromMinutes(h * 60 + m))) return true;
+    return false;
+  };
+  const fromPointer = (event) => {
+    const box = face.current.getBoundingClientRect();
+    const scale = SIZE / box.width;
+    const dx = (event.clientX - box.left) * scale - C;
+    const dy = (event.clientY - box.top) * scale - C;
+    const deg = (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;
+    if (mode === "hours") {
+      const slot = Math.round(deg / 30) % 12;
+      const dist = Math.hypot(dx, dy);
+      let h;
+      if (hour12) h = (slot === 0 ? 12 : slot) % 12 + (pm ? 12 : 0);
+      else if (dist < (OUTER + INNER) / 2) h = slot === 0 ? 0 : slot + 12;
+      else h = slot === 0 ? 12 : slot;
+      set(h, minute);
+    } else {
+      set(h24, Math.round(deg / 6 / snap) * snap % 60);
+    }
+  };
+  const onPointerDown = (event) => {
+    dragging.current = true;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    event.currentTarget.focus({ preventScroll: true });
+    fromPointer(event);
+  };
+  const onPointerMove = (event) => {
+    if (dragging.current) fromPointer(event);
+  };
+  const onPointerUp = () => {
+    if (!dragging.current) return;
+    dragging.current = false;
+    if (mode === "hours") setMode("minutes");
+    else onCommit?.();
+  };
+  const onKeyDown = (event) => {
+    const unit = mode === "hours" ? 60 : snap;
+    const keys = {
+      ArrowUp: () => onChange(fromMinutes(total + unit)),
+      ArrowRight: () => onChange(fromMinutes(total + unit)),
+      ArrowDown: () => onChange(fromMinutes(total - unit)),
+      ArrowLeft: () => onChange(fromMinutes(total - unit)),
+      PageUp: () => onChange(fromMinutes(total + (mode === "hours" ? 180 : 15))),
+      PageDown: () => onChange(fromMinutes(total - (mode === "hours" ? 180 : 15))),
+      Home: () => set(mode === "hours" ? hour12 && pm ? 12 : 0 : h24, mode === "hours" ? minute : 0),
+      End: () => set(mode === "hours" ? hour12 && !pm ? 11 : 23 : h24, mode === "hours" ? minute : 60 - snap),
+      Enter: () => mode === "hours" ? setMode("minutes") : onCommit?.()
+    };
+    const run = keys[event.key];
+    if (!run) return;
+    event.preventDefault();
+    event.stopPropagation();
+    run();
+  };
+  const two = (n) => String(n).padStart(2, "0");
+  const labels = mode === "hours" ? [
+    ...Array.from({ length: 12 }, (_, i) => {
+      const shownHour = i === 0 ? 12 : i;
+      const h = hour12 ? shownHour % 12 + (pm ? 12 : 0) : shownHour;
+      return { key: `o${i}`, text: hour12 ? String(shownHour) : two(shownHour), deg: i * 30, r: OUTER, on: h === h24, dim: !anyMinute(h), small: false };
+    }),
+    ...hour12 ? [] : Array.from({ length: 12 }, (_, i) => {
+      const h = i === 0 ? 0 : i + 12;
+      return { key: `i${i}`, text: two(h), deg: i * 30, r: INNER, on: h === h24, dim: !anyMinute(h), small: true };
+    })
+  ] : Array.from({ length: 12 }, (_, i) => {
+    const m = i * 5;
+    return { key: `m${i}`, text: two(m), deg: m * 6, r: OUTER, on: m === minute, dim: !allowed2(fromMinutes(h24 * 60 + m)), small: false };
+  });
+  const valueText = formatTime(value, locale, hour12);
+  const amText = new Intl.DateTimeFormat(locale, { hour: "numeric", hour12: true, timeZone: "UTC" }).formatToParts(new Date(Date.UTC(2e3, 0, 1, 1))).find((p) => p.type === "dayPeriod")?.value ?? "AM";
+  const pmText = new Intl.DateTimeFormat(locale, { hour: "numeric", hour12: true, timeZone: "UTC" }).formatToParts(new Date(Date.UTC(2e3, 0, 1, 13))).find((p) => p.type === "dayPeriod")?.value ?? "PM";
+  return /* @__PURE__ */ jsxs50("div", { className: "mui-clock", children: [
+    /* @__PURE__ */ jsxs50("div", { className: "mui-clock__header", children: [
+      /* @__PURE__ */ jsx84(
+        "button",
+        {
+          type: "button",
+          className: "mui-clock__part",
+          "aria-pressed": mode === "hours",
+          "aria-label": `Hours, ${hour12 ? hourOn12 : two(h24)}`,
+          onClick: () => setMode("hours"),
+          children: hour12 ? hourOn12 : two(h24)
+        }
+      ),
+      /* @__PURE__ */ jsx84("span", { className: "mui-clock__colon", "aria-hidden": "true", children: ":" }),
+      /* @__PURE__ */ jsx84(
+        "button",
+        {
+          type: "button",
+          className: "mui-clock__part",
+          "aria-pressed": mode === "minutes",
+          "aria-label": `Minutes, ${two(minute)}`,
+          onClick: () => setMode("minutes"),
+          children: two(minute)
+        }
+      ),
+      hour12 && /* @__PURE__ */ jsxs50("div", { className: "mui-clock__period", role: "group", "aria-label": "AM or PM", children: [
+        /* @__PURE__ */ jsx84("button", { type: "button", "aria-pressed": !pm, onClick: () => pm && set(h24 - 12, minute), children: amText }),
+        /* @__PURE__ */ jsx84("button", { type: "button", "aria-pressed": pm, onClick: () => !pm && set(h24 + 12, minute), children: pmText })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsx84(
+      "div",
+      {
+        ref: face,
+        className: "mui-clock__face",
+        role: "slider",
+        tabIndex: 0,
+        "data-autofocus": autoFocus ? "" : void 0,
+        "aria-label": mode === "hours" ? "Hour" : "Minute",
+        "aria-valuemin": 0,
+        "aria-valuemax": mode === "hours" ? 23 : 59,
+        "aria-valuenow": mode === "hours" ? h24 : minute,
+        "aria-valuetext": valueText,
+        "aria-describedby": `${id}-hint`,
+        onPointerDown,
+        onPointerMove,
+        onPointerUp,
+        onPointerCancel: () => dragging.current = false,
+        onKeyDown,
+        children: /* @__PURE__ */ jsxs50("svg", { viewBox: `0 0 ${SIZE} ${SIZE}`, "aria-hidden": "true", children: [
+          /* @__PURE__ */ jsx84("circle", { className: "mui-clock__dial", cx: C, cy: C, r: C - 4 }),
+          /* @__PURE__ */ jsx84("line", { className: "mui-clock__hand", x1: C, y1: C, x2: tip.x, y2: tip.y }),
+          /* @__PURE__ */ jsx84("circle", { className: "mui-clock__pivot", cx: C, cy: C, r: 3.5 }),
+          /* @__PURE__ */ jsx84("circle", { className: "mui-clock__knob", cx: tip.x, cy: tip.y, r: mode === "hours" && innerRing ? 15 : 18 }),
+          mode === "minutes" && minute % 5 !== 0 && /* @__PURE__ */ jsx84("circle", { className: "mui-clock__tick", cx: tip.x, cy: tip.y, r: 3 }),
+          labels.map((label) => {
+            const at2 = polar(label.deg, label.r);
+            return /* @__PURE__ */ jsx84(
+              "text",
+              {
+                x: at2.x,
+                y: at2.y,
+                dy: "0.35em",
+                textAnchor: "middle",
+                className: [
+                  "mui-clock__label",
+                  label.small && "mui-clock__label--inner",
+                  label.on && "mui-clock__label--on",
+                  label.dim && "mui-clock__label--dim"
+                ].filter(Boolean).join(" "),
+                children: label.text
+              },
+              label.key
+            );
+          })
+        ] })
+      }
+    ),
+    /* @__PURE__ */ jsx84("p", { id: `${id}-hint`, className: "mui-clock__hint", children: mode === "hours" ? "Pick the hour, then the minutes." : "Pick the minutes." })
+  ] });
+}
+
+// src/components/TimePicker/ClockPopover.tsx
+import { Fragment as Fragment12, jsx as jsx85, jsxs as jsxs51 } from "react/jsx-runtime";
+var snapNow = (step) => {
+  const now = /* @__PURE__ */ new Date();
+  const m = now.getHours() * 60 + now.getMinutes();
+  const s = step < 60 && 60 % step === 0 ? step : 60;
+  return fromMinutes(Math.ceil(m / s) * s);
+};
+function ClockPopover({
+  open,
+  onOpenChange,
+  value,
+  end,
+  range = false,
+  onSet,
+  onClear,
+  allowed: allowed2,
+  hour12,
+  step,
+  locale,
+  anchor,
+  align,
+  label,
+  children
+}) {
+  const initial = () => value ?? snapNow(step);
+  const [start, setStart] = useState27(initial);
+  const [finish, setFinish] = useState27(() => end ?? fromMinutes((toMinutes(initial()) ?? 0) + 60));
+  const [phase, setPhase] = useState27("start");
+  useEffect24(() => {
+    if (!open) return;
+    const s = initial();
+    setStart(s);
+    setFinish(end ?? fromMinutes((toMinutes(s) ?? 0) + 60));
+    setPhase("start");
+  }, [open]);
+  const editing = range && phase === "end" ? finish : start;
+  const setEditing = range && phase === "end" ? setFinish : setStart;
+  const validRange = !range || toMinutes(finish) > toMinutes(start);
+  const canSet = allowed2(start) && (!range || allowed2(finish) && validRange);
+  return /* @__PURE__ */ jsx85(
+    Popover,
+    {
+      open,
+      onOpenChange,
+      anchor,
+      align,
+      width: "auto",
+      "aria-label": label,
+      className: "mui-date-picker__popover mui-time-picker__clock-popover",
+      content: ({ close: close2 }) => /* @__PURE__ */ jsxs51(Fragment12, { children: [
+        range && /* @__PURE__ */ jsx85("div", { className: "mui-clock__phases", role: "group", "aria-label": "Edit", children: ["start", "end"].map((p) => /* @__PURE__ */ jsxs51("button", { type: "button", "aria-pressed": phase === p, onClick: () => setPhase(p), children: [
+          /* @__PURE__ */ jsx85("span", { children: p === "start" ? "Start" : "End" }),
+          /* @__PURE__ */ jsx85("strong", { children: formatTime(p === "start" ? start : finish, locale, hour12) })
+        ] }, p)) }),
+        /* @__PURE__ */ jsx85(
+          ClockDial,
+          {
+            value: editing,
+            onChange: setEditing,
+            hour12,
+            step,
+            locale,
+            allowed: allowed2,
+            autoFocus: true,
+            onCommit: () => {
+              if (range && phase === "start") return setPhase("end");
+              if (canSet) {
+                onSet(start, range ? finish : null);
+                close2();
+              }
+            }
+          },
+          range ? phase : "one"
+        ),
+        range && !validRange && /* @__PURE__ */ jsx85("p", { className: "mui-clock__error", children: "End has to be after the start." })
+      ] }),
+      footer: ({ close: close2 }) => /* @__PURE__ */ jsxs51(Fragment12, { children: [
+        onClear && /* @__PURE__ */ jsx85(
+          "button",
+          {
+            type: "button",
+            className: "mui-date-picker__footer-button",
+            onClick: () => {
+              onClear();
+              close2();
+            },
+            children: "Clear"
+          }
+        ),
+        /* @__PURE__ */ jsx85("button", { type: "button", className: "mui-date-picker__footer-button mui-clock__cancel", onClick: close2, children: "Cancel" }),
+        /* @__PURE__ */ jsx85(
+          "button",
+          {
+            type: "button",
+            className: "mui-date-picker__footer-button mui-date-picker__footer-button--today",
+            disabled: !canSet,
+            onClick: () => {
+              onSet(start, range ? finish : null);
+              close2();
+            },
+            children: "Set"
+          }
+        )
+      ] }),
+      children
+    }
+  );
+}
+
+// src/components/TimePicker/TimeList.tsx
+import { useEffect as useEffect25, useRef as useRef25, useState as useState28 } from "react";
+import { createPortal as createPortal8 } from "react-dom";
+import { jsx as jsx86, jsxs as jsxs52 } from "react/jsx-runtime";
 var optionId = (listId, index) => `${listId}-opt-${index}`;
 function TimeList({
   id,
@@ -6266,11 +6567,11 @@ function TimeList({
   onClose,
   listRef
 }) {
-  const own = useRef24(null);
+  const own = useRef25(null);
   const list = listRef ?? own;
-  const [position, setPosition] = useState26(null);
-  const [mounted, setMounted] = useState26(false);
-  useEffect24(() => setMounted(true), []);
+  const [position, setPosition] = useState28(null);
+  const [mounted, setMounted] = useState28(false);
+  useEffect25(() => setMounted(true), []);
   useIsoLayoutEffect2(() => {
     if (!open) {
       setPosition(null);
@@ -6294,8 +6595,8 @@ function TimeList({
       window.removeEventListener("resize", schedule);
     };
   }, [open, mounted, align, options.length]);
-  const first = useRef24(true);
-  useEffect24(() => {
+  const first = useRef25(true);
+  useEffect25(() => {
     if (!open) {
       first.current = true;
       return;
@@ -6306,7 +6607,7 @@ function TimeList({
     first.current = false;
     if (focusable) list.current?.focus({ preventScroll: true });
   }, [open, active, position !== null]);
-  useEffect24(() => {
+  useEffect25(() => {
     if (!open) return;
     const onPointer = (event) => {
       const target = event.target;
@@ -6319,7 +6620,7 @@ function TimeList({
   if (!mounted || !open) return null;
   const width = anchor.current?.getBoundingClientRect().width;
   return createPortal8(
-    /* @__PURE__ */ jsxs50(
+    /* @__PURE__ */ jsxs52(
       "ul",
       {
         ref: list,
@@ -6337,8 +6638,8 @@ function TimeList({
         onKeyDown,
         onMouseDown: (event) => event.preventDefault(),
         children: [
-          heading && /* @__PURE__ */ jsx84("li", { role: "presentation", className: "mui-time-picker__heading", children: heading }),
-          options.map((option, index) => /* @__PURE__ */ jsxs50(
+          heading && /* @__PURE__ */ jsx86("li", { role: "presentation", className: "mui-time-picker__heading", children: heading }),
+          options.map((option, index) => /* @__PURE__ */ jsxs52(
             "li",
             {
               id: optionId(id, index),
@@ -6349,13 +6650,13 @@ function TimeList({
               onPointerEnter: () => !option.disabled && onActive(index),
               onClick: () => !option.disabled && onPick(option),
               children: [
-                /* @__PURE__ */ jsx84("span", { className: "mui-time-picker__time", children: option.label }),
-                option.hint && /* @__PURE__ */ jsx84("span", { className: "mui-time-picker__hint", children: option.hint })
+                /* @__PURE__ */ jsx86("span", { className: "mui-time-picker__time", children: option.label }),
+                option.hint && /* @__PURE__ */ jsx86("span", { className: "mui-time-picker__hint", children: option.hint })
               ]
             },
             option.value
           )),
-          options.length === 0 && /* @__PURE__ */ jsx84("li", { role: "presentation", className: "mui-time-picker__empty", children: "No times" })
+          options.length === 0 && /* @__PURE__ */ jsx86("li", { role: "presentation", className: "mui-time-picker__empty", children: "No times" })
         ]
       }
     ),
@@ -6364,7 +6665,7 @@ function TimeList({
 }
 
 // src/components/TimePicker/TimePicker.tsx
-import { Fragment as Fragment12, jsx as jsx85, jsxs as jsxs51 } from "react/jsx-runtime";
+import { Fragment as Fragment13, jsx as jsx87, jsxs as jsxs53 } from "react/jsx-runtime";
 var allowed = (time, rules) => {
   const m = toMinutes(time);
   return m !== null && m >= rules.min && m <= rules.max && !rules.isTimeDisabled?.(time);
@@ -6424,20 +6725,24 @@ function TimeField({
   label,
   labelledBy,
   describedBy,
-  listLabel
+  listLabel,
+  picker,
+  clockHour12
 }) {
-  const listId = `mui-time-list-${useId12().replace(/:/g, "")}`;
-  const field = useRef25(null);
+  const listId = `mui-time-list-${useId13().replace(/:/g, "")}`;
+  const clock = picker === "clock";
+  const [clockOpen, setClockOpen] = useState29(false);
+  const field = useRef26(null);
   const shown = value ? formatTime(value, locale, hour12) : "";
-  const [text, setText] = useState27(shown);
-  const [editing, setEditing] = useState27(false);
-  const [open, setOpen] = useState27(false);
-  const [active, setActive] = useState27(-1);
-  useEffect25(() => {
+  const [text, setText] = useState29(shown);
+  const [editing, setEditing] = useState29(false);
+  const [open, setOpen] = useState29(false);
+  const [active, setActive] = useState29(-1);
+  useEffect26(() => {
     if (!editing) setText(shown);
   }, [shown, editing]);
   const openList = () => {
-    if (disabled) return;
+    if (disabled || clock) return;
     const selected = options.findIndex((o) => o.value === value);
     setActive(selected >= 0 ? selected : nearest(options, toMinutes(value) ?? nowMinutes()));
     setOpen(true);
@@ -6467,6 +6772,14 @@ function TimeField({
     switch (event.key) {
       case "ArrowDown":
       case "ArrowUp": {
+        if (clock) {
+          if (event.key === "ArrowDown" && event.altKey) {
+            event.preventDefault();
+            commitText();
+            setClockOpen(true);
+          }
+          return;
+        }
         event.preventDefault();
         if (!open) return openList();
         setActive((a) => move(options, a < 0 ? event.key === "ArrowDown" ? -1 : options.length : a, event.key === "ArrowDown" ? 1 : -1));
@@ -6516,7 +6829,7 @@ function TimeField({
   };
   const hasValue = Boolean(value);
   const activeId = open && active >= 0 ? optionId(listId, active) : void 0;
-  return /* @__PURE__ */ jsxs51(
+  return /* @__PURE__ */ jsxs53(
     "div",
     {
       ref: field,
@@ -6527,7 +6840,7 @@ function TimeField({
         clearable && hasValue && !disabled && "mui-date-picker--clearable"
       ].filter(Boolean).join(" "),
       children: [
-        /* @__PURE__ */ jsx85(
+        /* @__PURE__ */ jsx87(
           Input,
           {
             id,
@@ -6537,10 +6850,10 @@ function TimeField({
             invalid,
             disabled,
             autoComplete: "off",
-            role: "combobox",
-            "aria-expanded": open,
+            role: clock ? void 0 : "combobox",
+            "aria-expanded": clock ? void 0 : open,
             "aria-controls": open ? listId : void 0,
-            "aria-autocomplete": "list",
+            "aria-autocomplete": clock ? void 0 : "list",
             "aria-activedescendant": activeId,
             "aria-label": label,
             "aria-labelledby": labelledBy,
@@ -6554,8 +6867,8 @@ function TimeField({
             onKeyDown
           }
         ),
-        /* @__PURE__ */ jsxs51("div", { className: "mui-date-picker__actions", children: [
-          clearable && hasValue && !disabled && /* @__PURE__ */ jsx85(
+        /* @__PURE__ */ jsxs53("div", { className: "mui-date-picker__actions", children: [
+          clearable && hasValue && !disabled && /* @__PURE__ */ jsx87(
             "button",
             {
               type: "button",
@@ -6568,12 +6881,40 @@ function TimeField({
                 setText("");
                 field.current?.querySelector(".mui-input")?.focus();
               },
-              children: /* @__PURE__ */ jsx85(CloseIcon, { size: "0.875em" })
+              children: /* @__PURE__ */ jsx87(CloseIcon, { size: "0.875em" })
             }
           ),
-          /* @__PURE__ */ jsx85("span", { className: "mui-date-picker__button mui-time-picker__icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx85(ClockIcon, {}) })
+          clock ? /* @__PURE__ */ jsx87(
+            ClockPopover,
+            {
+              open: clockOpen,
+              onOpenChange: setClockOpen,
+              value,
+              onSet: (next) => {
+                onCommit(next);
+                setEditing(false);
+              },
+              allowed: (t) => allowed(t, rules),
+              hour12: clockHour12,
+              step: rules.step,
+              locale,
+              anchor: field,
+              align: "end",
+              label: `Choose ${label ?? "time"}`,
+              children: /* @__PURE__ */ jsx87(
+                "button",
+                {
+                  type: "button",
+                  className: "mui-date-picker__button",
+                  "aria-label": `Choose ${label ?? "time"}${shown ? `, ${shown}` : ""}`,
+                  disabled,
+                  children: /* @__PURE__ */ jsx87(ClockIcon, {})
+                }
+              )
+            }
+          ) : /* @__PURE__ */ jsx87("span", { className: "mui-date-picker__button mui-time-picker__icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx87(ClockIcon, {}) })
         ] }),
-        /* @__PURE__ */ jsx85(
+        /* @__PURE__ */ jsx87(
           TimeList,
           {
             id: listId,
@@ -6620,12 +6961,14 @@ function TimePicker(props) {
   const range = mode === "range";
   const showDuration = range ? props.showDuration ?? true : false;
   const trigger = variant === "trigger";
+  const picker = props.picker ?? "list";
+  const clockHour12 = hour12 ?? localeHour12(locale);
   const group = useFormGroupField(invalid, ariaDescribedBy);
   const rules = useMemo4(
     () => ({ min: toMinutes(min) ?? 0, max: toMinutes(max) ?? 1439, step: Math.max(1, step), isTimeDisabled }),
     [min, max, step, isTimeDisabled]
   );
-  const [valueState, setValueState] = useState27(props.defaultValue ?? null);
+  const [valueState, setValueState] = useState29(props.defaultValue ?? null);
   const value = props.value !== void 0 ? props.value : valueState;
   const setValue = (next) => {
     if (props.value === void 0) setValueState(next);
@@ -6656,13 +6999,15 @@ function TimePicker(props) {
     setValue({ start, end: next });
   };
   const formValue = single ?? (start && end ? `${start}/${end}` : "");
-  const hidden = name ? /* @__PURE__ */ jsx85("input", { type: "hidden", name, value: formValue }) : null;
+  const hidden = name ? /* @__PURE__ */ jsx87("input", { type: "hidden", name, value: formValue }) : null;
   if (trigger) {
-    return /* @__PURE__ */ jsx85(
+    return /* @__PURE__ */ jsx87(
       TimeTrigger,
       {
-        ...{ range, single, start, end, setValue, startOptions, locale, hour12, size, align, clearable, disabled, id, className },
+        ...{ range, single, start, end, setValue, startOptions, locale, hour12, size, align, clearable, disabled, id, className, picker, clockHour12 },
         endsFor: (from) => buildOptions(rules, locale, hour12, toMinutes(from), showDuration),
+        isAllowed: (t) => allowed(t, rules),
+        step: rules.step,
         placeholder: placeholderProp ?? (range ? "Pick times" : "Pick a time"),
         label: ariaLabel,
         labelledBy: ariaLabelledBy,
@@ -6672,10 +7017,10 @@ function TimePicker(props) {
       }
     );
   }
-  const common = { rules, locale, hour12, size, align, clearable, invalid, disabled };
-  return /* @__PURE__ */ jsxs51("div", { className: ["mui-time-picker", range && "mui-time-picker--range", className].filter(Boolean).join(" "), children: [
-    range ? /* @__PURE__ */ jsxs51(Fragment12, { children: [
-      /* @__PURE__ */ jsx85(
+  const common = { rules, locale, hour12, size, align, clearable, invalid, disabled, picker, clockHour12 };
+  return /* @__PURE__ */ jsxs53("div", { className: ["mui-time-picker", range && "mui-time-picker--range", className].filter(Boolean).join(" "), children: [
+    range ? /* @__PURE__ */ jsxs53(Fragment13, { children: [
+      /* @__PURE__ */ jsx87(
         TimeField,
         {
           ...common,
@@ -6690,8 +7035,8 @@ function TimePicker(props) {
           listLabel: "Start times"
         }
       ),
-      /* @__PURE__ */ jsx85("span", { className: "mui-time-picker__dash", "aria-hidden": "true", children: "\u2013" }),
-      /* @__PURE__ */ jsx85(
+      /* @__PURE__ */ jsx87("span", { className: "mui-time-picker__dash", "aria-hidden": "true", children: "\u2013" }),
+      /* @__PURE__ */ jsx87(
         TimeField,
         {
           ...common,
@@ -6704,7 +7049,7 @@ function TimePicker(props) {
           listLabel: "End times"
         }
       )
-    ] }) : /* @__PURE__ */ jsx85(
+    ] }) : /* @__PURE__ */ jsx87(
       TimeField,
       {
         ...common,
@@ -6743,16 +7088,21 @@ function TimeTrigger({
   labelledBy,
   describedBy,
   invalid,
-  hidden
+  hidden,
+  picker,
+  clockHour12,
+  isAllowed,
+  step
 }) {
-  const uid = useId12().replace(/:/g, "");
+  const uid = useId13().replace(/:/g, "");
+  const [clockOpen, setClockOpen] = useState29(false);
   const listId = `mui-time-list-${uid}`;
   const labelId = `mui-time-trigger-${uid}-label`;
-  const button = useRef25(null);
-  const [open, setOpen] = useState27(false);
-  const [phase, setPhase] = useState27("start");
-  const [active, setActive] = useState27(-1);
-  const [draft, setDraft] = useState27(null);
+  const button = useRef26(null);
+  const [open, setOpen] = useState29(false);
+  const [phase, setPhase] = useState29("start");
+  const [active, setActive] = useState29(-1);
+  const [draft, setDraft] = useState29(null);
   const options = range && phase === "end" && draft ? endsFor(draft) : startOptions;
   const selected = range ? phase === "start" ? start : end : single;
   const shown = range ? start && end ? formatTimeRange(start, end, locale, hour12) : "" : single ? formatTime(single, locale, hour12) : "";
@@ -6806,79 +7156,110 @@ function TimeTrigger({
     event.stopPropagation();
     run();
   };
-  const wrapper = useRef25(null);
+  const wrapper = useRef26(null);
   const name = label ? `${label}, ${shown || placeholder}` : void 0;
-  return /* @__PURE__ */ jsxs51(
-    "div",
-    {
-      ref: wrapper,
-      className: [
-        "mui-date-picker",
-        "mui-date-picker--trigger",
-        `mui-date-picker--${size}`,
-        "mui-time-picker",
-        disabled && "mui-date-picker--disabled",
-        invalid && "mui-date-picker--invalid",
-        className
-      ].filter(Boolean).join(" "),
-      children: [
-        /* @__PURE__ */ jsxs51(
-          "button",
-          {
-            ref: button,
-            type: "button",
-            id,
-            className: "mui-date-picker__trigger",
-            disabled,
-            "aria-haspopup": "listbox",
-            "aria-expanded": open,
-            "aria-controls": open ? listId : void 0,
-            "aria-label": name,
-            "aria-labelledby": !label && labelledBy ? `${labelledBy} ${labelId}` : void 0,
-            "aria-describedby": describedBy,
-            onClick: () => open ? close2(false) : openAt("start", startOptions, range ? start : single),
-            onKeyDown: (event) => {
-              if ((event.key === "ArrowDown" || event.key === "ArrowUp") && !open) {
-                event.preventDefault();
-                openAt("start", startOptions, range ? start : single);
-              }
-            },
-            children: [
-              /* @__PURE__ */ jsx85(ClockIcon, { className: "mui-date-picker__trigger-icon" }),
-              /* @__PURE__ */ jsx85("span", { id: labelId, className: shown ? "mui-date-picker__trigger-label" : "mui-date-picker__trigger-label mui-date-picker__trigger-label--empty", children: shown || placeholder }),
-              /* @__PURE__ */ jsx85(ChevronIcon, { className: "mui-date-picker__trigger-chevron", size: "0.75em" })
-            ]
+  const classes = [
+    "mui-date-picker",
+    "mui-date-picker--trigger",
+    `mui-date-picker--${size}`,
+    "mui-time-picker",
+    disabled && "mui-date-picker--disabled",
+    invalid && "mui-date-picker--invalid",
+    className
+  ].filter(Boolean).join(" ");
+  const face = /* @__PURE__ */ jsxs53(Fragment13, { children: [
+    /* @__PURE__ */ jsx87(ClockIcon, { className: "mui-date-picker__trigger-icon" }),
+    /* @__PURE__ */ jsx87("span", { id: labelId, className: shown ? "mui-date-picker__trigger-label" : "mui-date-picker__trigger-label mui-date-picker__trigger-label--empty", children: shown || placeholder }),
+    /* @__PURE__ */ jsx87(ChevronIcon, { className: "mui-date-picker__trigger-chevron", size: "0.75em" })
+  ] });
+  if (picker === "clock") {
+    return /* @__PURE__ */ jsxs53("div", { ref: wrapper, className: classes, children: [
+      /* @__PURE__ */ jsx87(
+        ClockPopover,
+        {
+          open: clockOpen,
+          onOpenChange: setClockOpen,
+          value: range ? start : single,
+          end,
+          range,
+          onSet: (s, e) => setValue(range ? { start: s, end: e } : s),
+          onClear: clearable && hasValue ? () => setValue(null) : void 0,
+          allowed: isAllowed,
+          hour12: clockHour12,
+          step,
+          locale,
+          align,
+          label: range ? "Choose times" : "Choose time",
+          children: /* @__PURE__ */ jsx87(
+            "button",
+            {
+              type: "button",
+              id,
+              className: "mui-date-picker__trigger",
+              disabled,
+              "aria-label": name,
+              "aria-labelledby": !label && labelledBy ? `${labelledBy} ${labelId}` : void 0,
+              "aria-describedby": describedBy,
+              children: face
+            }
+          )
+        }
+      ),
+      hidden
+    ] });
+  }
+  return /* @__PURE__ */ jsxs53("div", { ref: wrapper, className: classes, children: [
+    /* @__PURE__ */ jsx87(
+      "button",
+      {
+        ref: button,
+        type: "button",
+        id,
+        className: "mui-date-picker__trigger",
+        disabled,
+        "aria-haspopup": "listbox",
+        "aria-expanded": open,
+        "aria-controls": open ? listId : void 0,
+        "aria-label": name,
+        "aria-labelledby": !label && labelledBy ? `${labelledBy} ${labelId}` : void 0,
+        "aria-describedby": describedBy,
+        onClick: () => open ? close2(false) : openAt("start", startOptions, range ? start : single),
+        onKeyDown: (event) => {
+          if ((event.key === "ArrowDown" || event.key === "ArrowUp") && !open) {
+            event.preventDefault();
+            openAt("start", startOptions, range ? start : single);
           }
-        ),
-        /* @__PURE__ */ jsx85(
-          TimeList,
-          {
-            id: listId,
-            open,
-            options: rows,
-            active,
-            selected,
-            anchor: wrapper,
-            align,
-            size,
-            heading: range ? phase === "start" ? "Start" : "End" : void 0,
-            "aria-label": range ? phase === "start" ? "Start time" : "End time" : "Time",
-            focusable: true,
-            onPick: pick,
-            onActive: setActive,
-            onKeyDown,
-            onClose: () => close2(false)
-          }
-        ),
-        hidden
-      ]
-    }
-  );
+        },
+        children: face
+      }
+    ),
+    /* @__PURE__ */ jsx87(
+      TimeList,
+      {
+        id: listId,
+        open,
+        options: rows,
+        active,
+        selected,
+        anchor: wrapper,
+        align,
+        size,
+        heading: range ? phase === "start" ? "Start" : "End" : void 0,
+        "aria-label": range ? phase === "start" ? "Start time" : "End time" : "Time",
+        focusable: true,
+        onPick: pick,
+        onActive: setActive,
+        onKeyDown,
+        onClose: () => close2(false)
+      }
+    ),
+    hidden
+  ] });
 }
 
 // src/components/Breadcrumbs/Breadcrumbs.tsx
-import { jsx as jsx86, jsxs as jsxs52 } from "react/jsx-runtime";
-var Separator = () => /* @__PURE__ */ jsx86("span", { className: "mui-breadcrumbs__separator", "aria-hidden": "true", children: /* @__PURE__ */ jsx86(ChevronIcon, { size: 10 }) });
+import { jsx as jsx88, jsxs as jsxs54 } from "react/jsx-runtime";
+var Separator = () => /* @__PURE__ */ jsx88("span", { className: "mui-breadcrumbs__separator", "aria-hidden": "true", children: /* @__PURE__ */ jsx88(ChevronIcon, { size: 10 }) });
 function Breadcrumbs({
   items,
   maxItems = 4,
@@ -6891,18 +7272,18 @@ function Breadcrumbs({
   ...rest
 }) {
   if (items.length === 0) return null;
-  const link = (item, className2, onClick) => item.href != null ? /* @__PURE__ */ jsx86(LinkAs, { className: className2, onClick, ...{ [linkProp]: item.href }, children: item.label }) : /* @__PURE__ */ jsx86("span", { className: `${className2} mui-breadcrumbs__text`, children: item.label });
+  const link = (item, className2, onClick) => item.href != null ? /* @__PURE__ */ jsx88(LinkAs, { className: className2, onClick, ...{ [linkProp]: item.href }, children: item.label }) : /* @__PURE__ */ jsx88("span", { className: `${className2} mui-breadcrumbs__text`, children: item.label });
   const last = items.length - 1;
   const collapse = items.length > maxItems && maxItems >= 3;
   const tail = Math.max(1, maxItems - 2);
   const hidden = collapse ? items.slice(1, items.length - tail) : [];
   const shown = collapse ? [{ item: items[0], index: 0 }, ...items.slice(items.length - tail).map((item, i) => ({ item, index: items.length - tail + i }))] : items.map((item, index) => ({ item, index }));
   const parent = [...items.slice(0, last)].reverse().find((item) => item.href != null);
-  const crumb = ({ item, index }) => /* @__PURE__ */ jsxs52("li", { className: "mui-breadcrumbs__item", children: [
-    index > 0 && /* @__PURE__ */ jsx86(Separator, {}),
-    index === last ? /* @__PURE__ */ jsx86("span", { className: "mui-breadcrumbs__current", "aria-current": "page", children: item.label }) : link(item, "mui-breadcrumbs__link")
+  const crumb = ({ item, index }) => /* @__PURE__ */ jsxs54("li", { className: "mui-breadcrumbs__item", children: [
+    index > 0 && /* @__PURE__ */ jsx88(Separator, {}),
+    index === last ? /* @__PURE__ */ jsx88("span", { className: "mui-breadcrumbs__current", "aria-current": "page", children: item.label }) : link(item, "mui-breadcrumbs__link")
   ] }, index);
-  return /* @__PURE__ */ jsxs52(
+  return /* @__PURE__ */ jsxs54(
     "nav",
     {
       "aria-label": ariaLabel,
@@ -6914,11 +7295,11 @@ function Breadcrumbs({
       ].filter(Boolean).join(" "),
       ...rest,
       children: [
-        /* @__PURE__ */ jsxs52("ol", { className: "mui-breadcrumbs__list", children: [
+        /* @__PURE__ */ jsxs54("ol", { className: "mui-breadcrumbs__list", children: [
           crumb(shown[0]),
-          collapse && /* @__PURE__ */ jsxs52("li", { className: "mui-breadcrumbs__item", children: [
-            /* @__PURE__ */ jsx86(Separator, {}),
-            /* @__PURE__ */ jsx86(
+          collapse && /* @__PURE__ */ jsxs54("li", { className: "mui-breadcrumbs__item", children: [
+            /* @__PURE__ */ jsx88(Separator, {}),
+            /* @__PURE__ */ jsx88(
               Popover,
               {
                 "aria-label": "Hidden levels",
@@ -6926,16 +7307,16 @@ function Breadcrumbs({
                 sheet: false,
                 content: ({ close: close2 }) => (
                   // Close on follow: in-app routes and hash links don't unmount the trail.
-                  /* @__PURE__ */ jsx86("ul", { className: "mui-breadcrumbs__menu", children: hidden.map((item, i) => /* @__PURE__ */ jsx86("li", { children: link(item, "mui-breadcrumbs__menu-link", close2) }, i)) })
+                  /* @__PURE__ */ jsx88("ul", { className: "mui-breadcrumbs__menu", children: hidden.map((item, i) => /* @__PURE__ */ jsx88("li", { children: link(item, "mui-breadcrumbs__menu-link", close2) }, i)) })
                 ),
-                children: /* @__PURE__ */ jsx86("button", { type: "button", className: "mui-breadcrumbs__more", "aria-label": `Show ${hidden.length} more levels`, children: "\u2026" })
+                children: /* @__PURE__ */ jsx88("button", { type: "button", className: "mui-breadcrumbs__more", "aria-label": `Show ${hidden.length} more levels`, children: "\u2026" })
               }
             )
           ] }),
           shown.slice(1).map(crumb)
         ] }),
-        backOnMobile && parent && /* @__PURE__ */ jsxs52(LinkAs, { className: "mui-breadcrumbs__back", ...{ [linkProp]: parent.href }, children: [
-          /* @__PURE__ */ jsx86("span", { className: "mui-breadcrumbs__back-chevron", "aria-hidden": "true", children: /* @__PURE__ */ jsx86(ChevronIcon, { size: 10 }) }),
+        backOnMobile && parent && /* @__PURE__ */ jsxs54(LinkAs, { className: "mui-breadcrumbs__back", ...{ [linkProp]: parent.href }, children: [
+          /* @__PURE__ */ jsx88("span", { className: "mui-breadcrumbs__back-chevron", "aria-hidden": "true", children: /* @__PURE__ */ jsx88(ChevronIcon, { size: 10 }) }),
           parent.label
         ] })
       ]
@@ -6944,8 +7325,8 @@ function Breadcrumbs({
 }
 
 // src/components/Avatar/Avatar.tsx
-import { Children as Children3, cloneElement as cloneElement3, isValidElement as isValidElement3, useEffect as useEffect26, useState as useState28 } from "react";
-import { jsx as jsx87, jsxs as jsxs53 } from "react/jsx-runtime";
+import { Children as Children3, cloneElement as cloneElement3, isValidElement as isValidElement3, useEffect as useEffect27, useState as useState30 } from "react";
+import { jsx as jsx89, jsxs as jsxs55 } from "react/jsx-runtime";
 var STATUS_LABEL = { online: "online", away: "away", busy: "busy", offline: "offline" };
 function avatarInitials(name) {
   const words = name.trim().split(/\s+/).filter(Boolean);
@@ -6969,11 +7350,11 @@ function Avatar({
   className = "",
   ...rest
 }) {
-  const [failed, setFailed] = useState28(false);
-  useEffect26(() => setFailed(false), [src]);
+  const [failed, setFailed] = useState30(false);
+  useEffect27(() => setFailed(false), [src]);
   const showImage = src != null && src !== "" && !failed;
   const initials = avatarInitials(name);
-  const avatar = /* @__PURE__ */ jsxs53(
+  const avatar = /* @__PURE__ */ jsxs55(
     "span",
     {
       role: "img",
@@ -6988,19 +7369,19 @@ function Avatar({
       "data-hue": showImage ? void 0 : hueOf(name),
       ...rest,
       children: [
-        showImage ? /* @__PURE__ */ jsx87("img", { className: "mui-avatar__image", src, alt: "", draggable: false, onError: () => setFailed(true) }) : /* @__PURE__ */ jsx87("span", { className: "mui-avatar__initials", "aria-hidden": "true", children: size === "xs" ? initials.slice(0, 1) : initials }),
-        status && /* @__PURE__ */ jsx87("span", { className: `mui-avatar__status mui-avatar__status--${status}`, "aria-hidden": "true" })
+        showImage ? /* @__PURE__ */ jsx89("img", { className: "mui-avatar__image", src, alt: "", draggable: false, onError: () => setFailed(true) }) : /* @__PURE__ */ jsx89("span", { className: "mui-avatar__initials", "aria-hidden": "true", children: size === "xs" ? initials.slice(0, 1) : initials }),
+        status && /* @__PURE__ */ jsx89("span", { className: `mui-avatar__status mui-avatar__status--${status}`, "aria-hidden": "true" })
       ]
     }
   );
-  return tooltip ? /* @__PURE__ */ jsx87(Tooltip, { content: name, children: avatar }) : avatar;
+  return tooltip ? /* @__PURE__ */ jsx89(Tooltip, { content: name, children: avatar }) : avatar;
 }
 function AvatarGroup({ max = 4, size = "md", className = "", children, ...rest }) {
   const avatars = Children3.toArray(children).filter(isValidElement3);
   const overflow = avatars.length > max;
   const visible = overflow ? avatars.slice(0, Math.max(1, max - 1)) : avatars;
   const hidden = overflow ? avatars.slice(visible.length) : [];
-  return /* @__PURE__ */ jsxs53(
+  return /* @__PURE__ */ jsxs55(
     "div",
     {
       role: "group",
@@ -7009,14 +7390,14 @@ function AvatarGroup({ max = 4, size = "md", className = "", children, ...rest }
       ...rest,
       children: [
         visible.map((avatar, i) => cloneElement3(avatar, { key: avatar.key ?? i, size })),
-        overflow && /* @__PURE__ */ jsx87(Tooltip, { content: hidden.map((a) => a.props.name).join(", "), children: /* @__PURE__ */ jsx87(
+        overflow && /* @__PURE__ */ jsx89(Tooltip, { content: hidden.map((a) => a.props.name).join(", "), children: /* @__PURE__ */ jsx89(
           "span",
           {
             role: "img",
             tabIndex: 0,
             "aria-label": `${hidden.length} more: ${hidden.map((a) => a.props.name).join(", ")}`,
             className: `mui-avatar mui-avatar--${size} mui-avatar--circle mui-avatar--more`,
-            children: /* @__PURE__ */ jsxs53("span", { className: "mui-avatar__initials", "aria-hidden": "true", children: [
+            children: /* @__PURE__ */ jsxs55("span", { className: "mui-avatar__initials", "aria-hidden": "true", children: [
               "+",
               hidden.length
             ] })

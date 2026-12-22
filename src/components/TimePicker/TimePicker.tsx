@@ -1,11 +1,12 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from "react";
-import { formatDuration, formatTime, formatTimeRange, fromMinutes, parseTypedTime, toMinutes } from "../../lib/time";
+import { formatDuration, formatTime, formatTimeRange, fromMinutes, localeHour12, parseTypedTime, toMinutes } from "../../lib/time";
 import { useFormGroupField } from "../FormGroup/FormGroup";
 import { ChevronIcon } from "../icons/ChevronIcon";
 import { ClockIcon } from "../icons/ClockIcon";
 import { CloseIcon } from "../icons/CloseIcon";
 import { Input } from "../Input/Input";
+import { ClockPopover } from "./ClockPopover";
 import { TimeList, optionId } from "./TimeList";
 import type { TimeOption } from "./TimeList";
 import "../DatePicker/date-picker.css";
@@ -13,6 +14,8 @@ import "./time-picker.css";
 
 export type TimePickerSize = "small" | "medium" | "large";
 export type TimePickerVariant = "field" | "trigger";
+/** "list": rows every `step` minutes. "clock": an analog clock face in a popover. */
+export type TimePickerPicker = "list" | "clock";
 
 /** A picked span of time. `end` is null until it's set. */
 export interface TimeRange {
@@ -23,6 +26,8 @@ export interface TimeRange {
 interface TimePickerBaseProps {
   /** "field" (default): type or pick from a list. "trigger": a compact button that opens the list. */
   variant?: TimePickerVariant;
+  /** What opens to pick: a list of times ("list", default) or a clock face ("clock"). */
+  picker?: TimePickerPicker;
   /** Earliest time in the list and allowed when typed, "HH:mm". Defaults to "00:00". */
   min?: string;
   /** Latest time, "HH:mm". Defaults to "23:59". */
@@ -152,6 +157,8 @@ interface TimeFieldProps {
   labelledBy?: string;
   describedBy?: string;
   listLabel: string;
+  picker: TimePickerPicker;
+  clockHour12: boolean;
 }
 
 function TimeField({
@@ -172,8 +179,12 @@ function TimeField({
   labelledBy,
   describedBy,
   listLabel,
+  picker,
+  clockHour12,
 }: TimeFieldProps) {
   const listId = `mui-time-list-${useId().replace(/:/g, "")}`;
+  const clock = picker === "clock";
+  const [clockOpen, setClockOpen] = useState(false);
   const field = useRef<HTMLDivElement | null>(null);
   const shown = value ? formatTime(value, locale, hour12) : "";
   const [text, setText] = useState(shown);
@@ -185,7 +196,7 @@ function TimeField({
   }, [shown, editing]);
 
   const openList = () => {
-    if (disabled) return;
+    if (disabled || clock) return;
     const selected = options.findIndex((o) => o.value === value);
     setActive(selected >= 0 ? selected : nearest(options, toMinutes(value) ?? nowMinutes()));
     setOpen(true);
@@ -218,6 +229,14 @@ function TimeField({
     switch (event.key) {
       case "ArrowDown":
       case "ArrowUp": {
+        if (clock) {
+          if (event.key === "ArrowDown" && event.altKey) {
+            event.preventDefault();
+            commitText();
+            setClockOpen(true);
+          }
+          return;
+        }
         event.preventDefault();
         if (!open) return openList();
         setActive((a) => move(options, a < 0 ? (event.key === "ArrowDown" ? -1 : options.length) : a, event.key === "ArrowDown" ? 1 : -1));
@@ -290,10 +309,10 @@ function TimeField({
         invalid={invalid}
         disabled={disabled}
         autoComplete="off"
-        role="combobox"
-        aria-expanded={open}
+        role={clock ? undefined : "combobox"}
+        aria-expanded={clock ? undefined : open}
         aria-controls={open ? listId : undefined}
-        aria-autocomplete="list"
+        aria-autocomplete={clock ? undefined : "list"}
         aria-activedescendant={activeId}
         aria-label={label}
         aria-labelledby={labelledBy}
@@ -323,9 +342,37 @@ function TimeField({
             <CloseIcon size="0.875em" />
           </button>
         )}
-        <span className="mui-date-picker__button mui-time-picker__icon" aria-hidden="true">
-          <ClockIcon />
-        </span>
+        {clock ? (
+          <ClockPopover
+            open={clockOpen}
+            onOpenChange={setClockOpen}
+            value={value}
+            onSet={(next) => {
+              onCommit(next);
+              setEditing(false);
+            }}
+            allowed={(t) => allowed(t, rules)}
+            hour12={clockHour12}
+            step={rules.step}
+            locale={locale}
+            anchor={field}
+            align="end"
+            label={`Choose ${label ?? "time"}`}
+          >
+            <button
+              type="button"
+              className="mui-date-picker__button"
+              aria-label={`Choose ${label ?? "time"}${shown ? `, ${shown}` : ""}`}
+              disabled={disabled}
+            >
+              <ClockIcon />
+            </button>
+          </ClockPopover>
+        ) : (
+          <span className="mui-date-picker__button mui-time-picker__icon" aria-hidden="true">
+            <ClockIcon />
+          </span>
+        )}
       </div>
       <TimeList
         id={listId}
@@ -379,6 +426,8 @@ export function TimePicker(props: TimePickerProps) {
   const range = mode === "range";
   const showDuration = range ? ((props as TimePickerRangeProps).showDuration ?? true) : false;
   const trigger = variant === "trigger";
+  const picker = props.picker ?? "list";
+  const clockHour12 = hour12 ?? localeHour12(locale);
   const group = useFormGroupField(invalid, ariaDescribedBy);
   const rules: Rules = useMemo(
     () => ({ min: toMinutes(min) ?? 0, max: toMinutes(max) ?? 1439, step: Math.max(1, step), isTimeDisabled }),
@@ -425,8 +474,10 @@ export function TimePicker(props: TimePickerProps) {
   if (trigger) {
     return (
       <TimeTrigger
-        {...{ range, single, start, end, setValue, startOptions, locale, hour12, size, align, clearable, disabled, id, className }}
+        {...{ range, single, start, end, setValue, startOptions, locale, hour12, size, align, clearable, disabled, id, className, picker, clockHour12 }}
         endsFor={(from) => buildOptions(rules, locale, hour12, toMinutes(from)!, showDuration)}
+        isAllowed={(t) => allowed(t, rules)}
+        step={rules.step}
         placeholder={placeholderProp ?? (range ? "Pick times" : "Pick a time")}
         label={ariaLabel}
         labelledBy={ariaLabelledBy}
@@ -437,7 +488,7 @@ export function TimePicker(props: TimePickerProps) {
     );
   }
 
-  const common = { rules, locale, hour12, size, align, clearable, invalid, disabled };
+  const common = { rules, locale, hour12, size, align, clearable, invalid, disabled, picker, clockHour12 };
   return (
     <div className={["mui-time-picker", range && "mui-time-picker--range", className].filter(Boolean).join(" ")}>
       {range ? (
@@ -514,6 +565,10 @@ interface TimeTriggerProps {
   describedBy?: string;
   invalid: boolean;
   hidden: ReactNode;
+  picker: TimePickerPicker;
+  clockHour12: boolean;
+  isAllowed: (time: string) => boolean;
+  step: number;
 }
 
 function TimeTrigger({
@@ -538,8 +593,13 @@ function TimeTrigger({
   describedBy,
   invalid,
   hidden,
+  picker,
+  clockHour12,
+  isAllowed,
+  step,
 }: TimeTriggerProps) {
   const uid = useId().replace(/:/g, "");
+  const [clockOpen, setClockOpen] = useState(false);
   const listId = `mui-time-list-${uid}`;
   const labelId = `mui-time-trigger-${uid}-label`;
   const button = useRef<HTMLButtonElement | null>(null);
@@ -616,22 +676,64 @@ function TimeTrigger({
 
   const wrapper = useRef<HTMLDivElement | null>(null);
   const name = label ? `${label}, ${shown || placeholder}` : undefined;
+  const classes = [
+    "mui-date-picker",
+    "mui-date-picker--trigger",
+    `mui-date-picker--${size}`,
+    "mui-time-picker",
+    disabled && "mui-date-picker--disabled",
+    invalid && "mui-date-picker--invalid",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const face = (
+    <>
+      <ClockIcon className="mui-date-picker__trigger-icon" />
+      <span id={labelId} className={shown ? "mui-date-picker__trigger-label" : "mui-date-picker__trigger-label mui-date-picker__trigger-label--empty"}>
+        {shown || placeholder}
+      </span>
+      <ChevronIcon className="mui-date-picker__trigger-chevron" size="0.75em" />
+    </>
+  );
+
+  if (picker === "clock") {
+    return (
+      <div ref={wrapper} className={classes}>
+        <ClockPopover
+          open={clockOpen}
+          onOpenChange={setClockOpen}
+          value={range ? start : single}
+          end={end}
+          range={range}
+          onSet={(s, e) => setValue(range ? { start: s, end: e } : s)}
+          onClear={clearable && hasValue ? () => setValue(null) : undefined}
+          allowed={isAllowed}
+          hour12={clockHour12}
+          step={step}
+          locale={locale}
+          align={align}
+          label={range ? "Choose times" : "Choose time"}
+        >
+          <button
+            type="button"
+            id={id}
+            className="mui-date-picker__trigger"
+            disabled={disabled}
+            aria-label={name}
+            aria-labelledby={!label && labelledBy ? `${labelledBy} ${labelId}` : undefined}
+            aria-describedby={describedBy}
+          >
+            {face}
+          </button>
+        </ClockPopover>
+        {hidden}
+      </div>
+    );
+  }
 
   return (
-    <div
-      ref={wrapper}
-      className={[
-        "mui-date-picker",
-        "mui-date-picker--trigger",
-        `mui-date-picker--${size}`,
-        "mui-time-picker",
-        disabled && "mui-date-picker--disabled",
-        invalid && "mui-date-picker--invalid",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
-    >
+    <div ref={wrapper} className={classes}>
       <button
         ref={button}
         type="button"
@@ -652,11 +754,7 @@ function TimeTrigger({
           }
         }}
       >
-        <ClockIcon className="mui-date-picker__trigger-icon" />
-        <span id={labelId} className={shown ? "mui-date-picker__trigger-label" : "mui-date-picker__trigger-label mui-date-picker__trigger-label--empty"}>
-          {shown || placeholder}
-        </span>
-        <ChevronIcon className="mui-date-picker__trigger-chevron" size="0.75em" />
+        {face}
       </button>
       <TimeList
         id={listId}

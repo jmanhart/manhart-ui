@@ -237,7 +237,7 @@ export type { MonthPickerProps } from "./components/MonthPicker/MonthPicker";
 export { dates } from "./lib/date";
 
 export { TimePicker } from "./components/TimePicker/TimePicker";
-export type { TimePickerProps, TimePickerSize, TimePickerVariant, TimeRange } from "./components/TimePicker/TimePicker";
+export type { TimePickerProps, TimePickerSize, TimePickerVariant, TimePickerPicker, TimeRange } from "./components/TimePicker/TimePicker";
 
 export { Breadcrumbs } from "./components/Breadcrumbs/Breadcrumbs";
 export type { BreadcrumbsProps, BreadcrumbItem, BreadcrumbsSize } from "./components/Breadcrumbs/Breadcrumbs";

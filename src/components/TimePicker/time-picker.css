@@ -135,3 +135,201 @@
     transform: var(--mui-time-from, none);
   }
 }
+
+/* ---- Clock face (picker="clock") ---- */
+.mui-time-picker__clock-popover .mui-popover__footer {
+  justify-content: flex-end;
+}
+
+.mui-time-picker__clock-popover .mui-date-picker__footer-button--today {
+  margin-inline-start: 0;
+}
+
+.mui-time-picker__clock-popover .mui-date-picker__footer-button:first-child:not(.mui-clock__cancel) {
+  margin-inline-end: auto;
+}
+
+.mui-date-picker__footer-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mui-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 15rem;
+}
+
+.mui-clock__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.mui-clock__part {
+  min-width: 3.5rem;
+  padding: var(--space-1) var(--space-2);
+  border: none;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.mui-clock__part[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--text-primary) 14%, transparent);
+  color: var(--text-primary);
+}
+
+.mui-clock__colon {
+  color: var(--text-secondary);
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.mui-clock__period {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-inline-start: var(--space-2);
+}
+
+.mui-clock__period button,
+.mui-clock__phases button {
+  padding: 2px var(--space-2);
+  border: var(--border-width) solid var(--divider);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mui-clock__period button[aria-pressed="true"],
+.mui-clock__phases button[aria-pressed="true"] {
+  border-color: var(--text-primary);
+  background: color-mix(in srgb, var(--text-primary) 12%, transparent);
+  color: var(--text-primary);
+}
+
+.mui-clock__part:focus-visible,
+.mui-clock__period button:focus-visible,
+.mui-clock__phases button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.mui-clock__face {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mui-clock__face:focus {
+  outline: none;
+}
+
+.mui-clock__face:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+.mui-clock__face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mui-clock__dial {
+  fill: color-mix(in srgb, var(--text-primary) 6%, transparent);
+}
+
+.mui-clock__hand {
+  stroke: var(--text-primary);
+  stroke-width: 2;
+}
+
+.mui-clock__pivot,
+.mui-clock__knob {
+  fill: var(--text-primary);
+}
+
+.mui-clock__tick {
+  fill: var(--surface000);
+}
+
+.mui-clock__label {
+  fill: var(--text-primary);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.mui-clock__label--inner {
+  fill: var(--text-secondary);
+  font-size: 12px;
+}
+
+.mui-clock__label--on {
+  fill: var(--surface000);
+  font-weight: 700;
+}
+
+.mui-clock__label--dim {
+  opacity: 0.35;
+}
+
+.mui-clock__hint {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+}
+
+.mui-clock__phases {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+  margin-bottom: var(--space-3);
+}
+
+.mui-clock__phases button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.875rem;
+}
+
+.mui-clock__phases button span {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mui-clock__error {
+  margin: var(--space-2) 0 0;
+  color: var(--red100);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.mui-time-picker__clock-popover.mui-popover--sheet .mui-popover__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

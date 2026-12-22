@@ -4,7 +4,7 @@ category: Forms
 status: beta
 since: 0.64.0
 import: 'import { TimePicker } from "manhart-ui";'
-exports: [TimePicker, TimePickerProps, TimePickerSize, TimePickerVariant, TimeRange]
+exports: [TimePicker, TimePickerProps, TimePickerSize, TimePickerVariant, TimePickerPicker, TimeRange]
 related: [DatePicker, Combobox, Input, FormGroup]
 ---
 
@@ -14,7 +14,8 @@ related: [DatePicker, Combobox, Input, FormGroup]
 > every `step` minutes. One time, or a start–end range on the same day where
 > the end list shows durations ("3:00 PM 30 min") and moving the start keeps
 > the length. Values are `"HH:mm"` (24-hour); the field shows them in the
-> user's locale, 12- or 24-hour. `variant="trigger"` is the compact button.
+> user's locale, 12- or 24-hour. `variant="trigger"` is the compact button;
+> `picker="clock"` swaps the list for an analog clock face.
 
 ## When to use
 
@@ -39,6 +40,7 @@ import { TimePicker } from "manhart-ui";
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `variant` | `"field" \| "trigger"` (`TimePickerVariant`) | `"field"` | `field`: a text input you can type into, with the list under it. `trigger`: a compact button that opens the list. |
+| `picker` | `"list" \| "clock"` (`TimePickerPicker`) | `"list"` | What opens: rows every `step` minutes, or a clock face in a popover (hours, then minutes) with Cancel / Set. |
 | `mode` | `"single" \| "range"` | `"single"` | One time, or a start and an end on the same day. |
 | `value` | `string \| null` (`TimeRange \| null` with `range`) | — | Controlled value, `"HH:mm"` / `{ start, end }`. |
 | `defaultValue` | same as `value` | — | Initial value when uncontrolled. |
@@ -65,11 +67,14 @@ import { TimePicker } from "manhart-ui";
 - **Range (field):** two inputs with a dash. The end list starts one `step` after the start and shows durations. Changing the start keeps the length (moving a meeting); an end at or before the start clears.
 - **Trigger:** a button showing "2:30 PM" or "2:00 – 3:30 PM". The list takes focus; a range lists Start, then End (highlighting the old length from the new start). Picking returns focus to the button.
 
+- **Clock face (`picker="clock"`):** the field's clock icon becomes a button (Alt + ↓ in the field too); the trigger opens it directly. Pick the hour on the face (drag or click; 24-hour puts 13–00 on an inner ring), then the minutes (snapped to `step` when it divides 60). AM / PM switches sit in the header. Set (or Enter / releasing on a minute) keeps it; Cancel or Escape leave the value alone. A range trigger has Start / End tabs above the face; a range field has a clock on each half.
+
 ## Accessibility
 
 - Field: WAI-ARIA combobox: the input has `role="combobox"`, `aria-expanded`, `aria-controls` and `aria-activedescendant`; focus stays in it while ↓ ↑ move through a `listbox`. Range inputs are named "{label}, start" / "{label}, end".
 - Trigger: `aria-haspopup="listbox"` / `aria-expanded`; named by `aria-label` plus what it shows ("Meeting, 2:00 – 3:30 PM"); the listbox takes focus with `aria-activedescendant`.
 - Options carry `aria-selected` / `aria-disabled`; durations are part of the option text.
+- Clock: the face is a `role="slider"` (Hour, then Minute) with `aria-valuetext` ("2:30 PM"); arrows step an hour or `step` minutes, Page Up / Down three hours or 15 minutes, Enter moves on. The hour / minute readouts and AM / PM are toggle buttons (`aria-pressed`).
 
 ## Theming
 
