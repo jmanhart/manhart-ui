@@ -229,7 +229,12 @@ export { Calendar } from "./components/Calendar/Calendar";
 export type { CalendarProps, CalendarSize, CalendarMode, DateRange } from "./components/Calendar/Calendar";
 
 export { DatePicker } from "./components/DatePicker/DatePicker";
-export type { DatePickerProps, DatePickerSize, DatePickerVariant } from "./components/DatePicker/DatePicker";
+export type { DatePickerProps, DatePickerSize, DatePickerVariant, DatePreset } from "./components/DatePicker/DatePicker";
+
+export { MonthPicker } from "./components/MonthPicker/MonthPicker";
+export type { MonthPickerProps } from "./components/MonthPicker/MonthPicker";
+
+export { dates } from "./lib/date";
 
 export { Breadcrumbs } from "./components/Breadcrumbs/Breadcrumbs";
 export type { BreadcrumbsProps, BreadcrumbItem, BreadcrumbsSize } from "./components/Breadcrumbs/Breadcrumbs";

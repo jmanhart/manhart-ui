@@ -216,6 +216,7 @@ One row per folder; every export is listed so a search for `Toaster` or `DataTab
 | Combobox | Combobox | A select you can type into: filter a long list as you type, then pick with the arrow keys and Enter or a click. | src/components/Combobox/Combobox.prompt.md |
 | Calendar | Calendar | A month grid for picking a day or a range, right on the page: a booking sidebar, an availability panel, a filter. | src/components/Calendar/Calendar.prompt.md |
 | DatePicker | DatePicker | A date field: type a date, or open a calendar from the button and click one. | src/components/DatePicker/DatePicker.prompt.md |
+| MonthPicker | MonthPicker | A compact button that opens a 3 × 4 grid of months, for billing periods, monthly reports and card expiry. | src/components/MonthPicker/MonthPicker.prompt.md |
 | **Actions** | | | |
 | Button | Button | The shared action primitive. | src/components/Button/Button.prompt.md |
 | Dropdown | Dropdown | A menu primitive: a trigger button toggles an absolutely-positioned popover of selectable items. | src/components/Dropdown/Dropdown.prompt.md |
@@ -2907,6 +2908,11 @@ Props:
 | `showOutsideDays` | `boolean` | `true` with 1 month, `false` with 2 | Fill the first and last weeks with the neighbouring months' days. |
 | `name` | `string` | — | Form field: posts `"YYYY-MM-DD"`, or `"start/end"` for a range (empty until both are picked). |
 | `autoFocus` | `boolean` | `false` | Focus the active day on mount (marks it `data-autofocus` for Popover / Modal). |
+| `showWeekNumbers` | `boolean` | `false` | An ISO week-number column (ISO weeks start Monday, whatever the first column). |
+| `renderDay` | `(date: string) => ReactNode` | — | Tiny content under a day's number: a dot, a count, a price. |
+| `dayLabel` | `(date: string) => string \| undefined` | — | Words added to a day's accessible name ("3 events"), to match `renderDay`. |
+| `minDays` / `maxDays` | `number` | — | Range: shortest / longest pick in days, counting both ends. Days that would break it dim while picking. |
+| `allowBlockedInRange` | `boolean` | `false` | Range: let a span cross blocked days. Off, the far end stops at the nearest blocked day. |
 | `aria-label` | `string` | — | Name for the whole calendar group. |
 | `className` | `string` | — | Added to the root. |
 
@@ -2930,7 +2936,8 @@ const [stay, setStay] = useState<DateRange | null>(null);
 Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
 - Values are strings, not `Date`s. Build one with `new Date(value + "T00:00")` if you need it; `new Date(value)` alone parses as UTC midnight and can show the day before.
-- `isDateDisabled` blocks the ends of a range, not the days between them; check the span yourself if blocked days can't be inside it.
+- A range won't cross a blocked day unless `allowBlockedInRange`; the check looks up to a year (or `maxDays`) either way.
+- `renderDay` content has ~10px under a 40px cell; a dot or two digits, not words. Use `dayLabel` so screen readers get the same information.
 - Controlled range: store the partial `{ start, end: null }` too, or the first click is lost.
 - Uses state and effects → **`"use client"`** in Next.js RSC.
 
@@ -2957,6 +2964,14 @@ Props:
 | `min` / `max` | `string` | — | Earliest / latest allowed date, for clicks and typing. |
 | `isDateDisabled` | `(date: string) => boolean` | — | Block dates in the calendar and when typed. |
 | `months` | `1 \| 2` | `1` | Months in the popover. Phones always get 1. |
+| `presets` | `DatePreset[]` | — | One-click choices beside the calendar: `{ label, value }`, `value` a date / range or a function returning one (run at click time). |
+| `clearable` | `boolean` | `true` | ✕ in the field (with a value) and Clear in the calendar's footer. |
+| `showToday` | `boolean` | `true` | Single: a Today button in the footer (when today is allowed). |
+| `relative` | `boolean` | `true` | Trigger, single: "Today" / "Tomorrow" / "Yesterday" instead of the date. |
+| `align` | `"start" \| "end"` | field `"end"`, trigger `"start"` | Which end the calendar lines up with. |
+| `typedYear` | `"current" \| "upcoming"` | `"current"` | A typed date without a year: this year, or the next time it comes round. |
+| `minDays` / `maxDays` / `allowBlockedInRange` | | — | Range rules, passed to `Calendar`. |
+| `showWeekNumbers` / `renderDay` / `dayLabel` | | — | Passed to `Calendar`. |
 | `weekStartsOn` | `number` (0 = Sunday … 6) | the locale's | First weekday column. |
 | `locale` | `string` | the browser's | Display, typing and names. |
 | `format` | `Intl.DateTimeFormatOptions` | field `{ dateStyle: "medium" }`; trigger `{ month: "short", day: "numeric" }`, plus `year` when it isn't this year | How the value is shown. |
@@ -2982,10 +2997,55 @@ const [due, setDue] = useState<string | null>(null);
 
 Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
+- Build preset values with the exported `dates` helpers (`dates.today()`, `dates.addDays(d, -6)`, `dates.startOfMonth(d)`) so they're computed at click time and stay "YYYY-MM-DD" strings.
 - Values are strings, not `Date`s; `new Date(value)` parses as UTC midnight and can land on the previous day. Use `new Date(value + "T00:00")` for local midnight.
 - Controlled: `onChange` only fires for complete, valid values; the field keeps the typed text until blur.
 - Always name it (`aria-label`, `aria-labelledby` or a `Label htmlFor`).
 - Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
+
+## MonthPicker
+
+Use the `MonthPicker` component from manhart-ui (already installed in this project).
+
+A compact button that opens a 3 × 4 grid of months, for billing periods, monthly reports and card expiry. The grid's title opens twelve years at a time. The value is a `"YYYY-MM"` string; the button shows "Dec 2026" in the user's locale. It looks and behaves like `DatePicker variant="trigger"`.
+
+Import:
+```tsx
+import { MonthPicker } from "manhart-ui";
+```
+
+Props:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `string \| null` | — | Controlled value, `"YYYY-MM"`. |
+| `defaultValue` | `string \| null` | `null` | Initial value when uncontrolled. |
+| `onChange` | `(value: string \| null) => void` | — | Called on a pick, This month and Clear. |
+| `min` / `max` | `string` | — | Earliest / latest month, `"YYYY-MM"` (a full date works too). |
+| `locale` | `string` | the browser's | Month names. |
+| `format` | `Intl.DateTimeFormatOptions` | `{ month: "short", year: "numeric" }` | How the button shows the value. |
+| `size` | `"small" \| "medium" \| "large"` | `"medium"` | 40 / 52 / 64px, matching `Input` and `DatePicker`. |
+| `placeholder` | `string` | `"Pick a month"` | Empty text. |
+| `clearable` | `boolean` | `true` | Clear and This month in the panel's footer. |
+| `align` | `"start" \| "end"` | `"start"` | Which end of the button the panel lines up with. |
+| `invalid` / `disabled` | `boolean` | `false` | States; `invalid` is also picked up from a `FormGroup` error. |
+| `name` | `string` | — | Form field: posts `"YYYY-MM"`. |
+| `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | | — | On the button. Its name is the label plus what it shows. |
+| `className` | `string` | — | Added to the root. |
+
+Example:
+```tsx
+import { MonthPicker } from "manhart-ui";
+
+const [period, setPeriod] = useState<string | null>(null);
+
+<MonthPicker aria-label="Statement" value={period} onChange={setPeriod} max="2026-12" />
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- The value is `"YYYY-MM"`, not a date. For a range of days use `dates.startOfMonth` / `dates.endOfMonth` on `value + "-01"`.
+- Uses state and a portal → **`"use client"`** in Next.js RSC.
 
 ## Breadcrumbs
 

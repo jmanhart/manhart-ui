@@ -216,6 +216,7 @@ One row per folder; every export is listed so a search for `Toaster` or `DataTab
 | Combobox | Combobox | A select you can type into: filter a long list as you type, then pick with the arrow keys and Enter or a click. | src/components/Combobox/Combobox.prompt.md |
 | Calendar | Calendar | A month grid for picking a day or a range, right on the page: a booking sidebar, an availability panel, a filter. | src/components/Calendar/Calendar.prompt.md |
 | DatePicker | DatePicker | A date field: type a date, or open a calendar from the button and click one. | src/components/DatePicker/DatePicker.prompt.md |
+| MonthPicker | MonthPicker | A compact button that opens a 3 × 4 grid of months, for billing periods, monthly reports and card expiry. | src/components/MonthPicker/MonthPicker.prompt.md |
 | **Actions** | | | |
 | Button | Button | The shared action primitive. | src/components/Button/Button.prompt.md |
 | Dropdown | Dropdown | A menu primitive: a trigger button toggles an absolutely-positioned popover of selectable items. | src/components/Dropdown/Dropdown.prompt.md |

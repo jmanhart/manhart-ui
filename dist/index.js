@@ -5135,7 +5135,7 @@ function Combobox(props) {
 }
 
 // src/components/Calendar/Calendar.tsx
-import { useEffect as useEffect21, useId as useId9, useMemo as useMemo3, useRef as useRef21, useState as useState22 } from "react";
+import { useEffect as useEffect22, useId as useId9, useMemo as useMemo3, useRef as useRef22, useState as useState23 } from "react";
 
 // src/lib/date.ts
 var ISO = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -5166,6 +5166,15 @@ function addMonths(iso, months) {
 }
 var weekday = (iso) => utc(iso).getUTCDay();
 var startOfMonth = (iso) => `${iso.slice(0, 7)}-01`;
+var endOfMonth = (iso) => addDays(addMonths(startOfMonth(iso), 1), -1);
+var daysBetween = (a, b) => Math.round((utc(b).getTime() - utc(a).getTime()) / 864e5);
+function isoWeek(iso) {
+  const date = utc(iso);
+  const day = date.getUTCDay() || 7;
+  date.setUTCDate(date.getUTCDate() + 4 - day);
+  const yearStart = Date.UTC(date.getUTCFullYear(), 0, 1);
+  return Math.ceil(((date.getTime() - yearStart) / 864e5 + 1) / 7);
+}
 function today() {
   const now = /* @__PURE__ */ new Date();
   return toISO({ y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() });
@@ -5196,7 +5205,7 @@ function formatRangeISO(start, end, locale, options) {
   const fmt = formatter(locale, options);
   return fmt.formatRange ? fmt.formatRange(utc(start), utc(end)) : `${fmt.format(utc(start))} \u2013 ${fmt.format(utc(end))}`;
 }
-function parseTyped(text, locale, fallback) {
+function parseTyped(text, locale, fallback, year = "current") {
   const trimmed = text.trim();
   if (!trimmed) return null;
   if (parseISO(trimmed)) return trimmed;
@@ -5229,9 +5238,11 @@ function parseTyped(text, locale, fallback) {
     fields.forEach((field, i) => parts[field] = numbers[i]);
     ({ y, m, d } = parts);
   }
+  const guessed = y === void 0 && !fallback;
   if (y === void 0) y = fallback?.y ?? thisYear;
   else if (y < 100) y += 2e3;
   if (!m || !d) return null;
+  if (guessed && year === "upcoming" && parseISO(toISO({ y, m, d })) && toISO({ y, m, d }) < today()) y += 1;
   return parseISO(toISO({ y, m, d })) ? toISO({ y, m, d }) : null;
 }
 function numericOrder(locale) {
@@ -5251,13 +5262,142 @@ function monthFromWord(word, locale) {
   }
   return void 0;
 }
+var dates = {
+  today,
+  addDays,
+  addMonths,
+  startOfMonth,
+  endOfMonth,
+  daysBetween,
+  isValid: (value) => parseISO(value) !== null
+};
+
+// src/components/Calendar/PeriodGrid.tsx
+import { useEffect as useEffect21, useRef as useRef21, useState as useState22 } from "react";
+import { jsx as jsx79, jsxs as jsxs45 } from "react/jsx-runtime";
+var yearBlock = (year) => year - (year % 12 + 12) % 12;
+function PeriodGrid({
+  view,
+  year,
+  onYearChange,
+  selected,
+  min,
+  max,
+  locale,
+  onPick,
+  onTitle,
+  autoFocus = false,
+  width
+}) {
+  const months = view === "months";
+  const now = /* @__PURE__ */ new Date();
+  const current = months ? `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}` : String(now.getFullYear());
+  const block = yearBlock(year);
+  const values = Array.from({ length: 12 }, (_, i) => months ? `${year}-${String(i + 1).padStart(2, "0")}` : String(block + i));
+  const minKey = min ? months ? min.slice(0, 7) : min.slice(0, 4) : void 0;
+  const maxKey = max ? months ? max.slice(0, 7) : max.slice(0, 4) : void 0;
+  const off = (value) => minKey !== void 0 && value < minKey || maxKey !== void 0 && value > maxKey;
+  const label = (value, style) => months ? formatter(locale, { month: style, timeZone: "UTC" }).format(new Date(Date.UTC(year, Number(value.slice(5)) - 1, 1))) : value;
+  const title = months ? String(year) : `${block} \u2013 ${block + 11}`;
+  const initial = [selected, current].find((v) => v && values.includes(v) && !off(v)) ?? values.find((v) => !off(v)) ?? values[0];
+  const [focused, setFocused] = useState22(initial);
+  const active = values.includes(focused) ? focused : initial;
+  const grid = useRef21(null);
+  const moveFocus = useRef21(autoFocus);
+  useEffect21(() => {
+    if (!moveFocus.current) return;
+    moveFocus.current = false;
+    grid.current?.querySelector(`[data-period="${active}"]`)?.focus();
+  });
+  const shift = (delta) => onYearChange(months ? year + delta : year + delta * 12);
+  const canPrev = !minKey || (months ? String(year - 1) >= minKey.slice(0, 4) : String(block - 1) >= minKey);
+  const canNext = !maxKey || (months ? String(year + 1) <= maxKey.slice(0, 4) : String(block + 12) <= maxKey);
+  const onKeyDown = (event) => {
+    const index = values.indexOf(event.currentTarget.dataset.period);
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3, Home: -(index % 3), End: 2 - index % 3 };
+    if (event.key === "PageUp" || event.key === "PageDown") {
+      event.preventDefault();
+      const delta = event.key === "PageUp" ? -1 : 1;
+      const nextYear = months ? year + delta : year + delta * 12;
+      const nextBlockStart = months ? nextYear : yearBlock(nextYear);
+      setFocused(months ? `${nextYear}${active.slice(4)}` : String(nextBlockStart + index));
+      moveFocus.current = true;
+      shift(delta);
+      return;
+    }
+    if (!(event.key in step)) return;
+    event.preventDefault();
+    const target = index + step[event.key];
+    if (target < 0 || target > 11) {
+      const delta = target < 0 ? -1 : 1;
+      const wrapped = (target + 12) % 12;
+      const nextYear = months ? year + delta : year + delta * 12;
+      setFocused(months ? `${nextYear}-${String(wrapped + 1).padStart(2, "0")}` : String(yearBlock(nextYear) + wrapped));
+      shift(delta);
+    } else {
+      setFocused(values[target]);
+    }
+    moveFocus.current = true;
+  };
+  return /* @__PURE__ */ jsxs45("div", { className: "mui-calendar__period", style: width ? { width } : void 0, children: [
+    /* @__PURE__ */ jsxs45("div", { className: "mui-calendar__header", children: [
+      /* @__PURE__ */ jsx79(
+        "button",
+        {
+          type: "button",
+          className: "mui-calendar__nav",
+          "aria-label": months ? "Previous year" : "Previous years",
+          disabled: !canPrev,
+          onClick: () => shift(-1),
+          children: /* @__PURE__ */ jsx79(ChevronIcon, { size: "0.875em" })
+        }
+      ),
+      onTitle ? /* @__PURE__ */ jsx79("button", { type: "button", className: "mui-calendar__title mui-calendar__title--button", "aria-live": "polite", onClick: onTitle, children: title }) : /* @__PURE__ */ jsx79("div", { className: "mui-calendar__title", "aria-live": "polite", children: title }),
+      /* @__PURE__ */ jsx79(
+        "button",
+        {
+          type: "button",
+          className: "mui-calendar__nav mui-calendar__nav--next",
+          "aria-label": months ? "Next year" : "Next years",
+          disabled: !canNext,
+          onClick: () => shift(1),
+          children: /* @__PURE__ */ jsx79(ChevronIcon, { size: "0.875em" })
+        }
+      )
+    ] }),
+    /* @__PURE__ */ jsx79("div", { ref: grid, className: "mui-calendar__periods", role: "grid", "aria-label": months ? `Months of ${year}` : `Years ${title}`, children: [0, 1, 2, 3].map((row) => /* @__PURE__ */ jsx79("div", { role: "row", className: "mui-calendar__periods-row", children: values.slice(row * 3, row * 3 + 3).map((value) => {
+      const disabled = off(value);
+      return /* @__PURE__ */ jsx79("div", { role: "gridcell", "aria-selected": value === selected, children: /* @__PURE__ */ jsx79(
+        "button",
+        {
+          type: "button",
+          "data-period": value,
+          className: [
+            "mui-calendar__period-cell",
+            value === selected && "mui-calendar__period-cell--selected",
+            value === current && "mui-calendar__period-cell--current"
+          ].filter(Boolean).join(" "),
+          tabIndex: value === active ? 0 : -1,
+          "data-autofocus": autoFocus && value === active ? "" : void 0,
+          "aria-label": months ? `${label(value, "long")} ${year}` : value,
+          "aria-current": value === current ? months ? "date" : "true" : void 0,
+          "aria-disabled": disabled || void 0,
+          onClick: () => !disabled && onPick(value),
+          onKeyDown,
+          onFocus: () => setFocused(value),
+          children: label(value, "short")
+        }
+      ) }, value);
+    }) }, row)) })
+  ] });
+}
 
 // src/components/Calendar/Calendar.tsx
-import { jsx as jsx79, jsxs as jsxs45 } from "react/jsx-runtime";
+import { jsx as jsx80, jsxs as jsxs46 } from "react/jsx-runtime";
 var monthOf = (iso) => iso.slice(0, 7);
 var firstOf = (month) => `${month}-01`;
-var endOfMonth = (iso) => addDays(addMonths(startOfMonth(iso), 1), -1);
 var SUNDAY = "2026-01-04";
+var SCAN = 366;
 var monthsBetween = (from, to) => Number(to.slice(0, 4)) * 12 + Number(to.slice(5, 7)) - (Number(from.slice(0, 4)) * 12 + Number(from.slice(5, 7)));
 function Calendar(props) {
   const {
@@ -5275,13 +5415,19 @@ function Calendar(props) {
     showOutsideDays = months === 1,
     name,
     autoFocus = false,
+    showWeekNumbers = false,
+    renderDay,
+    dayLabel,
+    minDays,
+    maxDays,
+    allowBlockedInRange = false,
     "aria-label": ariaLabel,
     className = ""
   } = props;
   const range = mode === "range";
   const id = `mui-calendar-${useId9().replace(/:/g, "")}`;
-  const root = useRef21(null);
-  const [valueState, setValueState] = useState22(props.defaultValue ?? null);
+  const root = useRef22(null);
+  const [valueState, setValueState] = useState23(props.defaultValue ?? null);
   const value = props.value !== void 0 ? props.value : valueState;
   const setValue = (next) => {
     if (props.value === void 0) setValueState(next);
@@ -5292,7 +5438,15 @@ function Calendar(props) {
   const anchor = rangeValue && !rangeValue.end ? rangeValue.start : null;
   const today2 = today();
   const initialFocus = clampISO(single ?? rangeValue?.start ?? today2, min, max);
-  const [monthState, setMonthState] = useState22(() => defaultMonth ?? monthOf(initialFocus));
+  const [monthState, setMonthState] = useState23(() => {
+    if (defaultMonth) return defaultMonth;
+    const start = monthOf(initialFocus);
+    if (months > 1 && max) {
+      const latest = monthOf(addMonths(startOfMonth(max), -(months - 1)));
+      if (start > latest) return min && latest < monthOf(min) ? start : latest;
+    }
+    return start;
+  });
   const month = monthProp ?? monthState;
   const setMonth = (next) => {
     if (next === month) return;
@@ -5301,12 +5455,42 @@ function Calendar(props) {
   };
   const first = firstOf(month);
   const last = endOfMonth(addMonths(first, months - 1));
-  const [focusState, setFocusState] = useState22(initialFocus);
+  const [focusState, setFocusState] = useState23(initialFocus);
   const focused = focusState >= first && focusState <= last ? focusState : clampISO(clampISO(addMonths(focusState, monthsBetween(monthOf(focusState), month)), min, max), first, last);
-  const [hover, setHover] = useState22(null);
-  const moveFocus = useRef21(false);
+  const [hover, setHover] = useState23(null);
+  const moveFocus = useRef22(false);
   const weekStart = weekStartProp ?? localeWeekStart(locale);
-  const disabled = (iso) => min !== void 0 && iso < min || max !== void 0 && iso > max || Boolean(isDateDisabled?.(iso));
+  const blocked = (iso) => min !== void 0 && iso < min || max !== void 0 && iso > max || Boolean(isDateDisabled?.(iso));
+  const reach = useMemo3(() => {
+    if (!anchor) return null;
+    const limit = maxDays ? maxDays - 1 : SCAN;
+    let lo = addDays(anchor, -limit);
+    let hi = addDays(anchor, limit);
+    if (!allowBlockedInRange) {
+      for (let i = 1; i <= limit; i++) {
+        if (blocked(addDays(anchor, i))) {
+          hi = addDays(anchor, i - 1);
+          break;
+        }
+      }
+      for (let i = 1; i <= limit; i++) {
+        if (blocked(addDays(anchor, -i))) {
+          lo = addDays(anchor, -(i - 1));
+          break;
+        }
+      }
+    }
+    return { lo, hi, near: minDays && minDays > 1 ? minDays - 1 : 0 };
+  }, [anchor, maxDays, minDays, allowBlockedInRange, min, max, isDateDisabled]);
+  const outOfReach = (iso) => {
+    if (!reach || !anchor) return false;
+    if (iso < reach.lo || iso > reach.hi) return true;
+    const gap = Math.abs(daysBetween(anchor, iso));
+    return reach.near > 0 && gap < reach.near && iso !== anchor;
+  };
+  const disabled = (iso) => blocked(iso) || outOfReach(iso);
+  const [view, setView] = useState23("days");
+  const [viewYear, setViewYear] = useState23(Number(month.slice(0, 4)));
   const go = (iso) => {
     const target = clampISO(iso, min, max);
     if (target < first) setMonth(monthOf(target));
@@ -5314,7 +5498,7 @@ function Calendar(props) {
     setFocusState(target);
     moveFocus.current = true;
   };
-  useEffect21(() => {
+  useEffect22(() => {
     if (!moveFocus.current) return;
     moveFocus.current = false;
     root.current?.querySelector(`[data-date="${focused}"]:not([data-outside])`)?.focus();
@@ -5365,13 +5549,14 @@ function Calendar(props) {
   const formValue = !range ? single : rangeValue?.end ? `${rangeValue.start}/${rangeValue.end}` : null;
   const renderMonth = (index) => {
     const monthFirst = addMonths(first, index);
+    const title = formatISO(monthFirst, locale, { month: "long", year: "numeric" });
     const monthLast = endOfMonth(monthFirst);
     const gridStart = addDays(monthFirst, -((weekday(monthFirst) - weekStart + 7) % 7));
     const titleId = `${id}-title-${index}`;
     const weeks = Array.from({ length: 6 }, (_, w) => Array.from({ length: 7 }, (_2, d) => addDays(gridStart, w * 7 + d)));
-    return /* @__PURE__ */ jsxs45("div", { className: "mui-calendar__month", children: [
-      /* @__PURE__ */ jsxs45("div", { className: "mui-calendar__header", children: [
-        index === 0 ? /* @__PURE__ */ jsx79(
+    return /* @__PURE__ */ jsxs46("div", { className: "mui-calendar__month", children: [
+      /* @__PURE__ */ jsxs46("div", { className: "mui-calendar__header", children: [
+        index === 0 ? /* @__PURE__ */ jsx80(
           "button",
           {
             type: "button",
@@ -5379,11 +5564,25 @@ function Calendar(props) {
             "aria-label": "Previous month",
             disabled: !canPrev,
             onClick: () => setMonth(monthOf(addMonths(first, -1))),
-            children: /* @__PURE__ */ jsx79(ChevronIcon, { size: "0.875em" })
+            children: /* @__PURE__ */ jsx80(ChevronIcon, { size: "0.875em" })
           }
-        ) : /* @__PURE__ */ jsx79("span", { className: "mui-calendar__nav-spacer", "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx79("div", { className: "mui-calendar__title", id: titleId, "aria-live": "polite", children: formatISO(monthFirst, locale, { month: "long", year: "numeric" }) }),
-        index === months - 1 ? /* @__PURE__ */ jsx79(
+        ) : /* @__PURE__ */ jsx80("span", { className: "mui-calendar__nav-spacer", "aria-hidden": "true" }),
+        index === 0 ? /* @__PURE__ */ jsx80(
+          "button",
+          {
+            type: "button",
+            className: "mui-calendar__title mui-calendar__title--button",
+            id: titleId,
+            "aria-live": "polite",
+            "aria-label": `${title}, choose a month`,
+            onClick: () => {
+              setViewYear(Number(month.slice(0, 4)));
+              setView("months");
+            },
+            children: title
+          }
+        ) : /* @__PURE__ */ jsx80("div", { className: "mui-calendar__title", id: titleId, "aria-live": "polite", children: title }),
+        index === months - 1 ? /* @__PURE__ */ jsx80(
           "button",
           {
             type: "button",
@@ -5391,82 +5590,134 @@ function Calendar(props) {
             "aria-label": "Next month",
             disabled: !canNext,
             onClick: () => setMonth(monthOf(addMonths(first, 1))),
-            children: /* @__PURE__ */ jsx79(ChevronIcon, { size: "0.875em" })
+            children: /* @__PURE__ */ jsx80(ChevronIcon, { size: "0.875em" })
           }
-        ) : /* @__PURE__ */ jsx79("span", { className: "mui-calendar__nav-spacer", "aria-hidden": "true" })
+        ) : /* @__PURE__ */ jsx80("span", { className: "mui-calendar__nav-spacer", "aria-hidden": "true" })
       ] }),
-      /* @__PURE__ */ jsxs45("table", { className: "mui-calendar__grid", role: "grid", "aria-labelledby": titleId, "aria-multiselectable": range || void 0, children: [
-        /* @__PURE__ */ jsx79("thead", { children: /* @__PURE__ */ jsx79("tr", { children: labels.map((label) => /* @__PURE__ */ jsx79("th", { scope: "col", className: "mui-calendar__weekday", children: /* @__PURE__ */ jsx79("abbr", { title: label.long, children: label.short }) }, label.long)) }) }),
-        /* @__PURE__ */ jsx79("tbody", { onPointerLeave: () => setHover(null), children: weeks.map((week) => /* @__PURE__ */ jsx79("tr", { children: week.map((iso) => {
-          const outside = iso < monthFirst || iso > monthLast;
-          if (outside && !showOutsideDays) return /* @__PURE__ */ jsx79("td", { className: "mui-calendar__cell", role: "presentation" }, iso);
-          const off = disabled(iso);
-          const inSpan = span !== null && iso >= span.start && iso <= span.end;
-          const isStart = span !== null && iso === span.start;
-          const isEnd = span !== null && iso === span.end;
-          const selected = range ? inSpan && !(anchor && preview && iso !== anchor) : iso === single;
-          const endpoint = range ? (isStart || isEnd) && (rangeValue?.end != null || iso === anchor || iso === preview) : selected;
-          const classes = [
-            "mui-calendar__cell",
-            outside && "mui-calendar__cell--outside",
-            off && "mui-calendar__cell--disabled",
-            iso === today2 && "mui-calendar__cell--today",
-            endpoint && "mui-calendar__cell--selected",
-            range && inSpan && span.start !== span.end && "mui-calendar__cell--in-range",
-            range && isStart && span.start !== span.end && "mui-calendar__cell--range-start",
-            range && isEnd && span.start !== span.end && "mui-calendar__cell--range-end",
-            range && anchor && preview && inSpan && "mui-calendar__cell--preview"
-          ].filter(Boolean).join(" ");
-          const tabbable = iso === focused && !outside;
-          return /* @__PURE__ */ jsx79("td", { role: "gridcell", className: classes, "aria-selected": selected, children: /* @__PURE__ */ jsx79(
-            "button",
-            {
-              type: "button",
-              className: "mui-calendar__day",
-              "data-date": iso,
-              "data-outside": outside || void 0,
-              "data-autofocus": autoFocus && tabbable ? "" : void 0,
-              tabIndex: tabbable ? 0 : -1,
-              "aria-label": formatISO(iso, locale, { weekday: "long", year: "numeric", month: "long", day: "numeric" }),
-              "aria-current": iso === today2 ? "date" : void 0,
-              "aria-disabled": off || void 0,
-              onClick: () => pick(iso),
-              onKeyDown,
-              onFocus: () => {
-                if (!outside) setFocusState(iso);
-                if (anchor) setHover(iso);
-              },
-              onPointerEnter: () => anchor && !off && setHover(iso),
-              children: dayNumber(iso, locale)
-            }
-          ) }, iso);
-        }) }, week[0])) })
+      /* @__PURE__ */ jsxs46("table", { className: "mui-calendar__grid", role: "grid", "aria-labelledby": titleId, "aria-multiselectable": range || void 0, children: [
+        /* @__PURE__ */ jsx80("thead", { children: /* @__PURE__ */ jsxs46("tr", { children: [
+          showWeekNumbers && /* @__PURE__ */ jsx80("th", { scope: "col", className: "mui-calendar__weekday mui-calendar__weekday--week", children: /* @__PURE__ */ jsx80("abbr", { title: "Week", children: size === "small" ? "#" : "Wk" }) }),
+          labels.map((label) => /* @__PURE__ */ jsx80("th", { scope: "col", className: "mui-calendar__weekday", children: /* @__PURE__ */ jsx80("abbr", { title: label.long, children: label.short }) }, label.long))
+        ] }) }),
+        /* @__PURE__ */ jsx80("tbody", { onPointerLeave: () => setHover(null), children: weeks.map((week) => /* @__PURE__ */ jsxs46("tr", { children: [
+          showWeekNumbers && /* @__PURE__ */ jsx80("th", { scope: "row", className: "mui-calendar__week", children: isoWeek(week[0]) }),
+          week.map((iso) => {
+            const outside = iso < monthFirst || iso > monthLast;
+            if (outside && !showOutsideDays) return /* @__PURE__ */ jsx80("td", { className: "mui-calendar__cell", role: "presentation" }, iso);
+            const off = disabled(iso);
+            const inSpan = span !== null && iso >= span.start && iso <= span.end;
+            const isStart = span !== null && iso === span.start;
+            const isEnd = span !== null && iso === span.end;
+            const selected = range ? inSpan && !(anchor && preview && iso !== anchor) : iso === single;
+            const endpoint = range ? (isStart || isEnd) && (rangeValue?.end != null || iso === anchor || iso === preview) : selected;
+            const classes = [
+              "mui-calendar__cell",
+              outside && "mui-calendar__cell--outside",
+              off && "mui-calendar__cell--disabled",
+              iso === today2 && "mui-calendar__cell--today",
+              endpoint && "mui-calendar__cell--selected",
+              range && inSpan && span.start !== span.end && "mui-calendar__cell--in-range",
+              range && isStart && span.start !== span.end && "mui-calendar__cell--range-start",
+              range && isEnd && span.start !== span.end && "mui-calendar__cell--range-end",
+              range && anchor && preview && inSpan && "mui-calendar__cell--preview",
+              renderDay && "mui-calendar__cell--meta"
+            ].filter(Boolean).join(" ");
+            const tabbable = iso === focused && !outside;
+            return /* @__PURE__ */ jsx80("td", { role: "gridcell", className: classes, "aria-selected": selected, children: /* @__PURE__ */ jsxs46(
+              "button",
+              {
+                type: "button",
+                className: "mui-calendar__day",
+                "data-date": iso,
+                "data-outside": outside || void 0,
+                "data-autofocus": autoFocus && tabbable ? "" : void 0,
+                tabIndex: tabbable ? 0 : -1,
+                "aria-label": [
+                  formatISO(iso, locale, { weekday: "long", year: "numeric", month: "long", day: "numeric" }),
+                  dayLabel?.(iso)
+                ].filter(Boolean).join(", "),
+                "aria-current": iso === today2 ? "date" : void 0,
+                "aria-disabled": off || void 0,
+                onClick: () => pick(iso),
+                onKeyDown,
+                onFocus: () => {
+                  if (!outside) setFocusState(iso);
+                  if (anchor) setHover(iso);
+                },
+                onPointerEnter: () => anchor && !off && setHover(iso),
+                children: [
+                  /* @__PURE__ */ jsx80("span", { className: "mui-calendar__num", children: dayNumber(iso, locale) }),
+                  renderDay && /* @__PURE__ */ jsx80("span", { className: "mui-calendar__meta", children: renderDay(iso) })
+                ]
+              }
+            ) }, iso);
+          })
+        ] }, week[0])) })
       ] })
     ] }, monthFirst);
   };
-  return /* @__PURE__ */ jsxs45(
+  return /* @__PURE__ */ jsxs46(
     "div",
     {
       ref: root,
-      className: ["mui-calendar", `mui-calendar--${size}`, months > 1 && "mui-calendar--multi", className].filter(Boolean).join(" "),
+      className: [
+        "mui-calendar",
+        `mui-calendar--${size}`,
+        months > 1 && "mui-calendar--multi",
+        showWeekNumbers && "mui-calendar--weeks",
+        className
+      ].filter(Boolean).join(" "),
       role: "group",
       "aria-label": ariaLabel,
       children: [
-        Array.from({ length: months }, (_, i) => renderMonth(i)),
-        name && /* @__PURE__ */ jsx79("input", { type: "hidden", name, value: formValue ?? "" })
+        view === "days" ? Array.from({ length: months }, (_, i) => renderMonth(i)) : /* @__PURE__ */ jsx80(
+          PeriodGrid,
+          {
+            view,
+            year: viewYear,
+            onYearChange: setViewYear,
+            selected: view === "months" ? month : month.slice(0, 4),
+            min,
+            max,
+            locale,
+            autoFocus: true,
+            width: `calc(${showWeekNumbers ? 8 : 7} * var(--mui-calendar-cell))`,
+            onTitle: view === "months" ? () => setView("years") : void 0,
+            onPick: (picked) => {
+              if (view === "years") {
+                setViewYear(Number(picked));
+                setView("months");
+                return;
+              }
+              setMonth(picked);
+              setFocusState(clampISO(addMonths(focused, monthsBetween(monthOf(focused), picked)), min, max));
+              setView("days");
+              moveFocus.current = true;
+            }
+          },
+          view
+        ),
+        name && /* @__PURE__ */ jsx80("input", { type: "hidden", name, value: formValue ?? "" })
       ]
     }
   );
 }
 
 // src/components/DatePicker/DatePicker.tsx
-import { useEffect as useEffect22, useId as useId10, useRef as useRef22, useState as useState23 } from "react";
-import { jsx as jsx80, jsxs as jsxs46 } from "react/jsx-runtime";
+import { useEffect as useEffect23, useId as useId10, useRef as useRef23, useState as useState24 } from "react";
+import { Fragment as Fragment10, jsx as jsx81, jsxs as jsxs47 } from "react/jsx-runtime";
 var PHONE2 = "(max-width: 640px)";
 var MEDIUM = { dateStyle: "medium" };
 var SHORT = { month: "short", day: "numeric" };
 var SHORT_YEAR = { month: "short", day: "numeric", year: "numeric" };
 var RANGE_SPLIT = /\s+(?:–|—|-|to)\s+|\s*[–—]\s*/i;
+var same = (a, b) => a === b || a !== null && b !== null && typeof a === "object" && typeof b === "object" && a.start === b.start && a.end === b.end;
+function relativeDay(iso, locale) {
+  const diff = daysBetween(today(), iso);
+  if (Math.abs(diff) > 1) return null;
+  const words = new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(diff, "day");
+  return words.charAt(0).toLocaleUpperCase(locale) + words.slice(1);
+}
 function DatePicker(props) {
   const {
     variant = "field",
@@ -5478,8 +5729,16 @@ function DatePicker(props) {
     weekStartsOn,
     locale,
     format: formatProp,
+    relative = true,
     size = "medium",
     placeholder: placeholderProp,
+    clearable = true,
+    showToday = true,
+    align: alignProp,
+    typedYear = "current",
+    showWeekNumbers,
+    renderDay,
+    dayLabel,
     invalid = false,
     disabled = false,
     name,
@@ -5490,13 +5749,16 @@ function DatePicker(props) {
     className = ""
   } = props;
   const range = mode === "range";
+  const rangeProps = range ? props : null;
+  const presets = props.presets ?? [];
   const trigger = variant === "trigger";
+  const align = alignProp ?? (trigger ? "start" : "end");
   const placeholder = placeholderProp ?? (trigger ? range ? "Pick dates" : "Pick a date" : void 0);
-  const field = useRef22(null);
-  const [open, setOpen] = useState23(false);
+  const field = useRef23(null);
+  const [open, setOpen] = useState24(false);
   const labelId = `mui-date-picker-${useId10().replace(/:/g, "")}-label`;
   const group = useFormGroupField(invalid, ariaDescribedBy);
-  const [valueState, setValueState] = useState23(props.defaultValue ?? null);
+  const [valueState, setValueState] = useState24(props.defaultValue ?? null);
   const value = props.value !== void 0 ? props.value : valueState;
   const setValue = (next) => {
     if (props.value === void 0) setValueState(next);
@@ -5504,14 +5766,15 @@ function DatePicker(props) {
   };
   const single = !range && typeof value === "string" && parseISO(value) ? value : null;
   const span = range && value && typeof value === "object" && parseISO(value.start) && parseISO(value.end) ? value : null;
+  const hasValue = Boolean(single ?? span);
   const thisYear = String((/* @__PURE__ */ new Date()).getFullYear());
-  const dates = [single, span?.start, span?.end].filter(Boolean);
-  const format = formatProp ?? (trigger ? dates.every((iso) => iso.startsWith(thisYear)) ? SHORT : SHORT_YEAR : MEDIUM);
+  const picked = [single, span?.start, span?.end].filter(Boolean);
+  const format = formatProp ?? (trigger ? picked.every((iso) => iso.startsWith(thisYear)) ? SHORT : SHORT_YEAR : MEDIUM);
   const display = () => single ? formatISO(single, locale, format) : span ? span.start === span.end ? formatISO(span.start, locale, format) : formatRangeISO(span.start, span.end, locale, format) : "";
-  const [text, setText] = useState23(display);
-  const [editing, setEditing] = useState23(false);
+  const [text, setText] = useState24(display);
+  const [editing, setEditing] = useState24(false);
   const shown = display();
-  useEffect22(() => {
+  useEffect23(() => {
     if (!editing) setText(shown);
   }, [shown, editing]);
   const allowed = (iso) => clampISO(iso, min, max) === iso && !isDateDisabled?.(iso);
@@ -5523,14 +5786,14 @@ function DatePicker(props) {
       return;
     }
     if (!range) {
-      const iso = parseTyped(text, locale);
+      const iso = parseTyped(text, locale, void 0, typedYear);
       if (iso && allowed(iso)) setValue(iso);
       else setText(shown);
       return;
     }
     const [a = "", b] = text.split(RANGE_SPLIT);
     const year = /\d{4}/;
-    let start = parseTyped(a, locale);
+    let start = parseTyped(a, locale, void 0, typedYear);
     let end = b ? parseTyped(b, locale, start ? parseISO(start) : void 0) : start;
     if (start && end && b) {
       if (!year.test(a) && year.test(b)) {
@@ -5556,92 +5819,142 @@ function DatePicker(props) {
   const phone = typeof window !== "undefined" && window.matchMedia?.(PHONE2).matches;
   const formValue = single ?? (span ? `${span.start}/${span.end}` : "");
   const buttonLabel = `${range ? "Choose dates" : "Choose date"}${shown ? `, ${shown}` : ""}`;
+  const today2 = today();
+  const todayWord = relativeDay(today2, locale) ?? "Today";
+  const triggerText = trigger && relative && single ? relativeDay(single, locale) ?? shown : shown;
   const classes = [
     "mui-date-picker",
     `mui-date-picker--${size}`,
     trigger && "mui-date-picker--trigger",
+    !trigger && clearable && hasValue && "mui-date-picker--clearable",
     disabled && "mui-date-picker--disabled",
     trigger && group.invalid && "mui-date-picker--invalid",
     className
   ].filter(Boolean).join(" ");
-  const calendar = (close2) => range ? /* @__PURE__ */ jsx80(
-    Calendar,
+  const calendarProps = {
+    autoFocus: true,
+    min,
+    max,
+    isDateDisabled,
+    months: phone ? 1 : months,
+    weekStartsOn,
+    locale,
+    showWeekNumbers,
+    renderDay,
+    dayLabel
+  };
+  const content = ({ close: close2 }) => {
+    const choose = (next) => {
+      setValue(next);
+      close2();
+    };
+    const calendar = rangeProps ? /* @__PURE__ */ jsx81(
+      Calendar,
+      {
+        ...calendarProps,
+        mode: "range",
+        defaultValue: span,
+        minDays: rangeProps.minDays,
+        maxDays: rangeProps.maxDays,
+        allowBlockedInRange: rangeProps.allowBlockedInRange,
+        onChange: (next) => next?.end && choose(next)
+      }
+    ) : /* @__PURE__ */ jsx81(Calendar, { ...calendarProps, defaultValue: single, onChange: (next) => choose(next) });
+    if (!presets.length) return calendar;
+    return /* @__PURE__ */ jsxs47("div", { className: "mui-date-picker__layout", children: [
+      /* @__PURE__ */ jsx81("div", { className: "mui-date-picker__presets", role: "group", "aria-label": "Presets", children: presets.map((preset) => {
+        const resolve = () => typeof preset.value === "function" ? preset.value() : preset.value;
+        const active = same(resolve(), value);
+        return /* @__PURE__ */ jsx81(
+          "button",
+          {
+            type: "button",
+            className: ["mui-date-picker__preset", active && "mui-date-picker__preset--active"].filter(Boolean).join(" "),
+            "aria-pressed": active,
+            onClick: () => choose(resolve()),
+            children: preset.label
+          },
+          preset.label
+        );
+      }) }),
+      calendar
+    ] });
+  };
+  const footer = clearable && hasValue || showToday && !range && allowed(today2) ? ({ close: close2 }) => /* @__PURE__ */ jsxs47(Fragment10, { children: [
+    clearable && hasValue && /* @__PURE__ */ jsx81(
+      "button",
+      {
+        type: "button",
+        className: "mui-date-picker__footer-button",
+        onClick: () => {
+          setValue(null);
+          close2();
+        },
+        children: "Clear"
+      }
+    ),
+    showToday && !range && allowed(today2) && /* @__PURE__ */ jsx81(
+      "button",
+      {
+        type: "button",
+        className: "mui-date-picker__footer-button mui-date-picker__footer-button--today",
+        onClick: () => {
+          setValue(today2);
+          close2();
+        },
+        children: todayWord
+      }
+    )
+  ] }) : void 0;
+  const popover = (child, anchor) => /* @__PURE__ */ jsx81(
+    Popover,
     {
-      mode: "range",
-      autoFocus: true,
-      defaultValue: span,
-      onChange: (next) => {
-        if (!next?.end) return;
-        setValue(next);
-        close2();
-      },
-      min,
-      max,
-      isDateDisabled,
-      months: phone ? 1 : months,
-      weekStartsOn,
-      locale
-    }
-  ) : /* @__PURE__ */ jsx80(
-    Calendar,
-    {
-      autoFocus: true,
-      defaultValue: single,
-      onChange: (next) => {
-        setValue(next);
-        close2();
-      },
-      min,
-      max,
-      isDateDisabled,
-      months: phone ? 1 : months,
-      weekStartsOn,
-      locale
+      open,
+      onOpenChange: setOpen,
+      anchor,
+      align,
+      width: "auto",
+      "aria-label": range ? "Choose dates" : "Choose date",
+      className: "mui-date-picker__popover",
+      content,
+      footer,
+      children: child
     }
   );
   if (trigger) {
-    const label = ariaLabel ? `${ariaLabel}, ${shown || placeholder}` : void 0;
-    return /* @__PURE__ */ jsxs46("div", { className: classes, children: [
-      /* @__PURE__ */ jsx80(
-        Popover,
-        {
-          open,
-          onOpenChange: setOpen,
-          width: "auto",
-          "aria-label": range ? "Choose dates" : "Choose date",
-          className: "mui-date-picker__popover",
-          content: ({ close: close2 }) => calendar(close2),
-          children: /* @__PURE__ */ jsxs46(
-            "button",
-            {
-              type: "button",
-              id,
-              className: "mui-date-picker__trigger",
-              disabled,
-              "aria-label": label,
-              "aria-labelledby": !ariaLabel && ariaLabelledBy ? `${ariaLabelledBy} ${labelId}` : void 0,
-              "aria-describedby": group.describedBy,
-              children: [
-                /* @__PURE__ */ jsx80(CalendarIcon, { className: "mui-date-picker__trigger-icon" }),
-                /* @__PURE__ */ jsx80(
-                  "span",
-                  {
-                    id: labelId,
-                    className: shown ? "mui-date-picker__trigger-label" : "mui-date-picker__trigger-label mui-date-picker__trigger-label--empty",
-                    children: shown || placeholder
-                  }
-                ),
-                /* @__PURE__ */ jsx80(ChevronIcon, { className: "mui-date-picker__trigger-chevron", size: "0.75em" })
-              ]
-            }
-          )
-        }
+    const label = ariaLabel ? `${ariaLabel}, ${triggerText || placeholder}` : void 0;
+    return /* @__PURE__ */ jsxs47("div", { className: classes, children: [
+      popover(
+        /* @__PURE__ */ jsxs47(
+          "button",
+          {
+            type: "button",
+            id,
+            className: "mui-date-picker__trigger",
+            disabled,
+            "aria-label": label,
+            "aria-labelledby": !ariaLabel && ariaLabelledBy ? `${ariaLabelledBy} ${labelId}` : void 0,
+            "aria-describedby": group.describedBy,
+            children: [
+              /* @__PURE__ */ jsx81(CalendarIcon, { className: "mui-date-picker__trigger-icon" }),
+              /* @__PURE__ */ jsx81(
+                "span",
+                {
+                  id: labelId,
+                  className: triggerText ? "mui-date-picker__trigger-label" : "mui-date-picker__trigger-label mui-date-picker__trigger-label--empty",
+                  children: triggerText || placeholder
+                }
+              ),
+              /* @__PURE__ */ jsx81(ChevronIcon, { className: "mui-date-picker__trigger-chevron", size: "0.75em" })
+            ]
+          }
+        )
       ),
-      name && /* @__PURE__ */ jsx80("input", { type: "hidden", name, value: formValue })
+      name && /* @__PURE__ */ jsx81("input", { type: "hidden", name, value: formValue })
     ] });
   }
-  return /* @__PURE__ */ jsxs46("div", { ref: field, className: classes, children: [
-    /* @__PURE__ */ jsx80(
+  return /* @__PURE__ */ jsxs47("div", { ref: field, className: classes, children: [
+    /* @__PURE__ */ jsx81(
       Input,
       {
         id,
@@ -5663,27 +5976,178 @@ function DatePicker(props) {
         onKeyDown
       }
     ),
-    /* @__PURE__ */ jsx80(
-      Popover,
-      {
-        open,
-        onOpenChange: setOpen,
-        anchor: field,
-        align: "end",
-        width: "auto",
-        "aria-label": range ? "Choose dates" : "Choose date",
-        className: "mui-date-picker__popover",
-        content: ({ close: close2 }) => calendar(close2),
-        children: /* @__PURE__ */ jsx80("button", { type: "button", className: "mui-date-picker__button", "aria-label": buttonLabel, disabled, children: /* @__PURE__ */ jsx80(CalendarIcon, {}) })
-      }
-    ),
-    name && /* @__PURE__ */ jsx80("input", { type: "hidden", name, value: formValue })
+    /* @__PURE__ */ jsxs47("div", { className: "mui-date-picker__actions", children: [
+      clearable && hasValue && !disabled && /* @__PURE__ */ jsx81(
+        "button",
+        {
+          type: "button",
+          className: "mui-date-picker__button mui-date-picker__button--clear",
+          "aria-label": range ? "Clear dates" : "Clear date",
+          onClick: () => {
+            setValue(null);
+            setText("");
+            field.current?.querySelector(".mui-input")?.focus();
+          },
+          children: /* @__PURE__ */ jsx81(CloseIcon, { size: "0.875em" })
+        }
+      ),
+      popover(
+        /* @__PURE__ */ jsx81("button", { type: "button", className: "mui-date-picker__button", "aria-label": buttonLabel, disabled, children: /* @__PURE__ */ jsx81(CalendarIcon, {}) }),
+        field
+      )
+    ] }),
+    name && /* @__PURE__ */ jsx81("input", { type: "hidden", name, value: formValue })
   ] });
 }
 
+// src/components/MonthPicker/MonthPicker.tsx
+import { useId as useId11, useState as useState25 } from "react";
+import { Fragment as Fragment11, jsx as jsx82, jsxs as jsxs48 } from "react/jsx-runtime";
+var MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
+function MonthPicker({
+  value: valueProp,
+  defaultValue = null,
+  onChange,
+  min,
+  max,
+  locale,
+  format = { month: "short", year: "numeric" },
+  size = "medium",
+  placeholder = "Pick a month",
+  clearable = true,
+  align = "start",
+  invalid = false,
+  disabled = false,
+  name,
+  id,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  "aria-describedby": ariaDescribedBy,
+  className = ""
+}) {
+  const [valueState, setValueState] = useState25(defaultValue);
+  const raw = valueProp !== void 0 ? valueProp : valueState;
+  const value = raw && MONTH.test(raw) ? raw : null;
+  const setValue = (next) => {
+    if (valueProp === void 0) setValueState(next);
+    onChange?.(next);
+  };
+  const [open, setOpen] = useState25(false);
+  const [view, setView] = useState25("months");
+  const now = /* @__PURE__ */ new Date();
+  const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  const [year, setYear] = useState25(Number((value ?? thisMonth).slice(0, 4)));
+  const labelId = `mui-month-picker-${useId11().replace(/:/g, "")}-label`;
+  const group = useFormGroupField(invalid, ariaDescribedBy);
+  const shown = value ? formatter(locale, format).format(new Date(Date.UTC(Number(value.slice(0, 4)), Number(value.slice(5)) - 1, 1))) : "";
+  const inRange = (month) => (!min || month >= min.slice(0, 7)) && (!max || month <= max.slice(0, 7));
+  const label = ariaLabel ? `${ariaLabel}, ${shown || placeholder}` : void 0;
+  return /* @__PURE__ */ jsxs48(
+    "div",
+    {
+      className: [
+        "mui-date-picker",
+        "mui-date-picker--trigger",
+        `mui-date-picker--${size}`,
+        "mui-month-picker",
+        disabled && "mui-date-picker--disabled",
+        group.invalid && "mui-date-picker--invalid",
+        className
+      ].filter(Boolean).join(" "),
+      children: [
+        /* @__PURE__ */ jsx82(
+          Popover,
+          {
+            open,
+            onOpenChange: (next) => {
+              setOpen(next);
+              if (next) {
+                setView("months");
+                setYear(Number((value ?? thisMonth).slice(0, 4)));
+              }
+            },
+            align,
+            width: "auto",
+            "aria-label": "Choose month",
+            className: "mui-date-picker__popover",
+            content: ({ close: close2 }) => /* @__PURE__ */ jsx82("div", { className: "mui-calendar mui-calendar--medium", children: /* @__PURE__ */ jsx82(
+              PeriodGrid,
+              {
+                view,
+                year,
+                onYearChange: setYear,
+                selected: view === "months" ? value : value?.slice(0, 4),
+                min,
+                max,
+                locale,
+                autoFocus: true,
+                onTitle: view === "months" ? () => setView("years") : void 0,
+                onPick: (picked) => {
+                  if (view === "years") {
+                    setYear(Number(picked));
+                    setView("months");
+                    return;
+                  }
+                  setValue(picked);
+                  close2();
+                }
+              },
+              view
+            ) }),
+            footer: clearable ? ({ close: close2 }) => /* @__PURE__ */ jsxs48(Fragment11, { children: [
+              value && /* @__PURE__ */ jsx82(
+                "button",
+                {
+                  type: "button",
+                  className: "mui-date-picker__footer-button",
+                  onClick: () => {
+                    setValue(null);
+                    close2();
+                  },
+                  children: "Clear"
+                }
+              ),
+              inRange(thisMonth) && /* @__PURE__ */ jsx82(
+                "button",
+                {
+                  type: "button",
+                  className: "mui-date-picker__footer-button mui-date-picker__footer-button--today",
+                  onClick: () => {
+                    setValue(thisMonth);
+                    close2();
+                  },
+                  children: "This month"
+                }
+              )
+            ] }) : void 0,
+            children: /* @__PURE__ */ jsxs48(
+              "button",
+              {
+                type: "button",
+                id,
+                className: "mui-date-picker__trigger",
+                disabled,
+                "aria-label": label,
+                "aria-labelledby": !ariaLabel && ariaLabelledBy ? `${ariaLabelledBy} ${labelId}` : void 0,
+                "aria-describedby": group.describedBy,
+                children: [
+                  /* @__PURE__ */ jsx82(CalendarIcon, { className: "mui-date-picker__trigger-icon" }),
+                  /* @__PURE__ */ jsx82("span", { id: labelId, className: shown ? "mui-date-picker__trigger-label" : "mui-date-picker__trigger-label mui-date-picker__trigger-label--empty", children: shown || placeholder }),
+                  /* @__PURE__ */ jsx82(ChevronIcon, { className: "mui-date-picker__trigger-chevron", size: "0.75em" })
+                ]
+              }
+            )
+          }
+        ),
+        name && /* @__PURE__ */ jsx82("input", { type: "hidden", name, value: value ?? "" })
+      ]
+    }
+  );
+}
+
 // src/components/Breadcrumbs/Breadcrumbs.tsx
-import { jsx as jsx81, jsxs as jsxs47 } from "react/jsx-runtime";
-var Separator = () => /* @__PURE__ */ jsx81("span", { className: "mui-breadcrumbs__separator", "aria-hidden": "true", children: /* @__PURE__ */ jsx81(ChevronIcon, { size: 10 }) });
+import { jsx as jsx83, jsxs as jsxs49 } from "react/jsx-runtime";
+var Separator = () => /* @__PURE__ */ jsx83("span", { className: "mui-breadcrumbs__separator", "aria-hidden": "true", children: /* @__PURE__ */ jsx83(ChevronIcon, { size: 10 }) });
 function Breadcrumbs({
   items,
   maxItems = 4,
@@ -5696,18 +6160,18 @@ function Breadcrumbs({
   ...rest
 }) {
   if (items.length === 0) return null;
-  const link = (item, className2, onClick) => item.href != null ? /* @__PURE__ */ jsx81(LinkAs, { className: className2, onClick, ...{ [linkProp]: item.href }, children: item.label }) : /* @__PURE__ */ jsx81("span", { className: `${className2} mui-breadcrumbs__text`, children: item.label });
+  const link = (item, className2, onClick) => item.href != null ? /* @__PURE__ */ jsx83(LinkAs, { className: className2, onClick, ...{ [linkProp]: item.href }, children: item.label }) : /* @__PURE__ */ jsx83("span", { className: `${className2} mui-breadcrumbs__text`, children: item.label });
   const last = items.length - 1;
   const collapse = items.length > maxItems && maxItems >= 3;
   const tail = Math.max(1, maxItems - 2);
   const hidden = collapse ? items.slice(1, items.length - tail) : [];
   const shown = collapse ? [{ item: items[0], index: 0 }, ...items.slice(items.length - tail).map((item, i) => ({ item, index: items.length - tail + i }))] : items.map((item, index) => ({ item, index }));
   const parent = [...items.slice(0, last)].reverse().find((item) => item.href != null);
-  const crumb = ({ item, index }) => /* @__PURE__ */ jsxs47("li", { className: "mui-breadcrumbs__item", children: [
-    index > 0 && /* @__PURE__ */ jsx81(Separator, {}),
-    index === last ? /* @__PURE__ */ jsx81("span", { className: "mui-breadcrumbs__current", "aria-current": "page", children: item.label }) : link(item, "mui-breadcrumbs__link")
+  const crumb = ({ item, index }) => /* @__PURE__ */ jsxs49("li", { className: "mui-breadcrumbs__item", children: [
+    index > 0 && /* @__PURE__ */ jsx83(Separator, {}),
+    index === last ? /* @__PURE__ */ jsx83("span", { className: "mui-breadcrumbs__current", "aria-current": "page", children: item.label }) : link(item, "mui-breadcrumbs__link")
   ] }, index);
-  return /* @__PURE__ */ jsxs47(
+  return /* @__PURE__ */ jsxs49(
     "nav",
     {
       "aria-label": ariaLabel,
@@ -5719,11 +6183,11 @@ function Breadcrumbs({
       ].filter(Boolean).join(" "),
       ...rest,
       children: [
-        /* @__PURE__ */ jsxs47("ol", { className: "mui-breadcrumbs__list", children: [
+        /* @__PURE__ */ jsxs49("ol", { className: "mui-breadcrumbs__list", children: [
           crumb(shown[0]),
-          collapse && /* @__PURE__ */ jsxs47("li", { className: "mui-breadcrumbs__item", children: [
-            /* @__PURE__ */ jsx81(Separator, {}),
-            /* @__PURE__ */ jsx81(
+          collapse && /* @__PURE__ */ jsxs49("li", { className: "mui-breadcrumbs__item", children: [
+            /* @__PURE__ */ jsx83(Separator, {}),
+            /* @__PURE__ */ jsx83(
               Popover,
               {
                 "aria-label": "Hidden levels",
@@ -5731,16 +6195,16 @@ function Breadcrumbs({
                 sheet: false,
                 content: ({ close: close2 }) => (
                   // Close on follow: in-app routes and hash links don't unmount the trail.
-                  /* @__PURE__ */ jsx81("ul", { className: "mui-breadcrumbs__menu", children: hidden.map((item, i) => /* @__PURE__ */ jsx81("li", { children: link(item, "mui-breadcrumbs__menu-link", close2) }, i)) })
+                  /* @__PURE__ */ jsx83("ul", { className: "mui-breadcrumbs__menu", children: hidden.map((item, i) => /* @__PURE__ */ jsx83("li", { children: link(item, "mui-breadcrumbs__menu-link", close2) }, i)) })
                 ),
-                children: /* @__PURE__ */ jsx81("button", { type: "button", className: "mui-breadcrumbs__more", "aria-label": `Show ${hidden.length} more levels`, children: "\u2026" })
+                children: /* @__PURE__ */ jsx83("button", { type: "button", className: "mui-breadcrumbs__more", "aria-label": `Show ${hidden.length} more levels`, children: "\u2026" })
               }
             )
           ] }),
           shown.slice(1).map(crumb)
         ] }),
-        backOnMobile && parent && /* @__PURE__ */ jsxs47(LinkAs, { className: "mui-breadcrumbs__back", ...{ [linkProp]: parent.href }, children: [
-          /* @__PURE__ */ jsx81("span", { className: "mui-breadcrumbs__back-chevron", "aria-hidden": "true", children: /* @__PURE__ */ jsx81(ChevronIcon, { size: 10 }) }),
+        backOnMobile && parent && /* @__PURE__ */ jsxs49(LinkAs, { className: "mui-breadcrumbs__back", ...{ [linkProp]: parent.href }, children: [
+          /* @__PURE__ */ jsx83("span", { className: "mui-breadcrumbs__back-chevron", "aria-hidden": "true", children: /* @__PURE__ */ jsx83(ChevronIcon, { size: 10 }) }),
           parent.label
         ] })
       ]
@@ -5749,8 +6213,8 @@ function Breadcrumbs({
 }
 
 // src/components/Avatar/Avatar.tsx
-import { Children as Children3, cloneElement as cloneElement3, isValidElement as isValidElement3, useEffect as useEffect23, useState as useState24 } from "react";
-import { jsx as jsx82, jsxs as jsxs48 } from "react/jsx-runtime";
+import { Children as Children3, cloneElement as cloneElement3, isValidElement as isValidElement3, useEffect as useEffect24, useState as useState26 } from "react";
+import { jsx as jsx84, jsxs as jsxs50 } from "react/jsx-runtime";
 var STATUS_LABEL = { online: "online", away: "away", busy: "busy", offline: "offline" };
 function avatarInitials(name) {
   const words = name.trim().split(/\s+/).filter(Boolean);
@@ -5774,11 +6238,11 @@ function Avatar({
   className = "",
   ...rest
 }) {
-  const [failed, setFailed] = useState24(false);
-  useEffect23(() => setFailed(false), [src]);
+  const [failed, setFailed] = useState26(false);
+  useEffect24(() => setFailed(false), [src]);
   const showImage = src != null && src !== "" && !failed;
   const initials = avatarInitials(name);
-  const avatar = /* @__PURE__ */ jsxs48(
+  const avatar = /* @__PURE__ */ jsxs50(
     "span",
     {
       role: "img",
@@ -5793,19 +6257,19 @@ function Avatar({
       "data-hue": showImage ? void 0 : hueOf(name),
       ...rest,
       children: [
-        showImage ? /* @__PURE__ */ jsx82("img", { className: "mui-avatar__image", src, alt: "", draggable: false, onError: () => setFailed(true) }) : /* @__PURE__ */ jsx82("span", { className: "mui-avatar__initials", "aria-hidden": "true", children: size === "xs" ? initials.slice(0, 1) : initials }),
-        status && /* @__PURE__ */ jsx82("span", { className: `mui-avatar__status mui-avatar__status--${status}`, "aria-hidden": "true" })
+        showImage ? /* @__PURE__ */ jsx84("img", { className: "mui-avatar__image", src, alt: "", draggable: false, onError: () => setFailed(true) }) : /* @__PURE__ */ jsx84("span", { className: "mui-avatar__initials", "aria-hidden": "true", children: size === "xs" ? initials.slice(0, 1) : initials }),
+        status && /* @__PURE__ */ jsx84("span", { className: `mui-avatar__status mui-avatar__status--${status}`, "aria-hidden": "true" })
       ]
     }
   );
-  return tooltip ? /* @__PURE__ */ jsx82(Tooltip, { content: name, children: avatar }) : avatar;
+  return tooltip ? /* @__PURE__ */ jsx84(Tooltip, { content: name, children: avatar }) : avatar;
 }
 function AvatarGroup({ max = 4, size = "md", className = "", children, ...rest }) {
   const avatars = Children3.toArray(children).filter(isValidElement3);
   const overflow = avatars.length > max;
   const visible = overflow ? avatars.slice(0, Math.max(1, max - 1)) : avatars;
   const hidden = overflow ? avatars.slice(visible.length) : [];
-  return /* @__PURE__ */ jsxs48(
+  return /* @__PURE__ */ jsxs50(
     "div",
     {
       role: "group",
@@ -5814,14 +6278,14 @@ function AvatarGroup({ max = 4, size = "md", className = "", children, ...rest }
       ...rest,
       children: [
         visible.map((avatar, i) => cloneElement3(avatar, { key: avatar.key ?? i, size })),
-        overflow && /* @__PURE__ */ jsx82(Tooltip, { content: hidden.map((a) => a.props.name).join(", "), children: /* @__PURE__ */ jsx82(
+        overflow && /* @__PURE__ */ jsx84(Tooltip, { content: hidden.map((a) => a.props.name).join(", "), children: /* @__PURE__ */ jsx84(
           "span",
           {
             role: "img",
             tabIndex: 0,
             "aria-label": `${hidden.length} more: ${hidden.map((a) => a.props.name).join(", ")}`,
             className: `mui-avatar mui-avatar--${size} mui-avatar--circle mui-avatar--more`,
-            children: /* @__PURE__ */ jsxs48("span", { className: "mui-avatar__initials", "aria-hidden": "true", children: [
+            children: /* @__PURE__ */ jsxs50("span", { className: "mui-avatar__initials", "aria-hidden": "true", children: [
               "+",
               hidden.length
             ] })
@@ -5881,6 +6345,7 @@ export {
   MenuIcon,
   MetalIcon,
   Modal,
+  MonthPicker,
   MoonIcon,
   NodeIcon,
   OrangeIcon,
@@ -5931,6 +6396,7 @@ export {
   XIcon,
   applyTheme,
   avatarInitials,
+  dates,
   getStoredTheme,
   motionTokens,
   paginationRange,
