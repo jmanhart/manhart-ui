@@ -1,5 +1,5 @@
 import { Children, cloneElement, isValidElement, useEffect, useId, useRef, useState } from "react";
-import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent, ReactElement, ReactNode } from "react";
+import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent, ReactElement, ReactNode, RefObject } from "react";
 import { createPortal } from "react-dom";
 import { chain, place, useIsoLayoutEffect } from "../../lib/anchor";
 import type { AnchorAlign, AnchorPosition, AnchorSide } from "../../lib/anchor";
@@ -31,6 +31,8 @@ export interface PopoverProps {
   placement?: PopoverPlacement;
   /** Alignment along that side. Defaults to "start". */
   align?: PopoverAlign;
+  /** Position against this element instead of the trigger, e.g. a whole field when the trigger is a button inside it. */
+  anchor?: RefObject<HTMLElement | null>;
   /** Panel width (px number or any CSS length). Defaults to 20rem. */
   width?: number | string;
   /** Controlled open state. Leave undefined to let the Popover manage it. */
@@ -78,6 +80,7 @@ export function Popover({
   "aria-label": ariaLabel,
   placement = "bottom",
   align = "start",
+  anchor,
   width,
   open: openProp,
   defaultOpen = false,
@@ -129,9 +132,9 @@ export function Popover({
     }
     let frame = 0;
     const update = () => {
-      const trigger = getTrigger();
-      if (!trigger || !panel.current) return;
-      setPosition(place(trigger.getBoundingClientRect(), panel.current.getBoundingClientRect(), placement, align, GAP));
+      const target = anchor?.current ?? getTrigger();
+      if (!target || !panel.current) return;
+      setPosition(place(target.getBoundingClientRect(), panel.current.getBoundingClientRect(), placement, align, GAP));
     };
     const schedule = () => {
       cancelAnimationFrame(frame);

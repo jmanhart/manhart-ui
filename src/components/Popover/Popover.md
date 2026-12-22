@@ -44,6 +44,7 @@ import { Popover } from "manhart-ui";
 | `aria-label` | `string` | — | Accessible name when there's no `title`. |
 | `placement` | `"top" \| "bottom" \| "left" \| "right"` (`PopoverPlacement`) | `"bottom"` | Preferred side; flips to the opposite side when it doesn't fit. |
 | `align` | `"start" \| "center" \| "end"` (`PopoverAlign`) | `"start"` | Alignment along that side. Always shifted to stay 8px inside the viewport. |
+| `anchor` | `RefObject<HTMLElement \| null>` | — | Position against this element instead of the trigger, e.g. a whole field when the trigger is a button inside it (`DatePicker` does this). |
 | `width` | `number \| string` | `20rem` | Panel width: px number or any CSS length. Capped at the viewport. |
 | `open` | `boolean` | — | Controlled open state. |
 | `defaultOpen` | `boolean` | `false` | Initial state when uncontrolled. |
