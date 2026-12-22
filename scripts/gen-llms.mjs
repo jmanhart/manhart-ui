@@ -36,7 +36,7 @@ const optional = (heading, title = heading) =>
 // Area per component folder. A folder missing here still gets a row, under
 // "Other" — the index never drops an export.
 const AREAS = {
-  Forms: ["FormGroup", "Label", "Input", "Textarea", "Select", "Combobox", "Checkbox", "Radio", "Switch", "Slider", "SegmentedControl", "SearchBar"],
+  Forms: ["FormGroup", "Label", "Input", "Textarea", "Select", "Combobox", "DatePicker", "Calendar", "Checkbox", "Radio", "Switch", "Slider", "SegmentedControl", "SearchBar"],
   Actions: ["Button", "Dropdown", "CopyField", "TextLink"],
   Navigation: ["AppBar", "Sidebar", "Tabs", "Breadcrumbs", "Pagination", "TableOfContents"],
   Layout: ["Section", "Container", "Split", "Grid", "ContentLayout", "Card", "Background", "List"],

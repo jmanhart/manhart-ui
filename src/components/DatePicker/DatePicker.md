@@ -1,0 +1,103 @@
+---
+name: DatePicker
+category: Forms
+status: beta
+since: 0.64.0
+import: 'import { DatePicker } from "manhart-ui";'
+exports: [DatePicker, DatePickerProps, DatePickerSize]
+related: [Calendar, Input, Popover, FormGroup]
+---
+
+# DatePicker
+
+> A date field: type a date, or open a calendar from the button and click
+> one. A single day or a range. The field shows the value in the user's
+> locale ("Dec 21, 2026", "Dec 21 – 28, 2026") and reads typed dates the same
+> way; the value is always `"YYYY-MM-DD"`. The calendar opens in a Popover
+> under the field, and as a bottom sheet on phones.
+
+## When to use
+
+- A date in a form: a due date, a birthday, a start date.
+- A date range in a form or filter bar: a stay, a report period.
+- Anywhere people may already know the date and want to type it.
+
+## When not to use
+
+- The calendar is the UI (availability, bookings) → `Calendar` inline.
+- A handful of fixed periods ("Last 7 days", "This month") → `SegmentedControl` or `Select`.
+- A time of day → `Input type="time"`.
+
+## Import
+
+```tsx
+import { DatePicker } from "manhart-ui";
+```
+
+## Props — `DatePickerProps`
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `mode` | `"single" \| "range"` | `"single"` | One day, or a start and an end. |
+| `value` | `string \| null` (`DateRange \| null` with `range`) | — | Controlled value, `"YYYY-MM-DD"` / `{ start, end }`. |
+| `defaultValue` | same as `value` | — | Initial value when uncontrolled. |
+| `onChange` | `(value) => void` | — | Called on a pick, a valid typed date, or clearing the field. Range: only once both ends are set. |
+| `min` / `max` | `string` | — | Earliest / latest allowed date, for clicks and typing. |
+| `isDateDisabled` | `(date: string) => boolean` | — | Block dates in the calendar and when typed. |
+| `months` | `1 \| 2` | `1` | Months in the popover. Phones always get 1. |
+| `weekStartsOn` | `number` (0 = Sunday … 6) | the locale's | First weekday column. |
+| `locale` | `string` | the browser's | Display, typing and names. |
+| `format` | `Intl.DateTimeFormatOptions` | `{ dateStyle: "medium" }` | How the field shows the value. |
+| `size` | `"small" \| "medium" \| "large"` (`DatePickerSize`) | `"medium"` | Field height 40 / 52 / 64px, matching `Input`. |
+| `placeholder` | `string` | — | Empty-field text. A format hint ("MM/DD/YYYY") helps typists. |
+| `invalid` | `boolean` | `false` | Error border; also picked up from a `FormGroup` with `error`. |
+| `disabled` | `boolean` | `false` | Not interactive. |
+| `name` | `string` | — | Form field: posts `"YYYY-MM-DD"`, or `"start/end"` for a range. |
+| `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | | — | Passed to the text input. Give it a name. |
+| `className` | `string` | — | Added to the root. |
+
+## Behavior
+
+- **Typing:** commits on blur or Enter. Reads ISO (`2026-12-21`), numbers in the locale's order (`12/21/2026` in en-US, `21.12.2026` in de), or a month name (`Dec 21`, `21 December 2026`). A missing year means this year. Ranges split on " – ", " - " or " to "; a side without a year borrows the other's (`Dec 28 – Jan 4` rolls into the new year). Anything unreadable, out of `min` / `max` or blocked snaps back to the last value. An empty field clears it.
+- **Enter:** the first Enter after typing commits and doesn't submit the form; the next one does.
+- **Calendar:** the button (or Alt + ↓ in the field) opens it under the field, right-aligned, with focus on the selected day (else today). Picking a day closes it (range: picking the end), returning focus to the button. Escape, a click outside and Tab out also close it; a half-picked range is dropped.
+- **Phones (≤640px):** the calendar opens as a bottom sheet, one month, centred.
+
+## Accessibility
+
+- The text input carries the label, `aria-invalid` and any `FormGroup` message.
+- The button is named "Choose date" ("Choose dates" for a range) plus the current value, and has `aria-haspopup="dialog"` / `aria-expanded`.
+- The popover is a labelled non-modal dialog holding a `Calendar` grid; see `Calendar` for its keys and roles.
+
+## Theming
+
+Field: as `Input` (`--divider`, `--surface000`, `--surface300`,
+`--text-primary`, `--red100`). Button: `--text-secondary`, `--surface200`
+hover / open, `--radius-sm`, focus `--link`. Panel: as `Popover`
+(`--popover-bg`, `--divider`, `--shadow-200`). Calendar: see `Calendar`.
+
+## Composition
+
+- Labelled field: `<FormGroup hint="MM/DD/YYYY">` › `<Label htmlFor="due">Due</Label>` + `<DatePicker id="due" name="due" />`.
+- Stay: `<DatePicker mode="range" months={2} min={today} aria-label="Stay" />`.
+- Filter bar: `size="small"` beside a `SearchBar` and `Select`.
+
+## Gotchas
+
+- Values are strings, not `Date`s; `new Date(value)` parses as UTC midnight and can land on the previous day. Use `new Date(value + "T00:00")` for local midnight.
+- Controlled: `onChange` only fires for complete, valid values; the field keeps the typed text until blur.
+- Always name it (`aria-label`, `aria-labelledby` or a `Label htmlFor`).
+- Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
+
+## Example
+
+```tsx
+import { DatePicker, FormGroup, Label } from "manhart-ui";
+
+const [due, setDue] = useState<string | null>(null);
+
+<FormGroup hint="Type it or pick it">
+  <Label htmlFor="due">Due date</Label>
+  <DatePicker id="due" name="due" value={due} onChange={setDue} />
+</FormGroup>
+```

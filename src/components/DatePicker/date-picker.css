@@ -1,0 +1,74 @@
+/* DatePicker — namespaced (mui-). The field is a plain Input with room on the
+   right for the calendar button; the panel is a Popover sized to its
+   Calendar. Every value comes from manhart-ui tokens. */
+
+.mui-date-picker {
+  --mui-date-picker-button: 2rem;
+  --mui-date-picker-inset: var(--space-2);
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.mui-date-picker--small {
+  --mui-date-picker-button: 1.75rem;
+  --mui-date-picker-inset: 6px;
+}
+
+.mui-date-picker--large {
+  --mui-date-picker-button: 2.5rem;
+  --mui-date-picker-inset: var(--space-3);
+}
+
+.mui-date-picker .mui-input {
+  padding-right: calc(var(--mui-date-picker-button) + 2 * var(--mui-date-picker-inset));
+}
+
+.mui-date-picker__button {
+  position: absolute;
+  top: 50%;
+  right: var(--mui-date-picker-inset);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mui-date-picker-button);
+  height: var(--mui-date-picker-button);
+  padding: 0;
+  transform: translateY(-50%);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.mui-date-picker__button:hover:not(:disabled),
+.mui-date-picker__button[aria-expanded="true"] {
+  background-color: var(--surface200);
+  color: var(--text-primary);
+}
+
+.mui-date-picker__button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
+}
+
+.mui-date-picker__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* The panel hugs the calendar; in the phone sheet the calendar is centred. */
+.mui-date-picker__popover .mui-popover__body {
+  padding: var(--space-3);
+}
+
+.mui-date-picker__popover.mui-popover--sheet .mui-popover__body {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-4) var(--space-4) var(--space-6);
+}

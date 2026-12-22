@@ -1,5 +1,5 @@
 import * as react from 'react';
-import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, ElementType, Key, TdHTMLAttributes, ThHTMLAttributes, SVGProps, KeyboardEvent, LiHTMLAttributes, MouseEvent, ReactElement } from 'react';
+import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, ElementType, Key, TdHTMLAttributes, ThHTMLAttributes, SVGProps, KeyboardEvent, LiHTMLAttributes, MouseEvent, ReactElement, RefObject } from 'react';
 
 type ButtonVariant = "primary" | "secondary" | "tertiary" | "accent";
 type ButtonSize = "small" | "medium" | "large";
@@ -1002,6 +1002,8 @@ declare function CheckIcon({ size, ...props }: IconProps): react.JSX.Element;
 
 declare function CopyIcon({ size, ...props }: IconProps): react.JSX.Element;
 
+declare function CalendarIcon({ size, ...props }: IconProps): react.JSX.Element;
+
 declare function ReactIcon({ size, ...props }: IconProps): react.JSX.Element;
 
 declare function TypeScriptIcon({ size, ...props }: IconProps): react.JSX.Element;
@@ -1412,6 +1414,8 @@ interface PopoverProps {
     placement?: PopoverPlacement;
     /** Alignment along that side. Defaults to "start". */
     align?: PopoverAlign;
+    /** Position against this element instead of the trigger, e.g. a whole field when the trigger is a button inside it. */
+    anchor?: RefObject<HTMLElement | null>;
     /** Panel width (px number or any CSS length). Defaults to 20rem. */
     width?: number | string;
     /** Controlled open state. Leave undefined to let the Popover manage it. */
@@ -1432,7 +1436,7 @@ interface PopoverProps {
  * outside click close it, and Tab past either end leaves it (closing it) and
  * carries on through the page. On phones it opens as a bottom sheet.
  */
-declare function Popover({ content, title, footer, "aria-label": ariaLabel, placement, align, width, open: openProp, defaultOpen, onOpenChange, sheet: sheetProp, className, children, }: PopoverProps): react.JSX.Element;
+declare function Popover({ content, title, footer, "aria-label": ariaLabel, placement, align, anchor, width, open: openProp, defaultOpen, onOpenChange, sheet: sheetProp, className, children, }: PopoverProps): react.JSX.Element;
 
 type DrawerSide = "left" | "right" | "top" | "bottom";
 type DrawerSize = "sm" | "md" | "lg";
@@ -1598,6 +1602,119 @@ type ComboboxProps = ComboboxBaseProps & (SingleProps | MultipleProps);
  */
 declare function Combobox(props: ComboboxProps): react.JSX.Element;
 
+type CalendarSize = "small" | "medium";
+type CalendarMode = "single" | "range";
+/** A picked range. `end` is null while only the start has been picked. */
+interface DateRange {
+    start: string;
+    end: string | null;
+}
+interface CalendarBaseProps {
+    /** Earliest pickable date, "YYYY-MM-DD". Also stops paging before its month. */
+    min?: string;
+    /** Latest pickable date, "YYYY-MM-DD". Also stops paging past its month. */
+    max?: string;
+    /** Return true to block a date (weekends, booked days…). It stays focusable but can't be picked. */
+    isDateDisabled?: (date: string) => boolean;
+    /** Controlled visible month, "YYYY-MM" (the first one when `months` is 2). */
+    month?: string;
+    /** Initial visible month when uncontrolled. Defaults to the selection's month, else today's. */
+    defaultMonth?: string;
+    onMonthChange?: (month: string) => void;
+    /** Months shown side by side. 2 suits ranges. Defaults to 1. */
+    months?: 1 | 2;
+    /** First column, 0 = Sunday … 6 = Saturday. Defaults to the locale's. */
+    weekStartsOn?: number;
+    /** BCP 47 locale for month and weekday names. Defaults to the browser's. */
+    locale?: string;
+    /** Cell size: 32px (small) or 40px (medium). Defaults to "medium". */
+    size?: CalendarSize;
+    /** Fill the first and last weeks with the neighbouring months' days. Defaults to true with one month, false with two. */
+    showOutsideDays?: boolean;
+    /** Form field name: posts "YYYY-MM-DD", or "start/end" for a range. */
+    name?: string;
+    /** Move focus to the active day on mount (set by DatePicker). */
+    autoFocus?: boolean;
+    /** Accessible name for the whole calendar. */
+    "aria-label"?: string;
+    className?: string;
+}
+interface CalendarSingleProps {
+    /** Pick one day (the default). */
+    mode?: "single";
+    /** Controlled value, "YYYY-MM-DD" or null. */
+    value?: string | null;
+    defaultValue?: string | null;
+    onChange?: (value: string | null) => void;
+}
+interface CalendarRangeProps {
+    /** Pick a start and an end day. */
+    mode: "range";
+    /** Controlled value: { start, end } (end null mid-pick) or null. */
+    value?: DateRange | null;
+    defaultValue?: DateRange | null;
+    onChange?: (value: DateRange | null) => void;
+}
+type CalendarProps = CalendarBaseProps & (CalendarSingleProps | CalendarRangeProps);
+/**
+ * Calendar — a month grid for picking a day or a range, inline on the page
+ * or inside DatePicker's popover. Dates are "YYYY-MM-DD" strings (no time,
+ * no zone shifts); names and the week start come from Intl. WAI-ARIA grid:
+ * one day is tabbable; arrows, Home / End and Page Up / Down move it.
+ */
+declare function Calendar(props: CalendarProps): react.JSX.Element;
+
+type DatePickerSize = "small" | "medium" | "large";
+interface DatePickerBaseProps {
+    /** Earliest pickable date, "YYYY-MM-DD". */
+    min?: string;
+    /** Latest pickable date, "YYYY-MM-DD". */
+    max?: string;
+    /** Return true to block a date. Blocked dates can't be clicked or typed. */
+    isDateDisabled?: (date: string) => boolean;
+    /** Months in the popover. Defaults to 1; 2 suits ranges. Phones always show 1. */
+    months?: 1 | 2;
+    /** First weekday column, 0 = Sunday … 6 = Saturday. Defaults to the locale's. */
+    weekStartsOn?: number;
+    /** BCP 47 locale for display, typing and names. Defaults to the browser's. */
+    locale?: string;
+    /** How the field shows the date (Intl options). Defaults to { dateStyle: "medium" }: "Dec 21, 2026". */
+    format?: Intl.DateTimeFormatOptions;
+    /** Field height 40 / 52 / 64px, matching Input. Defaults to "medium". */
+    size?: DatePickerSize;
+    placeholder?: string;
+    invalid?: boolean;
+    disabled?: boolean;
+    /** Form field name: posts "YYYY-MM-DD", or "start/end" for a range. */
+    name?: string;
+    id?: string;
+    "aria-label"?: string;
+    "aria-labelledby"?: string;
+    "aria-describedby"?: string;
+    className?: string;
+}
+interface DatePickerSingleProps {
+    /** Pick one day (the default). */
+    mode?: "single";
+    value?: string | null;
+    defaultValue?: string | null;
+    onChange?: (value: string | null) => void;
+}
+interface DatePickerRangeProps {
+    /** Pick a start and an end day. onChange fires once both are picked. */
+    mode: "range";
+    value?: DateRange | null;
+    defaultValue?: DateRange | null;
+    onChange?: (value: DateRange | null) => void;
+}
+type DatePickerProps = DatePickerBaseProps & (DatePickerSingleProps | DatePickerRangeProps);
+/**
+ * DatePicker — a date field: type a date or open a Calendar in a Popover.
+ * One day or a range. Values are "YYYY-MM-DD" strings; the field shows them
+ * with Intl in the user's locale and reads typed dates the same way.
+ */
+declare function DatePicker(props: DatePickerProps): react.JSX.Element;
+
 interface BreadcrumbItem {
     label: ReactNode;
     /** Link target. Leave it off for a level with no page of its own. */
@@ -1670,4 +1787,4 @@ interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
  */
 declare function AvatarGroup({ max, size, className, children, ...rest }: AvatarGroupProps): react.JSX.Element;
 
-export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Avatar, AvatarGroup, type AvatarGroupProps, type AvatarProps, type AvatarShape, type AvatarSize, type AvatarStatus, Background, type BackgroundIntensity, type BackgroundPattern, type BackgroundProps, BlueskyIcon, type BreadcrumbItem, Breadcrumbs, type BreadcrumbsProps, type BreadcrumbsSize, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, Combobox, type ComboboxOption, type ComboboxProps, type ComboboxSize, Container, type ContainerElement, type ContainerProps, type ContainerSize, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, CopyIcon, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DiscordIcon, Drawer, type DrawerProps, type DrawerSide, type DrawerSize, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, Grid, type GridCols, type GridElement, type GridGap, type GridProps, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pagination, type PaginationProps, type PaginationSize, type PaginationVariant, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Popover, type PopoverAlign, type PopoverApi, type PopoverPlacement, type PopoverProps, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, Section, type SectionElement, type SectionProps, type SectionSpacing, type SectionTone, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, Split, type SplitAlign, type SplitGap, type SplitProps, type SplitStackAt, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, type TableSort, type TableSortDirection, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, Tooltip, type TooltipAlign, type TooltipPlacement, type TooltipProps, TypeScriptIcon, XIcon, applyTheme, avatarInitials, getStoredTheme, motionTokens, paginationRange, sampleSuggestions, toast, useSuggestionNav };
+export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Avatar, AvatarGroup, type AvatarGroupProps, type AvatarProps, type AvatarShape, type AvatarSize, type AvatarStatus, Background, type BackgroundIntensity, type BackgroundPattern, type BackgroundProps, BlueskyIcon, type BreadcrumbItem, Breadcrumbs, type BreadcrumbsProps, type BreadcrumbsSize, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Calendar, CalendarIcon, type CalendarMode, type CalendarProps, type CalendarSize, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, Combobox, type ComboboxOption, type ComboboxProps, type ComboboxSize, Container, type ContainerElement, type ContainerProps, type ContainerSize, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, CopyIcon, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DatePicker, type DatePickerProps, type DatePickerSize, type DateRange, DiscordIcon, Drawer, type DrawerProps, type DrawerSide, type DrawerSize, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, Grid, type GridCols, type GridElement, type GridGap, type GridProps, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pagination, type PaginationProps, type PaginationSize, type PaginationVariant, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Popover, type PopoverAlign, type PopoverApi, type PopoverPlacement, type PopoverProps, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, Section, type SectionElement, type SectionProps, type SectionSpacing, type SectionTone, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, Split, type SplitAlign, type SplitGap, type SplitProps, type SplitStackAt, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, type TableSort, type TableSortDirection, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, Tooltip, type TooltipAlign, type TooltipPlacement, type TooltipProps, TypeScriptIcon, XIcon, applyTheme, avatarInitials, getStoredTheme, motionTokens, paginationRange, sampleSuggestions, toast, useSuggestionNav };

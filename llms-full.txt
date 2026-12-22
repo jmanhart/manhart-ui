@@ -214,6 +214,8 @@ One row per folder; every export is listed so a search for `Toaster` or `DataTab
 | SearchBar | SearchBar, SuggestionMenu, useSuggestionNav, SuggestionItem, sampleSuggestions | A combobox search field with a grouped, keyboard-navigable suggestions menu (artists → shops → locations). | src/components/SearchBar/SearchBar.prompt.md |
 | SegmentedControl | SegmentedControl | A single-select control styled as a row of chips. | src/components/SegmentedControl/SegmentedControl.prompt.md |
 | Combobox | Combobox | A select you can type into: filter a long list as you type, then pick with the arrow keys and Enter or a click. | src/components/Combobox/Combobox.prompt.md |
+| Calendar | Calendar | A month grid for picking a day or a range, right on the page: a booking sidebar, an availability panel, a filter. | src/components/Calendar/Calendar.prompt.md |
+| DatePicker | DatePicker | A date field: type a date, or open a calendar from the button and click one. | src/components/DatePicker/DatePicker.prompt.md |
 | **Actions** | | | |
 | Button | Button | The shared action primitive. | src/components/Button/Button.prompt.md |
 | Dropdown | Dropdown | A menu primitive: a trigger button toggles an absolutely-positioned popover of selectable items. | src/components/Dropdown/Dropdown.prompt.md |
@@ -255,7 +257,7 @@ One row per folder; every export is listed so a search for `Toaster` or `DataTab
 | Media | Media | The image/video primitive. | src/components/Media/Media.prompt.md |
 | Lightbox | Lightbox | Click-to-zoom image. | src/components/Lightbox/Lightbox.prompt.md |
 | MaskedIcon | MaskedIcon | Renders any SVG/image **URL** as a CSS mask filled with `currentColor`, so an external icon file tints to the surrounding text color. | src/components/MaskedIcon/MaskedIcon.prompt.md |
-| icons | ArrowIcon, ChevronIcon, MenuIcon, CloseIcon, GithubIcon, GlobeIcon, SearchIcon, CheckIcon, CopyIcon, ReactIcon, TypeScriptIcon, SupabaseIcon, AstroIcon, SassIcon, NodeIcon, SwiftIcon, BlueskyIcon, DiscordIcon, XIcon, LockIcon, SunIcon, MoonIcon, MetalIcon, OrangeIcon, SentryIcon, AndurilIcon, GarminIcon, MarlinIcon | Inline SVG icon components. | src/components/icons/icons.prompt.md |
+| icons | ArrowIcon, ChevronIcon, MenuIcon, CloseIcon, GithubIcon, GlobeIcon, SearchIcon, CheckIcon, CopyIcon, CalendarIcon, ReactIcon, TypeScriptIcon, SupabaseIcon, AstroIcon, SassIcon, NodeIcon, SwiftIcon, BlueskyIcon, DiscordIcon, XIcon, LockIcon, SunIcon, MoonIcon, MetalIcon, OrangeIcon, SentryIcon, AndurilIcon, GarminIcon, MarlinIcon | Inline SVG icon components. | src/components/icons/icons.prompt.md |
 | Avatar | Avatar, AvatarGroup, avatarInitials | A person's or organisation's picture. | src/components/Avatar/Avatar.prompt.md |
 | **Theme** | | | |
 | ThemeToggle | ThemeToggle, MANHART_THEMES, DEFAULT_THEME, THEME_STORAGE_KEY, applyTheme, getStoredTheme, MANHART_THEME_ICONS | A button that cycles the document through themes by setting `data-theme` on `<html>` and persisting the choice to `localStorage`. | src/components/ThemeToggle/ThemeToggle.prompt.md |
@@ -2647,6 +2649,7 @@ Props:
 | `aria-label` | `string` | — | Accessible name when there's no `title`. |
 | `placement` | `"top" \| "bottom" \| "left" \| "right"` (`PopoverPlacement`) | `"bottom"` | Preferred side; flips to the opposite side when it doesn't fit. |
 | `align` | `"start" \| "center" \| "end"` (`PopoverAlign`) | `"start"` | Alignment along that side. Always shifted to stay 8px inside the viewport. |
+| `anchor` | `RefObject<HTMLElement \| null>` | — | Position against this element instead of the trigger, e.g. a whole field when the trigger is a button inside it (`DatePicker` does this). |
 | `width` | `number \| string` | `20rem` | Panel width: px number or any CSS length. Capped at the viewport. |
 | `open` | `boolean` | — | Controlled open state. |
 | `defaultOpen` | `boolean` | `false` | Initial state when uncontrolled. |
@@ -2871,6 +2874,116 @@ Rules:
 - Always name it (`aria-label` or `aria-labelledby`); there's no built-in label.
 - With `onCreate`, also add the returned option to your `options`, or its label falls back to the value after a reload.
 - `onSearch` must resolve to the full option objects; return `[]` for no results (a rejection shows the empty text).
+- Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
+
+## Calendar
+
+Use the `Calendar` component from manhart-ui (already installed in this project).
+
+A month grid for picking a day or a range, right on the page: a booking sidebar, an availability panel, a filter. One month or two side by side, 40px or slim 32px cells. Values are `"YYYY-MM-DD"` strings, month and weekday names come from `Intl`, and the week starts where the locale says. `DatePicker` puts the same grid in a popover under a field.
+
+Import:
+```tsx
+import { Calendar } from "manhart-ui";
+```
+
+Props:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `mode` | `"single" \| "range"` (`CalendarMode`) | `"single"` | One day, or a start and an end. |
+| `value` | `string \| null` (`DateRange \| null` with `range`) | — | Controlled value. `DateRange` is `{ start, end }`; `end` is null between the two clicks. |
+| `defaultValue` | same as `value` | — | Initial value when uncontrolled. |
+| `onChange` | `(value) => void` | — | Single: every pick. Range: the first click (`end: null`), then the second. |
+| `min` / `max` | `string` | — | Earliest / latest pickable `"YYYY-MM-DD"`. Paging stops at their months. |
+| `isDateDisabled` | `(date: string) => boolean` | — | Block dates (weekends, booked days). Blocked days stay focusable but can't be picked. |
+| `month` | `string` (`"YYYY-MM"`) | — | Controlled visible month (the first one with `months={2}`). |
+| `defaultMonth` | `string` | selection's month, else today's | Initial visible month when uncontrolled. |
+| `onMonthChange` | `(month: string) => void` | — | Called when paging or keyboard moves change the month. |
+| `months` | `1 \| 2` | `1` | Months side by side; they wrap onto two rows when there's no room. |
+| `weekStartsOn` | `number` (0 = Sunday … 6) | the locale's | First column. |
+| `locale` | `string` | the browser's | BCP 47 tag for month and weekday names and day labels. |
+| `size` | `"small" \| "medium"` (`CalendarSize`) | `"medium"` | Cells 32px or 40px. |
+| `showOutsideDays` | `boolean` | `true` with 1 month, `false` with 2 | Fill the first and last weeks with the neighbouring months' days. |
+| `name` | `string` | — | Form field: posts `"YYYY-MM-DD"`, or `"start/end"` for a range (empty until both are picked). |
+| `autoFocus` | `boolean` | `false` | Focus the active day on mount (marks it `data-autofocus` for Popover / Modal). |
+| `aria-label` | `string` | — | Name for the whole calendar group. |
+| `className` | `string` | — | Added to the root. |
+
+Example:
+```tsx
+import { Calendar } from "manhart-ui";
+import type { DateRange } from "manhart-ui";
+
+const [stay, setStay] = useState<DateRange | null>(null);
+
+<Calendar
+  mode="range"
+  months={2}
+  min="2026-12-21"
+  value={stay}
+  onChange={setStay}
+  aria-label="Stay"
+/>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Values are strings, not `Date`s. Build one with `new Date(value + "T00:00")` if you need it; `new Date(value)` alone parses as UTC midnight and can show the day before.
+- `isDateDisabled` blocks the ends of a range, not the days between them; check the span yourself if blocked days can't be inside it.
+- Controlled range: store the partial `{ start, end: null }` too, or the first click is lost.
+- Uses state and effects → **`"use client"`** in Next.js RSC.
+
+## DatePicker
+
+Use the `DatePicker` component from manhart-ui (already installed in this project).
+
+A date field: type a date, or open a calendar from the button and click one. A single day or a range. The field shows the value in the user's locale ("Dec 21, 2026", "Dec 21 – 28, 2026") and reads typed dates the same way; the value is always `"YYYY-MM-DD"`. The calendar opens in a Popover under the field, and as a bottom sheet on phones.
+
+Import:
+```tsx
+import { DatePicker } from "manhart-ui";
+```
+
+Props:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `mode` | `"single" \| "range"` | `"single"` | One day, or a start and an end. |
+| `value` | `string \| null` (`DateRange \| null` with `range`) | — | Controlled value, `"YYYY-MM-DD"` / `{ start, end }`. |
+| `defaultValue` | same as `value` | — | Initial value when uncontrolled. |
+| `onChange` | `(value) => void` | — | Called on a pick, a valid typed date, or clearing the field. Range: only once both ends are set. |
+| `min` / `max` | `string` | — | Earliest / latest allowed date, for clicks and typing. |
+| `isDateDisabled` | `(date: string) => boolean` | — | Block dates in the calendar and when typed. |
+| `months` | `1 \| 2` | `1` | Months in the popover. Phones always get 1. |
+| `weekStartsOn` | `number` (0 = Sunday … 6) | the locale's | First weekday column. |
+| `locale` | `string` | the browser's | Display, typing and names. |
+| `format` | `Intl.DateTimeFormatOptions` | `{ dateStyle: "medium" }` | How the field shows the value. |
+| `size` | `"small" \| "medium" \| "large"` (`DatePickerSize`) | `"medium"` | Field height 40 / 52 / 64px, matching `Input`. |
+| `placeholder` | `string` | — | Empty-field text. A format hint ("MM/DD/YYYY") helps typists. |
+| `invalid` | `boolean` | `false` | Error border; also picked up from a `FormGroup` with `error`. |
+| `disabled` | `boolean` | `false` | Not interactive. |
+| `name` | `string` | — | Form field: posts `"YYYY-MM-DD"`, or `"start/end"` for a range. |
+| `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | | — | Passed to the text input. Give it a name. |
+| `className` | `string` | — | Added to the root. |
+
+Example:
+```tsx
+import { DatePicker, FormGroup, Label } from "manhart-ui";
+
+const [due, setDue] = useState<string | null>(null);
+
+<FormGroup hint="Type it or pick it">
+  <Label htmlFor="due">Due date</Label>
+  <DatePicker id="due" name="due" value={due} onChange={setDue} />
+</FormGroup>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Values are strings, not `Date`s; `new Date(value)` parses as UTC midnight and can land on the previous day. Use `new Date(value + "T00:00")` for local midnight.
+- Controlled: `onChange` only fires for complete, valid values; the field keeps the typed text until blur.
+- Always name it (`aria-label`, `aria-labelledby` or a `Label htmlFor`).
 - Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
 
 ## Breadcrumbs

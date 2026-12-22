@@ -1,0 +1,51 @@
+<!-- GENERATED from DatePicker.md — do not edit. Run `pnpm build:prompts`. -->
+
+Use the `DatePicker` component from manhart-ui (already installed in this project).
+
+A date field: type a date, or open a calendar from the button and click one. A single day or a range. The field shows the value in the user's locale ("Dec 21, 2026", "Dec 21 – 28, 2026") and reads typed dates the same way; the value is always `"YYYY-MM-DD"`. The calendar opens in a Popover under the field, and as a bottom sheet on phones.
+
+Import:
+```tsx
+import { DatePicker } from "manhart-ui";
+```
+
+Props:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `mode` | `"single" \| "range"` | `"single"` | One day, or a start and an end. |
+| `value` | `string \| null` (`DateRange \| null` with `range`) | — | Controlled value, `"YYYY-MM-DD"` / `{ start, end }`. |
+| `defaultValue` | same as `value` | — | Initial value when uncontrolled. |
+| `onChange` | `(value) => void` | — | Called on a pick, a valid typed date, or clearing the field. Range: only once both ends are set. |
+| `min` / `max` | `string` | — | Earliest / latest allowed date, for clicks and typing. |
+| `isDateDisabled` | `(date: string) => boolean` | — | Block dates in the calendar and when typed. |
+| `months` | `1 \| 2` | `1` | Months in the popover. Phones always get 1. |
+| `weekStartsOn` | `number` (0 = Sunday … 6) | the locale's | First weekday column. |
+| `locale` | `string` | the browser's | Display, typing and names. |
+| `format` | `Intl.DateTimeFormatOptions` | `{ dateStyle: "medium" }` | How the field shows the value. |
+| `size` | `"small" \| "medium" \| "large"` (`DatePickerSize`) | `"medium"` | Field height 40 / 52 / 64px, matching `Input`. |
+| `placeholder` | `string` | — | Empty-field text. A format hint ("MM/DD/YYYY") helps typists. |
+| `invalid` | `boolean` | `false` | Error border; also picked up from a `FormGroup` with `error`. |
+| `disabled` | `boolean` | `false` | Not interactive. |
+| `name` | `string` | — | Form field: posts `"YYYY-MM-DD"`, or `"start/end"` for a range. |
+| `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | | — | Passed to the text input. Give it a name. |
+| `className` | `string` | — | Added to the root. |
+
+Example:
+```tsx
+import { DatePicker, FormGroup, Label } from "manhart-ui";
+
+const [due, setDue] = useState<string | null>(null);
+
+<FormGroup hint="Type it or pick it">
+  <Label htmlFor="due">Due date</Label>
+  <DatePicker id="due" name="due" value={due} onChange={setDue} />
+</FormGroup>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- Values are strings, not `Date`s; `new Date(value)` parses as UTC midnight and can land on the previous day. Use `new Date(value + "T00:00")` for local midnight.
+- Controlled: `onChange` only fires for complete, valid values; the field keeps the typed text until blur.
+- Always name it (`aria-label`, `aria-labelledby` or a `Label htmlFor`).
+- Uses state, effects and a portal → **`"use client"`** in Next.js RSC.
