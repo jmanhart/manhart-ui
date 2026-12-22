@@ -4746,8 +4746,8 @@ a.mui-list-row:focus-visible {
 .mui-time-picker__clock-popover .mui-date-picker__footer-button--today {
   margin-inline-start: 0;
 }
-.mui-time-picker__clock-popover .mui-date-picker__footer-button:first-child:not(.mui-clock__cancel) {
-  margin-inline-end: auto;
+.mui-time-picker__clock-popover .mui-clock__cancel {
+  margin-inline-start: auto;
 }
 .mui-date-picker__footer-button:disabled {
   opacity: 0.45;
@@ -4843,6 +4843,32 @@ a.mui-list-row:focus-visible {
 .mui-clock__dial {
   fill: color-mix(in srgb, var(--text-primary) 6%, transparent);
 }
+.mui-clock__arm {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transition: transform 160ms var(--ease-out);
+}
+.mui-clock__labels {
+  animation: mui-clock-in 160ms ease-out;
+}
+@keyframes mui-clock-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+.mui-clock__labels {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mui-clock__arm {
+    transition: none;
+  }
+  .mui-clock__labels {
+    animation: none;
+  }
+}
 .mui-clock__hand {
   stroke: var(--text-primary);
   stroke-width: 2;
@@ -4868,11 +4894,12 @@ a.mui-list-row:focus-visible {
   font-weight: 700;
 }
 .mui-clock__label--dim {
-  opacity: 0.35;
+  opacity: 0.4;
+  text-decoration: line-through;
 }
 .mui-clock__hint {
   margin: 0;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   font-size: 0.75rem;
 }
 .mui-clock__phases {
@@ -4894,6 +4921,12 @@ a.mui-list-row:focus-visible {
   color: var(--text-tertiary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+.mui-clock__note {
+  margin: var(--space-2) 0 0;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  text-align: center;
 }
 .mui-clock__error {
   margin: var(--space-2) 0 0;

@@ -6171,7 +6171,7 @@ function MonthPicker({
 }
 
 // src/components/TimePicker/TimePicker.tsx
-import { useEffect as useEffect26, useId as useId13, useMemo as useMemo4, useRef as useRef26, useState as useState29 } from "react";
+import { useEffect as useEffect27, useId as useId13, useMemo as useMemo4, useRef as useRef26, useState as useState29 } from "react";
 
 // src/lib/time.ts
 var HM = /^([01]\d|2[0-3]):([0-5]\d)$/;
@@ -6249,10 +6249,10 @@ function parseTypedTime(text, locale) {
 }
 
 // src/components/TimePicker/ClockPopover.tsx
-import { useEffect as useEffect24, useState as useState27 } from "react";
+import { useEffect as useEffect25, useState as useState27 } from "react";
 
 // src/components/TimePicker/ClockDial.tsx
-import { useId as useId12, useRef as useRef24, useState as useState26 } from "react";
+import { useEffect as useEffect24, useId as useId12, useRef as useRef24, useState as useState26 } from "react";
 import { jsx as jsx84, jsxs as jsxs50 } from "react/jsx-runtime";
 var SIZE = 240;
 var C = SIZE / 2;
@@ -6272,16 +6272,63 @@ function ClockDial({ value, onChange, hour12, step, locale, allowed: allowed2, o
   const face = useRef24(null);
   const dragging = useRef24(false);
   const snap = step < 60 && 60 % step === 0 ? step : 1;
+  const ok = (h, m) => allowed2(fromMinutes(h * 60 + m));
+  const nearestMinute = (h, m) => {
+    for (let d = 0; d <= 30; d++) {
+      if (ok(h, (m + d) % 60)) return (m + d) % 60;
+      if (ok(h, (m - d + 60) % 60)) return (m - d + 60) % 60;
+    }
+    return m;
+  };
+  const anyMinute = (h) => {
+    for (let m = 0; m < 60; m++) if (ok(h, m)) return true;
+    return false;
+  };
   const set = (h, m) => onChange(fromMinutes((h + 24) % 24 * 60 + (m + 60) % 60));
+  const setHour = (h) => {
+    const hh = (h + 24) % 24;
+    set(hh, nearestMinute(hh, minute));
+  };
+  const stepTo = (from, by, dir) => {
+    for (let i = by; i < 1440 + by; i++) {
+      const t = fromMinutes(((from + dir * i) % 1440 + 1440) % 1440);
+      if (allowed2(t)) return t;
+    }
+    return fromMinutes(from);
+  };
   const hourOn12 = h24 % 12 === 0 ? 12 : h24 % 12;
   const innerRing = !hour12 && (h24 === 0 || h24 > 12);
   const handDeg = mode === "hours" ? h24 % 12 * 30 : minute * 6;
   const handR = mode === "hours" && innerRing ? INNER : OUTER;
-  const tip = polar(handDeg, handR);
-  const anyMinute = (h) => {
-    for (let m = 0; m < 60; m += snap) if (allowed2(fromMinutes(h * 60 + m))) return true;
-    return false;
+  const turn = useRef24(handDeg);
+  const delta = (handDeg - turn.current % 360 + 540) % 360 - 180;
+  const angle = turn.current + delta;
+  useEffect24(() => {
+    turn.current = angle;
+  });
+  const typed = useRef24({ digits: "", at: 0 });
+  const typeDigit = (digit) => {
+    const now = Date.now();
+    const buffer = now - typed.current.at < 1e3 ? typed.current.digits + digit : digit;
+    typed.current = { digits: buffer, at: now };
+    const n = Number(buffer);
+    if (mode === "hours") {
+      const top = hour12 ? 12 : 23;
+      if (n > top) return typed.current = { digits: "", at: 0 };
+      const here = n % 12 + (pm ? 12 : 0);
+      const h = hour12 && !anyMinute(here) && anyMinute((here + 12) % 24) ? (here + 12) % 24 : hour12 ? here : n;
+      if (!hour12 || n > 0) setHour(h);
+      if (buffer.length === 2 || n * 10 > top) {
+        typed.current = { digits: "", at: now };
+        setMode("minutes");
+      }
+    } else {
+      if (n > 59) return typed.current = { digits: "", at: 0 };
+      set(h24, buffer.length === 2 ? n : n * 10);
+      if (buffer.length === 2) typed.current = { digits: "", at: 0 };
+    }
   };
+  const reachable = mode === "hours" ? Array.from({ length: 24 }, (_, h) => h).filter(anyMinute) : Array.from({ length: 60 }, (_, m) => m).filter((m) => ok(h24, m));
   const fromPointer = (event) => {
     const box = face.current.getBoundingClientRect();
     const scale = SIZE / box.width;
@@ -6295,9 +6342,9 @@ function ClockDial({ value, onChange, hour12, step, locale, allowed: allowed2, o
       if (hour12) h = (slot === 0 ? 12 : slot) % 12 + (pm ? 12 : 0);
       else if (dist < (OUTER + INNER) / 2) h = slot === 0 ? 0 : slot + 12;
       else h = slot === 0 ? 12 : slot;
-      set(h, minute);
+      setHour(h);
     } else {
-      set(h24, Math.round(deg / 6 / snap) * snap % 60);
+      set(h24, nearestMinute(h24, Math.round(deg / 6 / snap) * snap % 60));
     }
   };
   const onPointerDown = (event) => {
@@ -6316,18 +6363,28 @@ function ClockDial({ value, onChange, hour12, step, locale, allowed: allowed2, o
     else onCommit?.();
   };
   const onKeyDown = (event) => {
-    const unit = mode === "hours" ? 60 : snap;
+    if (/^\d$/.test(event.key)) {
+      event.preventDefault();
+      return typeDigit(event.key);
+    }
+    const hours = mode === "hours";
+    const by = (n, dir) => () => hours ? setHour(h24 + dir * n) : onChange(stepTo(total, n, dir));
     const keys = {
-      ArrowUp: () => onChange(fromMinutes(total + unit)),
-      ArrowRight: () => onChange(fromMinutes(total + unit)),
-      ArrowDown: () => onChange(fromMinutes(total - unit)),
-      ArrowLeft: () => onChange(fromMinutes(total - unit)),
-      PageUp: () => onChange(fromMinutes(total + (mode === "hours" ? 180 : 15))),
-      PageDown: () => onChange(fromMinutes(total - (mode === "hours" ? 180 : 15))),
-      Home: () => set(mode === "hours" ? hour12 && pm ? 12 : 0 : h24, mode === "hours" ? minute : 0),
-      End: () => set(mode === "hours" ? hour12 && !pm ? 11 : 23 : h24, mode === "hours" ? minute : 60 - snap),
-      Enter: () => mode === "hours" ? setMode("minutes") : onCommit?.()
+      ArrowUp: by(hours ? 1 : snap, 1),
+      ArrowRight: by(hours ? 1 : snap, 1),
+      ArrowDown: by(hours ? 1 : snap, -1),
+      ArrowLeft: by(hours ? 1 : snap, -1),
+      PageUp: by(hours ? 3 : 15, 1),
+      PageDown: by(hours ? 3 : 15, -1),
+      Home: () => hours ? setHour(reachable[0] ?? 0) : set(h24, reachable[0] ?? 0),
+      End: () => hours ? setHour(reachable[reachable.length - 1] ?? 23) : set(h24, reachable[reachable.length - 1] ?? 59),
+      Enter: () => hours ? setMode("minutes") : onCommit?.()
     };
+    if (hour12 && (event.key === "a" || event.key === "p")) {
+      event.preventDefault();
+      if (pm !== (event.key === "p")) setHour(h24 + 12);
+      return;
+    }
     const run = keys[event.key];
     if (!run) return;
     event.preventDefault();
@@ -6378,8 +6435,8 @@ function ClockDial({ value, onChange, hour12, step, locale, allowed: allowed2, o
         }
       ),
       hour12 && /* @__PURE__ */ jsxs50("div", { className: "mui-clock__period", role: "group", "aria-label": "AM or PM", children: [
-        /* @__PURE__ */ jsx84("button", { type: "button", "aria-pressed": !pm, onClick: () => pm && set(h24 - 12, minute), children: amText }),
-        /* @__PURE__ */ jsx84("button", { type: "button", "aria-pressed": pm, onClick: () => !pm && set(h24 + 12, minute), children: pmText })
+        /* @__PURE__ */ jsx84("button", { type: "button", "aria-pressed": !pm, onClick: () => pm && setHour(h24 - 12), children: amText }),
+        /* @__PURE__ */ jsx84("button", { type: "button", "aria-pressed": pm, onClick: () => !pm && setHour(h24 + 12), children: pmText })
       ] })
     ] }),
     /* @__PURE__ */ jsx84(
@@ -6391,8 +6448,8 @@ function ClockDial({ value, onChange, hour12, step, locale, allowed: allowed2, o
         tabIndex: 0,
         "data-autofocus": autoFocus ? "" : void 0,
         "aria-label": mode === "hours" ? "Hour" : "Minute",
-        "aria-valuemin": 0,
-        "aria-valuemax": mode === "hours" ? 23 : 59,
+        "aria-valuemin": reachable[0] ?? 0,
+        "aria-valuemax": reachable[reachable.length - 1] ?? (mode === "hours" ? 23 : 59),
         "aria-valuenow": mode === "hours" ? h24 : minute,
         "aria-valuetext": valueText,
         "aria-describedby": `${id}-hint`,
@@ -6403,11 +6460,13 @@ function ClockDial({ value, onChange, hour12, step, locale, allowed: allowed2, o
         onKeyDown,
         children: /* @__PURE__ */ jsxs50("svg", { viewBox: `0 0 ${SIZE} ${SIZE}`, "aria-hidden": "true", children: [
           /* @__PURE__ */ jsx84("circle", { className: "mui-clock__dial", cx: C, cy: C, r: C - 4 }),
-          /* @__PURE__ */ jsx84("line", { className: "mui-clock__hand", x1: C, y1: C, x2: tip.x, y2: tip.y }),
+          /* @__PURE__ */ jsxs50("g", { className: "mui-clock__arm", style: { transform: `rotate(${angle}deg)` }, children: [
+            /* @__PURE__ */ jsx84("line", { className: "mui-clock__hand", x1: C, y1: C, x2: C, y2: C - handR }),
+            /* @__PURE__ */ jsx84("circle", { className: "mui-clock__knob", cx: C, cy: C - handR, r: mode === "hours" && innerRing ? 15 : 18 }),
+            mode === "minutes" && minute % 5 !== 0 && /* @__PURE__ */ jsx84("circle", { className: "mui-clock__tick", cx: C, cy: C - handR, r: 3 })
+          ] }),
           /* @__PURE__ */ jsx84("circle", { className: "mui-clock__pivot", cx: C, cy: C, r: 3.5 }),
-          /* @__PURE__ */ jsx84("circle", { className: "mui-clock__knob", cx: tip.x, cy: tip.y, r: mode === "hours" && innerRing ? 15 : 18 }),
-          mode === "minutes" && minute % 5 !== 0 && /* @__PURE__ */ jsx84("circle", { className: "mui-clock__tick", cx: tip.x, cy: tip.y, r: 3 }),
-          labels.map((label) => {
+          /* @__PURE__ */ jsx84("g", { className: "mui-clock__labels", children: labels.map((label) => {
             const at2 = polar(label.deg, label.r);
             return /* @__PURE__ */ jsx84(
               "text",
@@ -6426,21 +6485,23 @@ function ClockDial({ value, onChange, hour12, step, locale, allowed: allowed2, o
               },
               label.key
             );
-          })
+          }) }, mode)
         ] })
       }
     ),
-    /* @__PURE__ */ jsx84("p", { id: `${id}-hint`, className: "mui-clock__hint", children: mode === "hours" ? "Pick the hour, then the minutes." : "Pick the minutes." })
+    /* @__PURE__ */ jsx84("p", { id: `${id}-hint`, className: "mui-clock__hint", children: mode === "hours" ? "Pick the hour." : "Now the minutes." })
   ] });
 }
 
 // src/components/TimePicker/ClockPopover.tsx
 import { Fragment as Fragment12, jsx as jsx85, jsxs as jsxs51 } from "react/jsx-runtime";
-var snapNow = (step) => {
-  const now = /* @__PURE__ */ new Date();
-  const m = now.getHours() * 60 + now.getMinutes();
-  const s = step < 60 && 60 % step === 0 ? step : 60;
-  return fromMinutes(Math.ceil(m / s) * s);
+var nearestNow = (allowed2) => {
+  const d = /* @__PURE__ */ new Date();
+  const base = d.getHours() * 60 + d.getMinutes();
+  for (let i = 0; i < 1440; i++) {
+    for (const t of [base + i, base - i]) if (t >= 0 && t < 1440 && allowed2(fromMinutes(t))) return fromMinutes(t);
+  }
+  return fromMinutes(base);
 };
 function ClockPopover({
   open,
@@ -6450,6 +6511,7 @@ function ClockPopover({
   range = false,
   onSet,
   onClear,
+  from,
   allowed: allowed2,
   hour12,
   step,
@@ -6459,11 +6521,11 @@ function ClockPopover({
   label,
   children
 }) {
-  const initial = () => value ?? snapNow(step);
+  const initial = () => value ?? (from ? fromMinutes(Math.min((toMinutes(from) ?? 0) + 60, 1439)) : nearestNow(allowed2));
   const [start, setStart] = useState27(initial);
   const [finish, setFinish] = useState27(() => end ?? fromMinutes((toMinutes(initial()) ?? 0) + 60));
   const [phase, setPhase] = useState27("start");
-  useEffect24(() => {
+  useEffect25(() => {
     if (!open) return;
     const s = initial();
     setStart(s);
@@ -6474,6 +6536,8 @@ function ClockPopover({
   const setEditing = range && phase === "end" ? setFinish : setStart;
   const validRange = !range || toMinutes(finish) > toMinutes(start);
   const canSet = allowed2(start) && (!range || allowed2(finish) && validRange);
+  const fromMin = toMinutes(from ?? null);
+  const length = fromMin !== null ? toMinutes(start) - fromMin : null;
   return /* @__PURE__ */ jsx85(
     Popover,
     {
@@ -6509,7 +6573,10 @@ function ClockPopover({
           },
           range ? phase : "one"
         ),
-        range && !validRange && /* @__PURE__ */ jsx85("p", { className: "mui-clock__error", children: "End has to be after the start." })
+        range && !validRange ? /* @__PURE__ */ jsx85("p", { className: "mui-clock__error", children: "End has to be after the start." }) : !allowed2(editing) ? /* @__PURE__ */ jsxs51("p", { className: "mui-clock__error", children: [
+          formatTime(editing, locale, hour12),
+          " isn't available."
+        ] }) : length !== null && length > 0 && /* @__PURE__ */ jsx85("p", { className: "mui-clock__note", children: formatDuration(length, locale) })
       ] }),
       footer: ({ close: close2 }) => /* @__PURE__ */ jsxs51(Fragment12, { children: [
         onClear && /* @__PURE__ */ jsx85(
@@ -6524,6 +6591,7 @@ function ClockPopover({
             children: "Clear"
           }
         ),
+        /* @__PURE__ */ jsx85("button", { type: "button", className: "mui-date-picker__footer-button mui-clock__now", onClick: () => setEditing(nearestNow(allowed2)), children: "Now" }),
         /* @__PURE__ */ jsx85("button", { type: "button", className: "mui-date-picker__footer-button mui-clock__cancel", onClick: close2, children: "Cancel" }),
         /* @__PURE__ */ jsx85(
           "button",
@@ -6545,7 +6613,7 @@ function ClockPopover({
 }
 
 // src/components/TimePicker/TimeList.tsx
-import { useEffect as useEffect25, useRef as useRef25, useState as useState28 } from "react";
+import { useEffect as useEffect26, useRef as useRef25, useState as useState28 } from "react";
 import { createPortal as createPortal8 } from "react-dom";
 import { jsx as jsx86, jsxs as jsxs52 } from "react/jsx-runtime";
 var optionId = (listId, index) => `${listId}-opt-${index}`;
@@ -6571,7 +6639,7 @@ function TimeList({
   const list = listRef ?? own;
   const [position, setPosition] = useState28(null);
   const [mounted, setMounted] = useState28(false);
-  useEffect25(() => setMounted(true), []);
+  useEffect26(() => setMounted(true), []);
   useIsoLayoutEffect2(() => {
     if (!open) {
       setPosition(null);
@@ -6596,7 +6664,7 @@ function TimeList({
     };
   }, [open, mounted, align, options.length]);
   const first = useRef25(true);
-  useEffect25(() => {
+  useEffect26(() => {
     if (!open) {
       first.current = true;
       return;
@@ -6607,7 +6675,7 @@ function TimeList({
     first.current = false;
     if (focusable) list.current?.focus({ preventScroll: true });
   }, [open, active, position !== null]);
-  useEffect25(() => {
+  useEffect26(() => {
     if (!open) return;
     const onPointer = (event) => {
       const target = event.target;
@@ -6670,6 +6738,7 @@ var allowed = (time, rules) => {
   const m = toMinutes(time);
   return m !== null && m >= rules.min && m <= rules.max && !rules.isTimeDisabled?.(time);
 };
+var onGrid = (time, rules) => allowed(time, rules) && (toMinutes(time) - rules.min) % rules.step === 0;
 function buildOptions(rules, locale, hour12, after, durations = true) {
   const out = [];
   const startAt = after === void 0 ? rules.min : after + rules.step;
@@ -6727,7 +6796,8 @@ function TimeField({
   describedBy,
   listLabel,
   picker,
-  clockHour12
+  clockHour12,
+  after
 }) {
   const listId = `mui-time-list-${useId13().replace(/:/g, "")}`;
   const clock = picker === "clock";
@@ -6738,7 +6808,7 @@ function TimeField({
   const [editing, setEditing] = useState29(false);
   const [open, setOpen] = useState29(false);
   const [active, setActive] = useState29(-1);
-  useEffect26(() => {
+  useEffect27(() => {
     if (!editing) setText(shown);
   }, [shown, editing]);
   const openList = () => {
@@ -6894,7 +6964,8 @@ function TimeField({
                 onCommit(next);
                 setEditing(false);
               },
-              allowed: (t) => allowed(t, rules),
+              allowed: (t) => onGrid(t, rules) && (!after || toMinutes(t) > toMinutes(after)),
+              from: after,
               hour12: clockHour12,
               step: rules.step,
               locale,
@@ -7006,7 +7077,7 @@ function TimePicker(props) {
       {
         ...{ range, single, start, end, setValue, startOptions, locale, hour12, size, align, clearable, disabled, id, className, picker, clockHour12 },
         endsFor: (from) => buildOptions(rules, locale, hour12, toMinutes(from), showDuration),
-        isAllowed: (t) => allowed(t, rules),
+        isAllowed: (t) => onGrid(t, rules),
         step: rules.step,
         placeholder: placeholderProp ?? (range ? "Pick times" : "Pick a time"),
         label: ariaLabel,
@@ -7043,6 +7114,7 @@ function TimePicker(props) {
           value: end,
           onCommit: setEnd,
           options: endOptions,
+          after: start,
           placeholder: "End",
           label: `${ariaLabel ?? "Time"}, end`,
           describedBy: ariaDescribedBy,
@@ -7325,7 +7397,7 @@ function Breadcrumbs({
 }
 
 // src/components/Avatar/Avatar.tsx
-import { Children as Children3, cloneElement as cloneElement3, isValidElement as isValidElement3, useEffect as useEffect27, useState as useState30 } from "react";
+import { Children as Children3, cloneElement as cloneElement3, isValidElement as isValidElement3, useEffect as useEffect28, useState as useState30 } from "react";
 import { jsx as jsx89, jsxs as jsxs55 } from "react/jsx-runtime";
 var STATUS_LABEL = { online: "online", away: "away", busy: "busy", offline: "offline" };
 function avatarInitials(name) {
@@ -7351,7 +7423,7 @@ function Avatar({
   ...rest
 }) {
   const [failed, setFailed] = useState30(false);
-  useEffect27(() => setFailed(false), [src]);
+  useEffect28(() => setFailed(false), [src]);
   const showImage = src != null && src !== "" && !failed;
   const initials = avatarInitials(name);
   const avatar = /* @__PURE__ */ jsxs55(

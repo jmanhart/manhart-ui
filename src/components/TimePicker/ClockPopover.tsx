@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ReactElement, RefObject } from "react";
-import { formatTime, fromMinutes, toMinutes } from "../../lib/time";
+import { formatDuration, formatTime, fromMinutes, toMinutes } from "../../lib/time";
 import { Popover } from "../Popover/Popover";
 import { ClockDial } from "./ClockDial";
 
@@ -14,6 +14,8 @@ interface ClockPopoverProps {
   onSet: (start: string, end: string | null) => void;
   /** Adds Clear to the footer. */
   onClear?: () => void;
+  /** A single time that ends a span starting here: shows the length. */
+  from?: string | null;
   allowed: (time: string) => boolean;
   hour12: boolean;
   step: number;
@@ -24,11 +26,14 @@ interface ClockPopoverProps {
   children: ReactElement;
 }
 
-const snapNow = (step: number) => {
-  const now = new Date();
-  const m = now.getHours() * 60 + now.getMinutes();
-  const s = step < 60 && 60 % step === 0 ? step : 60;
-  return fromMinutes(Math.ceil(m / s) * s);
+/** The allowed time nearest now, later first. */
+const nearestNow = (allowed: (time: string) => boolean) => {
+  const d = new Date();
+  const base = d.getHours() * 60 + d.getMinutes();
+  for (let i = 0; i < 1440; i++) {
+    for (const t of [base + i, base - i]) if (t >= 0 && t < 1440 && allowed(fromMinutes(t))) return fromMinutes(t);
+  }
+  return fromMinutes(base);
 };
 
 /**
@@ -44,6 +49,7 @@ export function ClockPopover({
   range = false,
   onSet,
   onClear,
+  from,
   allowed,
   hour12,
   step,
@@ -53,12 +59,13 @@ export function ClockPopover({
   label,
   children,
 }: ClockPopoverProps) {
-  const initial = () => value ?? snapNow(step);
+  // No value yet: an end opens an hour after its start; anything else at the allowed time nearest now.
+  const initial = () => value ?? (from ? fromMinutes(Math.min((toMinutes(from) ?? 0) + 60, 1439)) : nearestNow(allowed));
   const [start, setStart] = useState(initial);
   const [finish, setFinish] = useState<string>(() => end ?? fromMinutes((toMinutes(initial()) ?? 0) + 60));
   const [phase, setPhase] = useState<"start" | "end">("start");
 
-  // Every opening starts from the current value (or the next step from now).
+  // Every opening starts from the current value (or the allowed time nearest now).
   useEffect(() => {
     if (!open) return;
     const s = initial();
@@ -71,6 +78,8 @@ export function ClockPopover({
   const setEditing = range && phase === "end" ? setFinish : setStart;
   const validRange = !range || toMinutes(finish)! > toMinutes(start)!;
   const canSet = allowed(start) && (!range || (allowed(finish) && validRange));
+  const fromMin = toMinutes(from ?? null);
+  const length = fromMin !== null ? toMinutes(start)! - fromMin : null;
 
   return (
     <Popover
@@ -110,7 +119,13 @@ export function ClockPopover({
               }
             }}
           />
-          {range && !validRange && <p className="mui-clock__error">End has to be after the start.</p>}
+          {range && !validRange ? (
+            <p className="mui-clock__error">End has to be after the start.</p>
+          ) : !allowed(editing) ? (
+            <p className="mui-clock__error">{formatTime(editing, locale, hour12)} isn't available.</p>
+          ) : (
+            length !== null && length > 0 && <p className="mui-clock__note">{formatDuration(length, locale)}</p>
+          )}
         </>
       )}
       footer={({ close }) => (
@@ -127,6 +142,9 @@ export function ClockPopover({
               Clear
             </button>
           )}
+          <button type="button" className="mui-date-picker__footer-button mui-clock__now" onClick={() => setEditing(nearestNow(allowed))}>
+            Now
+          </button>
           <button type="button" className="mui-date-picker__footer-button mui-clock__cancel" onClick={close}>
             Cancel
           </button>

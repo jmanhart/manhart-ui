@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 import { formatTime, fromMinutes, toMinutes } from "../../lib/time";
 
@@ -14,7 +14,7 @@ export interface ClockDialProps {
   value: string;
   onChange: (value: string) => void;
   hour12: boolean;
-  /** Minutes snap to this (when it divides 60), else to 1. */
+  /** Pointer and arrow steps (when it divides 60, else 1); `allowed` decides which minutes are on. */
   step: number;
   locale?: string;
   /** Is this exact time allowed? Hours / minutes with nothing allowed are dimmed. */
@@ -46,19 +46,76 @@ export function ClockDial({ value, onChange, hour12, step, locale, allowed, onCo
   const dragging = useRef(false);
   const snap = step < 60 && 60 % step === 0 ? step : 1;
 
+  const ok = (h: number, m: number) => allowed(fromMinutes(h * 60 + m));
+  /** The allowed minute in hour `h` closest to `m` (around the face); `m` if none is. */
+  const nearestMinute = (h: number, m: number) => {
+    for (let d = 0; d <= 30; d++) {
+      if (ok(h, (m + d) % 60)) return (m + d) % 60;
+      if (ok(h, (m - d + 60) % 60)) return (m - d + 60) % 60;
+    }
+    return m;
+  };
+  const anyMinute = (h: number) => {
+    for (let m = 0; m < 60; m++) if (ok(h, m)) return true;
+    return false;
+  };
   const set = (h: number, m: number) => onChange(fromMinutes(((h + 24) % 24) * 60 + ((m + 60) % 60)));
+  /** A new hour keeps the minutes when it can, else takes the nearest allowed ones. */
+  const setHour = (h: number) => {
+    const hh = (h + 24) % 24;
+    set(hh, nearestMinute(hh, minute));
+  };
+  /** The next allowed time from `from` going `dir`, at least `by` minutes on; wraps the day. */
+  const stepTo = (from: number, by: number, dir: 1 | -1) => {
+    for (let i = by; i < 1440 + by; i++) {
+      const t = fromMinutes((((from + dir * i) % 1440) + 1440) % 1440);
+      if (allowed(t)) return t;
+    }
+    return fromMinutes(from);
+  };
 
   // What the hand points at, and the labels around the face.
   const hourOn12 = h24 % 12 === 0 ? 12 : h24 % 12;
   const innerRing = !hour12 && (h24 === 0 || h24 > 12);
   const handDeg = mode === "hours" ? (h24 % 12) * 30 : minute * 6;
   const handR = mode === "hours" && innerRing ? INNER : OUTER;
-  const tip = polar(handDeg, handR);
 
-  const anyMinute = (h: number) => {
-    for (let m = 0; m < 60; m += snap) if (allowed(fromMinutes(h * 60 + m))) return true;
-    return false;
+  // The hand turns the short way round: keep a running angle, not 0–359.
+  const turn = useRef(handDeg);
+  const delta = ((handDeg - (turn.current % 360) + 540) % 360) - 180;
+  const angle = turn.current + delta;
+  useEffect(() => {
+    turn.current = angle;
+  });
+
+  // Typed digits: "7" then "30", or "0730" / "1930" in one go.
+  const typed = useRef({ digits: "", at: 0 });
+  const typeDigit = (digit: string) => {
+    const now = Date.now();
+    const buffer = now - typed.current.at < 1000 ? typed.current.digits + digit : digit;
+    typed.current = { digits: buffer, at: now };
+    const n = Number(buffer);
+    if (mode === "hours") {
+      const top = hour12 ? 12 : 23;
+      if (n > top) return (typed.current = { digits: "", at: 0 });
+      // 12-hour: the current half of the day, unless only the other half has that hour.
+      const here = (n % 12) + (pm ? 12 : 0);
+      const h = hour12 && !anyMinute(here) && anyMinute((here + 12) % 24) ? (here + 12) % 24 : hour12 ? here : n;
+      if (!hour12 || n > 0) setHour(h);
+      // Done with the hour once another digit can't make a bigger one.
+      if (buffer.length === 2 || n * 10 > top) {
+        typed.current = { digits: "", at: now };
+        setMode("minutes");
+      }
+    } else {
+      if (n > 59) return (typed.current = { digits: "", at: 0 });
+      set(h24, buffer.length === 2 ? n : n * 10);
+      if (buffer.length === 2) typed.current = { digits: "", at: 0 };
+    }
   };
+
+  // The slider's range: the first and last reachable hour / minute.
+  const reachable = mode === "hours" ? Array.from({ length: 24 }, (_, h) => h).filter(anyMinute) : Array.from({ length: 60 }, (_, m) => m).filter((m) => ok(h24, m));
 
   const fromPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
     const box = face.current!.getBoundingClientRect();
@@ -73,9 +130,9 @@ export function ClockDial({ value, onChange, hour12, step, locale, allowed, onCo
       if (hour12) h = (slot === 0 ? 12 : slot) % 12 + (pm ? 12 : 0);
       else if (dist < (OUTER + INNER) / 2) h = slot === 0 ? 0 : slot + 12;
       else h = slot === 0 ? 12 : slot;
-      set(h, minute);
+      setHour(h);
     } else {
-      set(h24, (Math.round(deg / 6 / snap) * snap) % 60);
+      set(h24, nearestMinute(h24, (Math.round(deg / 6 / snap) * snap) % 60));
     }
   };
 
@@ -96,18 +153,28 @@ export function ClockDial({ value, onChange, hour12, step, locale, allowed, onCo
   };
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    const unit = mode === "hours" ? 60 : snap;
+    if (/^\d$/.test(event.key)) {
+      event.preventDefault();
+      return typeDigit(event.key);
+    }
+    const hours = mode === "hours";
+    const by = (n: number, dir: 1 | -1) => () => (hours ? setHour(h24 + dir * n) : onChange(stepTo(total, n, dir)));
     const keys: Record<string, () => void> = {
-      ArrowUp: () => onChange(fromMinutes(total + unit)),
-      ArrowRight: () => onChange(fromMinutes(total + unit)),
-      ArrowDown: () => onChange(fromMinutes(total - unit)),
-      ArrowLeft: () => onChange(fromMinutes(total - unit)),
-      PageUp: () => onChange(fromMinutes(total + (mode === "hours" ? 180 : 15))),
-      PageDown: () => onChange(fromMinutes(total - (mode === "hours" ? 180 : 15))),
-      Home: () => set(mode === "hours" ? (hour12 && pm ? 12 : 0) : h24, mode === "hours" ? minute : 0),
-      End: () => set(mode === "hours" ? (hour12 && !pm ? 11 : 23) : h24, mode === "hours" ? minute : 60 - snap),
-      Enter: () => (mode === "hours" ? setMode("minutes") : onCommit?.()),
+      ArrowUp: by(hours ? 1 : snap, 1),
+      ArrowRight: by(hours ? 1 : snap, 1),
+      ArrowDown: by(hours ? 1 : snap, -1),
+      ArrowLeft: by(hours ? 1 : snap, -1),
+      PageUp: by(hours ? 3 : 15, 1),
+      PageDown: by(hours ? 3 : 15, -1),
+      Home: () => (hours ? setHour(reachable[0] ?? 0) : set(h24, reachable[0] ?? 0)),
+      End: () => (hours ? setHour(reachable[reachable.length - 1] ?? 23) : set(h24, reachable[reachable.length - 1] ?? 59)),
+      Enter: () => (hours ? setMode("minutes") : onCommit?.()),
     };
+    if (hour12 && (event.key === "a" || event.key === "p")) {
+      event.preventDefault();
+      if (pm !== (event.key === "p")) setHour(h24 + 12);
+      return;
+    }
     const run = keys[event.key];
     if (!run) return;
     event.preventDefault();
@@ -170,10 +237,10 @@ export function ClockDial({ value, onChange, hour12, step, locale, allowed, onCo
         </button>
         {hour12 && (
           <div className="mui-clock__period" role="group" aria-label="AM or PM">
-            <button type="button" aria-pressed={!pm} onClick={() => pm && set(h24 - 12, minute)}>
+            <button type="button" aria-pressed={!pm} onClick={() => pm && setHour(h24 - 12)}>
               {amText}
             </button>
-            <button type="button" aria-pressed={pm} onClick={() => !pm && set(h24 + 12, minute)}>
+            <button type="button" aria-pressed={pm} onClick={() => !pm && setHour(h24 + 12)}>
               {pmText}
             </button>
           </div>
@@ -186,8 +253,8 @@ export function ClockDial({ value, onChange, hour12, step, locale, allowed, onCo
         tabIndex={0}
         data-autofocus={autoFocus ? "" : undefined}
         aria-label={mode === "hours" ? "Hour" : "Minute"}
-        aria-valuemin={0}
-        aria-valuemax={mode === "hours" ? 23 : 59}
+        aria-valuemin={reachable[0] ?? 0}
+        aria-valuemax={reachable[reachable.length - 1] ?? (mode === "hours" ? 23 : 59)}
         aria-valuenow={mode === "hours" ? h24 : minute}
         aria-valuetext={valueText}
         aria-describedby={`${id}-hint`}
@@ -199,10 +266,13 @@ export function ClockDial({ value, onChange, hour12, step, locale, allowed, onCo
       >
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true">
           <circle className="mui-clock__dial" cx={C} cy={C} r={C - 4} />
-          <line className="mui-clock__hand" x1={C} y1={C} x2={tip.x} y2={tip.y} />
+          <g className="mui-clock__arm" style={{ transform: `rotate(${angle}deg)` }}>
+            <line className="mui-clock__hand" x1={C} y1={C} x2={C} y2={C - handR} />
+            <circle className="mui-clock__knob" cx={C} cy={C - handR} r={mode === "hours" && innerRing ? 15 : 18} />
+            {mode === "minutes" && minute % 5 !== 0 && <circle className="mui-clock__tick" cx={C} cy={C - handR} r={3} />}
+          </g>
           <circle className="mui-clock__pivot" cx={C} cy={C} r={3.5} />
-          <circle className="mui-clock__knob" cx={tip.x} cy={tip.y} r={mode === "hours" && innerRing ? 15 : 18} />
-          {mode === "minutes" && minute % 5 !== 0 && <circle className="mui-clock__tick" cx={tip.x} cy={tip.y} r={3} />}
+          <g key={mode} className="mui-clock__labels">
           {labels.map((label) => {
             const at = polar(label.deg, label.r);
             return (
@@ -225,10 +295,11 @@ export function ClockDial({ value, onChange, hour12, step, locale, allowed, onCo
               </text>
             );
           })}
+          </g>
         </svg>
       </div>
       <p id={`${id}-hint`} className="mui-clock__hint">
-        {mode === "hours" ? "Pick the hour, then the minutes." : "Pick the minutes."}
+        {mode === "hours" ? "Pick the hour." : "Now the minutes."}
       </p>
     </div>
   );

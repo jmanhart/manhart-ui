@@ -67,14 +67,14 @@ import { TimePicker } from "manhart-ui";
 - **Range (field):** two inputs with a dash. The end list starts one `step` after the start and shows durations. Changing the start keeps the length (moving a meeting); an end at or before the start clears.
 - **Trigger:** a button showing "2:30 PM" or "2:00 – 3:30 PM". The list takes focus; a range lists Start, then End (highlighting the old length from the new start). Picking returns focus to the button.
 
-- **Clock face (`picker="clock"`):** the field's clock icon becomes a button (Alt + ↓ in the field too); the trigger opens it directly. Pick the hour on the face (drag or click; 24-hour puts 13–00 on an inner ring), then the minutes (snapped to `step` when it divides 60). AM / PM switches sit in the header. Set (or Enter / releasing on a minute) keeps it; Cancel or Escape leave the value alone. A range trigger has Start / End tabs above the face; a range field has a clock on each half.
+- **Clock face (`picker="clock"`):** the field's clock icon becomes a button (Alt + ↓ in the field too); the trigger opens it directly. Pick the hour on the face (drag or click; 24-hour puts 13–00 on an inner ring), then the minutes. The face keeps to the list's grid — every `step` from `min` — and snaps to the nearest allowed minute; hours and minutes outside it are dimmed and struck through. It opens on the value, else the allowed time nearest now (an end: an hour after its start). Now jumps there. AM / PM switches sit in the header. Set (or Enter / releasing on a minute) keeps it; Cancel or Escape leave the value alone. A range trigger has Start / End tabs above the face; a range field has a clock on each half, and the end's only allows times after the start and shows the length. The hand sweeps the short way round (no motion under `prefers-reduced-motion`).
 
 ## Accessibility
 
 - Field: WAI-ARIA combobox: the input has `role="combobox"`, `aria-expanded`, `aria-controls` and `aria-activedescendant`; focus stays in it while ↓ ↑ move through a `listbox`. Range inputs are named "{label}, start" / "{label}, end".
 - Trigger: `aria-haspopup="listbox"` / `aria-expanded`; named by `aria-label` plus what it shows ("Meeting, 2:00 – 3:30 PM"); the listbox takes focus with `aria-activedescendant`.
 - Options carry `aria-selected` / `aria-disabled`; durations are part of the option text.
-- Clock: the face is a `role="slider"` (Hour, then Minute) with `aria-valuetext` ("2:30 PM"); arrows step an hour or `step` minutes, Page Up / Down three hours or 15 minutes, Enter moves on. The hour / minute readouts and AM / PM are toggle buttons (`aria-pressed`).
+- Clock: the face is a `role="slider"` (Hour, then Minute) with `aria-valuetext` ("2:30 PM") and `aria-valuemin` / `aria-valuemax` set to the reachable hours / minutes. Arrows step an hour or to the next allowed minute, Page Up / Down three hours or 15 minutes, Home / End the first / last reachable, Enter moves on. Type digits to jump ("7", "30"; "1930"), and A / P to switch the half of the day. The hour / minute readouts and AM / PM are toggle buttons (`aria-pressed`); a time that can't be set is said under the face.
 
 ## Theming
 

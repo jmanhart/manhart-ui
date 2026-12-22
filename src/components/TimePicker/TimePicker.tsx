@@ -92,6 +92,9 @@ const allowed = (time: string, rules: Rules) => {
   return m !== null && m >= rules.min && m <= rules.max && !rules.isTimeDisabled?.(time);
 };
 
+/** The clock keeps to the list's grid: every `step` from min. */
+const onGrid = (time: string, rules: Rules) => allowed(time, rules) && (toMinutes(time)! - rules.min) % rules.step === 0;
+
 /** Rows from `from` to max every `step`; with `after`, rows strictly after it with durations. */
 function buildOptions(rules: Rules, locale: string | undefined, hour12: boolean | undefined, after?: number, durations = true): TimeOption[] {
   const out: TimeOption[] = [];
@@ -159,6 +162,8 @@ interface TimeFieldProps {
   listLabel: string;
   picker: TimePickerPicker;
   clockHour12: boolean;
+  /** An end field: the clock only allows times after this start, and shows the length. */
+  after?: string | null;
 }
 
 function TimeField({
@@ -181,6 +186,7 @@ function TimeField({
   listLabel,
   picker,
   clockHour12,
+  after,
 }: TimeFieldProps) {
   const listId = `mui-time-list-${useId().replace(/:/g, "")}`;
   const clock = picker === "clock";
@@ -351,7 +357,8 @@ function TimeField({
               onCommit(next);
               setEditing(false);
             }}
-            allowed={(t) => allowed(t, rules)}
+            allowed={(t) => onGrid(t, rules) && (!after || toMinutes(t)! > toMinutes(after)!)}
+            from={after}
             hour12={clockHour12}
             step={rules.step}
             locale={locale}
@@ -476,7 +483,7 @@ export function TimePicker(props: TimePickerProps) {
       <TimeTrigger
         {...{ range, single, start, end, setValue, startOptions, locale, hour12, size, align, clearable, disabled, id, className, picker, clockHour12 }}
         endsFor={(from) => buildOptions(rules, locale, hour12, toMinutes(from)!, showDuration)}
-        isAllowed={(t) => allowed(t, rules)}
+        isAllowed={(t) => onGrid(t, rules)}
         step={rules.step}
         placeholder={placeholderProp ?? (range ? "Pick times" : "Pick a time")}
         label={ariaLabel}
@@ -513,6 +520,7 @@ export function TimePicker(props: TimePickerProps) {
             value={end}
             onCommit={setEnd}
             options={endOptions}
+            after={start}
             placeholder="End"
             label={`${ariaLabel ?? "Time"}, end`}
             describedBy={ariaDescribedBy}
