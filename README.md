@@ -227,6 +227,7 @@ linked prompts have the props and full examples.
 | Calendar | Calendar | A month grid for picking a day or a range, right on the page: a booking sidebar, an availability panel, a filter. | src/components/Calendar/Calendar.prompt.md |
 | DatePicker | DatePicker | A date field: type a date, or open a calendar from the button and click one. | src/components/DatePicker/DatePicker.prompt.md |
 | MonthPicker | MonthPicker | A compact button that opens a 3 × 4 grid of months, for billing periods, monthly reports and card expiry. | src/components/MonthPicker/MonthPicker.prompt.md |
+| TimePicker | TimePicker | A time field: type a time ("2:30 pm", "1430", "noon") or pick from a list every `step` minutes. | src/components/TimePicker/TimePicker.prompt.md |
 | **Actions** | | | |
 | Button | Button | The shared action primitive. | src/components/Button/Button.prompt.md |
 | Dropdown | Dropdown | A menu primitive: a trigger button toggles an absolutely-positioned popover of selectable items. | src/components/Dropdown/Dropdown.prompt.md |
@@ -268,7 +269,7 @@ linked prompts have the props and full examples.
 | Media | Media | The image/video primitive. | src/components/Media/Media.prompt.md |
 | Lightbox | Lightbox | Click-to-zoom image. | src/components/Lightbox/Lightbox.prompt.md |
 | MaskedIcon | MaskedIcon | Renders any SVG/image **URL** as a CSS mask filled with `currentColor`, so an external icon file tints to the surrounding text color. | src/components/MaskedIcon/MaskedIcon.prompt.md |
-| icons | ArrowIcon, ChevronIcon, MenuIcon, CloseIcon, GithubIcon, GlobeIcon, SearchIcon, CheckIcon, CopyIcon, CalendarIcon, ReactIcon, TypeScriptIcon, SupabaseIcon, AstroIcon, SassIcon, NodeIcon, SwiftIcon, BlueskyIcon, DiscordIcon, XIcon, LockIcon, SunIcon, MoonIcon, MetalIcon, OrangeIcon, SentryIcon, AndurilIcon, GarminIcon, MarlinIcon | Inline SVG icon components. | src/components/icons/icons.prompt.md |
+| icons | ArrowIcon, ChevronIcon, MenuIcon, CloseIcon, GithubIcon, GlobeIcon, SearchIcon, CheckIcon, CopyIcon, CalendarIcon, ClockIcon, ReactIcon, TypeScriptIcon, SupabaseIcon, AstroIcon, SassIcon, NodeIcon, SwiftIcon, BlueskyIcon, DiscordIcon, XIcon, LockIcon, SunIcon, MoonIcon, MetalIcon, OrangeIcon, SentryIcon, AndurilIcon, GarminIcon, MarlinIcon | Inline SVG icon components. | src/components/icons/icons.prompt.md |
 | Avatar | Avatar, AvatarGroup, avatarInitials | A person's or organisation's picture. | src/components/Avatar/Avatar.prompt.md |
 | **Theme** | | | |
 | ThemeToggle | ThemeToggle, MANHART_THEMES, DEFAULT_THEME, THEME_STORAGE_KEY, applyTheme, getStoredTheme, MANHART_THEME_ICONS | A button that cycles the document through themes by setting `data-theme` on `<html>` and persisting the choice to `localStorage`. | src/components/ThemeToggle/ThemeToggle.prompt.md |

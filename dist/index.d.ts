@@ -1004,6 +1004,8 @@ declare function CopyIcon({ size, ...props }: IconProps): react.JSX.Element;
 
 declare function CalendarIcon({ size, ...props }: IconProps): react.JSX.Element;
 
+declare function ClockIcon({ size, ...props }: IconProps): react.JSX.Element;
+
 declare function ReactIcon({ size, ...props }: IconProps): react.JSX.Element;
 
 declare function TypeScriptIcon({ size, ...props }: IconProps): react.JSX.Element;
@@ -1820,6 +1822,70 @@ declare const dates: {
     isValid: (value: string | null | undefined) => boolean;
 };
 
+type TimePickerSize = "small" | "medium" | "large";
+type TimePickerVariant = "field" | "trigger";
+/** A picked span of time. `end` is null until it's set. */
+interface TimeRange {
+    start: string;
+    end: string | null;
+}
+interface TimePickerBaseProps {
+    /** "field" (default): type or pick from a list. "trigger": a compact button that opens the list. */
+    variant?: TimePickerVariant;
+    /** Earliest time in the list and allowed when typed, "HH:mm". Defaults to "00:00". */
+    min?: string;
+    /** Latest time, "HH:mm". Defaults to "23:59". */
+    max?: string;
+    /** Minutes between rows in the list. Typing can still land between them. Defaults to 30. */
+    step?: number;
+    /** Return true to block a time (lunch, booked slots). Blocked rows show but can't be picked or typed. */
+    isTimeDisabled?: (time: string) => boolean;
+    /** 12-hour (2:30 PM) or 24-hour (14:30). Defaults to the locale's. */
+    hour12?: boolean;
+    /** BCP 47 locale for display and AM / PM words. Defaults to the browser's. */
+    locale?: string;
+    /** Height 40 / 52 / 64px, matching Input. Defaults to "medium". */
+    size?: TimePickerSize;
+    /** Empty text. The trigger defaults to "Pick a time" / "Pick times". */
+    placeholder?: string;
+    /** Show ✕ (field) or a Clear row (trigger) when there's a value. Defaults to true. */
+    clearable?: boolean;
+    /** Which end of the field the list lines up with. Defaults to "start". */
+    align?: "start" | "end";
+    invalid?: boolean;
+    disabled?: boolean;
+    /** Form field name: posts "HH:mm", or "start/end" for a range. */
+    name?: string;
+    id?: string;
+    "aria-label"?: string;
+    "aria-labelledby"?: string;
+    "aria-describedby"?: string;
+    className?: string;
+}
+interface TimePickerSingleProps {
+    mode?: "single";
+    value?: string | null;
+    defaultValue?: string | null;
+    onChange?: (value: string | null) => void;
+}
+interface TimePickerRangeProps {
+    /** A start and an end on the same day. The end list shows durations. */
+    mode: "range";
+    value?: TimeRange | null;
+    defaultValue?: TimeRange | null;
+    onChange?: (value: TimeRange | null) => void;
+    /** End rows show "(30 min)" after the time. Defaults to true. */
+    showDuration?: boolean;
+}
+type TimePickerProps = TimePickerBaseProps & (TimePickerSingleProps | TimePickerRangeProps);
+/**
+ * TimePicker — a time field: type a time ("2:30 pm", "1430") or pick from a
+ * list every `step` minutes. One time or a start–end range on the same day,
+ * where the end list shows durations and moving the start keeps the length.
+ * Values are "HH:mm" (24-hour); the field shows them in the user's locale.
+ */
+declare function TimePicker(props: TimePickerProps): react.JSX.Element;
+
 interface BreadcrumbItem {
     label: ReactNode;
     /** Link target. Leave it off for a level with no page of its own. */
@@ -1892,4 +1958,4 @@ interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
  */
 declare function AvatarGroup({ max, size, className, children, ...rest }: AvatarGroupProps): react.JSX.Element;
 
-export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Avatar, AvatarGroup, type AvatarGroupProps, type AvatarProps, type AvatarShape, type AvatarSize, type AvatarStatus, Background, type BackgroundIntensity, type BackgroundPattern, type BackgroundProps, BlueskyIcon, type BreadcrumbItem, Breadcrumbs, type BreadcrumbsProps, type BreadcrumbsSize, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Calendar, CalendarIcon, type CalendarMode, type CalendarProps, type CalendarSize, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, CloseIcon, Combobox, type ComboboxOption, type ComboboxProps, type ComboboxSize, Container, type ContainerElement, type ContainerProps, type ContainerSize, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, CopyIcon, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DatePicker, type DatePickerProps, type DatePickerSize, type DatePickerVariant, type DatePreset, type DateRange, DiscordIcon, Drawer, type DrawerProps, type DrawerSide, type DrawerSize, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, Grid, type GridCols, type GridElement, type GridGap, type GridProps, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MonthPicker, type MonthPickerProps, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pagination, type PaginationProps, type PaginationSize, type PaginationVariant, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Popover, type PopoverAlign, type PopoverApi, type PopoverPlacement, type PopoverProps, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, Section, type SectionElement, type SectionProps, type SectionSpacing, type SectionTone, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, Split, type SplitAlign, type SplitGap, type SplitProps, type SplitStackAt, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, type TableSort, type TableSortDirection, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, Tooltip, type TooltipAlign, type TooltipPlacement, type TooltipProps, TypeScriptIcon, XIcon, applyTheme, avatarInitials, dates, getStoredTheme, motionTokens, paginationRange, sampleSuggestions, toast, useSuggestionNav };
+export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Avatar, AvatarGroup, type AvatarGroupProps, type AvatarProps, type AvatarShape, type AvatarSize, type AvatarStatus, Background, type BackgroundIntensity, type BackgroundPattern, type BackgroundProps, BlueskyIcon, type BreadcrumbItem, Breadcrumbs, type BreadcrumbsProps, type BreadcrumbsSize, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Calendar, CalendarIcon, type CalendarMode, type CalendarProps, type CalendarSize, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, ClockIcon, CloseIcon, Combobox, type ComboboxOption, type ComboboxProps, type ComboboxSize, Container, type ContainerElement, type ContainerProps, type ContainerSize, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, CopyIcon, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DatePicker, type DatePickerProps, type DatePickerSize, type DatePickerVariant, type DatePreset, type DateRange, DiscordIcon, Drawer, type DrawerProps, type DrawerSide, type DrawerSize, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, Grid, type GridCols, type GridElement, type GridGap, type GridProps, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MonthPicker, type MonthPickerProps, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pagination, type PaginationProps, type PaginationSize, type PaginationVariant, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Popover, type PopoverAlign, type PopoverApi, type PopoverPlacement, type PopoverProps, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, Section, type SectionElement, type SectionProps, type SectionSpacing, type SectionTone, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, Split, type SplitAlign, type SplitGap, type SplitProps, type SplitStackAt, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, type TableSort, type TableSortDirection, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, TimePicker, type TimePickerProps, type TimePickerSize, type TimePickerVariant, type TimeRange, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, Tooltip, type TooltipAlign, type TooltipPlacement, type TooltipProps, TypeScriptIcon, XIcon, applyTheme, avatarInitials, dates, getStoredTheme, motionTokens, paginationRange, sampleSuggestions, toast, useSuggestionNav };
