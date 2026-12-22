@@ -5460,12 +5460,16 @@ function Calendar(props) {
 }
 
 // src/components/DatePicker/DatePicker.tsx
-import { useEffect as useEffect22, useRef as useRef22, useState as useState23 } from "react";
+import { useEffect as useEffect22, useId as useId10, useRef as useRef22, useState as useState23 } from "react";
 import { jsx as jsx80, jsxs as jsxs46 } from "react/jsx-runtime";
 var PHONE2 = "(max-width: 640px)";
+var MEDIUM = { dateStyle: "medium" };
+var SHORT = { month: "short", day: "numeric" };
+var SHORT_YEAR = { month: "short", day: "numeric", year: "numeric" };
 var RANGE_SPLIT = /\s+(?:–|—|-|to)\s+|\s*[–—]\s*/i;
 function DatePicker(props) {
   const {
+    variant = "field",
     mode = "single",
     min,
     max,
@@ -5473,9 +5477,9 @@ function DatePicker(props) {
     months = 1,
     weekStartsOn,
     locale,
-    format = { dateStyle: "medium" },
+    format: formatProp,
     size = "medium",
-    placeholder,
+    placeholder: placeholderProp,
     invalid = false,
     disabled = false,
     name,
@@ -5486,8 +5490,12 @@ function DatePicker(props) {
     className = ""
   } = props;
   const range = mode === "range";
+  const trigger = variant === "trigger";
+  const placeholder = placeholderProp ?? (trigger ? range ? "Pick dates" : "Pick a date" : void 0);
   const field = useRef22(null);
   const [open, setOpen] = useState23(false);
+  const labelId = `mui-date-picker-${useId10().replace(/:/g, "")}-label`;
+  const group = useFormGroupField(invalid, ariaDescribedBy);
   const [valueState, setValueState] = useState23(props.defaultValue ?? null);
   const value = props.value !== void 0 ? props.value : valueState;
   const setValue = (next) => {
@@ -5496,6 +5504,9 @@ function DatePicker(props) {
   };
   const single = !range && typeof value === "string" && parseISO(value) ? value : null;
   const span = range && value && typeof value === "object" && parseISO(value.start) && parseISO(value.end) ? value : null;
+  const thisYear = String((/* @__PURE__ */ new Date()).getFullYear());
+  const dates = [single, span?.start, span?.end].filter(Boolean);
+  const format = formatProp ?? (trigger ? dates.every((iso) => iso.startsWith(thisYear)) ? SHORT : SHORT_YEAR : MEDIUM);
   const display = () => single ? formatISO(single, locale, format) : span ? span.start === span.end ? formatISO(span.start, locale, format) : formatRangeISO(span.start, span.end, locale, format) : "";
   const [text, setText] = useState23(display);
   const [editing, setEditing] = useState23(false);
@@ -5545,86 +5556,129 @@ function DatePicker(props) {
   const phone = typeof window !== "undefined" && window.matchMedia?.(PHONE2).matches;
   const formValue = single ?? (span ? `${span.start}/${span.end}` : "");
   const buttonLabel = `${range ? "Choose dates" : "Choose date"}${shown ? `, ${shown}` : ""}`;
-  return /* @__PURE__ */ jsxs46(
-    "div",
+  const classes = [
+    "mui-date-picker",
+    `mui-date-picker--${size}`,
+    trigger && "mui-date-picker--trigger",
+    disabled && "mui-date-picker--disabled",
+    trigger && group.invalid && "mui-date-picker--invalid",
+    className
+  ].filter(Boolean).join(" ");
+  const calendar = (close2) => range ? /* @__PURE__ */ jsx80(
+    Calendar,
     {
-      ref: field,
-      className: ["mui-date-picker", `mui-date-picker--${size}`, disabled && "mui-date-picker--disabled", className].filter(Boolean).join(" "),
-      children: [
-        /* @__PURE__ */ jsx80(
-          Input,
-          {
-            id,
-            size,
-            value: text,
-            placeholder,
-            invalid,
-            disabled,
-            autoComplete: "off",
-            "aria-label": ariaLabel,
-            "aria-labelledby": ariaLabelledBy,
-            "aria-describedby": ariaDescribedBy,
-            onFocus: () => setEditing(true),
-            onChange: (event) => {
-              setEditing(true);
-              setText(event.target.value);
-            },
-            onBlur: commit,
-            onKeyDown
-          }
-        ),
-        /* @__PURE__ */ jsx80(
-          Popover,
-          {
-            open,
-            onOpenChange: setOpen,
-            anchor: field,
-            align: "end",
-            width: "auto",
-            "aria-label": range ? "Choose dates" : "Choose date",
-            className: "mui-date-picker__popover",
-            content: ({ close: close2 }) => range ? /* @__PURE__ */ jsx80(
-              Calendar,
-              {
-                mode: "range",
-                autoFocus: true,
-                defaultValue: span,
-                onChange: (next) => {
-                  if (!next?.end) return;
-                  setValue(next);
-                  close2();
-                },
-                min,
-                max,
-                isDateDisabled,
-                months: phone ? 1 : months,
-                weekStartsOn,
-                locale
-              }
-            ) : /* @__PURE__ */ jsx80(
-              Calendar,
-              {
-                autoFocus: true,
-                defaultValue: single,
-                onChange: (next) => {
-                  setValue(next);
-                  close2();
-                },
-                min,
-                max,
-                isDateDisabled,
-                months: phone ? 1 : months,
-                weekStartsOn,
-                locale
-              }
-            ),
-            children: /* @__PURE__ */ jsx80("button", { type: "button", className: "mui-date-picker__button", "aria-label": buttonLabel, disabled, children: /* @__PURE__ */ jsx80(CalendarIcon, {}) })
-          }
-        ),
-        name && /* @__PURE__ */ jsx80("input", { type: "hidden", name, value: formValue })
-      ]
+      mode: "range",
+      autoFocus: true,
+      defaultValue: span,
+      onChange: (next) => {
+        if (!next?.end) return;
+        setValue(next);
+        close2();
+      },
+      min,
+      max,
+      isDateDisabled,
+      months: phone ? 1 : months,
+      weekStartsOn,
+      locale
+    }
+  ) : /* @__PURE__ */ jsx80(
+    Calendar,
+    {
+      autoFocus: true,
+      defaultValue: single,
+      onChange: (next) => {
+        setValue(next);
+        close2();
+      },
+      min,
+      max,
+      isDateDisabled,
+      months: phone ? 1 : months,
+      weekStartsOn,
+      locale
     }
   );
+  if (trigger) {
+    const label = ariaLabel ? `${ariaLabel}, ${shown || placeholder}` : void 0;
+    return /* @__PURE__ */ jsxs46("div", { className: classes, children: [
+      /* @__PURE__ */ jsx80(
+        Popover,
+        {
+          open,
+          onOpenChange: setOpen,
+          width: "auto",
+          "aria-label": range ? "Choose dates" : "Choose date",
+          className: "mui-date-picker__popover",
+          content: ({ close: close2 }) => calendar(close2),
+          children: /* @__PURE__ */ jsxs46(
+            "button",
+            {
+              type: "button",
+              id,
+              className: "mui-date-picker__trigger",
+              disabled,
+              "aria-label": label,
+              "aria-labelledby": !ariaLabel && ariaLabelledBy ? `${ariaLabelledBy} ${labelId}` : void 0,
+              "aria-describedby": group.describedBy,
+              children: [
+                /* @__PURE__ */ jsx80(CalendarIcon, { className: "mui-date-picker__trigger-icon" }),
+                /* @__PURE__ */ jsx80(
+                  "span",
+                  {
+                    id: labelId,
+                    className: shown ? "mui-date-picker__trigger-label" : "mui-date-picker__trigger-label mui-date-picker__trigger-label--empty",
+                    children: shown || placeholder
+                  }
+                ),
+                /* @__PURE__ */ jsx80(ChevronIcon, { className: "mui-date-picker__trigger-chevron", size: "0.75em" })
+              ]
+            }
+          )
+        }
+      ),
+      name && /* @__PURE__ */ jsx80("input", { type: "hidden", name, value: formValue })
+    ] });
+  }
+  return /* @__PURE__ */ jsxs46("div", { ref: field, className: classes, children: [
+    /* @__PURE__ */ jsx80(
+      Input,
+      {
+        id,
+        size,
+        value: text,
+        placeholder,
+        invalid,
+        disabled,
+        autoComplete: "off",
+        "aria-label": ariaLabel,
+        "aria-labelledby": ariaLabelledBy,
+        "aria-describedby": ariaDescribedBy,
+        onFocus: () => setEditing(true),
+        onChange: (event) => {
+          setEditing(true);
+          setText(event.target.value);
+        },
+        onBlur: commit,
+        onKeyDown
+      }
+    ),
+    /* @__PURE__ */ jsx80(
+      Popover,
+      {
+        open,
+        onOpenChange: setOpen,
+        anchor: field,
+        align: "end",
+        width: "auto",
+        "aria-label": range ? "Choose dates" : "Choose date",
+        className: "mui-date-picker__popover",
+        content: ({ close: close2 }) => calendar(close2),
+        children: /* @__PURE__ */ jsx80("button", { type: "button", className: "mui-date-picker__button", "aria-label": buttonLabel, disabled, children: /* @__PURE__ */ jsx80(CalendarIcon, {}) })
+      }
+    ),
+    name && /* @__PURE__ */ jsx80("input", { type: "hidden", name, value: formValue })
+  ] });
 }
 
 // src/components/Breadcrumbs/Breadcrumbs.tsx

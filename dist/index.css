@@ -4354,6 +4354,85 @@ a.mui-list-row:focus-visible {
   cursor: not-allowed;
   opacity: 0.6;
 }
+.mui-date-picker--trigger {
+  --mui-date-picker-pad-y: var(--space-3);
+  --mui-date-picker-pad-x: var(--space-4);
+  --mui-date-picker-line: 1.5rem;
+  --mui-date-picker-font: 1rem;
+  display: inline-block;
+  width: auto;
+  vertical-align: middle;
+}
+.mui-date-picker--trigger.mui-date-picker--small {
+  --mui-date-picker-pad-y: var(--space-2);
+  --mui-date-picker-pad-x: var(--space-3);
+  --mui-date-picker-line: 1.25rem;
+  --mui-date-picker-font: 0.875rem;
+}
+.mui-date-picker--trigger.mui-date-picker--large {
+  --mui-date-picker-pad-y: var(--space-4);
+  --mui-date-picker-pad-x: var(--space-5);
+  --mui-date-picker-line: 1.75rem;
+  --mui-date-picker-font: 1.125rem;
+}
+.mui-date-picker__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--mui-date-picker-pad-y) var(--mui-date-picker-pad-x);
+  border: 2px solid var(--divider);
+  border-radius: var(--radius-md);
+  background-color: var(--surface000);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--mui-date-picker-font);
+  line-height: var(--mui-date-picker-line);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+}
+.mui-date-picker__trigger:hover:not(:disabled) {
+  border-color: var(--surface300);
+}
+.mui-date-picker__trigger[aria-expanded=true] {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+.mui-date-picker__trigger:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.mui-date-picker__trigger:disabled {
+  background-color: var(--surface100);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.mui-date-picker--invalid .mui-date-picker__trigger {
+  border-color: var(--red100);
+}
+.mui-date-picker__trigger-icon {
+  flex: none;
+  color: var(--text-secondary);
+}
+.mui-date-picker__trigger-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mui-date-picker__trigger-label--empty {
+  color: var(--text-secondary);
+}
+.mui-date-picker__trigger-chevron {
+  flex: none;
+  color: var(--text-secondary);
+  transform: rotate(-90deg);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+.mui-date-picker__trigger[aria-expanded=true] .mui-date-picker__trigger-chevron {
+  transform: rotate(90deg);
+}
 .mui-date-picker__popover .mui-popover__body {
   padding: var(--space-3);
 }
