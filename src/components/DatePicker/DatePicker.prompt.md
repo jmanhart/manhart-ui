@@ -21,6 +21,14 @@ Props:
 | `min` / `max` | `string` | — | Earliest / latest allowed date, for clicks and typing. |
 | `isDateDisabled` | `(date: string) => boolean` | — | Block dates in the calendar and when typed. |
 | `months` | `1 \| 2` | `1` | Months in the popover. Phones always get 1. |
+| `presets` | `DatePreset[]` | — | One-click choices beside the calendar: `{ label, value }`, `value` a date / range or a function returning one (run at click time). |
+| `clearable` | `boolean` | `true` | ✕ in the field (with a value) and Clear in the calendar's footer. |
+| `showToday` | `boolean` | `true` | Single: a Today button in the footer (when today is allowed). |
+| `relative` | `boolean` | `true` | Trigger, single: "Today" / "Tomorrow" / "Yesterday" instead of the date. |
+| `align` | `"start" \| "end"` | field `"end"`, trigger `"start"` | Which end the calendar lines up with. |
+| `typedYear` | `"current" \| "upcoming"` | `"current"` | A typed date without a year: this year, or the next time it comes round. |
+| `minDays` / `maxDays` / `allowBlockedInRange` | | — | Range rules, passed to `Calendar`. |
+| `showWeekNumbers` / `renderDay` / `dayLabel` | | — | Passed to `Calendar`. |
 | `weekStartsOn` | `number` (0 = Sunday … 6) | the locale's | First weekday column. |
 | `locale` | `string` | the browser's | Display, typing and names. |
 | `format` | `Intl.DateTimeFormatOptions` | field `{ dateStyle: "medium" }`; trigger `{ month: "short", day: "numeric" }`, plus `year` when it isn't this year | How the value is shown. |
@@ -46,6 +54,7 @@ const [due, setDue] = useState<string | null>(null);
 
 Rules:
 - Token-driven — theme via tokens; never override `.mui-*` classes.
+- Build preset values with the exported `dates` helpers (`dates.today()`, `dates.addDays(d, -6)`, `dates.startOfMonth(d)`) so they're computed at click time and stay "YYYY-MM-DD" strings.
 - Values are strings, not `Date`s; `new Date(value)` parses as UTC midnight and can land on the previous day. Use `new Date(value + "T00:00")` for local midnight.
 - Controlled: `onChange` only fires for complete, valid values; the field keeps the typed text until blur.
 - Always name it (`aria-label`, `aria-labelledby` or a `Label htmlFor`).

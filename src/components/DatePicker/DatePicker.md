@@ -4,7 +4,7 @@ category: Forms
 status: beta
 since: 0.64.0
 import: 'import { DatePicker } from "manhart-ui";'
-exports: [DatePicker, DatePickerProps, DatePickerSize, DatePickerVariant]
+exports: [DatePicker, DatePickerProps, DatePickerSize, DatePickerVariant, DatePreset, dates]
 related: [Calendar, Input, Popover, FormGroup]
 ---
 
@@ -49,6 +49,14 @@ import { DatePicker } from "manhart-ui";
 | `min` / `max` | `string` | — | Earliest / latest allowed date, for clicks and typing. |
 | `isDateDisabled` | `(date: string) => boolean` | — | Block dates in the calendar and when typed. |
 | `months` | `1 \| 2` | `1` | Months in the popover. Phones always get 1. |
+| `presets` | `DatePreset[]` | — | One-click choices beside the calendar: `{ label, value }`, `value` a date / range or a function returning one (run at click time). |
+| `clearable` | `boolean` | `true` | ✕ in the field (with a value) and Clear in the calendar's footer. |
+| `showToday` | `boolean` | `true` | Single: a Today button in the footer (when today is allowed). |
+| `relative` | `boolean` | `true` | Trigger, single: "Today" / "Tomorrow" / "Yesterday" instead of the date. |
+| `align` | `"start" \| "end"` | field `"end"`, trigger `"start"` | Which end the calendar lines up with. |
+| `typedYear` | `"current" \| "upcoming"` | `"current"` | A typed date without a year: this year, or the next time it comes round. |
+| `minDays` / `maxDays` / `allowBlockedInRange` | | — | Range rules, passed to `Calendar`. |
+| `showWeekNumbers` / `renderDay` / `dayLabel` | | — | Passed to `Calendar`. |
 | `weekStartsOn` | `number` (0 = Sunday … 6) | the locale's | First weekday column. |
 | `locale` | `string` | the browser's | Display, typing and names. |
 | `format` | `Intl.DateTimeFormatOptions` | field `{ dateStyle: "medium" }`; trigger `{ month: "short", day: "numeric" }`, plus `year` when it isn't this year | How the value is shown. |
@@ -66,6 +74,9 @@ import { DatePicker } from "manhart-ui";
 - **Enter:** the first Enter after typing commits and doesn't submit the form; the next one does.
 - **Calendar:** the button (or Alt + ↓ in the field) opens it under the field, right-aligned, with focus on the selected day (else today). Picking a day closes it (range: picking the end), returning focus to the button. Escape, a click outside and Tab out also close it; a half-picked range is dropped.
 - **Trigger:** one button (calendar icon, the date, a chevron) at the same heights and border as `Input`, sized to its text. Click, Enter or Space opens the calendar under it; there's no typing. Empty, it shows the placeholder in the muted colour.
+- **Presets:** a list beside the calendar (above it on phones); the one matching the value is marked (`aria-pressed`). A click sets the value and closes.
+- **Footer:** Clear (with a value) on the left, Today (single, when allowed) on the right. Both close the calendar.
+- **Clear:** ✕ in the field empties it and puts focus back in the input.
 - **Phones (≤640px):** the calendar opens as a bottom sheet, one month, centred.
 
 ## Accessibility
@@ -86,10 +97,13 @@ hover / open, `--radius-sm`, focus `--link`. Panel: as `Popover`
 ## Composition
 
 - Labelled field: `<FormGroup hint="MM/DD/YYYY">` › `<Label htmlFor="due">Due</Label>` + `<DatePicker id="due" name="due" />`.
-- Stay: `<DatePicker mode="range" months={2} min={today} aria-label="Stay" />`.
+- Stay: `<DatePicker mode="range" months={2} min={dates.today()} minDays={2} aria-label="Stay" />`.
+- Report filter: `<DatePicker variant="trigger" mode="range" presets={[{ label: "Last 7 days", value: () => ({ start: dates.addDays(dates.today(), -6), end: dates.today() }) }]} />`.
 - Filter bar: `<DatePicker variant="trigger" mode="range" size="small" aria-label="Dates" />` beside a `SearchBar` and `Select`.
 
 ## Gotchas
+
+- Build preset values with the exported `dates` helpers (`dates.today()`, `dates.addDays(d, -6)`, `dates.startOfMonth(d)`) so they're computed at click time and stay "YYYY-MM-DD" strings.
 
 - Values are strings, not `Date`s; `new Date(value)` parses as UTC midnight and can land on the previous day. Use `new Date(value + "T00:00")` for local midnight.
 - Controlled: `onChange` only fires for complete, valid values; the field keeps the typed text until blur.

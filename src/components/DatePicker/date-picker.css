@@ -24,17 +24,28 @@
   padding-right: calc(var(--mui-date-picker-button) + 2 * var(--mui-date-picker-inset));
 }
 
-.mui-date-picker__button {
+/* With a value, ✕ sits left of the calendar button. */
+.mui-date-picker--clearable .mui-input {
+  padding-right: calc(2 * var(--mui-date-picker-button) + 2 * var(--mui-date-picker-inset) + 2px);
+}
+
+.mui-date-picker__actions {
   position: absolute;
   top: 50%;
   right: var(--mui-date-picker-inset);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  transform: translateY(-50%);
+}
+
+.mui-date-picker__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: var(--mui-date-picker-button);
   height: var(--mui-date-picker-button);
   padding: 0;
-  transform: translateY(-50%);
   border: none;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -158,6 +169,98 @@
 
 .mui-date-picker__trigger[aria-expanded="true"] .mui-date-picker__trigger-chevron {
   transform: rotate(90deg);
+}
+
+/* ---- Presets: a quiet list beside the calendar (above it on phones) ---- */
+.mui-date-picker__layout {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.mui-date-picker__presets {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 8.5rem;
+  padding-right: var(--space-4);
+  border-right: var(--border-width) solid var(--divider);
+}
+
+.mui-date-picker__preset {
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.mui-date-picker__preset:hover {
+  background-color: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  color: var(--text-primary);
+}
+
+.mui-date-picker__preset--active,
+.mui-date-picker__preset--active:hover {
+  background-color: color-mix(in srgb, var(--text-primary) 12%, transparent);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.mui-date-picker__preset:focus-visible,
+.mui-date-picker__footer-button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
+}
+
+/* ---- Footer: Clear on the left, Today on the right ---- */
+.mui-date-picker__popover .mui-popover__footer {
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+}
+
+.mui-date-picker__footer-button {
+  padding: var(--space-1) var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mui-date-picker__footer-button:hover {
+  background-color: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  color: var(--text-primary);
+}
+
+.mui-date-picker__footer-button--today {
+  margin-inline-start: auto;
+  color: var(--text-primary);
+}
+
+.mui-date-picker__popover.mui-popover--sheet .mui-date-picker__layout {
+  flex-direction: column;
+  align-items: center;
+}
+
+.mui-date-picker__popover.mui-popover--sheet .mui-date-picker__presets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 0 var(--space-3);
+  border-right: none;
+  border-bottom: var(--border-width) solid var(--divider);
 }
 
 /* The panel hugs the calendar; in the phone sheet the calendar is centred. */

@@ -1,11 +1,21 @@
 import { useEffect, useId, useRef, useState } from "react";
-import type { KeyboardEvent as ReactKeyboardEvent } from "react";
-import { addMonths, clampISO, formatISO, formatRangeISO, parseISO, parseTyped } from "../../lib/date";
+import type { KeyboardEvent as ReactKeyboardEvent, ReactElement, ReactNode } from "react";
+import {
+  addMonths,
+  clampISO,
+  daysBetween,
+  formatISO,
+  formatRangeISO,
+  parseISO,
+  parseTyped,
+  today as todayISO,
+} from "../../lib/date";
 import { Calendar } from "../Calendar/Calendar";
 import type { DateRange } from "../Calendar/Calendar";
+import { useFormGroupField } from "../FormGroup/FormGroup";
 import { CalendarIcon } from "../icons/CalendarIcon";
 import { ChevronIcon } from "../icons/ChevronIcon";
-import { useFormGroupField } from "../FormGroup/FormGroup";
+import { CloseIcon } from "../icons/CloseIcon";
 import { Input } from "../Input/Input";
 import { Popover } from "../Popover/Popover";
 import "./date-picker.css";
@@ -13,6 +23,12 @@ import "./date-picker.css";
 export type DatePickerSize = "small" | "medium" | "large";
 /** "field": a text input you can type into. "trigger": a compact button that only opens the calendar. */
 export type DatePickerVariant = "field" | "trigger";
+
+/** A one-click choice beside the calendar: "Today", "Last 7 days"… A function runs at click time. */
+export interface DatePreset<V = string | DateRange> {
+  label: string;
+  value: V | (() => V);
+}
 
 interface DatePickerBaseProps {
   /** "field" (default): type or pick. "trigger": a compact button showing the date, for filter bars and toolbars. */
@@ -31,10 +47,26 @@ interface DatePickerBaseProps {
   locale?: string;
   /** How the date is shown (Intl options). Field: { dateStyle: "medium" } ("Dec 21, 2026"). Trigger: "Dec 21", with the year only when it isn't this year. */
   format?: Intl.DateTimeFormatOptions;
+  /** Trigger, single day: say "Today" / "Tomorrow" / "Yesterday" instead of the date. Defaults to true. */
+  relative?: boolean;
   /** Height 40 / 52 / 64px, matching Input. Defaults to "medium". */
   size?: DatePickerSize;
   /** Empty text. The trigger defaults to "Pick a date" / "Pick dates". */
   placeholder?: string;
+  /** Show ✕ in the field and Clear in the calendar's footer. Defaults to true. */
+  clearable?: boolean;
+  /** Single day: a Today button in the calendar's footer. Defaults to true. */
+  showToday?: boolean;
+  /** Which end of the field / trigger the calendar lines up with. Field defaults to "end", trigger to "start". */
+  align?: "start" | "end";
+  /** A typed date with no year: this year ("current", default) or the next time it comes round ("upcoming"). */
+  typedYear?: "current" | "upcoming";
+  /** Passed to the Calendar: ISO week numbers. */
+  showWeekNumbers?: boolean;
+  /** Passed to the Calendar: tiny content under each day number. */
+  renderDay?: (date: string) => ReactNode;
+  /** Passed to the Calendar: words added to a day's accessible name. */
+  dayLabel?: (date: string) => string | undefined;
   invalid?: boolean;
   disabled?: boolean;
   /** Form field name: posts "YYYY-MM-DD", or "start/end" for a range. */
@@ -52,6 +84,8 @@ interface DatePickerSingleProps {
   value?: string | null;
   defaultValue?: string | null;
   onChange?: (value: string | null) => void;
+  /** One-click choices beside the calendar. */
+  presets?: DatePreset<string>[];
 }
 
 interface DatePickerRangeProps {
@@ -60,6 +94,14 @@ interface DatePickerRangeProps {
   value?: DateRange | null;
   defaultValue?: DateRange | null;
   onChange?: (value: DateRange | null) => void;
+  /** One-click ranges beside the calendar ("Last 7 days"). */
+  presets?: DatePreset<DateRange>[];
+  /** Shortest range in days, counting both ends. */
+  minDays?: number;
+  /** Longest range in days, counting both ends. */
+  maxDays?: number;
+  /** Let a range run across blocked days. Defaults to false. */
+  allowBlockedInRange?: boolean;
 }
 
 export type DatePickerProps = DatePickerBaseProps & (DatePickerSingleProps | DatePickerRangeProps);
@@ -71,6 +113,17 @@ const MEDIUM: Intl.DateTimeFormatOptions = { dateStyle: "medium" };
 const SHORT: Intl.DateTimeFormatOptions = { month: "short", day: "numeric" };
 const SHORT_YEAR: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", year: "numeric" };
 const RANGE_SPLIT = /\s+(?:–|—|-|to)\s+|\s*[–—]\s*/i;
+
+const same = (a: Value, b: Value) =>
+  a === b || (a !== null && b !== null && typeof a === "object" && typeof b === "object" && a.start === b.start && a.end === b.end);
+
+/** "Today" / "Tomorrow" / "Yesterday" in the locale, capitalised. */
+function relativeDay(iso: string, locale: string | undefined): string | null {
+  const diff = daysBetween(todayISO(), iso);
+  if (Math.abs(diff) > 1) return null;
+  const words = new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(diff, "day");
+  return words.charAt(0).toLocaleUpperCase(locale) + words.slice(1);
+}
 
 /**
  * DatePicker — a date field: type a date or open a Calendar in a Popover.
@@ -89,8 +142,16 @@ export function DatePicker(props: DatePickerProps) {
     weekStartsOn,
     locale,
     format: formatProp,
+    relative = true,
     size = "medium",
     placeholder: placeholderProp,
+    clearable = true,
+    showToday = true,
+    align: alignProp,
+    typedYear = "current",
+    showWeekNumbers,
+    renderDay,
+    dayLabel,
     invalid = false,
     disabled = false,
     name,
@@ -101,7 +162,10 @@ export function DatePicker(props: DatePickerProps) {
     className = "",
   } = props;
   const range = mode === "range";
+  const rangeProps = range ? (props as DatePickerRangeProps) : null;
+  const presets = (props.presets ?? []) as DatePreset[];
   const trigger = variant === "trigger";
+  const align = alignProp ?? (trigger ? "start" : "end");
   const placeholder = placeholderProp ?? (trigger ? (range ? "Pick dates" : "Pick a date") : undefined);
   const field = useRef<HTMLDivElement | null>(null);
   const [open, setOpen] = useState(false);
@@ -117,11 +181,12 @@ export function DatePicker(props: DatePickerProps) {
   };
   const single = !range && typeof value === "string" && parseISO(value) ? value : null;
   const span = range && value && typeof value === "object" && parseISO(value.start) && parseISO(value.end) ? (value as Required<DateRange>) : null;
+  const hasValue = Boolean(single ?? span);
 
   // The trigger is short ("Dec 21 – 28") and adds the year only when it isn't this year.
   const thisYear = String(new Date().getFullYear());
-  const dates = [single, span?.start, span?.end].filter(Boolean) as string[];
-  const format = formatProp ?? (trigger ? (dates.every((iso) => iso.startsWith(thisYear)) ? SHORT : SHORT_YEAR) : MEDIUM);
+  const picked = [single, span?.start, span?.end].filter(Boolean) as string[];
+  const format = formatProp ?? (trigger ? (picked.every((iso) => iso.startsWith(thisYear)) ? SHORT : SHORT_YEAR) : MEDIUM);
 
   const display = () =>
     single
@@ -150,7 +215,7 @@ export function DatePicker(props: DatePickerProps) {
       return;
     }
     if (!range) {
-      const iso = parseTyped(text, locale);
+      const iso = parseTyped(text, locale, undefined, typedYear);
       if (iso && allowed(iso)) setValue(iso);
       else setText(shown);
       return;
@@ -159,7 +224,7 @@ export function DatePicker(props: DatePickerProps) {
     // borrows it from the other, rolling over the new year when needed.
     const [a = "", b] = text.split(RANGE_SPLIT);
     const year = /\d{4}/;
-    let start = parseTyped(a, locale);
+    let start = parseTyped(a, locale, undefined, typedYear);
     let end = b ? parseTyped(b, locale, start ? parseISO(start)! : undefined) : start;
     if (start && end && b) {
       if (!year.test(a) && year.test(b)) {
@@ -188,10 +253,14 @@ export function DatePicker(props: DatePickerProps) {
   const phone = typeof window !== "undefined" && window.matchMedia?.(PHONE).matches;
   const formValue = single ?? (span ? `${span.start}/${span.end}` : "");
   const buttonLabel = `${range ? "Choose dates" : "Choose date"}${shown ? `, ${shown}` : ""}`;
+  const today = todayISO();
+  const todayWord = relativeDay(today, locale) ?? "Today";
+  const triggerText = trigger && relative && single ? (relativeDay(single, locale) ?? shown) : shown;
   const classes = [
     "mui-date-picker",
     `mui-date-picker--${size}`,
     trigger && "mui-date-picker--trigger",
+    !trigger && clearable && hasValue && "mui-date-picker--clearable",
     disabled && "mui-date-picker--disabled",
     trigger && group.invalid && "mui-date-picker--invalid",
     className,
@@ -199,54 +268,116 @@ export function DatePicker(props: DatePickerProps) {
     .filter(Boolean)
     .join(" ");
 
-  const calendar = (close: () => void) =>
-    range ? (
+  const calendarProps = {
+    autoFocus: true,
+    min,
+    max,
+    isDateDisabled,
+    months: phone ? 1 : months,
+    weekStartsOn,
+    locale,
+    showWeekNumbers,
+    renderDay,
+    dayLabel,
+  };
+
+  const content = ({ close }: { close: () => void }) => {
+    const choose = (next: Value) => {
+      setValue(next);
+      close();
+    };
+    const calendar = rangeProps ? (
       <Calendar
+        {...calendarProps}
         mode="range"
-        autoFocus
         defaultValue={span}
-        onChange={(next) => {
-          if (!next?.end) return;
-          setValue(next);
-          close();
-        }}
-        min={min}
-        max={max}
-        isDateDisabled={isDateDisabled}
-        months={phone ? 1 : months}
-        weekStartsOn={weekStartsOn}
-        locale={locale}
+        minDays={rangeProps.minDays}
+        maxDays={rangeProps.maxDays}
+        allowBlockedInRange={rangeProps.allowBlockedInRange}
+        onChange={(next) => next?.end && choose(next)}
       />
     ) : (
-      <Calendar
-        autoFocus
-        defaultValue={single}
-        onChange={(next) => {
-          setValue(next);
-          close();
-        }}
-        min={min}
-        max={max}
-        isDateDisabled={isDateDisabled}
-        months={phone ? 1 : months}
-        weekStartsOn={weekStartsOn}
-        locale={locale}
-      />
+      <Calendar {...calendarProps} defaultValue={single} onChange={(next) => choose(next)} />
     );
+    if (!presets.length) return calendar;
+    return (
+      <div className="mui-date-picker__layout">
+        <div className="mui-date-picker__presets" role="group" aria-label="Presets">
+          {presets.map((preset) => {
+            const resolve = () => (typeof preset.value === "function" ? preset.value() : preset.value);
+            const active = same(resolve(), value);
+            return (
+              <button
+                key={preset.label}
+                type="button"
+                className={["mui-date-picker__preset", active && "mui-date-picker__preset--active"].filter(Boolean).join(" ")}
+                aria-pressed={active}
+                onClick={() => choose(resolve())}
+              >
+                {preset.label}
+              </button>
+            );
+          })}
+        </div>
+        {calendar}
+      </div>
+    );
+  };
+
+  const footer =
+    (clearable && hasValue) || (showToday && !range && allowed(today))
+      ? ({ close }: { close: () => void }) => (
+          <>
+            {clearable && hasValue && (
+              <button
+                type="button"
+                className="mui-date-picker__footer-button"
+                onClick={() => {
+                  setValue(null);
+                  close();
+                }}
+              >
+                Clear
+              </button>
+            )}
+            {showToday && !range && allowed(today) && (
+              <button
+                type="button"
+                className="mui-date-picker__footer-button mui-date-picker__footer-button--today"
+                onClick={() => {
+                  setValue(today);
+                  close();
+                }}
+              >
+                {todayWord}
+              </button>
+            )}
+          </>
+        )
+      : undefined;
+
+  const popover = (child: ReactElement, anchor?: typeof field) => (
+    <Popover
+      open={open}
+      onOpenChange={setOpen}
+      anchor={anchor}
+      align={align}
+      width="auto"
+      aria-label={range ? "Choose dates" : "Choose date"}
+      className="mui-date-picker__popover"
+      content={content}
+      footer={footer}
+    >
+      {child}
+    </Popover>
+  );
 
   if (trigger) {
     // Its name is the label plus what it shows: "Due date, Dec 21".
-    const label = ariaLabel ? `${ariaLabel}, ${shown || placeholder}` : undefined;
+    const label = ariaLabel ? `${ariaLabel}, ${triggerText || placeholder}` : undefined;
     return (
       <div className={classes}>
-        <Popover
-          open={open}
-          onOpenChange={setOpen}
-          width="auto"
-          aria-label={range ? "Choose dates" : "Choose date"}
-          className="mui-date-picker__popover"
-          content={({ close }) => calendar(close)}
-        >
+        {popover(
           <button
             type="button"
             id={id}
@@ -259,13 +390,13 @@ export function DatePicker(props: DatePickerProps) {
             <CalendarIcon className="mui-date-picker__trigger-icon" />
             <span
               id={labelId}
-              className={shown ? "mui-date-picker__trigger-label" : "mui-date-picker__trigger-label mui-date-picker__trigger-label--empty"}
+              className={triggerText ? "mui-date-picker__trigger-label" : "mui-date-picker__trigger-label mui-date-picker__trigger-label--empty"}
             >
-              {shown || placeholder}
+              {triggerText || placeholder}
             </span>
             <ChevronIcon className="mui-date-picker__trigger-chevron" size="0.75em" />
-          </button>
-        </Popover>
+          </button>,
+        )}
         {name && <input type="hidden" name={name} value={formValue} />}
       </div>
     );
@@ -292,20 +423,28 @@ export function DatePicker(props: DatePickerProps) {
         onBlur={commit}
         onKeyDown={onKeyDown}
       />
-      <Popover
-        open={open}
-        onOpenChange={setOpen}
-        anchor={field}
-        align="end"
-        width="auto"
-        aria-label={range ? "Choose dates" : "Choose date"}
-        className="mui-date-picker__popover"
-        content={({ close }) => calendar(close)}
-      >
-        <button type="button" className="mui-date-picker__button" aria-label={buttonLabel} disabled={disabled}>
-          <CalendarIcon />
-        </button>
-      </Popover>
+      <div className="mui-date-picker__actions">
+        {clearable && hasValue && !disabled && (
+          <button
+            type="button"
+            className="mui-date-picker__button mui-date-picker__button--clear"
+            aria-label={range ? "Clear dates" : "Clear date"}
+            onClick={() => {
+              setValue(null);
+              setText("");
+              field.current?.querySelector<HTMLInputElement>(".mui-input")?.focus();
+            }}
+          >
+            <CloseIcon size="0.875em" />
+          </button>
+        )}
+        {popover(
+          <button type="button" className="mui-date-picker__button" aria-label={buttonLabel} disabled={disabled}>
+            <CalendarIcon />
+          </button>,
+          field,
+        )}
+      </div>
       {name && <input type="hidden" name={name} value={formValue} />}
     </div>
   );
