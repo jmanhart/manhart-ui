@@ -49,8 +49,8 @@
  *    <li class="mui-enter mui-enter--rise" style="--mui-enter-index: 2">…</li>
  *
  *  .mui-enter          fade
- *  .mui-enter--pop     scale up from 0.92 on the spring: a little overshoot
- *  .mui-enter--rise    fade up 8px on ease-out
+ *  .mui-enter--pop     scale up from 0.8 on the spring: a little overshoot
+ *  .mui-enter--rise    fade up 16px on ease-out
  *  --mui-enter-index   position in a group: waits index × --duration-stagger
  *  --mui-enter-delay   extra wait before it starts
  *
@@ -80,13 +80,13 @@
 @keyframes mui-enter-pop {
   from {
     opacity: 0;
-    transform: scale(0.92);
+    transform: scale(0.8);
   }
 }
 
 @keyframes mui-enter-rise {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(16px);
   }
 }
