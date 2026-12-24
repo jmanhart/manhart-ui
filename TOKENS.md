@@ -33,6 +33,41 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--knob-border-hover` | `initial` | `var(--surface500)` |  | `var(--surface500)` |
 | `--surface010` | `initial` | `#eeeeee` | `#401100` |  |
 
+## Code
+
+| Token | light (base) | dark | orange | metal |
+|---|---|---|---|---|
+| `--astro-code-background` | `var(--code-bg)` |  |  |  |
+| `--astro-code-foreground` | `var(--code-fg)` |  |  |  |
+| `--astro-code-border` | `var(--code-border)` |  |  |  |
+| `--astro-code-token-comment` | `var(--code-comment)` |  |  |  |
+| `--astro-code-token-keyword` | `var(--code-keyword)` |  |  |  |
+| `--astro-code-token-string` | `var(--code-string)` |  |  |  |
+| `--astro-code-token-string-expression` | `var(--code-string-expression)` |  |  |  |
+| `--astro-code-token-constant` | `var(--code-constant)` |  |  |  |
+| `--astro-code-token-function` | `var(--code-function)` |  |  |  |
+| `--astro-code-token-parameter` | `var(--code-parameter)` |  |  |  |
+| `--astro-code-token-punctuation` | `var(--code-punctuation)` |  |  |  |
+| `--astro-code-token-link` | `var(--code-link)` |  |  |  |
+| `--astro-code-token-inserted` | `var(--code-inserted)` |  |  |  |
+| `--astro-code-token-deleted` | `var(--code-deleted)` |  |  |  |
+| `--astro-code-token-changed` | `var(--code-changed)` |  |  |  |
+| `--code-bg` | `#f6f8fa` | `#24292e` | `#2b0c00` | `#0d0000` |
+| `--code-fg` | `#24292e` | `#e1e4e8` | `#ffe0cc` | `#ff6666` |
+| `--code-border` | `transparent` | `transparent` | `transparent` | `#8b0000` |
+| `--code-comment` | `#6a737d` | `#6a737d` | `#b3663d` | `#8a2020` |
+| `--code-keyword` | `#d73a49` | `#f97583` | `#ffb37a` | `#ff1a1a` |
+| `--code-string` | `#032f62` | `#9ecbff` | `#ffd9b3` | `#ff9999` |
+| `--code-string-expression` | `#032f62` | `#85e89d` | `#ffd9b3` | `#ff9999` |
+| `--code-constant` | `#005cc5` | `#79b8ff` | `#ffaa70` | `#ff3b3b` |
+| `--code-function` | `#6f42c1` | `#b392f0` | `#ff9a5f` | `#ff5252` |
+| `--code-parameter` | `#24292e` | `#e1e4e8` | `#ffccaa` | `#d96666` |
+| `--code-punctuation` | `#24292e` | `#e1e4e8` | `#ff8a5f` | `#cc4444` |
+| `--code-link` | `#032f62` | `#9ecbff` | `#ffb37a` | `#ff8080` |
+| `--code-inserted` | `#22863a` | `#85e89d` | `#ffcc99` | `#ff8080` |
+| `--code-deleted` | `#b31d28` | `#fdaeb7` | `#cc4400` | `#990000` |
+| `--code-changed` | `#e36209` | `#ffab70` | `#ff9a5f` | `#ff5252` |
+
 ## Accent & status
 
 | Token | light (base) | dark | orange | metal |

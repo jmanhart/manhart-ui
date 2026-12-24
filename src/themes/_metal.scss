@@ -73,4 +73,21 @@
   --sb-track: #1a0000;
   --sb-thumb: #5c0000;
   --sb-hover: #ff3333;
+
+  /* Code blocks — blood on black */
+  --code-bg: #0d0000;
+  --code-fg: #ff6666;
+  --code-border: #8b0000;
+  --code-comment: #8a2020;
+  --code-keyword: #ff1a1a;
+  --code-string: #ff9999;
+  --code-string-expression: #ff9999;
+  --code-constant: #ff3b3b;
+  --code-function: #ff5252;
+  --code-parameter: #d96666;
+  --code-punctuation: #cc4444;
+  --code-link: #ff8080;
+  --code-inserted: #ff8080;
+  --code-deleted: #990000;
+  --code-changed: #ff5252;
 }

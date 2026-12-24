@@ -65,4 +65,21 @@
   --knob-border-hover: initial;
   --scroll-shade: initial;
   --surface010: initial;
+
+  /* Code blocks (CodeBlock; Shiki css-variables via the --astro-code-* aliases) */
+  --code-bg: #f6f8fa;
+  --code-fg: #24292e;
+  --code-border: transparent;
+  --code-comment: #6a737d;
+  --code-keyword: #d73a49;
+  --code-string: #032f62;
+  --code-string-expression: #032f62;
+  --code-constant: #005cc5;
+  --code-function: #6f42c1;
+  --code-parameter: #24292e;
+  --code-punctuation: #24292e;
+  --code-link: #032f62;
+  --code-inserted: #22863a;
+  --code-deleted: #b31d28;
+  --code-changed: #e36209;
 }

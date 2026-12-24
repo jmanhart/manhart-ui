@@ -1,0 +1,25 @@
+/* ===========================================
+ *  CODE — Shiki compatibility.
+ *  Each theme sets the --code-* palette. Shiki's `css-variables` theme (Astro's
+ *  built-in highlighter) colours tokens with --astro-code-*; map those to the
+ *  kit's so Markdown code follows the theme with no app CSS. Declared on every
+ *  theme scope so a nested data-theme re-resolves them.
+ * =========================================== */
+:root,
+[data-theme] {
+  --astro-code-background: var(--code-bg);
+  --astro-code-foreground: var(--code-fg);
+  --astro-code-border: var(--code-border);
+  --astro-code-token-comment: var(--code-comment);
+  --astro-code-token-keyword: var(--code-keyword);
+  --astro-code-token-string: var(--code-string);
+  --astro-code-token-string-expression: var(--code-string-expression);
+  --astro-code-token-constant: var(--code-constant);
+  --astro-code-token-function: var(--code-function);
+  --astro-code-token-parameter: var(--code-parameter);
+  --astro-code-token-punctuation: var(--code-punctuation);
+  --astro-code-token-link: var(--code-link);
+  --astro-code-token-inserted: var(--code-inserted);
+  --astro-code-token-deleted: var(--code-deleted);
+  --astro-code-token-changed: var(--code-changed);
+}
