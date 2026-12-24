@@ -125,14 +125,14 @@ html[data-theme="nvg"]::before {
 
 /* Vignette: the round edge of the tube darkens the corners. */
 html[data-theme="nvg"] body::before {
-  background: radial-gradient(ellipse farthest-corner at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.5) 75%, rgba(0, 0, 0, 0.9) 100%);
+  background: radial-gradient(ellipse farthest-corner at 50% 50%, transparent 35%, rgba(0, 0, 0, 0.62) 68%, rgba(0, 0, 0, 0.96) 100%);
 }
 
 /* Grain: phosphor-tinted noise, re-rolled a few times a second. */
 html[data-theme="nvg"] body::after {
   inset: -50%;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.56 0 0 0 0 0.96 0 0 0 0 0.82 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.16;
+  opacity: 0.24;
   animation:
     nvg-grain 0.5s steps(5) infinite,
     nvg-grain-in 1.2s ease-out both;
