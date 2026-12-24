@@ -40,7 +40,7 @@ Headings (`h1`–`h6`) aren't styled by the kit either; use the `--h*-size` /
 `--h*-weight` / `--font-heading` tokens for them.
 
 **Themes** are `data-theme` on `<html>`: `"dark"` (the product default — start
-here), `"orange"`, `"metal"`, `"light"`. Don't set it by hand: drop in
+here), `"orange"`, `"metal"`, `"nvg"` (night vision), `"light"`. Don't set it by hand: drop in
 `<ThemeToggle />`, or call `applyTheme(name)` (sets the attribute, persists to
 localStorage) and list choices from `MANHART_THEMES` — an array of
 `{ name, label }`. A picker is a `SegmentedControl` (or `Select`) with
@@ -59,8 +59,11 @@ framework; the storage key is `"manhart-theme"`):
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Pirata+One&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Pirata+One&family=Chakra+Petch:wght@500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
 ```
+
+Pirata One is only for the `metal` theme; Chakra Petch and Share Tech Mono only
+for `nvg`. Drop the ones you don't ship.
 
 ## Building with the kit (humans and LLMs)
 
@@ -138,8 +141,9 @@ framework; the storage key is `"manhart-theme"`):
 
   ```css
   :root { --font-sans: var(--font-work-sans), sans-serif; } /* headings follow */
-  :root:not([data-theme="metal"]) { --font-display: var(--font-space-grotesk), var(--font-sans); }
+  :root:not([data-theme="metal"], [data-theme="nvg"]) { --font-display: var(--font-space-grotesk), var(--font-sans); }
   [data-theme="metal"] { --font-heading: var(--font-pirata-one), cursive; }
+  [data-theme="nvg"] { --font-heading: var(--font-chakra-petch), var(--font-sans); }
   ```
 - **No reset by default:** without `manhart-ui/base.css` the page keeps
   browser margins and an unstyled `body`. Headings are never styled by the
@@ -303,9 +307,9 @@ h1   { font-family: var(--font-heading); font-size: var(--h1-size); }
 .card{ border-radius: var(--radius-lg); padding: var(--space-5); }
 ```
 
-Set the theme with `data-theme="dark" | "orange" | "metal"` on `<html>`
+Set the theme with `data-theme="dark" | "orange" | "metal" | "nvg"` on `<html>`
 (light is the base `:root`). The legacy `.dark-theme` / `.orange-theme` /
-`.metal-theme` body classes still work for non-React sites. Load fonts as in
+`.metal-theme` / `.nvg-theme` body classes still work for non-React sites. Load fonts as in
 the quick start.
 
 ## Shared theme registry
