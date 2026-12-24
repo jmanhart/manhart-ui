@@ -111,6 +111,12 @@ $bloom: #c8fff0;
   filter: var(--theme-glow-icon);
 }
 
+/* ---- Headings ---- burn brighter than body text, the hot spots of the
+   tube. Page-level selector so it wins over component heading colours. */
+html[data-theme="nvg"] :is(h1, h2, h3, h4) {
+  color: #d2fff0;
+}
+
 /* ---- Selection ---- phosphor block, black text: the brightest thing on screen. */
 :where(.nvg-theme, [data-theme="nvg"]) ::selection {
   background: var(--text-primary);
