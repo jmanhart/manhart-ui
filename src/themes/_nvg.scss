@@ -3,7 +3,7 @@
  *  Night vision: one teal-green phosphor, like metal is one red. Every colour
  *  is a step of that hue; status folds into it, so meaning rides on icons and
  *  words. Headings, links, controls and icons glow (body copy doesn't), the
- *  page sits under grain and a tube vignette, and the theme powers on and off.
+ *  page sits under grain and scanlines, and the theme powers on and off.
  * =========================================== */
 
 $phosphor: 143, 245, 210; // --text-primary as rgb, for glows
@@ -207,7 +207,7 @@ html[data-theme="nvg"] :is(:disabled, [aria-disabled="true"]) {
   text-shadow: none;
 }
 
-/* ---- Tube ---- the page only. Grain, scanlines and vignette sit over the
+/* ---- Tube ---- the page only. Grain and scanlines sit over the
    page (sticky headers included) but under every floating layer: menus,
    popovers, drawers, modals and toasts open on top, clean. The power-on /
    power-off overlay is the one layer above everything. Fixed, click-through. */
@@ -221,14 +221,12 @@ html[data-theme="nvg"]::before {
   pointer-events: none;
 }
 
-/* CRT scanlines over a vignette: the round edge of the tube darkens the
-   corners, and the whole tube breathes with a faint flicker. */
+/* CRT scanlines, and the whole tube breathes with a faint flicker. */
 html[data-theme="nvg"] body::before {
-  /* Just under menus, above the grain, so the black edge stays black. */
+  /* Just under menus, above the grain. */
   z-index: calc(var(--z-dropdown) - 1);
   background:
-    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse farthest-corner at 50% 50%, transparent 88%, rgba(0, 0, 0, 0.6) 94%, rgba(0, 0, 0, 0.92) 97.5%, #000000 99%);
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
   animation: nvg-flicker 4s steps(1) infinite;
 }
 
