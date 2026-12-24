@@ -1,0 +1,51 @@
+.mui-typewriter {
+  display: inline-block;
+}
+
+.mui-typewriter__body {
+  display: grid;
+}
+
+/* The full text, invisible, holds the final size; the typed part sits on top. */
+.mui-typewriter__ghost,
+.mui-typewriter__typed {
+  grid-area: 1 / 1;
+}
+
+.mui-typewriter__ghost {
+  visibility: hidden;
+}
+
+.mui-typewriter__cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: currentColor;
+}
+
+.mui-typewriter__cursor--idle {
+  animation: mui-typewriter-blink 1s steps(1) infinite;
+}
+
+@keyframes mui-typewriter-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mui-typewriter__cursor--idle {
+    animation: none;
+  }
+}
+
+.mui-typewriter__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

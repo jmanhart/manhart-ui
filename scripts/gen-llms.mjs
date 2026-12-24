@@ -43,7 +43,7 @@ const AREAS = {
   Data: ["Table", "Timeline"],
   Overlays: ["Modal", "Drawer", "Popover", "Tooltip"],
   Feedback: ["Alert", "Toast", "Pill", "Progress", "Skeleton"],
-  Typography: ["Prose"],
+  Typography: ["Prose", "Typewriter"],
   Media: ["Media", "Lightbox", "MaskedIcon", "Avatar", "icons"],
   Theme: ["ThemeToggle"],
 };
@@ -109,7 +109,7 @@ function cheatSheet() {
     const lines = [...families.values()].map((f) => `- ${f.join(" · ")}`);
     if (title.startsWith("Motion"))
       lines.push(
-        "- Entrances (classes, CSS only): `mui-enter` fade · `mui-enter mui-enter--pop` spring scale-up · `mui-enter mui-enter--rise` fade up 8px; `--mui-enter-index` staggers a group, `--mui-enter-delay` waits. Runs once on render; re-mount to replay.",
+        "- Entrances (classes, CSS only): `mui-enter` fade · `mui-enter mui-enter--pop` spring scale-up · `mui-enter mui-enter--rise` fade up 16px; `--mui-enter-index` staggers a group, `--mui-enter-delay` waits. Runs once on render; re-mount to replay.",
       );
     out.push(`### ${title.trim()}`, "", ...lines, "");
   }

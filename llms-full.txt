@@ -254,6 +254,7 @@ One row per folder; every export is listed so a search for `Toaster` or `DataTab
 | Alert | Alert | An inline status message: "Settings saved.", "Couldn't save.", a heads-up. | src/components/Alert/Alert.prompt.md |
 | Toast | Toaster, toast | Short-lived notifications that rise from the bottom of the screen: "Saved", "Link copied", "Upload failed — Retry", "Deleted 3 items — Undo". | src/components/Toast/Toast.prompt.md |
 | **Typography** | | | |
+| Typewriter | Typewriter, useTypewriter | Text that types itself out, with a block cursor that blinks once it's done. | src/components/Typewriter/Typewriter.prompt.md |
 | Prose | Prose | Typographic styles for long-form content whose markup you don't control — Markdown, CMS output, case studies, release notes. | src/components/Prose/Prose.prompt.md |
 | **Media** | | | |
 | Media | Media | The image/video primitive. | src/components/Media/Media.prompt.md |
@@ -334,7 +335,7 @@ Every token that exists, with its base (light) value; themes override colours. U
 
 - `--duration-fast` 180ms · `--duration-medium` 300ms · `--duration-slow` 400ms · `--duration-spin` 0.8s · `--duration-shimmer` 1.5s · `--duration-stagger` 40ms
 - `--ease-standard` ease · `--ease-out` cubic-bezier(0.16, 1, 0.3, 1) · `--ease-in` cubic-bezier(0.7, 0, 0.84, 0) · `--ease-in-out` cubic-bezier(0.65, 0, 0.35, 1) · `--ease-spring` cubic-bezier(0.34, 1.4, 0.64, 1)
-- Entrances (classes, CSS only): `mui-enter` fade · `mui-enter mui-enter--pop` spring scale-up · `mui-enter mui-enter--rise` fade up 8px; `--mui-enter-index` staggers a group, `--mui-enter-delay` waits. Runs once on render; re-mount to replay.
+- Entrances (classes, CSS only): `mui-enter` fade · `mui-enter mui-enter--pop` spring scale-up · `mui-enter mui-enter--rise` fade up 16px; `--mui-enter-index` staggers a group, `--mui-enter-delay` waits. Runs once on render; re-mount to replay.
 
 ### Scrollbar
 
@@ -1615,6 +1616,47 @@ Rules:
 - **`active` is yours to compute.** Sidebar does no route matching; derive `active` from the current path and pass it per item.
 - **`as` must forward `className`.** The component passes `className` to the rendered element; a custom component that drops it loses all item styling.
 - Give each `<nav>` a distinct `navLabel` when a page has more than one sidebar, so the landmarks are distinguishable.
+
+## Typewriter
+
+Use the `Typewriter` component from manhart-ui (already installed in this project).
+
+Text that types itself out, with a block cursor that blinks once it's done. The box is its final size from the first frame, so nothing around it moves. For one-off entrances on anything else, use the `mui-enter` classes.
+
+Import:
+```tsx
+import { Typewriter, useTypewriter } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLSpanElement>` (minus `children` and the props below); rest is spread on the outer `<span>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `text` | `string` | — | The text to type. Plain text. |
+| `duration` | `number` | `2500` | Ms to type the whole text (spread evenly over its characters). |
+| `delay` | `number` | `0` | Ms before the first character. |
+| `cursor` | `boolean` | `true` | Block cursor after the typed text; blinks once done. |
+| `renderText` | `(typed: string) => ReactNode` | — | Draw the text yourself, e.g. wrap hyphenated words in `nowrap`. Called for the typed part and the invisible full text. |
+| `onDone` | `() => void` | — | Once, when the last character lands. |
+| `className` | `string` | `""` | Appended to `mui-typewriter`. |
+
+`useTypewriter(text, duration = 2500, delay = 0)` returns `[typed, done]` for a fully custom render.
+
+Example:
+```tsx
+import { Typewriter } from "manhart-ui";
+
+<pre className="prompt">
+  <Typewriter text="Hey, build me a site and use manhart-ui." duration={2000} />
+</pre>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- It's `display: inline-block` with a grid inside; give it `display: block` (via `className`) to fill a card.
+- Hyphens can break the line mid-word while typing and jump when done: use `renderText` to keep those words together.
 
 ## Skeleton
 

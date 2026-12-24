@@ -108,6 +108,8 @@ export {
 } from "./components/Sidebar/Sidebar";
 export type { SidebarItemProps } from "./components/Sidebar/Sidebar";
 
+export { Typewriter, useTypewriter } from "./components/Typewriter/Typewriter";
+export type { TypewriterProps } from "./components/Typewriter/Typewriter";
 export { Skeleton } from "./components/Skeleton/Skeleton";
 export type { SkeletonProps } from "./components/Skeleton/Skeleton";
 
