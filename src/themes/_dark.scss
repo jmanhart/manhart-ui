@@ -23,7 +23,9 @@
   --link-hover: #ffffff;
 
   --card-text: #f3f3f3;
-  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  /* Shadows glow white, like metal's red and orange's accent: a black shadow vanishes on a near-black page.
+     Alphas are metal's, rescaled so each step matches its lightness on --surface000. */
+  --card-shadow: 0 2px 8px rgba(255, 255, 255, 0.12);
   --timeline-card-bg: var(--surface200); /* Timeline card: page white in light, raised elsewhere */
   --toast-bg: var(--surface200); /* Toast surface: page white in light, raised elsewhere */
   --tooltip-bg: var(--surface200); /* Tooltip surface: page white in light, raised elsewhere */
@@ -35,11 +37,11 @@
   --avatar-4: var(--amber200);
   --avatar-5: var(--rose200);
   --avatar-6: var(--teal200);
-  --card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.6);
+  --card-shadow-hover: 0 4px 16px rgba(255, 255, 255, 0.22);
 
-  --shadow-100: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.3);
-  --shadow-200: 0 3px 8px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-300: 0 6px 18px rgba(0, 0, 0, 0.65), 0 2px 5px rgba(0, 0, 0, 0.45);
+  --shadow-100: 0 1px 3px rgba(255, 255, 255, 0.07), 0 1px 1px rgba(255, 255, 255, 0.05);
+  --shadow-200: 0 3px 8px rgba(255, 255, 255, 0.14), 0 1px 3px rgba(255, 255, 255, 0.1);
+  --shadow-300: 0 6px 16px rgba(255, 255, 255, 0.22), 0 2px 5px rgba(255, 255, 255, 0.12);
 
   /* Switch / Slider: raised knob lighter than its track, so it stands out on a dark page. */
   --knob-surface: var(--surface400);

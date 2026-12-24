@@ -25,8 +25,8 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--link` | `#444444` | `#d1d1d1` | `#aa3300` | `#ff3333` |
 | `--link-hover` | `#000000` | `#ffffff` | `#aa3300` | `#ff6666` |
 | `--card-text` | `#222222` | `#f3f3f3` | `#ffffff` | `#ff0000` |
-| `--card-shadow` | `0 0 1px rgba(0, 0, 0, 0.04)` | `0 2px 8px rgba(0, 0, 0, 0.4)` | `0 2px 8px rgba(204, 68, 0, 0.3)` | `0 2px 8px rgba(255, 0, 0, 0.3)` |
-| `--card-shadow-hover` | `0 4px 16px rgba(0, 0, 0, 0.08)` | `0 4px 16px rgba(0, 0, 0, 0.6)` | `0 4px 16px rgba(204, 68, 0, 0.4)` | `0 4px 16px rgba(255, 0, 0, 0.5)` |
+| `--card-shadow` | `0 0 1px rgba(0, 0, 0, 0.04)` | `0 2px 8px rgba(255, 255, 255, 0.12)` | `0 2px 8px rgba(204, 68, 0, 0.3)` | `0 2px 8px rgba(255, 0, 0, 0.3)` |
+| `--card-shadow-hover` | `0 4px 16px rgba(0, 0, 0, 0.08)` | `0 4px 16px rgba(255, 255, 255, 0.22)` | `0 4px 16px rgba(204, 68, 0, 0.4)` | `0 4px 16px rgba(255, 0, 0, 0.5)` |
 | `--knob-surface` | `initial` | `var(--surface400)` |  | `var(--surface400)` |
 | `--knob-track` | `initial` | `var(--surface300)` |  | `var(--surface300)` |
 | `--knob-shadow` | `initial` | `0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45)` |  | `0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45)` |
@@ -201,9 +201,9 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--border-width-thick` | `2px` |  |  |  |
 | `--focus-width` | `2px` |  |  |  |
 | `--focus-offset` | `2px` |  |  |  |
-| `--shadow-100` | `0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03)` | `0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.3)` | `0 1px 3px rgba(204, 68, 0, 0.2), 0 1px 1px rgba(204, 68, 0, 0.15)` | `0 1px 3px rgba(255, 0, 0, 0.2), 0 1px 1px rgba(255, 0, 0, 0.15)` |
-| `--shadow-200` | `0 2px 6px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05)` | `0 3px 8px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4)` | `0 3px 8px rgba(204, 68, 0, 0.3), 0 1px 3px rgba(204, 68, 0, 0.2)` | `0 3px 8px rgba(255, 0, 0, 0.35), 0 1px 3px rgba(255, 0, 0, 0.25)` |
-| `--shadow-300` | `0 6px 16px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06)` | `0 6px 18px rgba(0, 0, 0, 0.65), 0 2px 5px rgba(0, 0, 0, 0.45)` | `0 6px 16px rgba(204, 68, 0, 0.45), 0 2px 5px rgba(204, 68, 0, 0.25)` | `0 6px 16px rgba(255, 0, 0, 0.5), 0 2px 5px rgba(255, 0, 0, 0.3)` |
+| `--shadow-100` | `0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03)` | `0 1px 3px rgba(255, 255, 255, 0.07), 0 1px 1px rgba(255, 255, 255, 0.05)` | `0 1px 3px rgba(204, 68, 0, 0.2), 0 1px 1px rgba(204, 68, 0, 0.15)` | `0 1px 3px rgba(255, 0, 0, 0.2), 0 1px 1px rgba(255, 0, 0, 0.15)` |
+| `--shadow-200` | `0 2px 6px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05)` | `0 3px 8px rgba(255, 255, 255, 0.14), 0 1px 3px rgba(255, 255, 255, 0.1)` | `0 3px 8px rgba(204, 68, 0, 0.3), 0 1px 3px rgba(204, 68, 0, 0.2)` | `0 3px 8px rgba(255, 0, 0, 0.35), 0 1px 3px rgba(255, 0, 0, 0.25)` |
+| `--shadow-300` | `0 6px 16px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06)` | `0 6px 16px rgba(255, 255, 255, 0.22), 0 2px 5px rgba(255, 255, 255, 0.12)` | `0 6px 16px rgba(204, 68, 0, 0.45), 0 2px 5px rgba(204, 68, 0, 0.25)` | `0 6px 16px rgba(255, 0, 0, 0.5), 0 2px 5px rgba(255, 0, 0, 0.3)` |
 
 ## Sizing
 
