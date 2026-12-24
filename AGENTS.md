@@ -47,7 +47,10 @@ breaking change (commit type with `!`, e.g. `refactor!:`, lands under
   bump they call for.
 - `pnpm release patch|minor` (on clean `main`) — bumps, builds, prepends
   CHANGELOG.md, commits `release: X`, tags `vX`, pushes, creates the GitHub
-  Release. Then `update:ui` + deploy the docs (the Changelog page reads it).
+  Release, then pins `../ui.manhart.io` to `#vX`, builds it, commits
+  `chore: update manhart-ui to vX`, pushes, deploys and checks the live
+  `/llms.txt` shows vX. `--no-docs` skips the docs; `--dry-run` prints both.
+  Docs step failed (kit already released)? Fix it, then `pnpm release --docs-only`.
 
 > **Agent:** after each chunk of kit work, run `release:preview` and tell the
 > user the recommended bump. **Don't release until they say so.** Don't hand-bump
@@ -66,10 +69,11 @@ results (add a `-v2` task instead).
 
 ```bash
 git commit -am "feat: …" && git push  # library live on main (unreleased)
-pnpm release minor                    # when the user says ship a version
+pnpm release minor                    # when the user says ship a version;
+                                      # also pins, builds and deploys the docs
 
-# then surface it in the docs app:
-pnpm -C ../ui.manhart.io run update:ui       # pull latest manhart-ui into docs
+# docs work against unreleased kit changes:
+pnpm -C ../ui.manhart.io run update:ui       # docs onto kit main (release re-pins to the tag)
 # add/adjust the doc page + nav entry + route in ../ui.manhart.io,
 # then commit + push there (vercel --prod) to deploy ui.manhart.io
 ```
