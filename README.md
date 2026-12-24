@@ -265,6 +265,7 @@ linked prompts have the props and full examples.
 | Toast | Toaster, toast | Short-lived notifications that rise from the bottom of the screen: "Saved", "Link copied", "Upload failed — Retry", "Deleted 3 items — Undo". | src/components/Toast/Toast.prompt.md |
 | **Typography** | | | |
 | Typewriter | Typewriter, useTypewriter | Text that types itself out, with a block cursor that blinks once it's done. | src/components/Typewriter/Typewriter.prompt.md |
+| CodeBlock | CodeBlock, prismCodeTheme | A block of code on a themed well with a copy button, as on manhart.io. | src/components/CodeBlock/CodeBlock.prompt.md |
 | Prose | Prose | Typographic styles for long-form content whose markup you don't control — Markdown, CMS output, case studies, release notes. | src/components/Prose/Prose.prompt.md |
 | **Media** | | | |
 | Media | Media | The image/video primitive. | src/components/Media/Media.prompt.md |

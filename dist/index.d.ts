@@ -576,6 +576,68 @@ type TypewriterProps = TypewriterBaseProps & Omit<HTMLAttributes<HTMLSpanElement
  */
 declare function Typewriter({ text, duration, delay, cursor, renderText, onDone, className, ...rest }: TypewriterProps): react.JSX.Element;
 
+interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, "title" | "children"> {
+    /** The source. Copied by the copy button, and shown when there are no `children`. */
+    code: string;
+    /** Language label in the header (`tsx`, `css`, `bash`); also set as `data-language`. */
+    language?: string;
+    /** A file name or caption in the header. */
+    title?: ReactNode;
+    /** Show the copy button. Defaults to true. */
+    copy?: boolean;
+    /** Wrap long lines instead of scrolling sideways. Defaults to true, like manhart.io. */
+    wrap?: boolean;
+    /** Highlighted tokens (Prism, Shiki…) to show instead of plain `code`. Colour them with the `--code-*` tokens. */
+    children?: ReactNode;
+}
+/**
+ * CodeBlock — a themed block of code with a copy button. The kit does no
+ * highlighting itself (zero deps): pass plain `code`, or pass highlighted
+ * tokens as `children` and colour them with the `--code-*` tokens
+ * (`prismCodeTheme` does that for prism-react-renderer).
+ */
+declare function CodeBlock({ code, language, title, copy, wrap, children, className, ...rest }: CodeBlockProps): react.JSX.Element;
+/**
+ * A prism-react-renderer theme whose colours are the `--code-*` tokens, so
+ * highlighted code follows the active theme with no JS. Plain object: the kit
+ * doesn't depend on Prism.
+ */
+declare const prismCodeTheme: {
+    plain: {
+        color: string;
+        backgroundColor: string;
+    };
+    styles: ({
+        types: string[];
+        style: {
+            color: string;
+            fontStyle: "italic";
+            fontWeight?: undefined;
+        };
+    } | {
+        types: string[];
+        style: {
+            color: string;
+            fontStyle?: undefined;
+            fontWeight?: undefined;
+        };
+    } | {
+        types: string[];
+        style: {
+            fontWeight: "bold";
+            color?: undefined;
+            fontStyle?: undefined;
+        };
+    } | {
+        types: string[];
+        style: {
+            fontStyle: "italic";
+            color?: undefined;
+            fontWeight?: undefined;
+        };
+    })[];
+};
+
 interface SkeletonBaseProps {
     width?: number | string;
     /** Defaults to `1em` — one line of text at the current font size. */
@@ -2003,4 +2065,4 @@ interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
  */
 declare function AvatarGroup({ max, size, className, children, ...rest }: AvatarGroupProps): react.JSX.Element;
 
-export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Avatar, AvatarGroup, type AvatarGroupProps, type AvatarProps, type AvatarShape, type AvatarSize, type AvatarStatus, Background, type BackgroundIntensity, type BackgroundPattern, type BackgroundProps, BlueskyIcon, type BreadcrumbItem, Breadcrumbs, type BreadcrumbsProps, type BreadcrumbsSize, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Calendar, CalendarIcon, type CalendarMode, type CalendarProps, type CalendarSize, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, ClockIcon, CloseIcon, Combobox, type ComboboxOption, type ComboboxProps, type ComboboxSize, Container, type ContainerElement, type ContainerProps, type ContainerSize, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, CopyIcon, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DatePicker, type DatePickerProps, type DatePickerSize, type DatePickerVariant, type DatePreset, type DateRange, DiscordIcon, Drawer, type DrawerProps, type DrawerSide, type DrawerSize, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, Grid, type GridCols, type GridElement, type GridGap, type GridProps, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MonthPicker, type MonthPickerProps, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pagination, type PaginationProps, type PaginationSize, type PaginationVariant, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Popover, type PopoverAlign, type PopoverApi, type PopoverPlacement, type PopoverProps, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, RevealOptions, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, Section, type SectionElement, type SectionProps, type SectionSpacing, type SectionTone, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, Split, type SplitAlign, type SplitGap, type SplitProps, type SplitStackAt, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, type TableSort, type TableSortDirection, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, TimePicker, type TimePickerPicker, type TimePickerProps, type TimePickerSize, type TimePickerVariant, type TimeRange, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, Tooltip, type TooltipAlign, type TooltipPlacement, type TooltipProps, TypeScriptIcon, Typewriter, type TypewriterProps, XIcon, applyTheme, avatarInitials, dates, getStoredTheme, motionTokens, paginationRange, sampleSuggestions, toast, useRevealOnScroll, useSuggestionNav, useTypewriter };
+export { Alert, type AlertProps, type AlertTone, AndurilIcon, AppBar, type AppBarLink, type AppBarProps, type ApplyThemeOptions, ArrowIcon, AstroIcon, Avatar, AvatarGroup, type AvatarGroupProps, type AvatarProps, type AvatarShape, type AvatarSize, type AvatarStatus, Background, type BackgroundIntensity, type BackgroundPattern, type BackgroundProps, BlueskyIcon, type BreadcrumbItem, Breadcrumbs, type BreadcrumbsProps, type BreadcrumbsSize, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Calendar, CalendarIcon, type CalendarMode, type CalendarProps, type CalendarSize, Card, type CardProps, type CardVariant, CheckIcon, Checkbox, type CheckboxProps, type CheckboxSize, ChevronIcon, ClockIcon, CloseIcon, CodeBlock, type CodeBlockProps, Combobox, type ComboboxOption, type ComboboxProps, type ComboboxSize, Container, type ContainerElement, type ContainerProps, type ContainerSize, ContentLayout, type ContentLayoutProps, CopyButton, type CopyButtonProps, CopyField, type CopyFieldProps, CopyIcon, DEFAULT_THEME, DataTable, type DataTableColumn, type DataTableProps, DatePicker, type DatePickerProps, type DatePickerSize, type DatePickerVariant, type DatePreset, type DateRange, DiscordIcon, Drawer, type DrawerProps, type DrawerSide, type DrawerSize, Dropdown, type DropdownAlign, type DropdownItem, type DropdownProps, FormGroup, type FormGroupProps, GarminIcon, GithubIcon, GlobeIcon, Grid, type GridCols, type GridElement, type GridGap, type GridProps, type IconProps, Input, type InputProps, type InputSize, Label, type LabelProps, Lightbox, type LightboxProps, List, type ListProps, ListRow, type ListRowProps, type ListRowVariant, LockIcon, MANHART_THEMES, MANHART_THEME_ICONS, MarlinIcon, MaskedIcon, type MaskedIconProps, Media, type MediaFit, type MediaProps, MenuIcon, MetalIcon, Modal, type ModalProps, type ModalSize, MonthPicker, type MonthPickerProps, MoonIcon, type MotionDuration, type MotionEase, NodeIcon, OrangeIcon, Pagination, type PaginationProps, type PaginationSize, type PaginationVariant, Pill, type PillProps, type PillSize, type PillTone, type PillVariant, Popover, type PopoverAlign, type PopoverApi, type PopoverPlacement, type PopoverProps, Progress, type ProgressProps, Prose, type ProseMarker, type ProseProps, type ProseWidth, Radio, RadioGroup, type RadioGroupProps, type RadioProps, type RadioSize, ReactIcon, RevealOptions, SassIcon, SearchBar, type SearchBarProps, type SearchBarSize, SearchIcon, Section, type SectionElement, type SectionProps, type SectionSpacing, type SectionTone, SegmentedControl, type SegmentedControlProps, type SegmentedControlSize, type SegmentedOption, Select, type SelectOption, type SelectProps, type SelectSize, SentryIcon, Sidebar, SidebarGroup, SidebarItem, type SidebarItemProps, Skeleton, type SkeletonProps, Slider, type SliderProps, type SliderSize, Split, type SplitAlign, type SplitGap, type SplitProps, type SplitStackAt, type Suggestion, SuggestionItem, type SuggestionItemProps, SuggestionMenu, type SuggestionMenuProps, SunIcon, SupabaseIcon, SwiftIcon, Switch, type SwitchProps, type SwitchSize, THEME_STORAGE_KEY, type TabItem, Table, TableBody, TableCell, type TableCellAlign, type TableCellProps, type TableCellTone, TableHead, TableHeaderCell, type TableHeaderCellProps, TableOfContents, type TableOfContentsProps, type TableProps, TableRow, type TableRowProps, type TableSize, type TableSort, type TableSortDirection, Tabs, type TabsOrientation, type TabsProps, TextLink, type TextLinkArrowDirection, type TextLinkProps, type TextLinkSize, Textarea, type TextareaProps, type TextareaSize, type ThemeOption, ThemeToggle, type ThemeToggleProps, TimePicker, type TimePickerPicker, type TimePickerProps, type TimePickerSize, type TimePickerVariant, type TimeRange, Timeline, TimelineItem, type TimelineItemProps, type TimelineProps, type TimelineVariant, type TimelineWeight, type ToastAction, type ToastDismissReason, type ToastLink, type ToastOptions, type ToastPosition, type ToastTone, Toaster, type ToasterProps, type TocItem, Tooltip, type TooltipAlign, type TooltipPlacement, type TooltipProps, TypeScriptIcon, Typewriter, type TypewriterProps, XIcon, applyTheme, avatarInitials, dates, getStoredTheme, motionTokens, paginationRange, prismCodeTheme, sampleSuggestions, toast, useRevealOnScroll, useSuggestionNav, useTypewriter };

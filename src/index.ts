@@ -110,6 +110,8 @@ export type { SidebarItemProps } from "./components/Sidebar/Sidebar";
 
 export { Typewriter, useTypewriter } from "./components/Typewriter/Typewriter";
 export type { TypewriterProps } from "./components/Typewriter/Typewriter";
+export { CodeBlock, prismCodeTheme } from "./components/CodeBlock/CodeBlock";
+export type { CodeBlockProps } from "./components/CodeBlock/CodeBlock";
 export { Skeleton } from "./components/Skeleton/Skeleton";
 export type { SkeletonProps } from "./components/Skeleton/Skeleton";
 

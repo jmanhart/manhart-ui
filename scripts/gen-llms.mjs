@@ -43,7 +43,7 @@ const AREAS = {
   Data: ["Table", "Timeline"],
   Overlays: ["Modal", "Drawer", "Popover", "Tooltip"],
   Feedback: ["Alert", "Toast", "Pill", "Progress", "Skeleton"],
-  Typography: ["Prose", "Typewriter"],
+  Typography: ["Prose", "Typewriter", "CodeBlock"],
   Media: ["Media", "Lightbox", "MaskedIcon", "Avatar", "icons"],
   Theme: ["ThemeToggle"],
 };
