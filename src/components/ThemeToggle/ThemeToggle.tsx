@@ -64,6 +64,18 @@ export function ThemeToggle({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Follow theme changes made elsewhere (another toggle, a page that sets its
+  // own theme), so the glyph and the next step in the cycle stay right.
+  useEffect(() => {
+    const root = document.documentElement;
+    const observer = new MutationObserver(() => {
+      const current = root.getAttribute("data-theme");
+      if (current && themes.some((t) => t.name === current)) setTheme(current);
+    });
+    observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
+  }, [themes]);
+
   const cycle = useCallback(() => {
     const index = themes.findIndex((t) => t.name === theme);
     const next = themes[(index + 1) % themes.length];

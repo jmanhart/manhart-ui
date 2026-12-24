@@ -74,6 +74,9 @@ Extends `ButtonHTMLAttributes<HTMLButtonElement>` minus `onClick` and `type`
   nothing written until they click.
 - Click → next theme in `themes` (wraps), `applyTheme` with persistence,
   then `onThemeChange(name)`.
+- Follows `data-theme` changes made anywhere else (another toggle,
+  `applyTheme` from your own UI), so the glyph and the next step in the cycle
+  stay right. Names not in `themes` are ignored.
 - Content: `renderLabel(active)` → else `icons[active.name]` if present →
   else `active.label`.
 - Themes are CSS: tokens define `:root` (light) plus `[data-theme=dark]`,
@@ -106,7 +109,7 @@ Extends `ButtonHTMLAttributes<HTMLButtonElement>` minus `onClick` and `type`
 
 - Without the inline `<head>` theme script (README quick start), pages first paint in light (`:root`) then jump to the stored theme — a flash.
 - `DEFAULT_THEME` is `"dark"` but CSS with no `data-theme` is light; don't assume they agree.
-- No `onClick`/`value` props: you can't control the theme from outside; use `applyTheme` for custom UIs.
+- No `onClick`/`value` props: set the theme from outside with `applyTheme`; every toggle on the page follows.
 - `onThemeChange` receives the theme name string, not an event.
 - If you change `storageKey`/`defaultTheme`, pass the same values to `getStoredTheme`/your head script.
 - `getStoredTheme` may return a stale/unknown name; validate it if your `themes` differ.

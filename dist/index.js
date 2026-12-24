@@ -274,6 +274,15 @@ function ThemeToggle({
     setTheme(initial);
     applyTheme(initial, { storageKey, persist: false });
   }, []);
+  useEffect(() => {
+    const root = document.documentElement;
+    const observer = new MutationObserver(() => {
+      const current = root.getAttribute("data-theme");
+      if (current && themes.some((t) => t.name === current)) setTheme(current);
+    });
+    observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
+  }, [themes]);
   const cycle = useCallback(() => {
     const index = themes.findIndex((t) => t.name === theme);
     const next = themes[(index + 1) % themes.length];
