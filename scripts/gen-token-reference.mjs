@@ -75,4 +75,14 @@ for (const [title, tokens] of grouped) {
 }
 
 writeFileSync(join(root, "TOKENS.md"), lines.join("\n"));
+
+// The same data for code (docs theme pages, tooling): base values, each theme's
+// overrides and the groups, in TOKENS.md order.
+const json = {
+  themes: themes.map(({ name, label }) => ({ name, label })),
+  groups: [...grouped].filter(([, tokens]) => tokens.length).map(([title, tokens]) => ({ title, tokens })),
+  base: Object.fromEntries(base),
+  overrides: Object.fromEntries(themeNames.map((n) => [n, Object.fromEntries(perTheme[n])])),
+};
+writeFileSync(join(root, "dist", "tokens.json"), JSON.stringify(json, null, 2) + "\n");
 console.log(`TOKENS.md: ${all.size} tokens`);

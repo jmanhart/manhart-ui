@@ -18,6 +18,7 @@
     },
     "./components.css": "./dist/index.css",
     "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
     "./base.css": "./dist/base.css",
     "./scss": "./src/index.scss",
     "./themes.json": "./themes.json",
