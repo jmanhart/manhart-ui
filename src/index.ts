@@ -237,6 +237,9 @@ export { MonthPicker } from "./components/MonthPicker/MonthPicker";
 export type { MonthPickerProps } from "./components/MonthPicker/MonthPicker";
 
 export { dates } from "./lib/date";
+export { revealOnScroll } from "./reveal";
+export type { RevealOptions } from "./reveal";
+export { useRevealOnScroll } from "./useRevealOnScroll";
 
 export { TimePicker } from "./components/TimePicker/TimePicker";
 export type { TimePickerProps, TimePickerSize, TimePickerVariant, TimePickerPicker, TimeRange } from "./components/TimePicker/TimePicker";

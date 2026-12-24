@@ -1,4 +1,7 @@
 "use client";
+import {
+  revealOnScroll
+} from "./chunk-2SWNOXAF.js";
 
 // src/components/Button/Button.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
@@ -6220,8 +6223,14 @@ function MonthPicker({
   );
 }
 
+// src/useRevealOnScroll.ts
+import { useEffect as useEffect25 } from "react";
+function useRevealOnScroll(ref, options, deps = []) {
+  useEffect25(() => revealOnScroll(ref?.current ?? document, options), deps);
+}
+
 // src/components/TimePicker/TimePicker.tsx
-import { useEffect as useEffect28, useId as useId13, useMemo as useMemo4, useRef as useRef26, useState as useState30 } from "react";
+import { useEffect as useEffect29, useId as useId13, useMemo as useMemo4, useRef as useRef26, useState as useState30 } from "react";
 
 // src/lib/time.ts
 var HM = /^([01]\d|2[0-3]):([0-5]\d)$/;
@@ -6299,10 +6308,10 @@ function parseTypedTime(text, locale) {
 }
 
 // src/components/TimePicker/ClockPopover.tsx
-import { useEffect as useEffect26, useState as useState28 } from "react";
+import { useEffect as useEffect27, useState as useState28 } from "react";
 
 // src/components/TimePicker/ClockDial.tsx
-import { useEffect as useEffect25, useId as useId12, useRef as useRef24, useState as useState27 } from "react";
+import { useEffect as useEffect26, useId as useId12, useRef as useRef24, useState as useState27 } from "react";
 import { jsx as jsx85, jsxs as jsxs51 } from "react/jsx-runtime";
 var SIZE = 240;
 var C = SIZE / 2;
@@ -6353,7 +6362,7 @@ function ClockDial({ value, onChange, hour12, step, locale, allowed: allowed2, o
   const turn = useRef24(handDeg);
   const delta = (handDeg - turn.current % 360 + 540) % 360 - 180;
   const angle = turn.current + delta;
-  useEffect25(() => {
+  useEffect26(() => {
     turn.current = angle;
   });
   const typed = useRef24({ digits: "", at: 0 });
@@ -6575,7 +6584,7 @@ function ClockPopover({
   const [start, setStart] = useState28(initial);
   const [finish, setFinish] = useState28(() => end ?? fromMinutes((toMinutes(initial()) ?? 0) + 60));
   const [phase, setPhase] = useState28("start");
-  useEffect26(() => {
+  useEffect27(() => {
     if (!open) return;
     const s = initial();
     setStart(s);
@@ -6663,7 +6672,7 @@ function ClockPopover({
 }
 
 // src/components/TimePicker/TimeList.tsx
-import { useEffect as useEffect27, useRef as useRef25, useState as useState29 } from "react";
+import { useEffect as useEffect28, useRef as useRef25, useState as useState29 } from "react";
 import { createPortal as createPortal8 } from "react-dom";
 import { jsx as jsx87, jsxs as jsxs53 } from "react/jsx-runtime";
 var optionId = (listId, index) => `${listId}-opt-${index}`;
@@ -6689,7 +6698,7 @@ function TimeList({
   const list = listRef ?? own;
   const [position, setPosition] = useState29(null);
   const [mounted, setMounted] = useState29(false);
-  useEffect27(() => setMounted(true), []);
+  useEffect28(() => setMounted(true), []);
   useIsoLayoutEffect2(() => {
     if (!open) {
       setPosition(null);
@@ -6714,7 +6723,7 @@ function TimeList({
     };
   }, [open, mounted, align, options.length]);
   const first = useRef25(true);
-  useEffect27(() => {
+  useEffect28(() => {
     if (!open) {
       first.current = true;
       return;
@@ -6725,7 +6734,7 @@ function TimeList({
     first.current = false;
     if (focusable) list.current?.focus({ preventScroll: true });
   }, [open, active, position !== null]);
-  useEffect27(() => {
+  useEffect28(() => {
     if (!open) return;
     const onPointer = (event) => {
       const target = event.target;
@@ -6858,7 +6867,7 @@ function TimeField({
   const [editing, setEditing] = useState30(false);
   const [open, setOpen] = useState30(false);
   const [active, setActive] = useState30(-1);
-  useEffect28(() => {
+  useEffect29(() => {
     if (!editing) setText(shown);
   }, [shown, editing]);
   const openList = () => {
@@ -7447,7 +7456,7 @@ function Breadcrumbs({
 }
 
 // src/components/Avatar/Avatar.tsx
-import { Children as Children3, cloneElement as cloneElement3, isValidElement as isValidElement3, useEffect as useEffect29, useState as useState31 } from "react";
+import { Children as Children3, cloneElement as cloneElement3, isValidElement as isValidElement3, useEffect as useEffect30, useState as useState31 } from "react";
 import { jsx as jsx90, jsxs as jsxs56 } from "react/jsx-runtime";
 var STATUS_LABEL = { online: "online", away: "away", busy: "busy", offline: "offline" };
 function avatarInitials(name) {
@@ -7473,7 +7482,7 @@ function Avatar({
   ...rest
 }) {
   const [failed, setFailed] = useState31(false);
-  useEffect29(() => setFailed(false), [src]);
+  useEffect30(() => setFailed(false), [src]);
   const showImage = src != null && src !== "" && !failed;
   const initials = avatarInitials(name);
   const avatar = /* @__PURE__ */ jsxs56(
@@ -7637,8 +7646,10 @@ export {
   getStoredTheme,
   motionTokens,
   paginationRange,
+  revealOnScroll,
   sampleSuggestions,
   toast,
+  useRevealOnScroll,
   useSuggestionNav,
   useTypewriter
 };

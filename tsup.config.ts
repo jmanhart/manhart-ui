@@ -1,7 +1,7 @@
 import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: ["src/index.ts"],
+  entry: ["src/index.ts", "src/reveal.ts"],
   format: ["esm"],
   dts: true,
   // clean:false so we don't wipe dist/tokens.css (built separately by sass).

@@ -12,6 +12,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./reveal": {
+      "types": "./dist/reveal.d.ts",
+      "import": "./dist/reveal.js"
+    },
     "./components.css": "./dist/index.css",
     "./tokens.css": "./dist/tokens.css",
     "./base.css": "./dist/base.css",

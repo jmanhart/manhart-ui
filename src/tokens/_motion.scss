@@ -53,13 +53,28 @@
  *  .mui-enter--rise    fade up 16px on ease-out
  *  --mui-enter-index   position in a group: waits index × --duration-stagger
  *  --mui-enter-delay   extra wait before it starts
+ *  --mui-enter-distance  how far rise travels (default 16px)
+ *  --mui-enter-scale     where pop starts (default 0.8)
+ *  data-enter="view"   wait until it scrolls into view (needs revealOnScroll
+ *                      from "manhart-ui/reveal" once the page has
+ *                      loaded; without JS it plays on load)
  *
- *  Replay it by removing and re-adding the class (or re-mounting). Reduced
- *  motion: durations and the stagger are 0ms, so it just appears.
+ *  Inline elements (a bare <span>, <a>) need display: inline-block to move or
+ *  scale; otherwise they only fade. Replay it by removing and re-adding the
+ *  class (or re-mounting). Reduced motion: durations and the stagger are 0ms,
+ *  so it just appears.
  * =========================================== */
 .mui-enter {
   animation: mui-enter-fade var(--duration-slow) var(--ease-out) both;
   animation-delay: calc(var(--mui-enter-delay, 0ms) + var(--mui-enter-index, 0) * var(--duration-stagger));
+}
+
+/* Scroll reveal: held on its first frame until revealOnScroll marks it
+   entered. Only when JS runs, so without it the entrance plays on load. */
+@media (scripting: enabled) {
+  .mui-enter[data-enter="view"]:not([data-entered]) {
+    animation-play-state: paused;
+  }
 }
 
 .mui-enter--pop {
@@ -80,13 +95,13 @@
 @keyframes mui-enter-pop {
   from {
     opacity: 0;
-    transform: scale(0.8);
+    transform: scale(var(--mui-enter-scale, 0.8));
   }
 }
 
 @keyframes mui-enter-rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(var(--mui-enter-distance, 16px));
   }
 }

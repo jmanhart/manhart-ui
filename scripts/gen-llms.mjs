@@ -109,7 +109,7 @@ function cheatSheet() {
     const lines = [...families.values()].map((f) => `- ${f.join(" · ")}`);
     if (title.startsWith("Motion"))
       lines.push(
-        "- Entrances (classes, CSS only): `mui-enter` fade · `mui-enter mui-enter--pop` spring scale-up · `mui-enter mui-enter--rise` fade up 16px; `--mui-enter-index` staggers a group, `--mui-enter-delay` waits. Runs once on render; re-mount to replay.",
+        "- Entrances (classes, CSS only): `mui-enter` fade · `mui-enter mui-enter--pop` spring scale-up · `mui-enter mui-enter--rise` fade up 16px; `--mui-enter-index` staggers a group, `--mui-enter-delay` waits. `--mui-enter-distance` / `--mui-enter-scale` tune rise / pop. Runs once on render; re-mount to replay. `data-enter=\"view\"` waits until scrolled into view: call `revealOnScroll()` (\"manhart-ui/reveal\", no React) or `useRevealOnScroll()` (\"manhart-ui\"); plays once.",
       );
     out.push(`### ${title.trim()}`, "", ...lines, "");
   }
