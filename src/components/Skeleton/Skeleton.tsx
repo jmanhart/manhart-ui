@@ -33,7 +33,7 @@ export function Skeleton({
   const sizing: CSSProperties = {
     width,
     height,
-    borderRadius: circle ? "50%" : radius,
+    borderRadius: circle ? "var(--radius-full)" : radius,
   };
   return (
     <span className={classes} aria-hidden="true" style={{ ...sizing, ...style }} {...rest} />

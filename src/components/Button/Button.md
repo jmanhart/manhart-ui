@@ -82,7 +82,7 @@ Extends `ButtonHTMLAttributes<HTMLButtonElement>`, so `onClick`, `type`,
 ## Accessibility
 
 - Native `<button>` — full keyboard and screen-reader support for free.
-- `:focus-visible` draws a 2px `--link` outline with a 2px offset.
+- `:focus-visible` draws a `--focus-width` `--link` outline at `--focus-offset` (2px, 2px).
 - **Icon-only buttons** (no `children`) have no accessible name — pass an
   `aria-label`.
 - **Known gap:** `loading` is purely visual; it sets no `aria-busy`. Add

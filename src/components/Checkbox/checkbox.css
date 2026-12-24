@@ -5,7 +5,7 @@
    Box sizes match the Switch knob at each size (16/22/28px). */
 
 .mui-checkbox {
-  --mui-checkbox-size: 1.375rem;
+  --mui-checkbox-size: var(--control-md);
   --mui-checkbox-radius: var(--radius-md);
   display: inline-flex;
   align-items: center;
@@ -18,13 +18,13 @@
 }
 
 .mui-checkbox--small {
-  --mui-checkbox-size: 1rem;
+  --mui-checkbox-size: var(--control-sm);
   --mui-checkbox-radius: var(--radius-sm);
   font-size: 0.8125rem;
 }
 
 .mui-checkbox--large {
-  --mui-checkbox-size: 1.75rem;
+  --mui-checkbox-size: var(--control-lg);
   font-size: 1rem;
 }
 
@@ -103,15 +103,15 @@
 
 /* Keyboard focus ring on the custom box. */
 .mui-checkbox__input:focus-visible + .mui-checkbox__box {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
 }
 
 /* Disabled. */
 .mui-checkbox--disabled {
   cursor: not-allowed;
   color: var(--text-secondary);
-  opacity: 0.6;
+  opacity: var(--opacity-disabled);
 }
 
 .mui-checkbox--disabled .mui-checkbox__box {

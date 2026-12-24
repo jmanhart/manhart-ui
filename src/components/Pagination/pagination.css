@@ -68,8 +68,8 @@
 }
 
 .mui-pagination__item:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
 }
 
 .mui-pagination__item--current {
@@ -82,7 +82,7 @@
 .mui-pagination__item--disabled {
   color: var(--text-tertiary);
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: var(--opacity-disabled);
 }
 
 .mui-pagination__step {

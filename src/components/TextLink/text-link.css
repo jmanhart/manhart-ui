@@ -58,8 +58,8 @@
 }
 
 .mui-text-link:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
   border-radius: var(--radius-sm);
 }
 

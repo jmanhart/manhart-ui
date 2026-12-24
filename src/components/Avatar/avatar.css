@@ -13,7 +13,7 @@
   justify-content: center;
   width: var(--mui-avatar-size);
   height: var(--mui-avatar-size);
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background-color: var(--surface200);
   color: var(--text-secondary);
   font-size: calc(var(--mui-avatar-size) * 0.4);
@@ -89,7 +89,7 @@
   bottom: -1px;
   width: max(8px, calc(var(--mui-avatar-size) * 0.28));
   height: max(8px, calc(var(--mui-avatar-size) * 0.28));
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   box-shadow: 0 0 0 2px var(--mui-avatar-ring);
 }
 
@@ -141,6 +141,6 @@
 }
 
 .mui-avatar--more:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
 }

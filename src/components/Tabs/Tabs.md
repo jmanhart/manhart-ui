@@ -103,7 +103,7 @@ Token-driven — adapts across light/dark/orange/metal. Key tokens:
 | Hover / active tab text | `--text-primary` |
 | Active tab indicator (bottom or left border) | `--link` |
 | Tab padding | `--space-2` / `--space-3` |
-| Focus ring | `2px solid --link`, 2px offset |
+| Focus ring | `--focus-width` solid `--link`, `--focus-offset` |
 
 Change the look by changing tokens — never by overriding `.mui-*` classes.
 

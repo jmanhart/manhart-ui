@@ -30,8 +30,8 @@
 }
 
 .mui-dropdown__trigger:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
 }
 
 .mui-dropdown__caret {
@@ -43,7 +43,7 @@
 .mui-dropdown__menu {
   position: absolute;
   top: calc(100% + var(--space-1));
-  z-index: 100;
+  z-index: var(--z-dropdown);
   min-width: 100%;
   box-sizing: border-box;
   padding: var(--space-1);
@@ -89,13 +89,13 @@
 }
 
 .mui-dropdown__item:disabled {
-  opacity: 0.6;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 
 .mui-dropdown__item:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
 }
 
 .mui-dropdown__check {

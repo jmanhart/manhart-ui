@@ -18,8 +18,8 @@
 }
 
 .mui-lightbox__thumb:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
 }
 
 .mui-lightbox__overlay {
@@ -72,6 +72,6 @@
 }
 
 .mui-lightbox__close:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
+  outline: var(--focus-width) solid #fff;
+  outline-offset: var(--focus-offset);
 }

@@ -39,7 +39,7 @@
 .mui-time-picker__list {
   --mui-time-font: 1rem;
   position: fixed;
-  z-index: 1050; /* with Popover: above Modal, below Toast / Tooltip */
+  z-index: var(--z-popover); /* with Popover: above Modal, below Toast / Tooltip */
   box-sizing: border-box;
   max-height: min(16rem, calc(100vh - 16px));
   overflow-y: auto;
@@ -225,14 +225,14 @@
 .mui-clock__part:focus-visible,
 .mui-clock__period button:focus-visible,
 .mui-clock__phases button:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
 }
 
 .mui-clock__face {
   width: 100%;
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   touch-action: none;
   cursor: pointer;
   user-select: none;
@@ -243,7 +243,7 @@
 }
 
 .mui-clock__face:focus-visible {
-  outline: 2px solid var(--link);
+  outline: var(--focus-width) solid var(--link);
   outline-offset: 3px;
 }
 

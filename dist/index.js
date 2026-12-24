@@ -2306,7 +2306,7 @@ function Skeleton({
   const sizing = {
     width,
     height,
-    borderRadius: circle ? "50%" : radius
+    borderRadius: circle ? "var(--radius-full)" : radius
   };
   return /* @__PURE__ */ jsx58("span", { className: classes, "aria-hidden": "true", style: { ...sizing, ...style }, ...rest });
 }

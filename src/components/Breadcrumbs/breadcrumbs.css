@@ -53,8 +53,8 @@
 .mui-breadcrumbs__back:focus-visible,
 .mui-breadcrumbs__more:focus-visible,
 .mui-breadcrumbs__menu-link:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
 }
 
 .mui-breadcrumbs__text {

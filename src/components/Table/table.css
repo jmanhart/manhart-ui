@@ -14,8 +14,8 @@
 
 /* Focusable (Tab) only while it scrolls. */
 .mui-table-scroll:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
 }
 
 /* The last row's rule would double the frame's bottom border. */
@@ -128,7 +128,7 @@
 }
 
 .mui-table__row--interactive:focus-visible {
-  outline: 2px solid var(--link);
+  outline: var(--focus-width) solid var(--link);
   outline-offset: -2px;
 }
 
@@ -163,8 +163,8 @@
 }
 
 .mui-table__sort:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
 }
 
 .mui-table__sort-icon {

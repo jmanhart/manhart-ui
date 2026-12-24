@@ -19,7 +19,7 @@
   font-size: 0.875rem;
   line-height: 1.5;
   text-decoration: none;
-  border-left: 2px solid transparent;
+  border-left: var(--border-width-thick) solid transparent;
   transition:
     color var(--duration-fast) var(--ease-standard),
     background-color var(--duration-fast) var(--ease-standard),
@@ -38,6 +38,6 @@
 }
 
 .mui-toc__link:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
 }

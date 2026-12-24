@@ -5,7 +5,7 @@
 .mui-drawer__backdrop {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--z-overlay);
   background-color: rgba(0, 0, 0, 0.6);
   animation: mui-drawer-fade-in var(--duration-medium) var(--ease-out) backwards;
 }
@@ -18,7 +18,7 @@
   --mui-drawer-size: var(--drawer-md);
   --mui-drawer-from: translateX(100%);
   position: fixed;
-  z-index: 1000;
+  z-index: var(--z-overlay);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -192,8 +192,8 @@
 }
 
 .mui-drawer__close:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
 }
 
 .mui-drawer__body {

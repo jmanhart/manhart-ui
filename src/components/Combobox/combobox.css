@@ -37,7 +37,7 @@
   min-height: calc(var(--mui-combobox-line) + 2 * var(--mui-combobox-pad-y) + 4px);
   padding: var(--mui-combobox-pad-y) calc(var(--space-7) + var(--space-5)) var(--mui-combobox-pad-y) var(--mui-combobox-pad-x);
   position: relative;
-  border: 2px solid var(--divider);
+  border: var(--border-width-thick) solid var(--divider);
   border-radius: var(--radius-md);
   background-color: var(--surface000);
   color: var(--text-primary);
@@ -68,7 +68,7 @@
   background-color: var(--surface100);
   color: var(--text-secondary);
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: var(--opacity-disabled);
 }
 
 /* Multiple: tags wrap; vertical padding shrinks so one row of tags keeps the field height. */
@@ -141,7 +141,7 @@
 
 .mui-combobox__clear:focus-visible,
 .mui-combobox__tag-remove:focus-visible {
-  outline: 2px solid var(--link);
+  outline: var(--focus-width) solid var(--link);
   outline-offset: 1px;
 }
 
@@ -189,7 +189,7 @@
 /* ---- List (portalled; mirrors Select's menu) ---- */
 .mui-combobox__list {
   position: fixed;
-  z-index: 1050; /* with Popover: above Modal, below Toast / Tooltip */
+  z-index: var(--z-popover); /* with Popover: above Modal, below Toast / Tooltip */
   box-sizing: border-box;
   max-height: min(18rem, calc(100vh - 16px));
   overflow-y: auto;
@@ -245,7 +245,7 @@
 }
 
 .mui-combobox__option[aria-disabled="true"] {
-  opacity: 0.6;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 
@@ -311,7 +311,7 @@
   height: 0.875em;
   border: 2px solid transparent;
   border-top-color: currentColor;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   animation: mui-combobox-spin var(--duration-spin) linear infinite;
 }
 

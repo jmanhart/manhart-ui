@@ -4,7 +4,7 @@
 .mui-app-bar {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: var(--z-sticky);
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -47,8 +47,8 @@
 }
 
 .mui-app-bar__link:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
 }
 
 /* ---- Hamburger / close button ---- */
@@ -65,8 +65,8 @@
 }
 
 .mui-app-bar__burger:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
 }
 
 /* ---- Full-screen overlay menu ---- */

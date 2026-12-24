@@ -84,7 +84,7 @@ Token-driven — adapts across light/dark/orange/metal.
 | Part | Token |
 |---|---|
 | Padding | `--space-2`/`--space-3` (small), `--space-3`/`--space-4` (medium), `--space-4`/`--space-5` (large) |
-| Border (2px) | `--divider` |
+| Border (`--border-width-thick`, 2px) | `--divider` |
 | Radius | `--radius-md` |
 | Background | `--surface000` |
 | Text | `--text-primary` |

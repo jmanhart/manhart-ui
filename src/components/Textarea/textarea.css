@@ -5,7 +5,7 @@
   width: 100%;
   box-sizing: border-box;
   padding: var(--space-3) var(--space-4);
-  border: 2px solid var(--divider);
+  border: var(--border-width-thick) solid var(--divider);
   border-radius: var(--radius-md);
   background-color: var(--surface000);
   color: var(--text-primary);
@@ -52,7 +52,7 @@
   background-color: var(--surface100);
   color: var(--text-secondary);
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: var(--opacity-disabled);
 }
 
 .mui-textarea[readonly] {

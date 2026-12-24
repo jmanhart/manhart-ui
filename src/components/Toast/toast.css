@@ -7,7 +7,7 @@
   --mui-toast-width: 22.5rem;
   position: fixed;
   bottom: calc(var(--mui-toast-inset) + env(safe-area-inset-bottom, 0px));
-  z-index: 1100; /* above Modal (1000) so feedback from a dialog stays visible */
+  z-index: var(--z-toast); /* above Modal (1000) so feedback from a dialog stays visible */
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -63,8 +63,8 @@
 }
 
 .mui-toast:focus-visible {
-  outline: 2px solid var(--text-primary);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--text-primary);
+  outline-offset: var(--focus-offset);
 }
 
 .mui-toast--closing {
@@ -163,7 +163,7 @@
 }
 
 .mui-toast__close:focus-visible {
-  outline: 2px solid var(--text-primary);
+  outline: var(--focus-width) solid var(--text-primary);
   outline-offset: 1px;
 }
 

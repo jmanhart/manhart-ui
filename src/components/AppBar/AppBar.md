@@ -48,7 +48,7 @@ adds `target="_blank" rel="noopener noreferrer"`.
 
 ## Behavior
 
-- Root is `<header>`, `position: sticky; top: 0; z-index: 50`.
+- Root is `<header>`, `position: sticky; top: 0; z-index: var(--z-sticky)` (50).
 - Desktop: brand, then a `<nav>` row of links (pushed left, `margin-right: auto`), then actions.
 - ≤768px: link row hidden; a hamburger button appears after `actions`.
 - Hamburger is rendered only when `links.length > 0`; with no links there is no mobile menu at all.

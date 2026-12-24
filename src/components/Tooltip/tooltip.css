@@ -5,7 +5,7 @@
 .mui-tooltip {
   --mui-tooltip-shift: 4px;
   position: fixed;
-  z-index: 1200; /* above Modal, Lightbox and Toast */
+  z-index: var(--z-tooltip); /* above Modal, Lightbox and Toast */
   display: flex;
   align-items: center;
   gap: var(--space-2);

@@ -115,7 +115,7 @@ Token-driven — adapts across light/dark/orange/metal. Key tokens:
 | Item hover | bg `--surface100`, text `--text-primary` |
 | Active item | bg `--surface200`, text `--text-primary` |
 | Item radius | `--radius-sm` |
-| Focus ring | `2px solid --link`, 2px offset |
+| Focus ring | `--focus-width` solid `--link`, `--focus-offset` |
 | Spacing | `--space-1` … `--space-5` |
 
 Change the look by changing tokens — never by overriding `.mui-*` classes.

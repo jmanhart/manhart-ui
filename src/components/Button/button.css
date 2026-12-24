@@ -17,7 +17,7 @@
 }
 
 .mui-button:disabled {
-  opacity: 0.6;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 
@@ -27,8 +27,8 @@
 }
 
 .mui-button:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
 }
 
 /* ---- Variants ---- */
@@ -48,7 +48,7 @@
 .mui-button--secondary {
   background-color: transparent;
   color: var(--text-primary);
-  border: 2px solid var(--surface300);
+  border: var(--border-width-thick) solid var(--surface300);
 }
 .mui-button--secondary:hover:not(:disabled) {
   background-color: var(--surface100);
@@ -62,7 +62,7 @@
 .mui-button--tertiary {
   background-color: transparent;
   color: var(--text-secondary);
-  border: 2px solid transparent;
+  border: var(--border-width-thick) solid transparent;
 }
 .mui-button--tertiary:hover:not(:disabled) {
   background-color: var(--surface100);
@@ -123,7 +123,7 @@
   height: 1rem;
   border: 2px solid transparent;
   border-top: 2px solid currentColor;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   animation: mui-button-spin var(--duration-spin) linear infinite;
 }
 @keyframes mui-button-spin {

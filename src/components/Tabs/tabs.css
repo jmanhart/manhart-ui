@@ -13,7 +13,7 @@
   padding: var(--space-2) var(--space-3);
   background: none;
   border: none;
-  border-bottom: 2px solid transparent;
+  border-bottom: var(--border-width-thick) solid transparent;
   margin-bottom: calc(var(--border-width) * -1);
   font-family: inherit;
   font-weight: 500;
@@ -33,13 +33,13 @@
 }
 
 .mui-tabs__tab:disabled {
-  opacity: 0.6;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 
 .mui-tabs__tab:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--link);
+  outline-offset: var(--focus-offset);
 }
 
 /* ---- Vertical ---- */
@@ -54,7 +54,7 @@
   margin-bottom: 0;
   margin-left: calc(var(--border-width) * -1);
   border-bottom: none;
-  border-left: 2px solid transparent;
+  border-left: var(--border-width-thick) solid transparent;
   text-align: left;
 }
 
