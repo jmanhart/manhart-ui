@@ -755,6 +755,13 @@ html.theme-transitioning *::after {
   filter: var(--theme-glow-icon);
 }
 
+/* ---- Selection ---- phosphor block, black text: the brightest thing on screen. */
+:where(.nvg-theme, [data-theme=nvg]) ::selection {
+  background: var(--text-primary);
+  color: var(--accent-text);
+  text-shadow: none;
+}
+
 /* ---- Tube ---- the page only: a vignette, grain over everything, and a
    power-on / power-off overlay. Fixed, click-through, above all layers. */
 html[data-theme=nvg] body::before,
