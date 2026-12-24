@@ -328,14 +328,26 @@ Every token that exists, with its base (light) value; themes override colours. U
 
 ### Radius, borders, shadows
 
-- `--radius-sm` 4px · `--radius-md` 8px · `--radius-lg` 12px · `--radius-pill` 999px
-- `--border-width` 1px
+- `--radius-sm` 4px · `--radius-md` 8px · `--radius-lg` 12px · `--radius-pill` 999px · `--radius-full` 50%
+- `--border-width` 1px · `--border-width-thick` 2px
+- `--focus-width` 2px · `--focus-offset` 2px
 - `--shadow-100` 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03) · `--shadow-200` 0 2px 6px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05) · `--shadow-300` 0 6px 16px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06)
 
 ### Sizing
 
 - `--icon-sm` 12px · `--icon-md` 16px · `--icon-lg` 24px
+- `--control-sm` 1rem · `--control-md` 1.375rem · `--control-lg` 1.75rem
 - `--container-sm` 640px · `--container-md` 820px · `--container-lg` 1024px · `--container-wide` 1200px
+- `--drawer-sm` 260px · `--drawer-md` 448px · `--drawer-lg` 640px
+- Breakpoints (not tokens: CSS variables don't work inside `@media`): `40rem` (640px) · `48rem` (768px) · `64rem` (1024px), as `max-width` queries.
+
+### Elevation (z-index)
+
+- `--z-sticky` 50 · `--z-dropdown` 100 · `--z-overlay` 1000 · `--z-popover` 1050 · `--z-toast` 1100 · `--z-tooltip` 1200
+
+### State
+
+- `--opacity-disabled` 0.6
 
 ### Motion (durations drop to 0ms under prefers-reduced-motion)
 
@@ -350,7 +362,6 @@ Every token that exists, with its base (light) value; themes override colours. U
 ### Other
 
 - `--measure` 60ch
-- `--drawer-sm` 260px · `--drawer-md` 448px · `--drawer-lg` 640px
 - `--timeline-card-bg` var(--surface000)
 - `--toast-bg` var(--surface000)
 - `--tooltip-bg` var(--surface000)
@@ -1731,7 +1742,7 @@ spread on the `<span>`. `style` is merged after the sizing styles, so it wins.
 | `width` | `number \| string` | — | Inline `width` (numbers = px). Unset → fills the line (it's `display: block`). |
 | `height` | `number \| string` | `1em` | Inline `height`. Unset → `1em`, one text line at the current font size. |
 | `radius` | `number \| string` | — | Inline `border-radius`; else `--radius-sm`. Ignored when `circle`. |
-| `circle` | `boolean` | `false` | `border-radius: 50%`. Give equal `width`/`height`. |
+| `circle` | `boolean` | `false` | `border-radius: var(--radius-full)` (50%). Give equal `width`/`height`. |
 | `className` | `string` | `""` | Appended to `mui-skeleton`. |
 
 Example:

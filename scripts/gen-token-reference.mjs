@@ -41,8 +41,10 @@ const GROUPS = [
   ["Utility palette (theme-agnostic)", /^--(orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone|brown)\d/],
   ["Typography", /^--(font|h\d|p-|label|body|list)/],
   ["Spacing", /^--space-/],
-  ["Radius, borders, shadows", /^--(radius|border|shadow)/],
-  ["Sizing", /^--(icon|container)/],
+  ["Radius, borders, shadows", /^--(radius|border|shadow|focus)/],
+  ["Sizing", /^--(icon|control|container|drawer)/],
+  ["Elevation (z-index)", /^--z-/],
+  ["State", /^--opacity-/],
   ["Motion (durations drop to 0ms under prefers-reduced-motion)", /^--(duration|ease)-/],
   ["Scrollbar", /^--sb-/],
 ];

@@ -1,0 +1,13 @@
+/* ===========================================
+ *  ELEVATION TOKENS
+ *  Stacking order (z-index) for everything that floats. Shadows are colours,
+ *  so they live per theme (--shadow-100…300, --card-shadow).
+ * =========================================== */
+:root {
+  --z-sticky: 50;     /* sticky headers: AppBar */
+  --z-dropdown: 100;  /* in-page menus: Dropdown, Select */
+  --z-overlay: 1000;  /* Modal, Drawer and their backdrops */
+  --z-popover: 1050;  /* Popover and field lists: above a Modal so they work inside one */
+  --z-toast: 1100;    /* Toasts: feedback from a dialog stays visible */
+  --z-tooltip: 1200;  /* Tooltips: above everything */
+}

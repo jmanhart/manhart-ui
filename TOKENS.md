@@ -196,7 +196,11 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--radius-md` | `8px` |  |  |  |
 | `--radius-lg` | `12px` |  |  |  |
 | `--radius-pill` | `999px` |  |  |  |
+| `--radius-full` | `50%` |  |  |  |
 | `--border-width` | `1px` |  |  |  |
+| `--border-width-thick` | `2px` |  |  |  |
+| `--focus-width` | `2px` |  |  |  |
+| `--focus-offset` | `2px` |  |  |  |
 | `--shadow-100` | `0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03)` | `0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.3)` | `0 1px 3px rgba(204, 68, 0, 0.2), 0 1px 1px rgba(204, 68, 0, 0.15)` | `0 1px 3px rgba(255, 0, 0, 0.2), 0 1px 1px rgba(255, 0, 0, 0.15)` |
 | `--shadow-200` | `0 2px 6px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05)` | `0 3px 8px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4)` | `0 3px 8px rgba(204, 68, 0, 0.3), 0 1px 3px rgba(204, 68, 0, 0.2)` | `0 3px 8px rgba(255, 0, 0, 0.35), 0 1px 3px rgba(255, 0, 0, 0.25)` |
 | `--shadow-300` | `0 6px 16px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06)` | `0 6px 18px rgba(0, 0, 0, 0.65), 0 2px 5px rgba(0, 0, 0, 0.45)` | `0 6px 16px rgba(204, 68, 0, 0.45), 0 2px 5px rgba(204, 68, 0, 0.25)` | `0 6px 16px rgba(255, 0, 0, 0.5), 0 2px 5px rgba(255, 0, 0, 0.3)` |
@@ -208,10 +212,33 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--icon-sm` | `12px` |  |  |  |
 | `--icon-md` | `16px` |  |  |  |
 | `--icon-lg` | `24px` |  |  |  |
+| `--control-sm` | `1rem` |  |  |  |
+| `--control-md` | `1.375rem` |  |  |  |
+| `--control-lg` | `1.75rem` |  |  |  |
 | `--container-sm` | `640px` |  |  |  |
 | `--container-md` | `820px` |  |  |  |
 | `--container-lg` | `1024px` |  |  |  |
 | `--container-wide` | `1200px` |  |  |  |
+| `--drawer-sm` | `260px` |  |  |  |
+| `--drawer-md` | `448px` |  |  |  |
+| `--drawer-lg` | `640px` |  |  |  |
+
+## Elevation (z-index)
+
+| Token | light (base) | dark | orange | metal |
+|---|---|---|---|---|
+| `--z-sticky` | `50` |  |  |  |
+| `--z-dropdown` | `100` |  |  |  |
+| `--z-overlay` | `1000` |  |  |  |
+| `--z-popover` | `1050` |  |  |  |
+| `--z-toast` | `1100` |  |  |  |
+| `--z-tooltip` | `1200` |  |  |  |
+
+## State
+
+| Token | light (base) | dark | orange | metal |
+|---|---|---|---|---|
+| `--opacity-disabled` | `0.6` |  |  |  |
 
 ## Motion (durations drop to 0ms under prefers-reduced-motion)
 
@@ -242,9 +269,6 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | Token | light (base) | dark | orange | metal |
 |---|---|---|---|---|
 | `--measure` | `60ch` |  |  |  |
-| `--drawer-sm` | `260px` |  |  |  |
-| `--drawer-md` | `448px` |  |  |  |
-| `--drawer-lg` | `640px` |  |  |  |
 | `--timeline-card-bg` | `var(--surface000)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` |
 | `--toast-bg` | `var(--surface000)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` |
 | `--tooltip-bg` | `var(--surface000)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` |

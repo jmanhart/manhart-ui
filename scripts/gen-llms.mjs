@@ -111,6 +111,10 @@ function cheatSheet() {
       lines.push(
         "- Entrances (classes, CSS only): `mui-enter` fade · `mui-enter mui-enter--pop` spring scale-up · `mui-enter mui-enter--rise` fade up 16px; `--mui-enter-index` staggers a group, `--mui-enter-delay` waits. `--mui-enter-distance` / `--mui-enter-scale` tune rise / pop. Runs once on render; re-mount to replay. `data-enter=\"view\"` waits until scrolled into view: call `revealOnScroll()` (\"manhart-ui/reveal\", no React) or `useRevealOnScroll()` (\"manhart-ui\"); plays once.",
       );
+    if (title.startsWith("Sizing"))
+      lines.push(
+        "- Breakpoints (not tokens: CSS variables don't work inside `@media`): `40rem` (640px) · `48rem` (768px) · `64rem` (1024px), as `max-width` queries.",
+      );
     out.push(`### ${title.trim()}`, "", ...lines, "");
   }
   return out.join("\n").trim();
