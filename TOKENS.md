@@ -206,6 +206,7 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 
 | Token | light (base) | dark | orange | metal |
 |---|---|---|---|---|
+| `--measure` | `60ch` |  |  |  |
 | `--drawer-sm` | `260px` |  |  |  |
 | `--drawer-md` | `448px` |  |  |  |
 | `--drawer-lg` | `640px` |  |  |  |

@@ -76,6 +76,7 @@ Extends `HTMLAttributes<HTMLElement>` (`id`, `className`, `style`…).
 | Indent / item gap | `--list-indent` (1.5em) / `--list-item-gap` (0.5em) |
 | Marker colour | `--list-marker-color` (optional; falls back to `--text-tertiary`) |
 | Item text | inherits colour; `--p-size`, `--body-line-height` |
+| Line length | `--measure` (60ch; set kit-wide in `tokens.css` on `p`, `dd`, `blockquote` and plain list items; `none` lifts it) |
 | Blockquote | `--divider` rule, `--text-secondary`, `--space-4` |
 | Rule | `--divider`, `--border-width`, `--space-6` |
 

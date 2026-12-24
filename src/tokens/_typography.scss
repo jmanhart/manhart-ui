@@ -52,4 +52,20 @@
   --list-marker-ordered: decimal;
   --list-indent: 1.5em;
   --list-item-gap: 0.5em;
+
+  /* Reading measure: the longest a line of running text gets. In ch, so it
+     scales with the text's own font size — bigger type, same ~75 characters.
+     Override per page, section or element; `none` lifts it. */
+  --measure: 60ch;
+}
+
+/* Running text never runs wider than the measure, whatever the column.
+   List items only in plain lists: a classed li is a component's row (Timeline,
+   a menu) and keeps its full width. :where() keeps it at zero specificity and
+   the `base` layer sits under all unlayered CSS (and Tailwind's utilities), so
+   any class wins over it. */
+@layer base {
+  :where(p, dd, blockquote, :is(ul, ol):not([class]) > li:not([class])) {
+    max-inline-size: var(--measure);
+  }
 }

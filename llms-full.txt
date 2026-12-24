@@ -343,6 +343,7 @@ Every token that exists, with its base (light) value; themes override colours. U
 
 ### Other
 
+- `--measure` 60ch
 - `--drawer-sm` 260px · `--drawer-md` 448px · `--drawer-lg` 640px
 - `--timeline-card-bg` var(--surface000)
 - `--toast-bg` var(--surface000)
