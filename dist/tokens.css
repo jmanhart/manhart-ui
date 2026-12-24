@@ -761,6 +761,48 @@ html[data-theme=nvg] :is(h1, h2, h3, h4) {
   color: #d2fff0;
 }
 
+/* ---- Jitter ---- every few seconds a heading or control twitches: a quick
+   sideways jump with a ghost image, then a dim flicker. Siblings run on
+   different cycles and offsets so it reads as random. Body copy never moves. */
+:where(html[data-theme=nvg]) :where(h1, h2, h3, h4, button, [role=tab]) {
+  animation: nvg-jitter 7s steps(1) infinite;
+}
+
+:where(html[data-theme=nvg]) :where(h1, h2, h3, h4, button, [role=tab]):nth-child(2n) {
+  animation-duration: 9.1s;
+  animation-delay: -3.1s;
+}
+
+:where(html[data-theme=nvg]) :where(h1, h2, h3, h4, button, [role=tab]):nth-child(3n) {
+  animation-duration: 11.9s;
+  animation-delay: -5.3s;
+}
+
+:where(html[data-theme=nvg]) :where(h1, h2, h3, h4, button, [role=tab]):nth-child(5n) {
+  animation-duration: 13.3s;
+  animation-delay: -1.7s;
+}
+
+@keyframes nvg-jitter {
+  96% {
+    transform: translate(1.5px, 0);
+    text-shadow: var(--theme-glow-text), -3px 0 rgba(143, 245, 210, 0.45);
+  }
+  96.6% {
+    transform: translate(-0.9px, 0.45px);
+    text-shadow: var(--theme-glow-text), 3px 0 rgba(143, 245, 210, 0.35);
+  }
+  97.2% {
+    transform: none;
+    text-shadow: var(--theme-glow-text);
+  }
+  98.4% {
+    opacity: 0.8;
+  }
+  98.8% {
+    opacity: 1;
+  }
+}
 /* ---- Selection ---- phosphor block, black text: the brightest thing on screen. */
 :where(.nvg-theme, [data-theme=nvg]) ::selection {
   background: var(--text-primary);
@@ -889,7 +931,8 @@ html[data-theme=nvg][data-theme-exit]::before {
     display: none;
   }
   html[data-theme=nvg] body::before,
-  html[data-theme=nvg] body::after {
+  html[data-theme=nvg] body::after,
+  html[data-theme=nvg] :is(h1, h2, h3, h4, button, [role=tab]) {
     animation: none;
   }
 }

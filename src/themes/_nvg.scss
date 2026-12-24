@@ -8,6 +8,9 @@
 
 $phosphor: 143, 245, 210; // --text-primary as rgb, for glows
 $bloom: #c8fff0;
+// Jitter: how far a glitch jumps, and the base cycle it repeats on.
+$jitter: 1.5px;
+$jitter-cycle: 7s;
 
 .nvg-theme,
 [data-theme="nvg"] {
@@ -115,6 +118,49 @@ $bloom: #c8fff0;
    tube. Page-level selector so it wins over component heading colours. */
 html[data-theme="nvg"] :is(h1, h2, h3, h4) {
   color: #d2fff0;
+}
+
+/* ---- Jitter ---- every few seconds a heading or control twitches: a quick
+   sideways jump with a ghost image, then a dim flicker. Siblings run on
+   different cycles and offsets so it reads as random. Body copy never moves. */
+:where(html[data-theme="nvg"]) :where(h1, h2, h3, h4, button, [role="tab"]) {
+  animation: nvg-jitter $jitter-cycle steps(1) infinite;
+}
+
+:where(html[data-theme="nvg"]) :where(h1, h2, h3, h4, button, [role="tab"]):nth-child(2n) {
+  animation-duration: $jitter-cycle * 1.3;
+  animation-delay: -3.1s;
+}
+
+:where(html[data-theme="nvg"]) :where(h1, h2, h3, h4, button, [role="tab"]):nth-child(3n) {
+  animation-duration: $jitter-cycle * 1.7;
+  animation-delay: -5.3s;
+}
+
+:where(html[data-theme="nvg"]) :where(h1, h2, h3, h4, button, [role="tab"]):nth-child(5n) {
+  animation-duration: $jitter-cycle * 1.9;
+  animation-delay: -1.7s;
+}
+
+@keyframes nvg-jitter {
+  96% {
+    transform: translate($jitter, 0);
+    text-shadow: var(--theme-glow-text), (-$jitter * 2) 0 rgba(#8ff5d2, 0.45);
+  }
+  96.6% {
+    transform: translate(-$jitter * 0.6, $jitter * 0.3);
+    text-shadow: var(--theme-glow-text), ($jitter * 2) 0 rgba(#8ff5d2, 0.35);
+  }
+  97.2% {
+    transform: none;
+    text-shadow: var(--theme-glow-text);
+  }
+  98.4% {
+    opacity: 0.8;
+  }
+  98.8% {
+    opacity: 1;
+  }
 }
 
 /* ---- Selection ---- phosphor block, black text: the brightest thing on screen. */
@@ -257,7 +303,8 @@ html[data-theme="nvg"][data-theme-exit]::before {
   }
 
   html[data-theme="nvg"] body::before,
-  html[data-theme="nvg"] body::after {
+  html[data-theme="nvg"] body::after,
+  html[data-theme="nvg"] :is(h1, h2, h3, h4, button, [role="tab"]) {
     animation: none;
   }
 }
