@@ -133,6 +133,8 @@ html.theme-transitioning *::after {
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0); /* leaving: gentle start, quick exit */
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* moving between two places */
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* light spring: overshoots ~5%, settles */
+  /* Entrances: the gap between items when a group comes in one after another */
+  --duration-stagger: 40ms;
 }
 
 /* Reduced motion: every token-driven transition becomes instant. Loops can't
@@ -145,6 +147,55 @@ html.theme-transitioning *::after {
     --duration-medium: 0ms;
     --duration-slow: 0ms;
     --duration-spin: 2.4s;
+    --duration-stagger: 0ms;
+  }
+}
+/* ===========================================
+ *  ENTRANCES
+ *  Put on anything that should come in once when it appears (on load or
+ *  mount). CSS only: works in Astro, React, plain HTML.
+ *
+ *    <h1 class="mui-enter mui-enter--pop">…</h1>
+ *    <li class="mui-enter mui-enter--rise" style="--mui-enter-index: 2">…</li>
+ *
+ *  .mui-enter          fade
+ *  .mui-enter--pop     scale up from 0.92 on the spring: a little overshoot
+ *  .mui-enter--rise    fade up 8px on ease-out
+ *  --mui-enter-index   position in a group: waits index × --duration-stagger
+ *  --mui-enter-delay   extra wait before it starts
+ *
+ *  Replay it by removing and re-adding the class (or re-mounting). Reduced
+ *  motion: durations and the stagger are 0ms, so it just appears.
+ * =========================================== */
+.mui-enter {
+  animation: mui-enter-fade var(--duration-slow) var(--ease-out) both;
+  animation-delay: calc(var(--mui-enter-delay, 0ms) + var(--mui-enter-index, 0) * var(--duration-stagger));
+}
+
+.mui-enter--pop {
+  animation-name: mui-enter-pop;
+  animation-timing-function: var(--ease-spring);
+}
+
+.mui-enter--rise {
+  animation-name: mui-enter-rise;
+}
+
+@keyframes mui-enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes mui-enter-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+@keyframes mui-enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 /* ===========================================

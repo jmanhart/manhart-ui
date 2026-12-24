@@ -106,7 +106,12 @@ function cheatSheet() {
       families.get(family).push(`\`${name}\` ${value.trim() || THEME_ONLY}`);
     }
     if (!families.size) continue;
-    out.push(`### ${title.trim()}`, "", ...[...families.values()].map((f) => `- ${f.join(" · ")}`), "");
+    const lines = [...families.values()].map((f) => `- ${f.join(" · ")}`);
+    if (title.startsWith("Motion"))
+      lines.push(
+        "- Entrances (classes, CSS only): `mui-enter` fade · `mui-enter mui-enter--pop` spring scale-up · `mui-enter mui-enter--rise` fade up 8px; `--mui-enter-index` staggers a group, `--mui-enter-delay` waits. Runs once on render; re-mount to replay.",
+      );
+    out.push(`### ${title.trim()}`, "", ...lines, "");
   }
   return out.join("\n").trim();
 }

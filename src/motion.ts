@@ -14,6 +14,8 @@ const duration = {
   spin: 0.8,
   /** 1.5s — one sweep of a skeleton shimmer (loop). */
   shimmer: 1.5,
+  /** 40ms — gap between items entering one after another (`staggerChildren`). */
+  stagger: 0.04,
 } as const;
 
 const ease = {
