@@ -787,7 +787,7 @@ html[data-theme=nvg]::before {
 html[data-theme=nvg] body::before {
   /* Just under menus, above the grain, so the black edge stays black. */
   z-index: calc(var(--z-dropdown) - 1);
-  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px), radial-gradient(ellipse farthest-corner at 50% 50%, transparent 83%, rgba(0, 0, 0, 0.55) 92%, rgba(0, 0, 0, 0.92) 96%, #000000 97%);
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px), radial-gradient(ellipse farthest-corner at 50% 50%, transparent 78%, rgba(0, 0, 0, 0.35) 89%, rgba(0, 0, 0, 0.65) 96%, rgba(0, 0, 0, 0.8) 100%);
   animation: nvg-flicker 4s steps(1) infinite;
 }
 
