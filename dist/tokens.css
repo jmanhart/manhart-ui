@@ -772,7 +772,7 @@ html[data-theme=nvg]::before {
 html[data-theme=nvg] body::before {
   /* Above the grain, so the black edge stays black. */
   z-index: 2147483001;
-  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px), radial-gradient(ellipse farthest-corner at 50% 50%, transparent 35%, rgba(0, 0, 0, 0.6) 66%, rgba(0, 0, 0, 0.92) 82%, #000000 85%);
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px), radial-gradient(ellipse farthest-corner at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.55) 76%, rgba(0, 0, 0, 0.92) 89%, #000000 92%);
   animation: nvg-flicker 4s steps(1) infinite;
 }
 
