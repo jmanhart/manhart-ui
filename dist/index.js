@@ -225,10 +225,45 @@ var MANHART_THEMES = [
 ];
 var DEFAULT_THEME = "dark";
 var THEME_STORAGE_KEY = "manhart-theme";
+var pendingExit;
+function exitDuration(root) {
+  if (typeof getComputedStyle !== "function") return 0;
+  if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches) return 0;
+  const value = getComputedStyle(root).getPropertyValue("--theme-exit-duration").trim();
+  const ms = parseFloat(value);
+  if (!ms) return 0;
+  return value.endsWith("ms") ? ms : ms * 1e3;
+}
 function applyTheme(name, options = {}) {
   if (typeof document === "undefined") return name;
   const { storageKey = THEME_STORAGE_KEY, persist = true, transition = true } = options;
   const root = document.documentElement;
+  if (persist) {
+    try {
+      localStorage.setItem(storageKey, name);
+    } catch {
+    }
+  }
+  if (pendingExit !== void 0) {
+    window.clearTimeout(pendingExit);
+    pendingExit = void 0;
+    root.removeAttribute("data-theme-exit");
+  } else if (transition && root.getAttribute("data-theme") !== name) {
+    const exit = exitDuration(root);
+    if (exit > 0) {
+      root.setAttribute("data-theme-exit", "");
+      pendingExit = window.setTimeout(() => {
+        pendingExit = void 0;
+        root.removeAttribute("data-theme-exit");
+        swap(root, name, transition);
+      }, exit);
+      return name;
+    }
+  }
+  swap(root, name, transition);
+  return name;
+}
+function swap(root, name, transition) {
   if (transition) root.classList.add("theme-transitioning");
   root.setAttribute("data-theme", name);
   if (transition) {
@@ -239,13 +274,6 @@ function applyTheme(name, options = {}) {
       root.classList.remove("theme-transitioning");
     }
   }
-  if (persist) {
-    try {
-      localStorage.setItem(storageKey, name);
-    } catch {
-    }
-  }
-  return name;
 }
 function getStoredTheme(storageKey = THEME_STORAGE_KEY) {
   if (typeof localStorage === "undefined") return null;

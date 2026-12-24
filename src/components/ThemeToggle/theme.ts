@@ -34,10 +34,27 @@ export interface ApplyThemeOptions {
   transition?: boolean;
 }
 
+// A theme exit in progress: the timer that will swap to the next theme.
+let pendingExit: number | undefined;
+
+/** The current theme's `--theme-exit-duration`, in ms (0 when none or reduced motion). */
+function exitDuration(root: HTMLElement): number {
+  if (typeof getComputedStyle !== "function") return 0;
+  if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches) return 0;
+  const value = getComputedStyle(root).getPropertyValue("--theme-exit-duration").trim();
+  const ms = parseFloat(value);
+  if (!ms) return 0;
+  return value.endsWith("ms") ? ms : ms * 1000;
+}
+
 /**
  * Apply a theme by setting `data-theme` on <html>, momentarily adding the
  * `theme-transitioning` class so colours snap instead of animating. No-op on
  * the server. Returns the applied theme name.
+ *
+ * A theme that sets `--theme-exit-duration` (NVG) gets `data-theme-exit` on
+ * <html> for that long first, so its CSS can play a power-off, then the swap
+ * happens. Calling again during an exit finishes it at once.
  */
 export function applyTheme(name: string, options: ApplyThemeOptions = {}): string {
   if (typeof document === "undefined") return name;
@@ -46,6 +63,36 @@ export function applyTheme(name: string, options: ApplyThemeOptions = {}): strin
     options;
   const root = document.documentElement;
 
+  if (persist) {
+    try {
+      localStorage.setItem(storageKey, name);
+    } catch {
+      /* storage unavailable (private mode, blocked) — ignore */
+    }
+  }
+
+  if (pendingExit !== undefined) {
+    window.clearTimeout(pendingExit);
+    pendingExit = undefined;
+    root.removeAttribute("data-theme-exit");
+  } else if (transition && root.getAttribute("data-theme") !== name) {
+    const exit = exitDuration(root);
+    if (exit > 0) {
+      root.setAttribute("data-theme-exit", "");
+      pendingExit = window.setTimeout(() => {
+        pendingExit = undefined;
+        root.removeAttribute("data-theme-exit");
+        swap(root, name, transition);
+      }, exit);
+      return name;
+    }
+  }
+
+  swap(root, name, transition);
+  return name;
+}
+
+function swap(root: HTMLElement, name: string, transition: boolean) {
   if (transition) root.classList.add("theme-transitioning");
   root.setAttribute("data-theme", name);
   if (transition) {
@@ -58,16 +105,6 @@ export function applyTheme(name: string, options: ApplyThemeOptions = {}): strin
       root.classList.remove("theme-transitioning");
     }
   }
-
-  if (persist) {
-    try {
-      localStorage.setItem(storageKey, name);
-    } catch {
-      /* storage unavailable (private mode, blocked) — ignore */
-    }
-  }
-
-  return name;
 }
 
 /** Read the persisted theme, or null if none/unavailable. */

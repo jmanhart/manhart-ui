@@ -4,6 +4,16 @@
  *  scrollbar vars (--sb-*) so adding a theme stays one file.
  * =========================================== */
 
+:root {
+  /* Glow a theme casts on headings, links, controls and icons (never body
+     copy). none in every theme but NVG. */
+  --theme-glow-text: none;
+  --theme-glow-icon: none;
+  /* How long a theme plays its exit before applyTheme() swaps to the next.
+     0ms (instant) in every theme but NVG. */
+  --theme-exit-duration: 0ms;
+}
+
 /* Instant theme switch: apps add .theme-transitioning to <html> around the
    class swap so colors snap instead of animating. */
 html.theme-transitioning,

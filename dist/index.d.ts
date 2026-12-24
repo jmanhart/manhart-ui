@@ -166,6 +166,10 @@ interface ApplyThemeOptions {
  * Apply a theme by setting `data-theme` on <html>, momentarily adding the
  * `theme-transitioning` class so colours snap instead of animating. No-op on
  * the server. Returns the applied theme name.
+ *
+ * A theme that sets `--theme-exit-duration` (NVG) gets `data-theme-exit` on
+ * <html> for that long first, so its CSS can play a power-off, then the swap
+ * happens. Calling again during an exit finishes it at once.
  */
 declare function applyTheme(name: string, options?: ApplyThemeOptions): string;
 /** Read the persisted theme, or null if none/unavailable. */

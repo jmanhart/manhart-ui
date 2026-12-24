@@ -363,6 +363,7 @@ Every token that exists, with its base (light) value; themes override colours. U
 ### Other
 
 - `--measure` 60ch
+- `--theme-glow-text` none · `--theme-glow-icon` none · `--theme-exit-duration` 0ms
 - `--timeline-card-bg` var(--surface000)
 - `--toast-bg` var(--surface000)
 - `--tooltip-bg` var(--surface000)

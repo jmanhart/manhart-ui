@@ -10,23 +10,23 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 
 | Token | light (base) | dark | orange | metal | nvg |
 |---|---|---|---|---|---|
-| `--media-filter` | `none` | `grayscale(100%) contrast(1.1)` | `sepia(0.5) saturate(3) hue-rotate(350deg) brightness(1.1)` | `grayscale(100%) contrast(1.3) brightness(0.9)` | `grayscale(100%) sepia(100%) hue-rotate(55deg) saturate(3) brightness(0.85) contrast(1.2)` |
-| `--surface000` | `#ffffff` | `#0b0b0b` | `#ff6b35` | `#000000` | `#010801` |
-| `--surface100` | `#f6f6f6` | `#171717` | `#ff7a4a` | `#1a0000` | `#041404` |
-| `--surface200` | `#eeeeee` | `#221b28` | `#ff8a5f` | `#2d0000` | `#082108` |
-| `--surface300` | `#e9e8e8` | `#29232f` | `#ff9a74` | `#3d0000` | `#0c2e0c` |
-| `--surface400` | `#c4c4c4` | `#4e3f58` | `#ffaa89` | `#5c0000` | `#154515` |
-| `--surface500` | `#acacac` | `#929292` | `#8f2900` | `#8b0000` | `#2d7a2d` |
-| `--text-primary` | `#222222` | `#ededed` | `#ffffff` | `#ff0000` | `#7dff5c` |
-| `--text-secondary` | `#4c4c4c` | `#b3b3b3` | `#ffffff` | `#cc0000` | `#5ad63f` |
-| `--text-tertiary` | `#7c7c7c` | `#747474` | `#ffffff` | `#990000` | `#3d9c2b` |
-| `--inverse` | `#000000` | `#ffffff` | `#ffffff` | `#ffffff` | `#e4ffd9` |
-| `--divider` | `#d1d1d1` | `#444444` | `#cc4400` | `#4d0000` | `#1c4a1c` |
-| `--link` | `#444444` | `#d1d1d1` | `#aa3300` | `#ff3333` | `#a6ff8f` |
-| `--link-hover` | `#000000` | `#ffffff` | `#aa3300` | `#ff6666` | `#d4ffc7` |
-| `--card-text` | `#222222` | `#f3f3f3` | `#ffffff` | `#ff0000` | `#7dff5c` |
-| `--card-shadow` | `0 0 1px rgba(0, 0, 0, 0.04)` | `0 2px 8px rgba(255, 255, 255, 0.12)` | `0 2px 8px rgba(204, 68, 0, 0.3)` | `0 2px 8px rgba(255, 0, 0, 0.3)` | `0 2px 8px rgba(125, 255, 92, 0.18)` |
-| `--card-shadow-hover` | `0 4px 16px rgba(0, 0, 0, 0.08)` | `0 4px 16px rgba(255, 255, 255, 0.22)` | `0 4px 16px rgba(204, 68, 0, 0.4)` | `0 4px 16px rgba(255, 0, 0, 0.5)` | `0 4px 16px rgba(125, 255, 92, 0.32)` |
+| `--media-filter` | `none` | `grayscale(100%) contrast(1.1)` | `sepia(0.5) saturate(3) hue-rotate(350deg) brightness(1.1)` | `grayscale(100%) contrast(1.3) brightness(0.9)` | `grayscale(100%) sepia(100%) hue-rotate(118deg) saturate(1.8) brightness(0.85) contrast(1.15)` |
+| `--surface000` | `#ffffff` | `#0b0b0b` | `#ff6b35` | `#000000` | `#020e0b` |
+| `--surface100` | `#f6f6f6` | `#171717` | `#ff7a4a` | `#1a0000` | `#051a15` |
+| `--surface200` | `#eeeeee` | `#221b28` | `#ff8a5f` | `#2d0000` | `#09261f` |
+| `--surface300` | `#e9e8e8` | `#29232f` | `#ff9a74` | `#3d0000` | `#0e352b` |
+| `--surface400` | `#c4c4c4` | `#4e3f58` | `#ffaa89` | `#5c0000` | `#174d40` |
+| `--surface500` | `#acacac` | `#929292` | `#8f2900` | `#8b0000` | `#2c7a66` |
+| `--text-primary` | `#222222` | `#ededed` | `#ffffff` | `#ff0000` | `#8ff5d2` |
+| `--text-secondary` | `#4c4c4c` | `#b3b3b3` | `#ffffff` | `#cc0000` | `#62cfae` |
+| `--text-tertiary` | `#7c7c7c` | `#747474` | `#ffffff` | `#990000` | `#3f9a80` |
+| `--inverse` | `#000000` | `#ffffff` | `#ffffff` | `#ffffff` | `#e6fff6` |
+| `--divider` | `#d1d1d1` | `#444444` | `#cc4400` | `#4d0000` | `#1b4a3e` |
+| `--link` | `#444444` | `#d1d1d1` | `#aa3300` | `#ff3333` | `#b4ffe6` |
+| `--link-hover` | `#000000` | `#ffffff` | `#aa3300` | `#ff6666` | `#e0fff4` |
+| `--card-text` | `#222222` | `#f3f3f3` | `#ffffff` | `#ff0000` | `#8ff5d2` |
+| `--card-shadow` | `0 0 1px rgba(0, 0, 0, 0.04)` | `0 2px 8px rgba(255, 255, 255, 0.12)` | `0 2px 8px rgba(204, 68, 0, 0.3)` | `0 2px 8px rgba(255, 0, 0, 0.3)` | `0 2px 8px rgba(143, 245, 210, 0.16)` |
+| `--card-shadow-hover` | `0 4px 16px rgba(0, 0, 0, 0.08)` | `0 4px 16px rgba(255, 255, 255, 0.22)` | `0 4px 16px rgba(204, 68, 0, 0.4)` | `0 4px 16px rgba(255, 0, 0, 0.5)` | `0 4px 16px rgba(143, 245, 210, 0.3)` |
 | `--knob-surface` | `initial` | `var(--surface400)` |  | `var(--surface400)` | `var(--surface400)` |
 | `--knob-track` | `initial` | `var(--surface300)` |  | `var(--surface300)` | `var(--surface300)` |
 | `--knob-shadow` | `initial` | `0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45)` |  | `0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45)` | `0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45)` |
@@ -52,33 +52,33 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--astro-code-token-inserted` | `var(--code-inserted)` |  |  |  |  |
 | `--astro-code-token-deleted` | `var(--code-deleted)` |  |  |  |  |
 | `--astro-code-token-changed` | `var(--code-changed)` |  |  |  |  |
-| `--code-bg` | `#f6f8fa` | `#24292e` | `#2b0c00` | `#0d0000` | `#000600` |
-| `--code-fg` | `#24292e` | `#e1e4e8` | `#ffe0cc` | `#ff6666` | `#7dff5c` |
-| `--code-border` | `transparent` | `transparent` | `transparent` | `#8b0000` | `#154515` |
-| `--code-comment` | `#6a737d` | `#6a737d` | `#b3663d` | `#8a2020` | `#3d7a2d` |
-| `--code-keyword` | `#d73a49` | `#f97583` | `#ffb37a` | `#ff1a1a` | `#c8ffb8` |
-| `--code-string` | `#032f62` | `#9ecbff` | `#ffd9b3` | `#ff9999` | `#a6ff8f` |
-| `--code-string-expression` | `#032f62` | `#85e89d` | `#ffd9b3` | `#ff9999` | `#a6ff8f` |
-| `--code-constant` | `#005cc5` | `#79b8ff` | `#ffaa70` | `#ff3b3b` | `#d4ffc7` |
-| `--code-function` | `#6f42c1` | `#b392f0` | `#ff9a5f` | `#ff5252` | `#b4ff9e` |
-| `--code-parameter` | `#24292e` | `#e1e4e8` | `#ffccaa` | `#d96666` | `#6ad94e` |
-| `--code-punctuation` | `#24292e` | `#e1e4e8` | `#ff8a5f` | `#cc4444` | `#4fb33a` |
-| `--code-link` | `#032f62` | `#9ecbff` | `#ffb37a` | `#ff8080` | `#a6ff8f` |
-| `--code-inserted` | `#22863a` | `#85e89d` | `#ffcc99` | `#ff8080` | `#a6ff8f` |
-| `--code-deleted` | `#b31d28` | `#fdaeb7` | `#cc4400` | `#990000` | `#3d7a2d` |
-| `--code-changed` | `#e36209` | `#ffab70` | `#ff9a5f` | `#ff5252` | `#c8ffb8` |
+| `--code-bg` | `#f6f8fa` | `#24292e` | `#2b0c00` | `#0d0000` | `#010907` |
+| `--code-fg` | `#24292e` | `#e1e4e8` | `#ffe0cc` | `#ff6666` | `#8ff5d2` |
+| `--code-border` | `transparent` | `transparent` | `transparent` | `#8b0000` | `#174d40` |
+| `--code-comment` | `#6a737d` | `#6a737d` | `#b3663d` | `#8a2020` | `#3f7a68` |
+| `--code-keyword` | `#d73a49` | `#f97583` | `#ffb37a` | `#ff1a1a` | `#d6fff1` |
+| `--code-string` | `#032f62` | `#9ecbff` | `#ffd9b3` | `#ff9999` | `#b4ffe6` |
+| `--code-string-expression` | `#032f62` | `#85e89d` | `#ffd9b3` | `#ff9999` | `#b4ffe6` |
+| `--code-constant` | `#005cc5` | `#79b8ff` | `#ffaa70` | `#ff3b3b` | `#e0fff4` |
+| `--code-function` | `#6f42c1` | `#b392f0` | `#ff9a5f` | `#ff5252` | `#c2ffea` |
+| `--code-parameter` | `#24292e` | `#e1e4e8` | `#ffccaa` | `#d96666` | `#72dcb9` |
+| `--code-punctuation` | `#24292e` | `#e1e4e8` | `#ff8a5f` | `#cc4444` | `#55b396` |
+| `--code-link` | `#032f62` | `#9ecbff` | `#ffb37a` | `#ff8080` | `#b4ffe6` |
+| `--code-inserted` | `#22863a` | `#85e89d` | `#ffcc99` | `#ff8080` | `#b4ffe6` |
+| `--code-deleted` | `#b31d28` | `#fdaeb7` | `#cc4400` | `#990000` | `#3f7a68` |
+| `--code-changed` | `#e36209` | `#ffab70` | `#ff9a5f` | `#ff5252` | `#d6fff1` |
 
 ## Accent & status
 
 | Token | light (base) | dark | orange | metal | nvg |
 |---|---|---|---|---|---|
-| `--red100` | `#c60202` | `#c60202` | `#c60202` | `#ff0000` | `#c8ffb8` |
-| `--red200` | `#ff8484` | `#ff8484` | `#ff8484` | `#ff3333` | `#a6ff8f` |
-| `--red300` | `#ffb3b3` | `#ffb3b3` | `#ffb3b3` | `#ff6666` | `#d4ffc7` |
+| `--red100` | `#c60202` | `#c60202` | `#c60202` | `#ff0000` | `#d6fff1` |
+| `--red200` | `#ff8484` | `#ff8484` | `#ff8484` | `#ff3333` | `#b4ffe6` |
+| `--red300` | `#ffb3b3` | `#ffb3b3` | `#ffb3b3` | `#ff6666` | `#e0fff4` |
 | `--success` | `var(--green100)` | `var(--green200)` | `#0b5d2a` | `var(--text-primary)` | `var(--text-primary)` |
 | `--warning` | `var(--amber100)` | `var(--amber200)` | `#6b3d00` | `var(--text-primary)` | `var(--text-primary)` |
 | `--accent` | `var(--orange100)` |  | `var(--inverse)` | `var(--red100)` | `var(--text-primary)` |
-| `--accent-text` | `#ffffff` |  | `var(--surface000)` | `#000000` | `#000000` |
+| `--accent-text` | `#ffffff` |  | `var(--surface000)` | `#000000` | `#021410` |
 
 ## Utility palette (theme-agnostic)
 
@@ -201,9 +201,9 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--border-width-thick` | `2px` |  |  |  |  |
 | `--focus-width` | `2px` |  |  |  |  |
 | `--focus-offset` | `2px` |  |  |  |  |
-| `--shadow-100` | `0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03)` | `0 1px 3px rgba(255, 255, 255, 0.07), 0 1px 1px rgba(255, 255, 255, 0.05)` | `0 1px 3px rgba(204, 68, 0, 0.2), 0 1px 1px rgba(204, 68, 0, 0.15)` | `0 1px 3px rgba(255, 0, 0, 0.2), 0 1px 1px rgba(255, 0, 0, 0.15)` | `0 1px 3px rgba(125, 255, 92, 0.12), 0 1px 1px rgba(125, 255, 92, 0.09)` |
-| `--shadow-200` | `0 2px 6px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05)` | `0 3px 8px rgba(255, 255, 255, 0.14), 0 1px 3px rgba(255, 255, 255, 0.1)` | `0 3px 8px rgba(204, 68, 0, 0.3), 0 1px 3px rgba(204, 68, 0, 0.2)` | `0 3px 8px rgba(255, 0, 0, 0.35), 0 1px 3px rgba(255, 0, 0, 0.25)` | `0 3px 8px rgba(125, 255, 92, 0.21), 0 1px 3px rgba(125, 255, 92, 0.15)` |
-| `--shadow-300` | `0 6px 16px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06)` | `0 6px 16px rgba(255, 255, 255, 0.22), 0 2px 5px rgba(255, 255, 255, 0.12)` | `0 6px 16px rgba(204, 68, 0, 0.45), 0 2px 5px rgba(204, 68, 0, 0.25)` | `0 6px 16px rgba(255, 0, 0, 0.5), 0 2px 5px rgba(255, 0, 0, 0.3)` | `0 6px 16px rgba(125, 255, 92, 0.3), 0 2px 5px rgba(125, 255, 92, 0.18)` |
+| `--shadow-100` | `0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03)` | `0 1px 3px rgba(255, 255, 255, 0.07), 0 1px 1px rgba(255, 255, 255, 0.05)` | `0 1px 3px rgba(204, 68, 0, 0.2), 0 1px 1px rgba(204, 68, 0, 0.15)` | `0 1px 3px rgba(255, 0, 0, 0.2), 0 1px 1px rgba(255, 0, 0, 0.15)` | `0 1px 3px rgba(143, 245, 210, 0.12), 0 1px 1px rgba(143, 245, 210, 0.09)` |
+| `--shadow-200` | `0 2px 6px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05)` | `0 3px 8px rgba(255, 255, 255, 0.14), 0 1px 3px rgba(255, 255, 255, 0.1)` | `0 3px 8px rgba(204, 68, 0, 0.3), 0 1px 3px rgba(204, 68, 0, 0.2)` | `0 3px 8px rgba(255, 0, 0, 0.35), 0 1px 3px rgba(255, 0, 0, 0.25)` | `0 3px 8px rgba(143, 245, 210, 0.2), 0 1px 3px rgba(143, 245, 210, 0.14)` |
+| `--shadow-300` | `0 6px 16px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06)` | `0 6px 16px rgba(255, 255, 255, 0.22), 0 2px 5px rgba(255, 255, 255, 0.12)` | `0 6px 16px rgba(204, 68, 0, 0.45), 0 2px 5px rgba(204, 68, 0, 0.25)` | `0 6px 16px rgba(255, 0, 0, 0.5), 0 2px 5px rgba(255, 0, 0, 0.3)` | `0 6px 16px rgba(143, 245, 210, 0.28), 0 2px 5px rgba(143, 245, 210, 0.16)` |
 
 ## Sizing
 
@@ -260,15 +260,18 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 
 | Token | light (base) | dark | orange | metal | nvg |
 |---|---|---|---|---|---|
-| `--sb-track` | `#f6f6f6` | `#171717` | `#ff8a5f` | `#1a0000` | `#041404` |
-| `--sb-thumb` | `#c4c4c4` | `#4e3f58` | `#aa3300` | `#5c0000` | `#154515` |
-| `--sb-hover` | `#444444` | `#d1d1d1` | `#8f2900` | `#ff3333` | `#7dff5c` |
+| `--sb-track` | `#f6f6f6` | `#171717` | `#ff8a5f` | `#1a0000` | `#051a15` |
+| `--sb-thumb` | `#c4c4c4` | `#4e3f58` | `#aa3300` | `#5c0000` | `#174d40` |
+| `--sb-hover` | `#444444` | `#d1d1d1` | `#8f2900` | `#ff3333` | `#8ff5d2` |
 
 ## Other
 
 | Token | light (base) | dark | orange | metal | nvg |
 |---|---|---|---|---|---|
 | `--measure` | `60ch` |  |  |  |  |
+| `--theme-glow-text` | `none` |  |  |  | `0 0 4px rgba(143, 245, 210, 0.55), 0 0 12px rgba(143, 245, 210, 0.25)` |
+| `--theme-glow-icon` | `none` |  |  |  | `drop-shadow(0 0 3px rgba(143, 245, 210, 0.6))` |
+| `--theme-exit-duration` | `0ms` |  |  |  | `450ms` |
 | `--timeline-card-bg` | `var(--surface000)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` |
 | `--toast-bg` | `var(--surface000)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` |
 | `--tooltip-bg` | `var(--surface000)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` | `var(--surface200)` |

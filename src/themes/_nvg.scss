@@ -1,35 +1,42 @@
 /* ===========================================
  *  NVG THEME  (.nvg-theme / data-theme="nvg")  — preview
- *  Night vision: a single green phosphor on black, like metal is a single red.
- *  Every colour is a step of one hue; status colours fold into it, so meaning
- *  rides on icons and words, not colour.
+ *  Night vision: one teal-green phosphor, like metal is one red. Every colour
+ *  is a step of that hue; status folds into it, so meaning rides on icons and
+ *  words. Headings, links, controls and icons glow (body copy doesn't), the
+ *  page sits under grain and a tube vignette, and the theme powers on and off.
  * =========================================== */
+
+$phosphor: 143, 245, 210; // --text-primary as rgb, for glows
+$bloom: #c8fff0;
+
 .nvg-theme,
 [data-theme="nvg"] {
-  /* Media reads through the tube: monochrome, pushed to phosphor green. */
-  --media-filter: grayscale(100%) sepia(100%) hue-rotate(55deg) saturate(3) brightness(0.85) contrast(1.2);
+  /* Media reads through the tube: monochrome, pushed to the phosphor. */
+  --media-filter: grayscale(100%) sepia(100%) hue-rotate(118deg) saturate(1.8) brightness(0.85) contrast(1.15);
 
   --accent: var(--text-primary);
-  --accent-text: #000000;
+  --accent-text: #021410;
 
-  --surface000: #010801;
-  --surface100: #041404;
-  --surface200: #082108;
-  --surface300: #0c2e0c;
-  --surface400: #154515;
-  --surface500: #2d7a2d;
+  /* Deep teal-black up to a lit mid-green: more range than a flat black, so
+     raised surfaces read as brighter phosphor, not grey. */
+  --surface000: #020e0b;
+  --surface100: #051a15;
+  --surface200: #09261f;
+  --surface300: #0e352b;
+  --surface400: #174d40;
+  --surface500: #2c7a66;
 
-  --text-primary: #7dff5c;
-  --text-secondary: #5ad63f;
-  --text-tertiary: #3d9c2b;
+  --text-primary: #8ff5d2;
+  --text-secondary: #62cfae;
+  --text-tertiary: #3f9a80;
 
-  --inverse: #e4ffd9;
-  --divider: #1c4a1c;
-  --link: #a6ff8f;
-  --link-hover: #d4ffc7;
+  --inverse: #e6fff6;
+  --divider: #1b4a3e;
+  --link: #b4ffe6;
+  --link-hover: #e0fff4;
 
-  --card-text: #7dff5c;
-  --card-shadow: 0 2px 8px rgba(125, 255, 92, 0.18);
+  --card-text: #8ff5d2;
+  --card-shadow: 0 2px 8px rgba(#{$phosphor}, 0.16);
   --timeline-card-bg: var(--surface200); /* Timeline card: page white in light, raised elsewhere */
   --toast-bg: var(--surface200); /* Toast surface: page white in light, raised elsewhere */
   --tooltip-bg: var(--surface200); /* Tooltip surface: page white in light, raised elsewhere */
@@ -41,12 +48,19 @@
   --avatar-4: var(--text-primary);
   --avatar-5: var(--text-primary);
   --avatar-6: var(--text-primary);
-  --card-shadow-hover: 0 4px 16px rgba(125, 255, 92, 0.32);
+  --card-shadow-hover: 0 4px 16px rgba(#{$phosphor}, 0.3);
 
-  /* Shadows glow phosphor green: a black shadow vanishes on a black page. */
-  --shadow-100: 0 1px 3px rgba(125, 255, 92, 0.12), 0 1px 1px rgba(125, 255, 92, 0.09);
-  --shadow-200: 0 3px 8px rgba(125, 255, 92, 0.21), 0 1px 3px rgba(125, 255, 92, 0.15);
-  --shadow-300: 0 6px 16px rgba(125, 255, 92, 0.3), 0 2px 5px rgba(125, 255, 92, 0.18);
+  /* Shadows glow phosphor: a black shadow vanishes on a black page. */
+  --shadow-100: 0 1px 3px rgba(#{$phosphor}, 0.12), 0 1px 1px rgba(#{$phosphor}, 0.09);
+  --shadow-200: 0 3px 8px rgba(#{$phosphor}, 0.2), 0 1px 3px rgba(#{$phosphor}, 0.14);
+  --shadow-300: 0 6px 16px rgba(#{$phosphor}, 0.28), 0 2px 5px rgba(#{$phosphor}, 0.16);
+
+  /* Glow on everything but body copy (applied below). */
+  --theme-glow-text: 0 0 4px rgba(#{$phosphor}, 0.55), 0 0 12px rgba(#{$phosphor}, 0.25);
+  --theme-glow-icon: drop-shadow(0 0 3px rgba(#{$phosphor}, 0.6));
+
+  /* Power-off plays this long before the next theme takes over. */
+  --theme-exit-duration: 450ms;
 
   /* Switch / Slider: raised knob lighter than its track, so it stands out on a dark page. */
   --knob-surface: var(--surface400);
@@ -58,30 +72,153 @@
   --scroll-shade: rgba(0, 0, 0, 0.45);
 
   /* Status folds into the phosphor: errors burn brightest. */
-  --red100: #c8ffb8;
-  --red200: #a6ff8f;
-  --red300: #d4ffc7;
+  --red100: #d6fff1;
+  --red200: #b4ffe6;
+  --red300: #e0fff4;
   --success: var(--text-primary);
   --warning: var(--text-primary);
 
-  --sb-track: #041404;
-  --sb-thumb: #154515;
-  --sb-hover: #7dff5c;
+  --sb-track: #051a15;
+  --sb-thumb: #174d40;
+  --sb-hover: #8ff5d2;
 
   /* Code blocks — phosphor on black */
-  --code-bg: #000600;
-  --code-fg: #7dff5c;
-  --code-border: #154515;
-  --code-comment: #3d7a2d;
-  --code-keyword: #c8ffb8;
-  --code-string: #a6ff8f;
-  --code-string-expression: #a6ff8f;
-  --code-constant: #d4ffc7;
-  --code-function: #b4ff9e;
-  --code-parameter: #6ad94e;
-  --code-punctuation: #4fb33a;
-  --code-link: #a6ff8f;
-  --code-inserted: #a6ff8f;
-  --code-deleted: #3d7a2d;
-  --code-changed: #c8ffb8;
+  --code-bg: #010907;
+  --code-fg: #8ff5d2;
+  --code-border: #174d40;
+  --code-comment: #3f7a68;
+  --code-keyword: #d6fff1;
+  --code-string: #b4ffe6;
+  --code-string-expression: #b4ffe6;
+  --code-constant: #e0fff4;
+  --code-function: #c2ffea;
+  --code-parameter: #72dcb9;
+  --code-punctuation: #55b396;
+  --code-link: #b4ffe6;
+  --code-inserted: #b4ffe6;
+  --code-deleted: #3f7a68;
+  --code-changed: #d6fff1;
+}
+
+/* ---- Glow ---- zero specificity, so any app rule wins. Body copy (p, li)
+   stays flat; links inside it glow. */
+:where(.nvg-theme, [data-theme="nvg"])
+  :where(h1, h2, h3, h4, h5, h6, a, button, label, th, [role="tab"], [role="option"], .mui-pill) {
+  text-shadow: var(--theme-glow-text);
+}
+
+:where(.nvg-theme, [data-theme="nvg"]) :where(svg) {
+  filter: var(--theme-glow-icon);
+}
+
+/* ---- Tube ---- the page only: a vignette, grain over everything, and a
+   power-on / power-off overlay. Fixed, click-through, above all layers. */
+html[data-theme="nvg"] body::before,
+html[data-theme="nvg"] body::after,
+html[data-theme="nvg"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+}
+
+/* Vignette: the round edge of the tube darkens the corners. */
+html[data-theme="nvg"] body::before {
+  background: radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* Grain: phosphor-tinted noise, re-rolled a few times a second. */
+html[data-theme="nvg"] body::after {
+  inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.56 0 0 0 0 0.96 0 0 0 0 0.82 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.09;
+  animation:
+    nvg-grain 0.5s steps(5) infinite,
+    nvg-grain-in 1.2s ease-out both;
+}
+
+/* Power on: dark, a bloom as the tube lights, a flicker, then clear. */
+html[data-theme="nvg"]::before {
+  background: #000000;
+  opacity: 0;
+  animation: nvg-power-on 1.1s ease-out both;
+}
+
+/* Power off: a last bloom, then black, before the next theme swaps in. */
+html[data-theme="nvg"][data-theme-exit]::before {
+  animation: nvg-power-off var(--theme-exit-duration) ease-in both;
+}
+
+@keyframes nvg-power-on {
+  0%,
+  14% {
+    opacity: 1;
+    background: #000000;
+  }
+  24% {
+    opacity: 0.55;
+    background: $bloom;
+  }
+  32% {
+    opacity: 0.7;
+    background: #000000;
+  }
+  42% {
+    opacity: 0.25;
+    background: $bloom;
+  }
+  100% {
+    opacity: 0;
+    background: #000000;
+  }
+}
+
+@keyframes nvg-power-off {
+  0% {
+    opacity: 0;
+    background: $bloom;
+  }
+  25% {
+    opacity: 0.4;
+    background: $bloom;
+  }
+  100% {
+    opacity: 1;
+    background: #000000;
+  }
+}
+
+@keyframes nvg-grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-7%, 4%);
+  }
+  40% {
+    transform: translate(5%, -6%);
+  }
+  60% {
+    transform: translate(-3%, 8%);
+  }
+  80% {
+    transform: translate(8%, 2%);
+  }
+}
+
+@keyframes nvg-grain-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="nvg"]::before {
+    display: none;
+  }
+
+  html[data-theme="nvg"] body::after {
+    animation: none;
+  }
 }
