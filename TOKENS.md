@@ -142,8 +142,8 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 |---|---|---|---|---|---|
 | `--font-sans` | `"Work Sans", sans-serif` |  |  |  |  |
 | `--font-mono` | `ui-monospace, "SFMono-Regular", Menlo, monospace` |  |  |  |  |
-| `--font-heading` | `var(--font-sans)` |  |  | `"Pirata One", cursive` |  |
-| `--font-display` | `"Space Grotesk", var(--font-sans)` |  |  | `var(--font-heading)` |  |
+| `--font-heading` | `var(--font-sans)` |  |  | `"Pirata One", cursive` | `"Chakra Petch", var(--font-sans)` |
+| `--font-display` | `"Space Grotesk", var(--font-sans)` |  |  | `var(--font-heading)` | `var(--font-heading)` |
 | `--h1-size` | `2.5rem` |  |  | `3.5rem` |  |
 | `--h1-weight` | `400` |  | `500` | `600` |  |
 | `--h2-size` | `2rem` |  |  | `2.5rem` |  |

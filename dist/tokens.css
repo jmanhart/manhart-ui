@@ -671,6 +671,10 @@ html.theme-transitioning *::after {
 [data-theme=nvg] {
   /* Media reads through the tube: monochrome, pushed to the phosphor. */
   --media-filter: grayscale(100%) sepia(100%) hue-rotate(118deg) saturate(1.8) brightness(0.85) contrast(1.15);
+  /* Type: Chakra Petch headings, Share Tech Mono labels (apps load both
+     webfonts, as they do Pirata One for Metal). */
+  --font-heading: "Chakra Petch", var(--font-sans);
+  --font-display: var(--font-heading);
   --accent: var(--text-primary);
   --accent-text: #021410;
   /* Deep teal-black up to a lit mid-green: more range than a flat black, so
@@ -759,6 +763,12 @@ html.theme-transitioning *::after {
    tube. Page-level selector so it wins over component heading colours. */
 html[data-theme=nvg] :is(h1, h2, h3, h4) {
   color: #d2fff0;
+  font-family: var(--font-heading);
+}
+
+/* Small labels, meta and readouts read like an instrument panel. */
+html[data-theme=nvg] :is(h5, h6, th, label, small, time, .mui-pill, .mui-label) {
+  font-family: "Share Tech Mono", var(--font-mono);
 }
 
 /* ---- Jitter ---- every few seconds a heading or control twitches: a quick
