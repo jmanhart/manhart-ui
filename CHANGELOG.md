@@ -6,6 +6,40 @@ features (and carry any breaking change, listed under **Breaking**), and
 **patch** releases are fixes and visual or docs tweaks. Each version links to
 its GitHub Release.
 
+## [0.64.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.64.0) — 2026-12-24
+
+### Added
+
+- **metal:** dagger cursor, horns over clickable things ([3f07830](https://github.com/jmanhart/manhart-ui/commit/3f07830))
+- **nvg:** Chakra Petch headings, Share Tech Mono labels ([5b23fab](https://github.com/jmanhart/manhart-ui/commit/5b23fab))
+- **nvg:** every image and video seen through the tube (--media-filter) ([27e0afc](https://github.com/jmanhart/manhart-ui/commit/27e0afc))
+- **nvg:** crosshair cursor; a ring locks on over clickable things ([5861b21](https://github.com/jmanhart/manhart-ui/commit/5861b21))
+- **nvg:** random-feeling jitter on headings and controls ([e80df31](https://github.com/jmanhart/manhart-ui/commit/e80df31))
+- **nvg:** teal phosphor, glow, grain, vignette and power on/off ([3daf31d](https://github.com/jmanhart/manhart-ui/commit/3daf31d))
+- **themes:** NVG, a night-vision preview theme ([fa3ba1b](https://github.com/jmanhart/manhart-ui/commit/fa3ba1b))
+
+### Changed
+
+- **metal:** horns by default, dagger over clickable things ([4e1bcab](https://github.com/jmanhart/manhart-ui/commit/4e1bcab))
+- **llms:** NVG in the theme list, its fonts in Setup and the next/font recipe ([328de14](https://github.com/jmanhart/manhart-ui/commit/328de14))
+- **nvg:** drop the vignette; keep scanlines, flicker and grain ([6156c66](https://github.com/jmanhart/manhart-ui/commit/6156c66))
+- **nvg:** vignette smaller, sharper and darker at the very corners ([9db7afb](https://github.com/jmanhart/manhart-ui/commit/9db7afb))
+- **nvg:** softer vignette, blended into the corners ([b0f4633](https://github.com/jmanhart/manhart-ui/commit/b0f4633))
+- **nvg:** H1–H4 burn brighter than body text ([b017424](https://github.com/jmanhart/manhart-ui/commit/b017424))
+- **nvg:** grain, scanlines and vignette behind the content, not over it ([7226432](https://github.com/jmanhart/manhart-ui/commit/7226432))
+- **nvg:** high-contrast text selection, phosphor block with dark text ([e2f0409](https://github.com/jmanhart/manhart-ui/commit/e2f0409))
+- **nvg:** vignette band cut by two thirds ([83a0263](https://github.com/jmanhart/manhart-ui/commit/83a0263))
+- **nvg:** smaller vignette, black held to the corners ([adba3f2](https://github.com/jmanhart/manhart-ui/commit/adba3f2))
+- **nvg:** hard black edge on the vignette, drawn above the grain ([0c82402](https://github.com/jmanhart/manhart-ui/commit/0c82402))
+- **nvg:** bigger, heavier grain; CRT scanlines and a faint flicker ([6f938d3](https://github.com/jmanhart/manhart-ui/commit/6f938d3))
+- **nvg:** more grain, steeper centre-to-edge falloff ([7d2d003](https://github.com/jmanhart/manhart-ui/commit/7d2d003))
+- **nvg:** heavier grain, darker tube vignette in the corners ([6974fb8](https://github.com/jmanhart/manhart-ui/commit/6974fb8))
+
+### Fixed
+
+- **nvg:** tube over the page but under menus, drawers, modals and toasts ([87479b1](https://github.com/jmanhart/manhart-ui/commit/87479b1))
+
+
 ## [0.63.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.63.0) — 2026-12-24
 
 ### Added
@@ -63,6 +97,7 @@ its GitHub Release.
 - **themes:** data-theme="light" re-themes a subtree inside another theme ([2b6cdbd](https://github.com/jmanhart/manhart-ui/commit/2b6cdbd))
 
 
+
 ## [0.62.1](https://github.com/jmanhart/manhart-ui/releases/tag/v0.62.1) — 2026-12-20
 
 ### Changed
@@ -76,6 +111,7 @@ its GitHub Release.
 - **button:** loading label keeps the accessible name ([62dc3c6](https://github.com/jmanhart/manhart-ui/commit/62dc3c6))
 - **app-bar:** render actions only once while the menu is open ([db2685a](https://github.com/jmanhart/manhart-ui/commit/db2685a))
 - **list:** limit hover styles to link rows ([a69bc93](https://github.com/jmanhart/manhart-ui/commit/a69bc93))
+
 
 
 
@@ -102,6 +138,7 @@ its GitHub Release.
 
 
 
+
 ## [0.61.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.61.0) — 2026-12-20
 
 ### Added
@@ -117,6 +154,7 @@ its GitHub Release.
 
 
 
+
 ## [0.60.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.60.0) — 2026-12-20
 
 ### Added
@@ -127,6 +165,7 @@ its GitHub Release.
 
 - **breadcrumbs:** spec ([1ba99f0](https://github.com/jmanhart/manhart-ui/commit/1ba99f0))
 - mark Tooltip, Popover, Drawer, Pagination and Combobox stable ([f544399](https://github.com/jmanhart/manhart-ui/commit/f544399))
+
 
 
 
@@ -149,6 +188,7 @@ its GitHub Release.
 
 
 
+
 ## [0.58.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.58.0) — 2026-12-20
 
 ### Added
@@ -158,6 +198,7 @@ its GitHub Release.
 ### Changed
 
 - **pagination:** spec ([2c79f3f](https://github.com/jmanhart/manhart-ui/commit/2c79f3f))
+
 
 
 
@@ -185,6 +226,7 @@ its GitHub Release.
 
 
 
+
 ## [0.56.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.56.0) — 2026-12-20
 
 ### Added
@@ -196,6 +238,7 @@ its GitHub Release.
 
 - **popover:** spec ([a2d0cba](https://github.com/jmanhart/manhart-ui/commit/a2d0cba))
 - **tooltip:** move placement into a shared src/lib/anchor ([04942d8](https://github.com/jmanhart/manhart-ui/commit/04942d8))
+
 
 
 
@@ -230,6 +273,7 @@ its GitHub Release.
 
 
 
+
 ## [0.54.1](https://github.com/jmanhart/manhart-ui/releases/tag/v0.54.1) — 2026-12-20
 
 ### Changed
@@ -239,6 +283,7 @@ its GitHub Release.
 ### Fixed
 
 - **toast:** one store on globalThis, so toast() reaches the mounted Toaster after a hot reload or with two copies of manhart-ui ([561a84e](https://github.com/jmanhart/manhart-ui/commit/561a84e))
+
 
 
 
@@ -275,6 +320,7 @@ its GitHub Release.
 
 
 
+
 ## [0.53.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.53.0) — 2026-12-20
 
 ### Added
@@ -286,6 +332,7 @@ its GitHub Release.
 
 - **toast:** spec ([59f90a4](https://github.com/jmanhart/manhart-ui/commit/59f90a4))
 - **alert:** status glyphs move to a shared internal ToneIcon (used by Alert and Toast) ([2faa78e](https://github.com/jmanhart/manhart-ui/commit/2faa78e))
+
 
 
 
@@ -333,6 +380,7 @@ its GitHub Release.
 
 
 
+
 ## [0.51.1](https://github.com/jmanhart/manhart-ui/releases/tag/v0.51.1) — 2026-12-19
 
 Softer Sidebar scroll shades.
@@ -340,6 +388,7 @@ Softer Sidebar scroll shades.
 ### Fixed
 
 - **Sidebar:** softer scroll shades, a header divider, and more space between the dividers and nav items ([c53e4c5](https://github.com/jmanhart/manhart-ui/commit/c53e4c5))
+
 
 
 
@@ -377,6 +426,7 @@ Sidebar scroll shades.
 
 
 
+
 ## [0.50.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.50.0) — 2026-12-19
 
 TableOfContents restyled.
@@ -384,6 +434,7 @@ TableOfContents restyled.
 ### Changed
 
 - **TableOfContents:** matches vertical Tabs — continuous rail with an accent bar on the active link ([66de178](https://github.com/jmanhart/manhart-ui/commit/66de178))
+
 
 
 
@@ -421,6 +472,7 @@ Spring easing.
 
 
 
+
 ## [0.48.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.48.0) — 2026-12-19
 
 Prose.
@@ -443,6 +495,7 @@ Prose.
 
 
 
+
 ## [0.47.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.47.0) — 2026-12-19
 
 Badge renamed to Pill.
@@ -450,6 +503,7 @@ Badge renamed to Pill.
 ### Breaking
 
 - **Pill:** `Badge` is renamed `Pill` to match manhart.io — component, types and `mui-pill` classes. No alias: replace `Badge` imports with `Pill` ([2c25fac](https://github.com/jmanhart/manhart-ui/commit/2c25fac))
+
 
 
 
@@ -492,6 +546,7 @@ Motion tokens.
 
 
 
+
 ## [0.45.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.45.0) — 2026-12-19
 
 Knob contrast in dark and metal.
@@ -514,6 +569,7 @@ Knob contrast in dark and metal.
 
 
 
+
 ## [0.44.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.44.0) — 2026-12-19
 
 Slider.
@@ -521,6 +577,7 @@ Slider.
 ### Added
 
 - **Slider:** single-value slider with a Switch-style knob, themed track and fill, drag / click / keyboard, three sizes and FormGroup wiring ([78958a6](https://github.com/jmanhart/manhart-ui/commit/78958a6), [719055a](https://github.com/jmanhart/manhart-ui/commit/719055a))
+
 
 
 
@@ -562,6 +619,7 @@ Scrolling Modal; Select flips up.
 
 
 
+
 ## [0.42.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.42.0) — 2026-12-19
 
 Modal focus management.
@@ -573,6 +631,7 @@ Modal focus management.
 ### Fixed
 
 - **Switch:** white tick when on in the orange theme ([adfaef9](https://github.com/jmanhart/manhart-ui/commit/adfaef9))
+
 
 
 
@@ -626,6 +685,7 @@ Table polish and accessibility fixes.
 
 
 
+
 ## [0.40.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.40.0) — 2026-12-17
 
 Table and llms.txt.
@@ -654,6 +714,7 @@ Table and llms.txt.
 
 
 
+
 ## [0.39.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.39.0) — 2026-12-17
 
 Alert, success colour, full spec coverage.
@@ -664,6 +725,7 @@ Alert, success colour, full spec coverage.
 - **Tokens:** `--success` status colour per theme ([7179b11](https://github.com/jmanhart/manhart-ui/commit/7179b11))
 - **TOKENS.md:** generated reference of every token in every theme, shipped with the package ([9777959](https://github.com/jmanhart/manhart-ui/commit/9777959))
 - **Docs:** specs and prompts for every remaining component ([25a4894](https://github.com/jmanhart/manhart-ui/commit/25a4894), [e646ec8](https://github.com/jmanhart/manhart-ui/commit/e646ec8), [2c3582c](https://github.com/jmanhart/manhart-ui/commit/2c3582c))
+
 
 
 
@@ -718,6 +780,7 @@ Form controls overhaul.
 
 
 
+
 ## [0.37.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.37.0) — 2026-12-17
 
 New toggle look.
@@ -744,6 +807,7 @@ New toggle look.
 
 
 
+
 ## [0.36.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.36.0) — 2026-12-17
 
 Accent Button.
@@ -751,6 +815,7 @@ Accent Button.
 ### Added
 
 - **Button:** `accent` variant; `--accent` and `--font-display` tokens ([ecf5d37](https://github.com/jmanhart/manhart-ui/commit/ecf5d37))
+
 
 
 
@@ -789,11 +854,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.34.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.34.0) — 2026-11-30
 
 ### Added
 
 - **SegmentedControl:** `fullWidth` option ([9eefbd6](https://github.com/jmanhart/manhart-ui/commit/9eefbd6))
+
 
 
 
@@ -829,11 +896,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.32.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.32.0) — 2026-11-29
 
 ### Changed
 
 - **Sidebar:** edge-to-edge footer divider; nav scrolls to it ([67a3857](https://github.com/jmanhart/manhart-ui/commit/67a3857))
+
 
 
 
@@ -869,11 +938,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.30.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.30.0) — 2026-11-29
 
 ### Changed
 
 - **SearchBar:** spec assumes the kit is installed ([2defefe](https://github.com/jmanhart/manhart-ui/commit/2defefe))
+
 
 
 
@@ -909,11 +980,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.28.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.28.0) — 2026-11-29
 
 ### Added
 
 - **List:** `List` and `ListRow` ruled row lists, from manhart.io ([f97fd8a](https://github.com/jmanhart/manhart-ui/commit/f97fd8a))
+
 
 
 
@@ -951,11 +1024,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.26.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.26.0) — 2026-11-29
 
 ### Added
 
 - **SearchBar:** ported 1:1 from manhart.io ([5e29fb7](https://github.com/jmanhart/manhart-ui/commit/5e29fb7))
+
 
 
 
@@ -991,11 +1066,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.24.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.24.0) — 2026-11-29
 
 ### Fixed
 
 - **TextLink:** underline animates up on hover ([5fdfb89](https://github.com/jmanhart/manhart-ui/commit/5fdfb89))
+
 
 
 
@@ -1031,11 +1108,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.22.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.22.0) — 2026-11-29
 
 ### Changed
 
 - **TextLink:** animated underline matching manhart.io ([968f293](https://github.com/jmanhart/manhart-ui/commit/968f293))
+
 
 
 
@@ -1071,11 +1150,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.21.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.21.0) — 2026-11-29
 
 ### Added
 
 - **CopyField, CopyButton, MaskedIcon** ([3a118ba](https://github.com/jmanhart/manhart-ui/commit/3a118ba))
+
 
 
 
@@ -1111,11 +1192,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.19.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.19.0) — 2026-11-29
 
 ### Added
 
 - **Skeleton, Media, Lightbox** ([f352c07](https://github.com/jmanhart/manhart-ui/commit/f352c07))
+
 
 
 
@@ -1151,11 +1234,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.17.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.17.0) — 2026-11-29
 
 ### Added
 
 - **TableOfContents, ContentLayout**, ThemeToggle icons and AppBar parity, ported from manhart.io ([9504ae5](https://github.com/jmanhart/manhart-ui/commit/9504ae5))
+
 
 
 
@@ -1191,11 +1276,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.15.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.15.0) — 2026-11-29
 
 ### Added
 
 - **Icons:** brand, social and check marks ([b533773](https://github.com/jmanhart/manhart-ui/commit/b533773))
+
 
 
 
@@ -1231,11 +1318,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.13.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.13.0) — 2026-11-29
 
 ### Added
 
 - **Progress** ([7b24a40](https://github.com/jmanhart/manhart-ui/commit/7b24a40))
+
 
 
 
@@ -1271,11 +1360,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.11.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.11.0) — 2026-11-29
 
 ### Added
 
 - **Tabs** ([2a4ae75](https://github.com/jmanhart/manhart-ui/commit/2a4ae75))
+
 
 
 
@@ -1311,11 +1402,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.9.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.9.0) — 2026-11-29
 
 ### Added
 
 - **Dropdown** ([95e675e](https://github.com/jmanhart/manhart-ui/commit/95e675e))
+
 
 
 
@@ -1351,11 +1444,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.7.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.7.0) — 2026-11-29
 
 ### Added
 
 - **ThemeToggle** and theme helpers ([7db8cfa](https://github.com/jmanhart/manhart-ui/commit/7db8cfa))
+
 
 
 
@@ -1391,11 +1486,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.5.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.5.0) — 2026-11-29
 
 ### Added
 
 - **Input, Textarea, Label, FormGroup** ([e99ccd7](https://github.com/jmanhart/manhart-ui/commit/e99ccd7))
+
 
 
 
@@ -1431,11 +1528,13 @@ Dense lists and first specs.
 
 
 
+
 ## [0.3.0](https://github.com/jmanhart/manhart-ui/releases/tag/v0.3.0) — 2026-11-29
 
 ### Added
 
 - **Icons:** first set — Arrow, Chevron, Menu, Close, GitHub, Globe, Lock ([e78c22d](https://github.com/jmanhart/manhart-ui/commit/e78c22d))
+
 
 
 
@@ -1462,6 +1561,7 @@ Renamed to manhart-ui; first component.
 ### Changed
 
 - Package renamed from manhart-tokens to manhart-ui ([3a66a98](https://github.com/jmanhart/manhart-ui/commit/3a66a98))
+
 
 
 
