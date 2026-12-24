@@ -27,6 +27,7 @@ export { SunIcon } from "./SunIcon";
 export { MoonIcon } from "./MoonIcon";
 export { MetalIcon } from "./MetalIcon";
 export { OrangeIcon } from "./OrangeIcon";
+export { NvgIcon } from "./NvgIcon";
 
 // Company marks
 export { SentryIcon } from "./SentryIcon";

@@ -649,3 +649,80 @@ html.theme-transitioning *::after {
   --code-deleted: #990000;
   --code-changed: #ff5252;
 }
+
+/* ===========================================
+ *  NVG THEME  (.nvg-theme / data-theme="nvg")  — preview
+ *  Night vision: a single green phosphor on black, like metal is a single red.
+ *  Every colour is a step of one hue; status colours fold into it, so meaning
+ *  rides on icons and words, not colour.
+ * =========================================== */
+.nvg-theme,
+[data-theme=nvg] {
+  /* Media reads through the tube: monochrome, pushed to phosphor green. */
+  --media-filter: grayscale(100%) sepia(100%) hue-rotate(55deg) saturate(3) brightness(0.85) contrast(1.2);
+  --accent: var(--text-primary);
+  --accent-text: #000000;
+  --surface000: #010801;
+  --surface100: #041404;
+  --surface200: #082108;
+  --surface300: #0c2e0c;
+  --surface400: #154515;
+  --surface500: #2d7a2d;
+  --text-primary: #7dff5c;
+  --text-secondary: #5ad63f;
+  --text-tertiary: #3d9c2b;
+  --inverse: #e4ffd9;
+  --divider: #1c4a1c;
+  --link: #a6ff8f;
+  --link-hover: #d4ffc7;
+  --card-text: #7dff5c;
+  --card-shadow: 0 2px 8px rgba(125, 255, 92, 0.18);
+  --timeline-card-bg: var(--surface200); /* Timeline card: page white in light, raised elsewhere */
+  --toast-bg: var(--surface200); /* Toast surface: page white in light, raised elsewhere */
+  --tooltip-bg: var(--surface200); /* Tooltip surface: page white in light, raised elsewhere */
+  --popover-bg: var(--surface200); /* Popover surface: page white in light, raised elsewhere */
+  /* Avatar initials hues: one-colour theme, so every name uses the text colour. */
+  --avatar-1: var(--text-primary);
+  --avatar-2: var(--text-primary);
+  --avatar-3: var(--text-primary);
+  --avatar-4: var(--text-primary);
+  --avatar-5: var(--text-primary);
+  --avatar-6: var(--text-primary);
+  --card-shadow-hover: 0 4px 16px rgba(125, 255, 92, 0.32);
+  /* Shadows glow phosphor green: a black shadow vanishes on a black page. */
+  --shadow-100: 0 1px 3px rgba(125, 255, 92, 0.12), 0 1px 1px rgba(125, 255, 92, 0.09);
+  --shadow-200: 0 3px 8px rgba(125, 255, 92, 0.21), 0 1px 3px rgba(125, 255, 92, 0.15);
+  --shadow-300: 0 6px 16px rgba(125, 255, 92, 0.3), 0 2px 5px rgba(125, 255, 92, 0.18);
+  /* Switch / Slider: raised knob lighter than its track, so it stands out on a dark page. */
+  --knob-surface: var(--surface400);
+  --knob-track: var(--surface300);
+  --knob-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45);
+  --knob-border-hover: var(--surface500);
+  /* Scroll shade (Sidebar edges): stronger on a dark page so it reads. */
+  --scroll-shade: rgba(0, 0, 0, 0.45);
+  /* Status folds into the phosphor: errors burn brightest. */
+  --red100: #c8ffb8;
+  --red200: #a6ff8f;
+  --red300: #d4ffc7;
+  --success: var(--text-primary);
+  --warning: var(--text-primary);
+  --sb-track: #041404;
+  --sb-thumb: #154515;
+  --sb-hover: #7dff5c;
+  /* Code blocks — phosphor on black */
+  --code-bg: #000600;
+  --code-fg: #7dff5c;
+  --code-border: #154515;
+  --code-comment: #3d7a2d;
+  --code-keyword: #c8ffb8;
+  --code-string: #a6ff8f;
+  --code-string-expression: #a6ff8f;
+  --code-constant: #d4ffc7;
+  --code-function: #b4ff9e;
+  --code-parameter: #6ad94e;
+  --code-punctuation: #4fb33a;
+  --code-link: #a6ff8f;
+  --code-inserted: #a6ff8f;
+  --code-deleted: #3d7a2d;
+  --code-changed: #c8ffb8;
+}

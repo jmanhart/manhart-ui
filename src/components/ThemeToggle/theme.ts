@@ -17,6 +17,7 @@ export const MANHART_THEMES: ThemeOption[] = [
   { name: "dark", label: "Dark" },
   { name: "orange", label: "Orange" },
   { name: "metal", label: "Metal" },
+  { name: "nvg", label: "NVG" },
   { name: "light", label: "Light" },
 ];
 

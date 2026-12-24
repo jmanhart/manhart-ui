@@ -9,7 +9,7 @@ import { mkdirSync } from "node:fs";
 import { createServer } from "node:net";
 import { join } from "node:path";
 
-export const THEMES = ["dark", "orange", "metal", "light"];
+export const THEMES = ["dark", "orange", "metal", "nvg", "light"];
 export const WIDTHS = [
   { width: 1280, height: 800 },
   { width: 390, height: 844 },

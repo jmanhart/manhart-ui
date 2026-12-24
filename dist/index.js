@@ -220,6 +220,7 @@ var MANHART_THEMES = [
   { name: "dark", label: "Dark" },
   { name: "orange", label: "Orange" },
   { name: "metal", label: "Metal" },
+  { name: "nvg", label: "NVG" },
   { name: "light", label: "Light" }
 ];
 var DEFAULT_THEME = "dark";
@@ -877,27 +878,38 @@ function OrangeIcon({ size = "1em", ...props }) {
   );
 }
 
-// src/components/icons/SentryIcon.tsx
-import { jsx as jsx36 } from "react/jsx-runtime";
-function SentryIcon({ size = "1em", ...props }) {
-  return /* @__PURE__ */ jsx36(
+// src/components/icons/NvgIcon.tsx
+import { jsx as jsx36, jsxs as jsxs16 } from "react/jsx-runtime";
+function NvgIcon({ size = "1em", ...props }) {
+  return /* @__PURE__ */ jsxs16(
     "svg",
     {
       xmlns: "http://www.w3.org/2000/svg",
-      viewBox: "0 0 64 64",
+      viewBox: "0 0 24 24",
       width: size,
       height: size,
-      fill: "currentColor",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: "1.75",
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
       ...iconA11y(props),
       ...props,
-      children: /* @__PURE__ */ jsx36("path", { d: "M36.1377 10.4614C34.7497 8.05264 31.7566 7.28003 29.4576 8.73436C28.7636 9.14339 28.1997 9.77966 27.8093 10.4614L20.9556 22.7777C31.6265 28.3678 38.6536 39.4116 39.4344 51.8643H34.6195C33.8387 41.184 27.6791 31.7309 18.5265 27.0498L12.1933 38.5481C17.3553 40.9568 20.9556 46.0015 21.8232 51.8188H10.7619C10.3281 51.8188 9.98109 51.4098 10.0245 50.9099C10.0245 50.7735 10.0245 50.6826 10.1112 50.5917L13.191 45.138C12.15 44.229 10.9788 43.5473 9.67745 43.0474L6.64102 48.5011C5.3397 50.8644 6.07712 53.9094 8.33275 55.2728C8.33275 55.2728 8.33275 55.2728 8.37612 55.2728C9.11354 55.6819 9.89434 55.9091 10.7185 55.9091H25.8573C26.4212 48.5011 23.2546 41.3658 17.5288 37.0029L19.9145 32.6399C27.1586 37.8664 31.2361 46.7287 30.6288 55.9091H43.4685C44.0758 41.9567 37.5692 28.7314 26.3778 21.187L31.2361 12.4611C31.453 12.052 31.9301 11.9157 32.3205 12.1884C32.8844 12.5065 53.4454 50.1372 53.8358 50.5917C54.0526 51.0008 53.9225 51.5007 53.5321 51.7279C53.402 51.8188 53.2719 51.8188 53.1417 51.8188H48.1967C48.2401 53.2277 48.2401 54.5911 48.1967 56H53.1851C55.8311 56 58 53.7731 58 51.0008C58 51.0008 58 51.0008 58 50.9553C58 50.0918 57.7831 49.2283 57.3493 48.4557L36.1377 10.4614Z", fill: "currentColor" })
+      children: [
+        /* @__PURE__ */ jsx36("path", { d: "M9 9h6" }),
+        /* @__PURE__ */ jsx36("path", { d: "M12 9V5.5" }),
+        /* @__PURE__ */ jsx36("circle", { cx: "6.5", cy: "13", r: "4.5" }),
+        /* @__PURE__ */ jsx36("circle", { cx: "17.5", cy: "13", r: "4.5" }),
+        /* @__PURE__ */ jsx36("circle", { cx: "6.5", cy: "13", r: "1.75" }),
+        /* @__PURE__ */ jsx36("circle", { cx: "17.5", cy: "13", r: "1.75" })
+      ]
     }
   );
 }
 
-// src/components/icons/AndurilIcon.tsx
+// src/components/icons/SentryIcon.tsx
 import { jsx as jsx37 } from "react/jsx-runtime";
-function AndurilIcon({ size = "1em", ...props }) {
+function SentryIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsx37(
     "svg",
     {
@@ -908,15 +920,15 @@ function AndurilIcon({ size = "1em", ...props }) {
       fill: "currentColor",
       ...iconA11y(props),
       ...props,
-      children: /* @__PURE__ */ jsx37("path", { d: "M58.3013 38.788C57.6111 38.4547 56.9446 38.0739 56.2782 37.6931C54.0672 36.3942 52.0076 34.8535 50.1372 33.0993C49.4946 32.5042 48.8519 31.8854 48.2568 31.2189C42.8696 25.3656 39.6665 17.8329 39.1882 9.89221L39.1168 7.82143V7.63101C39.1201 7.58216 39.1133 7.53316 39.0968 7.48706C39.0803 7.44096 39.0545 7.39873 39.0211 7.36302C38.9876 7.3273 38.9471 7.29885 38.9022 7.27944C38.8572 7.26003 38.8088 7.25007 38.7598 7.25018H25.0498C25.0008 7.25007 24.9524 7.26003 24.9074 7.27944C24.8625 7.29885 24.822 7.3273 24.7885 7.36302C24.755 7.39873 24.7293 7.44096 24.7128 7.48706C24.6963 7.53316 24.6895 7.58216 24.6928 7.63101V7.82143L24.6214 9.89221C24.1439 17.7334 21.0129 25.1788 15.7432 31.0047C15.1481 31.6711 14.5055 32.3138 13.8628 32.9088C11.9952 34.6938 9.93566 36.2664 7.72186 37.5979C7.05973 37.9851 6.38497 38.3502 5.69868 38.6928C5.61353 38.7339 5.54817 38.8071 5.51693 38.8963C5.4857 38.9856 5.49114 39.0836 5.53206 39.1688C5.84149 39.8829 6.15092 40.5493 6.48415 41.1682C7.68547 43.4899 9.19906 45.6361 10.9827 47.5471C11.5064 48.1184 12.0776 48.6658 12.6489 49.2133C17.9249 54.0484 24.8178 56.7366 31.9743 56.7498C39.1307 56.763 46.0335 54.1003 51.3273 49.2847C51.9224 48.7373 52.4698 48.1898 52.9935 47.6424C54.7833 45.7398 56.3048 43.6016 57.5159 41.2872C57.8641 40.6278 58.1818 39.9527 58.4679 39.264C58.5089 39.1788 58.5143 39.0808 58.4831 38.9915C58.4518 38.9023 58.3865 38.8291 58.3013 38.788ZM17.0047 48.0946C17.0094 48.1629 16.9943 48.2311 16.9613 48.2911C16.9283 48.3511 16.8787 48.4003 16.8185 48.433C16.7583 48.4656 16.69 48.4802 16.6217 48.4751C16.5534 48.4699 16.4881 48.4453 16.4334 48.404C16.005 48.0867 15.5924 47.7534 15.1957 47.4043C14.5769 46.8807 14.0532 46.357 13.5534 45.8572C11.9543 44.1993 10.5853 42.3339 9.48321 40.3113C9.43845 40.2318 9.42584 40.1381 9.44798 40.0496C9.47011 39.9611 9.5253 39.8844 9.60222 39.8353C11.5819 38.6285 13.4463 37.2421 15.1719 35.6937C15.7908 35.1462 16.4096 34.5512 16.9809 33.9561C21.6325 29.1997 24.9207 23.2809 26.5017 16.8186C26.5017 16.7239 26.5393 16.6331 26.6063 16.5662C26.6732 16.4992 26.7641 16.4616 26.8587 16.4616C26.9534 16.4616 27.0443 16.4992 27.1112 16.5662C27.1782 16.6331 27.2158 16.7239 27.2158 16.8186C27.8639 20.1722 28.8775 23.4447 30.2386 26.5775C30.2619 26.6258 30.2739 26.6786 30.2739 26.7322C30.2739 26.7858 30.2619 26.8386 30.2386 26.8869C27.9245 31.7435 24.7469 36.139 20.8606 39.8591C20.2734 40.3817 19.7171 40.938 19.1945 41.5252C18.121 42.7802 17.4056 44.3014 17.1237 45.9286C17.0283 46.4548 16.9805 46.9886 16.9809 47.5233V48.0946H17.0047ZM40.1641 41.192C40.2049 41.2305 40.236 41.2781 40.2549 41.3308C40.2738 41.3836 40.2801 41.4401 40.2731 41.4957C40.2662 41.5513 40.2462 41.6045 40.2149 41.651C40.1835 41.6975 40.1417 41.7359 40.0927 41.7632C37.6689 43.1939 34.9097 43.9576 32.0952 43.9768H32.0238C29.1191 43.9751 26.2706 43.1765 23.7883 41.668C23.7435 41.6401 23.7054 41.6026 23.6768 41.5582C23.6483 41.5137 23.6299 41.4636 23.6231 41.4112C23.6162 41.3588 23.6211 41.3056 23.6373 41.2553C23.6536 41.2051 23.6807 41.1591 23.7169 41.1206C24.4309 40.4065 25.145 39.6448 25.7877 38.8832C28.0122 36.3447 29.9591 33.5759 31.5954 30.6238C31.6267 30.5695 31.6718 30.5243 31.7261 30.4929C31.7804 30.4615 31.842 30.4449 31.9048 30.4449C31.9675 30.4449 32.0292 30.4615 32.0835 30.4929C32.1378 30.5243 32.1829 30.5695 32.2142 30.6238C34.3556 34.509 37.0317 38.0744 40.1641 41.2158V41.192ZM21.0272 43.9054C21.0536 43.8661 21.0874 43.8323 21.1269 43.8062C21.1664 43.78 21.2107 43.762 21.2572 43.7532C21.3037 43.7443 21.3516 43.7448 21.3979 43.7546C21.4442 43.7644 21.4881 43.7833 21.5271 43.8102C24.6324 45.8905 28.2861 47.0007 32.0238 46.9997L32.8807 46.9759C33.6307 46.9428 34.3779 46.8633 35.1181 46.7379C37.7831 46.2951 40.3229 45.2888 42.5681 43.7864C42.6325 43.7434 42.7091 43.7225 42.7863 43.7268C42.8636 43.7311 42.9374 43.7604 42.9966 43.8102C44.5719 45.1553 46.2337 46.3956 47.9712 47.5233C48.0203 47.5559 48.0606 47.6001 48.0885 47.652C48.1163 47.7039 48.1309 47.7619 48.1309 47.8209C48.1309 47.8798 48.1163 47.9378 48.0885 47.9897C48.0606 48.0416 48.0203 48.0858 47.9712 48.1184C43.5005 51.6714 37.9722 53.6314 32.2618 53.6881H32.0476C30.8774 53.685 29.7086 53.6054 28.5487 53.4501C26.0188 53.1087 23.5552 52.3865 21.2415 51.3079C21.1842 51.2815 21.1349 51.2405 21.0986 51.1889C20.3386 50.1288 19.9258 48.8591 19.9173 47.5547C19.9088 46.2503 20.3049 44.9754 21.051 43.9054H21.0272ZM44.7817 41.5252L43.068 39.9781C39.0455 36.1528 35.7758 31.6075 33.4281 26.5775C32.9954 25.6569 32.5984 24.72 32.238 23.7688C30.623 19.5766 29.6597 15.1617 29.3818 10.6777C29.3749 10.627 29.3791 10.5754 29.394 10.5264C29.4088 10.4774 29.434 10.4322 29.4679 10.3938C29.5018 10.3555 29.5435 10.3248 29.5902 10.304C29.637 10.2831 29.6876 10.2726 29.7388 10.273H35.9274C35.9743 10.2698 36.0213 10.2759 36.0659 10.2909C36.1105 10.3059 36.1516 10.3296 36.187 10.3605C36.2224 10.3915 36.2513 10.4291 36.2721 10.4713C36.2929 10.5135 36.3052 10.5594 36.3082 10.6063L36.4986 12.6295C37.5667 20.7567 41.261 28.3124 47.0191 34.1466C47.5904 34.7416 48.2092 35.3129 48.8281 35.8603C50.5543 37.394 52.4188 38.7645 54.3978 39.9543C54.4747 40.0034 54.5299 40.0801 54.552 40.1686C54.5742 40.2571 54.5616 40.3508 54.5168 40.4303C53.4938 42.2747 52.2466 43.9856 50.8037 45.524C50.7486 45.587 50.6732 45.6287 50.5905 45.6417C50.5078 45.6548 50.4232 45.6384 50.3514 45.5954C48.3924 44.3847 46.5303 43.0239 44.7817 41.5252Z", fill: "currentColor" })
+      children: /* @__PURE__ */ jsx37("path", { d: "M36.1377 10.4614C34.7497 8.05264 31.7566 7.28003 29.4576 8.73436C28.7636 9.14339 28.1997 9.77966 27.8093 10.4614L20.9556 22.7777C31.6265 28.3678 38.6536 39.4116 39.4344 51.8643H34.6195C33.8387 41.184 27.6791 31.7309 18.5265 27.0498L12.1933 38.5481C17.3553 40.9568 20.9556 46.0015 21.8232 51.8188H10.7619C10.3281 51.8188 9.98109 51.4098 10.0245 50.9099C10.0245 50.7735 10.0245 50.6826 10.1112 50.5917L13.191 45.138C12.15 44.229 10.9788 43.5473 9.67745 43.0474L6.64102 48.5011C5.3397 50.8644 6.07712 53.9094 8.33275 55.2728C8.33275 55.2728 8.33275 55.2728 8.37612 55.2728C9.11354 55.6819 9.89434 55.9091 10.7185 55.9091H25.8573C26.4212 48.5011 23.2546 41.3658 17.5288 37.0029L19.9145 32.6399C27.1586 37.8664 31.2361 46.7287 30.6288 55.9091H43.4685C44.0758 41.9567 37.5692 28.7314 26.3778 21.187L31.2361 12.4611C31.453 12.052 31.9301 11.9157 32.3205 12.1884C32.8844 12.5065 53.4454 50.1372 53.8358 50.5917C54.0526 51.0008 53.9225 51.5007 53.5321 51.7279C53.402 51.8188 53.2719 51.8188 53.1417 51.8188H48.1967C48.2401 53.2277 48.2401 54.5911 48.1967 56H53.1851C55.8311 56 58 53.7731 58 51.0008C58 51.0008 58 51.0008 58 50.9553C58 50.0918 57.7831 49.2283 57.3493 48.4557L36.1377 10.4614Z", fill: "currentColor" })
     }
   );
 }
 
-// src/components/icons/GarminIcon.tsx
-import { jsx as jsx38, jsxs as jsxs16 } from "react/jsx-runtime";
-function GarminIcon({ size = "1em", ...props }) {
-  return /* @__PURE__ */ jsxs16(
+// src/components/icons/AndurilIcon.tsx
+import { jsx as jsx38 } from "react/jsx-runtime";
+function AndurilIcon({ size = "1em", ...props }) {
+  return /* @__PURE__ */ jsx38(
     "svg",
     {
       xmlns: "http://www.w3.org/2000/svg",
@@ -926,17 +938,14 @@ function GarminIcon({ size = "1em", ...props }) {
       fill: "currentColor",
       ...iconA11y(props),
       ...props,
-      children: [
-        /* @__PURE__ */ jsx38("path", { d: "M42.8358 29.9672C42.0924 29.9672 41.4912 30.4573 41.4912 31.1738C41.4912 31.5175 41.4995 47.0748 41.4995 47.0748C41.4995 47.8203 41.0784 47.9894 40.5621 47.4537L24.6404 30.9391C24.1234 30.4034 23.3668 29.9672 22.348 29.9672H19.3536C18.4121 29.9672 18 30.4697 18 30.9784C18 31.4851 18 55.8964 18 56.4058C18 56.9131 18.4832 57.397 19.228 57.397H22.2272C22.9692 57.397 23.4897 56.9925 23.4897 56.3078C23.4897 55.964 23.5049 39.5564 23.5049 39.5564C23.5049 38.813 23.9253 38.6431 24.4402 39.1802L41.0418 56.4389C41.5692 56.967 42.2097 57.397 43.3494 57.397H45.6024C46.3472 57.397 46.9553 56.7889 46.9553 56.0448V31.3194C46.9553 30.5746 46.3472 29.9679 45.6024 29.9679L42.8358 29.9672Z", fill: "currentColor" }),
-        /* @__PURE__ */ jsx38("path", { d: "M41.322 25.1121L23.3806 25.1114C22.7227 25.1114 22.1581 24.7842 21.8295 24.2148C21.501 23.6453 21.501 22.9937 21.8302 22.4242L30.8016 6.89459C31.1302 6.32581 31.6941 6 32.352 6C33.0091 6 33.5737 6.32581 33.9023 6.89459L42.8723 22.4249C43.2023 22.9944 43.2023 23.6467 42.873 24.2162C42.5444 24.7849 41.9798 25.1121 41.322 25.1121Z", fill: "currentColor" })
-      ]
+      children: /* @__PURE__ */ jsx38("path", { d: "M58.3013 38.788C57.6111 38.4547 56.9446 38.0739 56.2782 37.6931C54.0672 36.3942 52.0076 34.8535 50.1372 33.0993C49.4946 32.5042 48.8519 31.8854 48.2568 31.2189C42.8696 25.3656 39.6665 17.8329 39.1882 9.89221L39.1168 7.82143V7.63101C39.1201 7.58216 39.1133 7.53316 39.0968 7.48706C39.0803 7.44096 39.0545 7.39873 39.0211 7.36302C38.9876 7.3273 38.9471 7.29885 38.9022 7.27944C38.8572 7.26003 38.8088 7.25007 38.7598 7.25018H25.0498C25.0008 7.25007 24.9524 7.26003 24.9074 7.27944C24.8625 7.29885 24.822 7.3273 24.7885 7.36302C24.755 7.39873 24.7293 7.44096 24.7128 7.48706C24.6963 7.53316 24.6895 7.58216 24.6928 7.63101V7.82143L24.6214 9.89221C24.1439 17.7334 21.0129 25.1788 15.7432 31.0047C15.1481 31.6711 14.5055 32.3138 13.8628 32.9088C11.9952 34.6938 9.93566 36.2664 7.72186 37.5979C7.05973 37.9851 6.38497 38.3502 5.69868 38.6928C5.61353 38.7339 5.54817 38.8071 5.51693 38.8963C5.4857 38.9856 5.49114 39.0836 5.53206 39.1688C5.84149 39.8829 6.15092 40.5493 6.48415 41.1682C7.68547 43.4899 9.19906 45.6361 10.9827 47.5471C11.5064 48.1184 12.0776 48.6658 12.6489 49.2133C17.9249 54.0484 24.8178 56.7366 31.9743 56.7498C39.1307 56.763 46.0335 54.1003 51.3273 49.2847C51.9224 48.7373 52.4698 48.1898 52.9935 47.6424C54.7833 45.7398 56.3048 43.6016 57.5159 41.2872C57.8641 40.6278 58.1818 39.9527 58.4679 39.264C58.5089 39.1788 58.5143 39.0808 58.4831 38.9915C58.4518 38.9023 58.3865 38.8291 58.3013 38.788ZM17.0047 48.0946C17.0094 48.1629 16.9943 48.2311 16.9613 48.2911C16.9283 48.3511 16.8787 48.4003 16.8185 48.433C16.7583 48.4656 16.69 48.4802 16.6217 48.4751C16.5534 48.4699 16.4881 48.4453 16.4334 48.404C16.005 48.0867 15.5924 47.7534 15.1957 47.4043C14.5769 46.8807 14.0532 46.357 13.5534 45.8572C11.9543 44.1993 10.5853 42.3339 9.48321 40.3113C9.43845 40.2318 9.42584 40.1381 9.44798 40.0496C9.47011 39.9611 9.5253 39.8844 9.60222 39.8353C11.5819 38.6285 13.4463 37.2421 15.1719 35.6937C15.7908 35.1462 16.4096 34.5512 16.9809 33.9561C21.6325 29.1997 24.9207 23.2809 26.5017 16.8186C26.5017 16.7239 26.5393 16.6331 26.6063 16.5662C26.6732 16.4992 26.7641 16.4616 26.8587 16.4616C26.9534 16.4616 27.0443 16.4992 27.1112 16.5662C27.1782 16.6331 27.2158 16.7239 27.2158 16.8186C27.8639 20.1722 28.8775 23.4447 30.2386 26.5775C30.2619 26.6258 30.2739 26.6786 30.2739 26.7322C30.2739 26.7858 30.2619 26.8386 30.2386 26.8869C27.9245 31.7435 24.7469 36.139 20.8606 39.8591C20.2734 40.3817 19.7171 40.938 19.1945 41.5252C18.121 42.7802 17.4056 44.3014 17.1237 45.9286C17.0283 46.4548 16.9805 46.9886 16.9809 47.5233V48.0946H17.0047ZM40.1641 41.192C40.2049 41.2305 40.236 41.2781 40.2549 41.3308C40.2738 41.3836 40.2801 41.4401 40.2731 41.4957C40.2662 41.5513 40.2462 41.6045 40.2149 41.651C40.1835 41.6975 40.1417 41.7359 40.0927 41.7632C37.6689 43.1939 34.9097 43.9576 32.0952 43.9768H32.0238C29.1191 43.9751 26.2706 43.1765 23.7883 41.668C23.7435 41.6401 23.7054 41.6026 23.6768 41.5582C23.6483 41.5137 23.6299 41.4636 23.6231 41.4112C23.6162 41.3588 23.6211 41.3056 23.6373 41.2553C23.6536 41.2051 23.6807 41.1591 23.7169 41.1206C24.4309 40.4065 25.145 39.6448 25.7877 38.8832C28.0122 36.3447 29.9591 33.5759 31.5954 30.6238C31.6267 30.5695 31.6718 30.5243 31.7261 30.4929C31.7804 30.4615 31.842 30.4449 31.9048 30.4449C31.9675 30.4449 32.0292 30.4615 32.0835 30.4929C32.1378 30.5243 32.1829 30.5695 32.2142 30.6238C34.3556 34.509 37.0317 38.0744 40.1641 41.2158V41.192ZM21.0272 43.9054C21.0536 43.8661 21.0874 43.8323 21.1269 43.8062C21.1664 43.78 21.2107 43.762 21.2572 43.7532C21.3037 43.7443 21.3516 43.7448 21.3979 43.7546C21.4442 43.7644 21.4881 43.7833 21.5271 43.8102C24.6324 45.8905 28.2861 47.0007 32.0238 46.9997L32.8807 46.9759C33.6307 46.9428 34.3779 46.8633 35.1181 46.7379C37.7831 46.2951 40.3229 45.2888 42.5681 43.7864C42.6325 43.7434 42.7091 43.7225 42.7863 43.7268C42.8636 43.7311 42.9374 43.7604 42.9966 43.8102C44.5719 45.1553 46.2337 46.3956 47.9712 47.5233C48.0203 47.5559 48.0606 47.6001 48.0885 47.652C48.1163 47.7039 48.1309 47.7619 48.1309 47.8209C48.1309 47.8798 48.1163 47.9378 48.0885 47.9897C48.0606 48.0416 48.0203 48.0858 47.9712 48.1184C43.5005 51.6714 37.9722 53.6314 32.2618 53.6881H32.0476C30.8774 53.685 29.7086 53.6054 28.5487 53.4501C26.0188 53.1087 23.5552 52.3865 21.2415 51.3079C21.1842 51.2815 21.1349 51.2405 21.0986 51.1889C20.3386 50.1288 19.9258 48.8591 19.9173 47.5547C19.9088 46.2503 20.3049 44.9754 21.051 43.9054H21.0272ZM44.7817 41.5252L43.068 39.9781C39.0455 36.1528 35.7758 31.6075 33.4281 26.5775C32.9954 25.6569 32.5984 24.72 32.238 23.7688C30.623 19.5766 29.6597 15.1617 29.3818 10.6777C29.3749 10.627 29.3791 10.5754 29.394 10.5264C29.4088 10.4774 29.434 10.4322 29.4679 10.3938C29.5018 10.3555 29.5435 10.3248 29.5902 10.304C29.637 10.2831 29.6876 10.2726 29.7388 10.273H35.9274C35.9743 10.2698 36.0213 10.2759 36.0659 10.2909C36.1105 10.3059 36.1516 10.3296 36.187 10.3605C36.2224 10.3915 36.2513 10.4291 36.2721 10.4713C36.2929 10.5135 36.3052 10.5594 36.3082 10.6063L36.4986 12.6295C37.5667 20.7567 41.261 28.3124 47.0191 34.1466C47.5904 34.7416 48.2092 35.3129 48.8281 35.8603C50.5543 37.394 52.4188 38.7645 54.3978 39.9543C54.4747 40.0034 54.5299 40.0801 54.552 40.1686C54.5742 40.2571 54.5616 40.3508 54.5168 40.4303C53.4938 42.2747 52.2466 43.9856 50.8037 45.524C50.7486 45.587 50.6732 45.6287 50.5905 45.6417C50.5078 45.6548 50.4232 45.6384 50.3514 45.5954C48.3924 44.3847 46.5303 43.0239 44.7817 41.5252Z", fill: "currentColor" })
     }
   );
 }
 
-// src/components/icons/MarlinIcon.tsx
+// src/components/icons/GarminIcon.tsx
 import { jsx as jsx39, jsxs as jsxs17 } from "react/jsx-runtime";
-function MarlinIcon({ size = "1em", ...props }) {
+function GarminIcon({ size = "1em", ...props }) {
   return /* @__PURE__ */ jsxs17(
     "svg",
     {
@@ -948,20 +957,42 @@ function MarlinIcon({ size = "1em", ...props }) {
       ...iconA11y(props),
       ...props,
       children: [
-        /* @__PURE__ */ jsx39("path", { d: "M21.6728 47.091C20.3709 48.3704 18.2908 47.5479 17.3324 46.6023C16.1365 45.4186 15.776 43.3466 17.1119 41.9993L31.7934 27.1957C32.9957 25.9823 32.4995 23.9889 31.6938 23.0411C30.888 22.0933 28.5916 21.3878 27.4721 22.5056L10.297 39.6616C7.17575 36.6227 9.75838 30.3855 12.1099 27.8757C14.8028 25.0026 17.519 22.3101 20.3645 19.6069C23.6236 16.5106 27.8389 15.3524 32.2535 15.8539L38.4323 16.5552C40.3831 16.7762 42.5862 16.3619 44.0005 14.9614L49.8803 9.14283C51.2013 7.83375 53.0248 7.59149 54.5133 8.7178C55.705 9.61885 56.7143 11.897 55.3339 13.3229L49.2824 19.5793C47.62 21.2985 46.8927 23.5894 47.1641 25.9716L47.8341 31.8582C48.2837 35.8131 47.5012 39.9783 44.7129 43.0725C41.6468 46.4748 38.4281 49.6752 35.044 52.7651C33.2204 54.4291 27.2113 56.5669 24.4399 53.834L41.2206 36.9606C42.4271 35.7472 42.1324 33.8197 41.2949 32.7019C40.4361 31.5564 38.3496 30.9317 37.0923 32.1217L31.91 37.0371L21.6749 47.091H21.6728Z", fill: "currentColor" }),
-        /* @__PURE__ */ jsx39("path", { d: "M9.19269 55.9466C8.61508 55.7127 7.9978 54.1894 8.00001 53.5814L8.02866 45.39C8.02866 44.8577 8.39683 43.7932 8.63272 43.1429L20.8571 55.4833C20.5882 55.6659 19.9951 56 19.6777 56L9.19048 55.951L9.19269 55.9466Z", fill: "currentColor" })
+        /* @__PURE__ */ jsx39("path", { d: "M42.8358 29.9672C42.0924 29.9672 41.4912 30.4573 41.4912 31.1738C41.4912 31.5175 41.4995 47.0748 41.4995 47.0748C41.4995 47.8203 41.0784 47.9894 40.5621 47.4537L24.6404 30.9391C24.1234 30.4034 23.3668 29.9672 22.348 29.9672H19.3536C18.4121 29.9672 18 30.4697 18 30.9784C18 31.4851 18 55.8964 18 56.4058C18 56.9131 18.4832 57.397 19.228 57.397H22.2272C22.9692 57.397 23.4897 56.9925 23.4897 56.3078C23.4897 55.964 23.5049 39.5564 23.5049 39.5564C23.5049 38.813 23.9253 38.6431 24.4402 39.1802L41.0418 56.4389C41.5692 56.967 42.2097 57.397 43.3494 57.397H45.6024C46.3472 57.397 46.9553 56.7889 46.9553 56.0448V31.3194C46.9553 30.5746 46.3472 29.9679 45.6024 29.9679L42.8358 29.9672Z", fill: "currentColor" }),
+        /* @__PURE__ */ jsx39("path", { d: "M41.322 25.1121L23.3806 25.1114C22.7227 25.1114 22.1581 24.7842 21.8295 24.2148C21.501 23.6453 21.501 22.9937 21.8302 22.4242L30.8016 6.89459C31.1302 6.32581 31.6941 6 32.352 6C33.0091 6 33.5737 6.32581 33.9023 6.89459L42.8723 22.4249C43.2023 22.9944 43.2023 23.6467 42.873 24.2162C42.5444 24.7849 41.9798 25.1121 41.322 25.1121Z", fill: "currentColor" })
+      ]
+    }
+  );
+}
+
+// src/components/icons/MarlinIcon.tsx
+import { jsx as jsx40, jsxs as jsxs18 } from "react/jsx-runtime";
+function MarlinIcon({ size = "1em", ...props }) {
+  return /* @__PURE__ */ jsxs18(
+    "svg",
+    {
+      xmlns: "http://www.w3.org/2000/svg",
+      viewBox: "0 0 64 64",
+      width: size,
+      height: size,
+      fill: "currentColor",
+      ...iconA11y(props),
+      ...props,
+      children: [
+        /* @__PURE__ */ jsx40("path", { d: "M21.6728 47.091C20.3709 48.3704 18.2908 47.5479 17.3324 46.6023C16.1365 45.4186 15.776 43.3466 17.1119 41.9993L31.7934 27.1957C32.9957 25.9823 32.4995 23.9889 31.6938 23.0411C30.888 22.0933 28.5916 21.3878 27.4721 22.5056L10.297 39.6616C7.17575 36.6227 9.75838 30.3855 12.1099 27.8757C14.8028 25.0026 17.519 22.3101 20.3645 19.6069C23.6236 16.5106 27.8389 15.3524 32.2535 15.8539L38.4323 16.5552C40.3831 16.7762 42.5862 16.3619 44.0005 14.9614L49.8803 9.14283C51.2013 7.83375 53.0248 7.59149 54.5133 8.7178C55.705 9.61885 56.7143 11.897 55.3339 13.3229L49.2824 19.5793C47.62 21.2985 46.8927 23.5894 47.1641 25.9716L47.8341 31.8582C48.2837 35.8131 47.5012 39.9783 44.7129 43.0725C41.6468 46.4748 38.4281 49.6752 35.044 52.7651C33.2204 54.4291 27.2113 56.5669 24.4399 53.834L41.2206 36.9606C42.4271 35.7472 42.1324 33.8197 41.2949 32.7019C40.4361 31.5564 38.3496 30.9317 37.0923 32.1217L31.91 37.0371L21.6749 47.091H21.6728Z", fill: "currentColor" }),
+        /* @__PURE__ */ jsx40("path", { d: "M9.19269 55.9466C8.61508 55.7127 7.9978 54.1894 8.00001 53.5814L8.02866 45.39C8.02866 44.8577 8.39683 43.7932 8.63272 43.1429L20.8571 55.4833C20.5882 55.6659 19.9951 56 19.6777 56L9.19048 55.951L9.19269 55.9466Z", fill: "currentColor" })
       ]
     }
   );
 }
 
 // src/components/ThemeToggle/theme-icons.tsx
-import { jsx as jsx40 } from "react/jsx-runtime";
+import { jsx as jsx41 } from "react/jsx-runtime";
 var MANHART_THEME_ICONS = {
-  light: /* @__PURE__ */ jsx40(SunIcon, { size: 18 }),
-  dark: /* @__PURE__ */ jsx40(MoonIcon, { size: 18 }),
-  metal: /* @__PURE__ */ jsx40(MetalIcon, { size: 18 }),
-  orange: /* @__PURE__ */ jsx40(OrangeIcon, { size: 18 })
+  light: /* @__PURE__ */ jsx41(SunIcon, { size: 18 }),
+  dark: /* @__PURE__ */ jsx41(MoonIcon, { size: 18 }),
+  metal: /* @__PURE__ */ jsx41(MetalIcon, { size: 18 }),
+  orange: /* @__PURE__ */ jsx41(OrangeIcon, { size: 18 }),
+  nvg: /* @__PURE__ */ jsx41(NvgIcon, { size: 18 })
 };
 
 // src/components/Modal/Modal.tsx
@@ -977,7 +1008,7 @@ function focusables(root) {
 }
 
 // src/components/Modal/Modal.tsx
-import { jsx as jsx41, jsxs as jsxs18 } from "react/jsx-runtime";
+import { jsx as jsx42, jsxs as jsxs19 } from "react/jsx-runtime";
 var labelCounter = 0;
 function Modal({
   open,
@@ -1068,7 +1099,7 @@ function Modal({
     className
   ].filter(Boolean).join(" ");
   return createPortal(
-    /* @__PURE__ */ jsx41("div", { className: "mui-modal__backdrop", onClick: handleBackdropClick, children: /* @__PURE__ */ jsxs18(
+    /* @__PURE__ */ jsx42("div", { className: "mui-modal__backdrop", onClick: handleBackdropClick, children: /* @__PURE__ */ jsxs19(
       "div",
       {
         ref: panelRef,
@@ -1080,16 +1111,16 @@ function Modal({
         onClick: handlePanelClick,
         ...rest,
         children: [
-          title != null && /* @__PURE__ */ jsxs18("div", { className: "mui-modal__header", children: [
-            /* @__PURE__ */ jsx41("div", { className: "mui-modal__title", id: labelIdRef.current, children: title }),
-            /* @__PURE__ */ jsx41(
+          title != null && /* @__PURE__ */ jsxs19("div", { className: "mui-modal__header", children: [
+            /* @__PURE__ */ jsx42("div", { className: "mui-modal__title", id: labelIdRef.current, children: title }),
+            /* @__PURE__ */ jsx42(
               "button",
               {
                 type: "button",
                 className: "mui-modal__close",
                 "aria-label": "Close",
                 onClick: onClose,
-                children: /* @__PURE__ */ jsxs18(
+                children: /* @__PURE__ */ jsxs19(
                   "svg",
                   {
                     className: "mui-modal__close-icon",
@@ -1101,16 +1132,16 @@ function Modal({
                     strokeLinejoin: "round",
                     "aria-hidden": "true",
                     children: [
-                      /* @__PURE__ */ jsx41("path", { d: "M18 6 6 18" }),
-                      /* @__PURE__ */ jsx41("path", { d: "m6 6 12 12" })
+                      /* @__PURE__ */ jsx42("path", { d: "M18 6 6 18" }),
+                      /* @__PURE__ */ jsx42("path", { d: "m6 6 12 12" })
                     ]
                   }
                 )
               }
             )
           ] }),
-          /* @__PURE__ */ jsx41("div", { ref: bodyRef, className: "mui-modal__body", children }),
-          footer != null && /* @__PURE__ */ jsx41("div", { className: "mui-modal__footer", children: footer })
+          /* @__PURE__ */ jsx42("div", { ref: bodyRef, className: "mui-modal__body", children }),
+          footer != null && /* @__PURE__ */ jsx42("div", { className: "mui-modal__footer", children: footer })
         ]
       }
     ) }),
@@ -1120,7 +1151,7 @@ function Modal({
 
 // src/components/Dropdown/Dropdown.tsx
 import { useEffect as useEffect3, useRef as useRef2, useState as useState3 } from "react";
-import { jsx as jsx42, jsxs as jsxs19 } from "react/jsx-runtime";
+import { jsx as jsx43, jsxs as jsxs20 } from "react/jsx-runtime";
 function Dropdown({
   items,
   value,
@@ -1190,8 +1221,8 @@ function Dropdown({
     "mui-dropdown__menu",
     `mui-dropdown__menu--${align}`
   ].join(" ");
-  return /* @__PURE__ */ jsxs19("div", { className: classes, ref: rootRef, ...rest, children: [
-    /* @__PURE__ */ jsxs19(
+  return /* @__PURE__ */ jsxs20("div", { className: classes, ref: rootRef, ...rest, children: [
+    /* @__PURE__ */ jsxs20(
       "button",
       {
         type: "button",
@@ -1200,8 +1231,8 @@ function Dropdown({
         "aria-expanded": open,
         onClick: () => setOpen((prev) => !prev),
         children: [
-          /* @__PURE__ */ jsx42("span", { className: "mui-dropdown__trigger-label", children: triggerContent }),
-          /* @__PURE__ */ jsx42(
+          /* @__PURE__ */ jsx43("span", { className: "mui-dropdown__trigger-label", children: triggerContent }),
+          /* @__PURE__ */ jsx43(
             "svg",
             {
               className: "mui-dropdown__caret",
@@ -1210,7 +1241,7 @@ function Dropdown({
               viewBox: "0 0 12 12",
               fill: "none",
               "aria-hidden": "true",
-              children: /* @__PURE__ */ jsx42(
+              children: /* @__PURE__ */ jsx43(
                 "path",
                 {
                   d: "M3 4.5 6 7.5 9 4.5",
@@ -1225,9 +1256,9 @@ function Dropdown({
         ]
       }
     ),
-    open && /* @__PURE__ */ jsx42("div", { className: menuClasses, role: "menu", ref: menuRef, children: items.map((item, index) => {
+    open && /* @__PURE__ */ jsx43("div", { className: menuClasses, role: "menu", ref: menuRef, children: items.map((item, index) => {
       const checked = item.value === value;
-      return /* @__PURE__ */ jsxs19(
+      return /* @__PURE__ */ jsxs20(
         "button",
         {
           type: "button",
@@ -1238,14 +1269,14 @@ function Dropdown({
           onClick: () => handleSelect(item),
           onKeyDown: (event) => handleItemKey(event, item, index),
           children: [
-            /* @__PURE__ */ jsx42("span", { className: "mui-dropdown__check", "aria-hidden": "true", children: checked && /* @__PURE__ */ jsx42(
+            /* @__PURE__ */ jsx43("span", { className: "mui-dropdown__check", "aria-hidden": "true", children: checked && /* @__PURE__ */ jsx43(
               "svg",
               {
                 width: "14",
                 height: "14",
                 viewBox: "0 0 14 14",
                 fill: "none",
-                children: /* @__PURE__ */ jsx42(
+                children: /* @__PURE__ */ jsx43(
                   "path",
                   {
                     d: "M2.5 7.5 5.5 10.5 11.5 3.5",
@@ -1257,7 +1288,7 @@ function Dropdown({
                 )
               }
             ) }),
-            /* @__PURE__ */ jsx42("span", { className: "mui-dropdown__item-label", children: item.label })
+            /* @__PURE__ */ jsx43("span", { className: "mui-dropdown__item-label", children: item.label })
           ]
         },
         item.value
@@ -1268,7 +1299,7 @@ function Dropdown({
 
 // src/components/Select/Select.tsx
 import { useEffect as useEffect4, useId as useId2, useLayoutEffect, useRef as useRef3, useState as useState4 } from "react";
-import { jsx as jsx43, jsxs as jsxs20 } from "react/jsx-runtime";
+import { jsx as jsx44, jsxs as jsxs21 } from "react/jsx-runtime";
 var useIsoLayoutEffect = typeof window === "undefined" ? useEffect4 : useLayoutEffect;
 function Select({
   options,
@@ -1430,8 +1461,8 @@ function Select({
     open && dropUp && "mui-select--up",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs20("div", { className: classes, ref: rootRef, children: [
-    /* @__PURE__ */ jsx43(
+  return /* @__PURE__ */ jsxs21("div", { className: classes, ref: rootRef, children: [
+    /* @__PURE__ */ jsx44(
       "button",
       {
         type: "button",
@@ -1453,10 +1484,10 @@ function Select({
           if (!rootRef.current?.contains(event.relatedTarget)) setOpen(false);
         },
         ...rest,
-        children: /* @__PURE__ */ jsx43("span", { className: selected ? "mui-select__value" : "mui-select__placeholder", children: selected?.label ?? placeholder ?? "\xA0" })
+        children: /* @__PURE__ */ jsx44("span", { className: selected ? "mui-select__value" : "mui-select__placeholder", children: selected?.label ?? placeholder ?? "\xA0" })
       }
     ),
-    /* @__PURE__ */ jsx43(
+    /* @__PURE__ */ jsx44(
       "svg",
       {
         className: "mui-select__chevron",
@@ -1469,11 +1500,11 @@ function Select({
         strokeLinecap: "round",
         strokeLinejoin: "round",
         "aria-hidden": "true",
-        children: /* @__PURE__ */ jsx43("path", { d: "M4 6l4 4 4-4" })
+        children: /* @__PURE__ */ jsx44("path", { d: "M4 6l4 4 4-4" })
       }
     ),
-    name != null && /* @__PURE__ */ jsx43("input", { type: "hidden", name, value }),
-    /* @__PURE__ */ jsx43(
+    name != null && /* @__PURE__ */ jsx44("input", { type: "hidden", name, value }),
+    /* @__PURE__ */ jsx44(
       "ul",
       {
         ref: menuRef,
@@ -1485,7 +1516,7 @@ function Select({
         onMouseDown: (event) => event.preventDefault(),
         children: options.map((option, index) => {
           const isSelected = index === selectedIndex;
-          return /* @__PURE__ */ jsxs20(
+          return /* @__PURE__ */ jsxs21(
             "li",
             {
               id: optionId2(index),
@@ -1499,7 +1530,7 @@ function Select({
               onMouseMove: () => !option.disabled && setActiveIndex(index),
               onClick: () => commit(index),
               children: [
-                /* @__PURE__ */ jsx43("span", { className: "mui-select__check", "aria-hidden": "true", children: isSelected && /* @__PURE__ */ jsx43("svg", { width: "14", height: "14", viewBox: "0 0 14 14", fill: "none", children: /* @__PURE__ */ jsx43(
+                /* @__PURE__ */ jsx44("span", { className: "mui-select__check", "aria-hidden": "true", children: isSelected && /* @__PURE__ */ jsx44("svg", { width: "14", height: "14", viewBox: "0 0 14 14", fill: "none", children: /* @__PURE__ */ jsx44(
                   "path",
                   {
                     d: "M2.5 7.5 5.5 10.5 11.5 3.5",
@@ -1509,7 +1540,7 @@ function Select({
                     strokeLinejoin: "round"
                   }
                 ) }) }),
-                /* @__PURE__ */ jsx43("span", { className: "mui-select__option-label", children: option.label })
+                /* @__PURE__ */ jsx44("span", { className: "mui-select__option-label", children: option.label })
               ]
             },
             option.value
@@ -1522,7 +1553,7 @@ function Select({
 
 // src/components/Tabs/Tabs.tsx
 import { useRef as useRef4, useState as useState5 } from "react";
-import { jsx as jsx44 } from "react/jsx-runtime";
+import { jsx as jsx45 } from "react/jsx-runtime";
 function Tabs({
   tabs,
   value,
@@ -1578,10 +1609,10 @@ function Tabs({
     orientation === "vertical" && "mui-tabs--vertical",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx44("div", { className: classes, role: "tablist", "aria-orientation": orientation, ...rest, children: tabs.map((tab, index) => {
+  return /* @__PURE__ */ jsx45("div", { className: classes, role: "tablist", "aria-orientation": orientation, ...rest, children: tabs.map((tab, index) => {
     const active = tab.value === activeValue;
     const tabClasses = ["mui-tabs__tab", active && "mui-tabs__tab--active"].filter(Boolean).join(" ");
-    return /* @__PURE__ */ jsx44(
+    return /* @__PURE__ */ jsx45(
       "button",
       {
         ref: (node) => {
@@ -1603,7 +1634,7 @@ function Tabs({
 }
 
 // src/components/TextLink/TextLink.tsx
-import { jsx as jsx45, jsxs as jsxs21 } from "react/jsx-runtime";
+import { jsx as jsx46, jsxs as jsxs22 } from "react/jsx-runtime";
 function TextLink({
   active = false,
   size,
@@ -1620,14 +1651,14 @@ function TextLink({
     arrow && `mui-text-link--arrow-${arrowDirection}`,
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs21("a", { className: classes, "aria-current": active ? "page" : void 0, ...rest, children: [
+  return /* @__PURE__ */ jsxs22("a", { className: classes, "aria-current": active ? "page" : void 0, ...rest, children: [
     children,
-    arrow && /* @__PURE__ */ jsx45("span", { className: "mui-text-link__arrow", "aria-hidden": "true", children: arrowDirection === "up-right" ? "\u2197" : "\u2192" })
+    arrow && /* @__PURE__ */ jsx46("span", { className: "mui-text-link__arrow", "aria-hidden": "true", children: arrowDirection === "up-right" ? "\u2197" : "\u2192" })
   ] });
 }
 
 // src/components/Progress/Progress.tsx
-import { jsx as jsx46 } from "react/jsx-runtime";
+import { jsx as jsx47 } from "react/jsx-runtime";
 function Progress({
   value,
   max = 100,
@@ -1637,11 +1668,11 @@ function Progress({
 }) {
   const classes = ["mui-progress", value == null && "mui-progress--indeterminate", className].filter(Boolean).join(" ");
   if (value == null) {
-    return /* @__PURE__ */ jsx46("div", { className: classes, role: "progressbar", "aria-label": label, ...rest, children: /* @__PURE__ */ jsx46("div", { className: "mui-progress__fill" }) });
+    return /* @__PURE__ */ jsx47("div", { className: classes, role: "progressbar", "aria-label": label, ...rest, children: /* @__PURE__ */ jsx47("div", { className: "mui-progress__fill" }) });
   }
   const clamped = Math.min(Math.max(value, 0), max);
   const percent = max > 0 ? clamped / max * 100 : 0;
-  return /* @__PURE__ */ jsx46(
+  return /* @__PURE__ */ jsx47(
     "div",
     {
       className: classes,
@@ -1651,17 +1682,17 @@ function Progress({
       "aria-valuenow": clamped,
       "aria-label": label,
       ...rest,
-      children: /* @__PURE__ */ jsx46("div", { className: "mui-progress__fill", style: { width: `${percent}%` } })
+      children: /* @__PURE__ */ jsx47("div", { className: "mui-progress__fill", style: { width: `${percent}%` } })
     }
   );
 }
 
 // src/components/AppBar/AppBar.tsx
 import { useEffect as useEffect5, useRef as useRef5, useState as useState6 } from "react";
-import { jsx as jsx47, jsxs as jsxs22 } from "react/jsx-runtime";
-var CloseGlyph = /* @__PURE__ */ jsxs22("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
-  /* @__PURE__ */ jsx47("line", { x1: "6", y1: "6", x2: "18", y2: "18" }),
-  /* @__PURE__ */ jsx47("line", { x1: "18", y1: "6", x2: "6", y2: "18" })
+import { jsx as jsx48, jsxs as jsxs23 } from "react/jsx-runtime";
+var CloseGlyph = /* @__PURE__ */ jsxs23("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
+  /* @__PURE__ */ jsx48("line", { x1: "6", y1: "6", x2: "18", y2: "18" }),
+  /* @__PURE__ */ jsx48("line", { x1: "18", y1: "6", x2: "6", y2: "18" })
 ] });
 function AppBar({
   brand,
@@ -1713,9 +1744,9 @@ function AppBar({
   const closeOnBackdrop = (event) => {
     if (event.target === event.currentTarget) setOpen(false);
   };
-  return /* @__PURE__ */ jsxs22("header", { className: classes, ...rest, children: [
-    brand != null && /* @__PURE__ */ jsx47("div", { className: "mui-app-bar__brand", children: brand }),
-    links.length > 0 && /* @__PURE__ */ jsx47("nav", { className: "mui-app-bar__links", "aria-label": "Primary", children: links.map((link) => /* @__PURE__ */ jsx47(
+  return /* @__PURE__ */ jsxs23("header", { className: classes, ...rest, children: [
+    brand != null && /* @__PURE__ */ jsx48("div", { className: "mui-app-bar__brand", children: brand }),
+    links.length > 0 && /* @__PURE__ */ jsx48("nav", { className: "mui-app-bar__links", "aria-label": "Primary", children: links.map((link) => /* @__PURE__ */ jsx48(
       "a",
       {
         href: link.href,
@@ -1726,9 +1757,9 @@ function AppBar({
       },
       link.href
     )) }),
-    /* @__PURE__ */ jsxs22("div", { className: "mui-app-bar__actions", children: [
+    /* @__PURE__ */ jsxs23("div", { className: "mui-app-bar__actions", children: [
       !open && actions,
-      links.length > 0 && /* @__PURE__ */ jsx47(
+      links.length > 0 && /* @__PURE__ */ jsx48(
         "button",
         {
           type: "button",
@@ -1737,15 +1768,15 @@ function AppBar({
           "aria-label": "Open menu",
           "aria-expanded": open,
           onClick: () => setOpen(true),
-          children: /* @__PURE__ */ jsxs22("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
-            /* @__PURE__ */ jsx47("line", { x1: "4", y1: "7", x2: "20", y2: "7" }),
-            /* @__PURE__ */ jsx47("line", { x1: "4", y1: "12", x2: "20", y2: "12" }),
-            /* @__PURE__ */ jsx47("line", { x1: "4", y1: "17", x2: "20", y2: "17" })
+          children: /* @__PURE__ */ jsxs23("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
+            /* @__PURE__ */ jsx48("line", { x1: "4", y1: "7", x2: "20", y2: "7" }),
+            /* @__PURE__ */ jsx48("line", { x1: "4", y1: "12", x2: "20", y2: "12" }),
+            /* @__PURE__ */ jsx48("line", { x1: "4", y1: "17", x2: "20", y2: "17" })
           ] })
         }
       )
     ] }),
-    open && /* @__PURE__ */ jsxs22(
+    open && /* @__PURE__ */ jsxs23(
       "div",
       {
         className: "mui-app-bar__overlay",
@@ -1754,7 +1785,7 @@ function AppBar({
         ref: overlayRef,
         onClick: closeOnBackdrop,
         children: [
-          /* @__PURE__ */ jsx47("div", { className: "mui-app-bar__overlay-top", children: /* @__PURE__ */ jsx47(
+          /* @__PURE__ */ jsx48("div", { className: "mui-app-bar__overlay-top", children: /* @__PURE__ */ jsx48(
             "button",
             {
               type: "button",
@@ -1764,7 +1795,7 @@ function AppBar({
               children: CloseGlyph
             }
           ) }),
-          /* @__PURE__ */ jsx47("nav", { className: "mui-app-bar__overlay-links", "aria-label": "Primary", children: links.map((link) => /* @__PURE__ */ jsx47(
+          /* @__PURE__ */ jsx48("nav", { className: "mui-app-bar__overlay-links", "aria-label": "Primary", children: links.map((link) => /* @__PURE__ */ jsx48(
             "a",
             {
               href: link.href,
@@ -1776,7 +1807,7 @@ function AppBar({
             },
             link.href
           )) }),
-          actions != null && /* @__PURE__ */ jsx47("div", { className: "mui-app-bar__overlay-actions", children: actions })
+          actions != null && /* @__PURE__ */ jsx48("div", { className: "mui-app-bar__overlay-actions", children: actions })
         ]
       }
     )
@@ -1785,7 +1816,7 @@ function AppBar({
 
 // src/components/TableOfContents/TableOfContents.tsx
 import { useEffect as useEffect6, useRef as useRef6, useState as useState7 } from "react";
-import { jsx as jsx48 } from "react/jsx-runtime";
+import { jsx as jsx49 } from "react/jsx-runtime";
 var SCROLL_SETTLE_MS = 150;
 function TableOfContents({
   items,
@@ -1904,9 +1935,9 @@ function TableOfContents({
     target.scrollIntoView({ behavior: smoothRef.current ? "smooth" : "auto", block: "start" });
   }
   const classes = ["mui-toc", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx48("nav", { className: classes, "aria-label": ariaLabel, ...rest, children: /* @__PURE__ */ jsx48("ul", { className: "mui-toc__list", children: list.map((item) => {
+  return /* @__PURE__ */ jsx49("nav", { className: classes, "aria-label": ariaLabel, ...rest, children: /* @__PURE__ */ jsx49("ul", { className: "mui-toc__list", children: list.map((item) => {
     const active = item.id === activeId;
-    return /* @__PURE__ */ jsx48("li", { className: "mui-toc__item", children: /* @__PURE__ */ jsx48(
+    return /* @__PURE__ */ jsx49("li", { className: "mui-toc__item", children: /* @__PURE__ */ jsx49(
       "a",
       {
         className: "mui-toc__link" + (active ? " mui-toc__link--active" : ""),
@@ -1920,7 +1951,7 @@ function TableOfContents({
 }
 
 // src/components/Section/Section.tsx
-import { jsx as jsx49 } from "react/jsx-runtime";
+import { jsx as jsx50 } from "react/jsx-runtime";
 function Section({
   tone = "none",
   spacing = "md",
@@ -1937,18 +1968,18 @@ function Section({
     ruled && "mui-section--ruled",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx49(Tag, { className: classes, ...rest, children });
-}
-
-// src/components/Container/Container.tsx
-import { jsx as jsx50 } from "react/jsx-runtime";
-function Container({ size = "lg", as: Tag = "div", className = "", children, ...rest }) {
-  const classes = ["mui-container", `mui-container--${size}`, className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsx50(Tag, { className: classes, ...rest, children });
 }
 
-// src/components/Split/Split.tsx
+// src/components/Container/Container.tsx
 import { jsx as jsx51 } from "react/jsx-runtime";
+function Container({ size = "lg", as: Tag = "div", className = "", children, ...rest }) {
+  const classes = ["mui-container", `mui-container--${size}`, className].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsx51(Tag, { className: classes, ...rest, children });
+}
+
+// src/components/Split/Split.tsx
+import { jsx as jsx52 } from "react/jsx-runtime";
 function Split({
   ratio = [1, 1],
   gap = "md",
@@ -1969,11 +2000,11 @@ function Split({
     className
   ].filter(Boolean).join(" ");
   const columns = { "--split-columns": `minmax(0, ${ratio[0]}fr) minmax(0, ${ratio[1]}fr)` };
-  return /* @__PURE__ */ jsx51("div", { className: classes, style: { ...columns, ...style }, ...rest, children });
+  return /* @__PURE__ */ jsx52("div", { className: classes, style: { ...columns, ...style }, ...rest, children });
 }
 
 // src/components/Grid/Grid.tsx
-import { jsx as jsx52 } from "react/jsx-runtime";
+import { jsx as jsx53 } from "react/jsx-runtime";
 function Grid({
   cols = 3,
   minItemWidth,
@@ -1991,11 +2022,11 @@ function Grid({
     className
   ].filter(Boolean).join(" ");
   const vars = minItemWidth ? { "--grid-min": minItemWidth } : void 0;
-  return /* @__PURE__ */ jsx52(Tag, { className: classes, style: { ...vars, ...style }, ...rest, children });
+  return /* @__PURE__ */ jsx53(Tag, { className: classes, style: { ...vars, ...style }, ...rest, children });
 }
 
 // src/components/ContentLayout/ContentLayout.tsx
-import { jsx as jsx53, jsxs as jsxs23 } from "react/jsx-runtime";
+import { jsx as jsx54, jsxs as jsxs24 } from "react/jsx-runtime";
 function ContentLayout({
   variant = "split",
   sidebar,
@@ -2009,19 +2040,19 @@ function ContentLayout({
 }) {
   if (variant === "prose") {
     const classes2 = ["mui-content", "mui-content--prose", `mui-content--${maxWidth}`, className].filter(Boolean).join(" ");
-    return /* @__PURE__ */ jsx53("div", { className: classes2, ...rest, children });
+    return /* @__PURE__ */ jsx54("div", { className: classes2, ...rest, children });
   }
   const classes = ["mui-content", "mui-content--split", className].filter(Boolean).join(" ");
   const sideClasses = "mui-content__side" + (stickyLeft ? " mui-content__side--sticky" : "");
-  return /* @__PURE__ */ jsxs23(Split, { ratio: [leftRatio, rightRatio], gap: "md", align: "start", stackAt: "md", className: classes, ...rest, children: [
-    /* @__PURE__ */ jsx53("aside", { className: sideClasses, children: sidebar }),
-    /* @__PURE__ */ jsx53("div", { className: "mui-content__main", children })
+  return /* @__PURE__ */ jsxs24(Split, { ratio: [leftRatio, rightRatio], gap: "md", align: "start", stackAt: "md", className: classes, ...rest, children: [
+    /* @__PURE__ */ jsx54("aside", { className: sideClasses, children: sidebar }),
+    /* @__PURE__ */ jsx54("div", { className: "mui-content__main", children })
   ] });
 }
 
 // src/components/Sidebar/Sidebar.tsx
 import { useEffect as useEffect7, useRef as useRef7, useState as useState8 } from "react";
-import { jsx as jsx54, jsxs as jsxs24 } from "react/jsx-runtime";
+import { jsx as jsx55, jsxs as jsxs25 } from "react/jsx-runtime";
 function Sidebar({
   header,
   footer,
@@ -2055,10 +2086,10 @@ function Sidebar({
     edges.below && "mui-sidebar--scrolled-below",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs24("aside", { className: classes, ...rest, children: [
-    header != null && /* @__PURE__ */ jsx54("div", { className: "mui-sidebar__header", children: header }),
-    /* @__PURE__ */ jsx54("nav", { ref: navRef, className: "mui-sidebar__nav", "aria-label": navLabel, children }),
-    footer != null && /* @__PURE__ */ jsx54("div", { className: "mui-sidebar__footer", children: footer })
+  return /* @__PURE__ */ jsxs25("aside", { className: classes, ...rest, children: [
+    header != null && /* @__PURE__ */ jsx55("div", { className: "mui-sidebar__header", children: header }),
+    /* @__PURE__ */ jsx55("nav", { ref: navRef, className: "mui-sidebar__nav", "aria-label": navLabel, children }),
+    footer != null && /* @__PURE__ */ jsx55("div", { className: "mui-sidebar__footer", children: footer })
   ] });
 }
 function SidebarGroup({
@@ -2068,8 +2099,8 @@ function SidebarGroup({
   ...rest
 }) {
   const classes = ["mui-sidebar__group", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs24("div", { className: classes, ...rest, children: [
-    title != null && /* @__PURE__ */ jsx54("p", { className: "mui-sidebar__group-title", children: title }),
+  return /* @__PURE__ */ jsxs25("div", { className: classes, ...rest, children: [
+    title != null && /* @__PURE__ */ jsx55("p", { className: "mui-sidebar__group-title", children: title }),
     children
   ] });
 }
@@ -2087,15 +2118,15 @@ function SidebarItem({
     active && "mui-sidebar__link--active",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs24(
+  return /* @__PURE__ */ jsxs25(
     Component,
     {
       className: classes,
       "aria-current": active ? "page" : void 0,
       ...rest,
       children: [
-        icon != null && /* @__PURE__ */ jsx54("span", { className: "mui-sidebar__icon", children: icon }),
-        /* @__PURE__ */ jsx54("span", { className: "mui-sidebar__label", children })
+        icon != null && /* @__PURE__ */ jsx55("span", { className: "mui-sidebar__icon", children: icon }),
+        /* @__PURE__ */ jsx55("span", { className: "mui-sidebar__label", children })
       ]
     }
   );
@@ -2103,7 +2134,7 @@ function SidebarItem({
 
 // src/components/Typewriter/Typewriter.tsx
 import { useEffect as useEffect8, useState as useState9 } from "react";
-import { jsx as jsx55, jsxs as jsxs25 } from "react/jsx-runtime";
+import { jsx as jsx56, jsxs as jsxs26 } from "react/jsx-runtime";
 function useTypewriter(text, duration2 = 2500, delay = 0) {
   const [shown, setShown] = useState9(0);
   useEffect8(() => {
@@ -2137,13 +2168,13 @@ function Typewriter({
   useEffect8(() => {
     if (done) onDone?.();
   }, [done]);
-  return /* @__PURE__ */ jsxs25("span", { className: ["mui-typewriter", className].filter(Boolean).join(" "), "data-done": done || void 0, ...rest, children: [
-    /* @__PURE__ */ jsx55("span", { className: "mui-typewriter__sr", children: text }),
-    /* @__PURE__ */ jsxs25("span", { className: "mui-typewriter__body", "aria-hidden": "true", children: [
-      /* @__PURE__ */ jsx55("span", { className: "mui-typewriter__ghost", children: renderText(text) }),
-      /* @__PURE__ */ jsxs25("span", { className: "mui-typewriter__typed", children: [
+  return /* @__PURE__ */ jsxs26("span", { className: ["mui-typewriter", className].filter(Boolean).join(" "), "data-done": done || void 0, ...rest, children: [
+    /* @__PURE__ */ jsx56("span", { className: "mui-typewriter__sr", children: text }),
+    /* @__PURE__ */ jsxs26("span", { className: "mui-typewriter__body", "aria-hidden": "true", children: [
+      /* @__PURE__ */ jsx56("span", { className: "mui-typewriter__ghost", children: renderText(text) }),
+      /* @__PURE__ */ jsxs26("span", { className: "mui-typewriter__typed", children: [
         renderText(typed),
-        cursor && /* @__PURE__ */ jsx55("span", { className: done ? "mui-typewriter__cursor mui-typewriter__cursor--idle" : "mui-typewriter__cursor" })
+        cursor && /* @__PURE__ */ jsx56("span", { className: done ? "mui-typewriter__cursor mui-typewriter__cursor--idle" : "mui-typewriter__cursor" })
       ] })
     ] })
   ] });
@@ -2151,7 +2182,7 @@ function Typewriter({
 
 // src/components/CopyField/CopyField.tsx
 import { useCallback as useCallback2, useEffect as useEffect9, useRef as useRef8, useState as useState10 } from "react";
-import { jsx as jsx56, jsxs as jsxs26 } from "react/jsx-runtime";
+import { jsx as jsx57, jsxs as jsxs27 } from "react/jsx-runtime";
 async function copyToClipboard(value) {
   if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
     try {
@@ -2205,7 +2236,7 @@ function CopyButton({
     [onClick, value]
   );
   const classes = ["mui-copy-button", copied && "mui-copy-button--copied", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx56(
+  return /* @__PURE__ */ jsx57(
     "button",
     {
       type,
@@ -2228,8 +2259,8 @@ function CopyField({
   ...inputProps
 }) {
   const classes = ["mui-copy-field", mono && "mui-copy-field--mono", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs26("div", { className: classes, children: [
-    /* @__PURE__ */ jsx56(
+  return /* @__PURE__ */ jsxs27("div", { className: classes, children: [
+    /* @__PURE__ */ jsx57(
       "input",
       {
         "aria-label": label,
@@ -2244,12 +2275,12 @@ function CopyField({
         }
       }
     ),
-    /* @__PURE__ */ jsx56(CopyButton, { value, "aria-label": label ? `Copy ${label}` : "Copy" })
+    /* @__PURE__ */ jsx57(CopyButton, { value, "aria-label": label ? `Copy ${label}` : "Copy" })
   ] });
 }
 
 // src/components/CodeBlock/CodeBlock.tsx
-import { jsx as jsx57, jsxs as jsxs27 } from "react/jsx-runtime";
+import { jsx as jsx58, jsxs as jsxs28 } from "react/jsx-runtime";
 function CodeBlock({
   code,
   language,
@@ -2261,15 +2292,15 @@ function CodeBlock({
   ...rest
 }) {
   const header = title != null || language != null;
-  const copyButton = copy && /* @__PURE__ */ jsx57(CopyButton, { value: code, "aria-label": "Copy code", className: "mui-code-block__copy" });
+  const copyButton = copy && /* @__PURE__ */ jsx58(CopyButton, { value: code, "aria-label": "Copy code", className: "mui-code-block__copy" });
   const classes = ["mui-code-block", wrap && "mui-code-block--wrap", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs27("div", { className: classes, "data-language": language, ...rest, children: [
-    header ? /* @__PURE__ */ jsxs27("div", { className: "mui-code-block__header", children: [
-      title != null && /* @__PURE__ */ jsx57("span", { className: "mui-code-block__title", children: title }),
-      language != null && /* @__PURE__ */ jsx57("span", { className: "mui-code-block__language", children: language }),
+  return /* @__PURE__ */ jsxs28("div", { className: classes, "data-language": language, ...rest, children: [
+    header ? /* @__PURE__ */ jsxs28("div", { className: "mui-code-block__header", children: [
+      title != null && /* @__PURE__ */ jsx58("span", { className: "mui-code-block__title", children: title }),
+      language != null && /* @__PURE__ */ jsx58("span", { className: "mui-code-block__language", children: language }),
       copyButton
-    ] }) : copyButton && /* @__PURE__ */ jsx57("div", { className: "mui-code-block__float", children: copyButton }),
-    /* @__PURE__ */ jsx57("pre", { className: "mui-code-block__pre", tabIndex: 0, children: /* @__PURE__ */ jsx57("code", { children: children ?? code }) })
+    ] }) : copyButton && /* @__PURE__ */ jsx58("div", { className: "mui-code-block__float", children: copyButton }),
+    /* @__PURE__ */ jsx58("pre", { className: "mui-code-block__pre", tabIndex: 0, children: /* @__PURE__ */ jsx58("code", { children: children ?? code }) })
   ] });
 }
 var prismCodeTheme = {
@@ -2292,7 +2323,7 @@ var prismCodeTheme = {
 };
 
 // src/components/Skeleton/Skeleton.tsx
-import { jsx as jsx58 } from "react/jsx-runtime";
+import { jsx as jsx59 } from "react/jsx-runtime";
 function Skeleton({
   width,
   height,
@@ -2308,12 +2339,12 @@ function Skeleton({
     height,
     borderRadius: circle ? "var(--radius-full)" : radius
   };
-  return /* @__PURE__ */ jsx58("span", { className: classes, "aria-hidden": "true", style: { ...sizing, ...style }, ...rest });
+  return /* @__PURE__ */ jsx59("span", { className: classes, "aria-hidden": "true", style: { ...sizing, ...style }, ...rest });
 }
 
 // src/components/Media/Media.tsx
 import { useEffect as useEffect10, useRef as useRef9, useState as useState11 } from "react";
-import { jsx as jsx59, jsxs as jsxs28 } from "react/jsx-runtime";
+import { jsx as jsx60, jsxs as jsxs29 } from "react/jsx-runtime";
 var VIDEO_EXT = /\.(mp4|webm|mov|m4v|ogv|ogg)(\?|#|$)/i;
 var MAX_CONCURRENT = 3;
 var ratios = /* @__PURE__ */ new Map();
@@ -2444,10 +2475,10 @@ function Media({
     ...style
   };
   const elClass = "mui-media__el" + (loaded ? " is-loaded" : "");
-  return /* @__PURE__ */ jsxs28("figure", { className: classes, style: frameStyle, ...rest, children: [
-    /* @__PURE__ */ jsxs28("div", { className: "mui-media__frame", children: [
-      /* @__PURE__ */ jsx59("span", { className: "mui-media__skeleton" + (loaded ? " is-loaded" : ""), "aria-hidden": "true" }),
-      isVideo ? /* @__PURE__ */ jsx59(
+  return /* @__PURE__ */ jsxs29("figure", { className: classes, style: frameStyle, ...rest, children: [
+    /* @__PURE__ */ jsxs29("div", { className: "mui-media__frame", children: [
+      /* @__PURE__ */ jsx60("span", { className: "mui-media__skeleton" + (loaded ? " is-loaded" : ""), "aria-hidden": "true" }),
+      isVideo ? /* @__PURE__ */ jsx60(
         "video",
         {
           ref: videoRef,
@@ -2461,9 +2492,9 @@ function Media({
           tabIndex: -1,
           disablePictureInPicture: true,
           ...sources == null || sources.length === 0 ? { src } : {},
-          children: sources?.map((s) => /* @__PURE__ */ jsx59("source", { src: s.src, type: s.type }, s.src))
+          children: sources?.map((s) => /* @__PURE__ */ jsx60("source", { src: s.src, type: s.type }, s.src))
         }
-      ) : /* @__PURE__ */ jsx59(
+      ) : /* @__PURE__ */ jsx60(
         "img",
         {
           ref: imgRef,
@@ -2475,17 +2506,17 @@ function Media({
         }
       )
     ] }),
-    caption != null && /* @__PURE__ */ jsx59("figcaption", { className: "mui-media__caption", children: caption })
+    caption != null && /* @__PURE__ */ jsx60("figcaption", { className: "mui-media__caption", children: caption })
   ] });
 }
 
 // src/components/Lightbox/Lightbox.tsx
 import { useEffect as useEffect11, useRef as useRef10, useState as useState12 } from "react";
 import { createPortal as createPortal2 } from "react-dom";
-import { Fragment, jsx as jsx60, jsxs as jsxs29 } from "react/jsx-runtime";
-var CloseGlyph2 = /* @__PURE__ */ jsxs29("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
-  /* @__PURE__ */ jsx60("line", { x1: "6", y1: "6", x2: "18", y2: "18" }),
-  /* @__PURE__ */ jsx60("line", { x1: "18", y1: "6", x2: "6", y2: "18" })
+import { Fragment, jsx as jsx61, jsxs as jsxs30 } from "react/jsx-runtime";
+var CloseGlyph2 = /* @__PURE__ */ jsxs30("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", "aria-hidden": "true", children: [
+  /* @__PURE__ */ jsx61("line", { x1: "6", y1: "6", x2: "18", y2: "18" }),
+  /* @__PURE__ */ jsx61("line", { x1: "18", y1: "6", x2: "6", y2: "18" })
 ] });
 function Lightbox({
   src,
@@ -2522,8 +2553,8 @@ function Lightbox({
   const closeOnBackdrop = (event) => {
     if (event.target === event.currentTarget) setOpen(false);
   };
-  return /* @__PURE__ */ jsxs29(Fragment, { children: [
-    /* @__PURE__ */ jsx60(
+  return /* @__PURE__ */ jsxs30(Fragment, { children: [
+    /* @__PURE__ */ jsx61(
       "button",
       {
         ref: thumbRef,
@@ -2532,11 +2563,11 @@ function Lightbox({
         onClick: () => setOpen(true),
         "aria-haspopup": "dialog",
         ...rest,
-        children: /* @__PURE__ */ jsx60("img", { src, alt, loading: "lazy", decoding: "async" })
+        children: /* @__PURE__ */ jsx61("img", { src, alt, loading: "lazy", decoding: "async" })
       }
     ),
     open && typeof document !== "undefined" && createPortal2(
-      /* @__PURE__ */ jsxs29(
+      /* @__PURE__ */ jsxs30(
         "div",
         {
           className: "mui-lightbox__overlay",
@@ -2545,7 +2576,7 @@ function Lightbox({
           "aria-label": alt,
           onClick: closeOnBackdrop,
           children: [
-            /* @__PURE__ */ jsx60(
+            /* @__PURE__ */ jsx61(
               "button",
               {
                 ref: closeRef,
@@ -2556,9 +2587,9 @@ function Lightbox({
                 children: CloseGlyph2
               }
             ),
-            /* @__PURE__ */ jsxs29("figure", { className: "mui-lightbox__figure", children: [
-              /* @__PURE__ */ jsx60("img", { className: "mui-lightbox__img", src: zoomSrc ?? src, alt }),
-              caption != null && /* @__PURE__ */ jsx60("figcaption", { className: "mui-lightbox__caption", children: caption })
+            /* @__PURE__ */ jsxs30("figure", { className: "mui-lightbox__figure", children: [
+              /* @__PURE__ */ jsx61("img", { className: "mui-lightbox__img", src: zoomSrc ?? src, alt }),
+              caption != null && /* @__PURE__ */ jsx61("figcaption", { className: "mui-lightbox__caption", children: caption })
             ] })
           ]
         }
@@ -2569,7 +2600,7 @@ function Lightbox({
 }
 
 // src/components/Figure/Figure.tsx
-import { jsx as jsx61, jsxs as jsxs30 } from "react/jsx-runtime";
+import { jsx as jsx62, jsxs as jsxs31 } from "react/jsx-runtime";
 function Figure({
   src,
   alt,
@@ -2582,16 +2613,16 @@ function Figure({
   ...rest
 }) {
   const classes = ["mui-figure", `mui-figure--${size}`, frame === "browser" && "mui-figure--browser", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs30("figure", { className: classes, ...rest, children: [
-    /* @__PURE__ */ jsxs30("div", { className: "mui-figure__frame", children: [
-      frame === "browser" && /* @__PURE__ */ jsxs30("div", { className: "mui-figure__bar", "aria-hidden": "true", children: [
-        /* @__PURE__ */ jsx61("span", {}),
-        /* @__PURE__ */ jsx61("span", {}),
-        /* @__PURE__ */ jsx61("span", {})
+  return /* @__PURE__ */ jsxs31("figure", { className: classes, ...rest, children: [
+    /* @__PURE__ */ jsxs31("div", { className: "mui-figure__frame", children: [
+      frame === "browser" && /* @__PURE__ */ jsxs31("div", { className: "mui-figure__bar", "aria-hidden": "true", children: [
+        /* @__PURE__ */ jsx62("span", {}),
+        /* @__PURE__ */ jsx62("span", {}),
+        /* @__PURE__ */ jsx62("span", {})
       ] }),
-      zoom ? /* @__PURE__ */ jsx61(Lightbox, { src, zoomSrc, alt, caption, className: "mui-figure__zoom" }) : /* @__PURE__ */ jsx61("img", { className: "mui-figure__img", src, alt, loading: "lazy", decoding: "async" })
+      zoom ? /* @__PURE__ */ jsx62(Lightbox, { src, zoomSrc, alt, caption, className: "mui-figure__zoom" }) : /* @__PURE__ */ jsx62("img", { className: "mui-figure__img", src, alt, loading: "lazy", decoding: "async" })
     ] }),
-    caption != null && /* @__PURE__ */ jsx61("figcaption", { className: "mui-figure__caption", children: caption })
+    caption != null && /* @__PURE__ */ jsx62("figcaption", { className: "mui-figure__caption", children: caption })
   ] });
 }
 
@@ -2600,7 +2631,7 @@ import { useEffect as useEffect13, useRef as useRef12, useState as useState13 } 
 
 // src/components/Checkbox/Checkbox.tsx
 import { useEffect as useEffect12, useRef as useRef11 } from "react";
-import { jsx as jsx62, jsxs as jsxs31 } from "react/jsx-runtime";
+import { jsx as jsx63, jsxs as jsxs32 } from "react/jsx-runtime";
 function Checkbox({
   label,
   indeterminate = false,
@@ -2625,8 +2656,8 @@ function Checkbox({
     disabled && "mui-checkbox--disabled",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs31("label", { className: classes, children: [
-    /* @__PURE__ */ jsx62(
+  return /* @__PURE__ */ jsxs32("label", { className: classes, children: [
+    /* @__PURE__ */ jsx63(
       "input",
       {
         ref: inputRef,
@@ -2638,7 +2669,7 @@ function Checkbox({
         ...rest
       }
     ),
-    /* @__PURE__ */ jsx62("span", { className: "mui-checkbox__box", "aria-hidden": "true", children: /* @__PURE__ */ jsxs31(
+    /* @__PURE__ */ jsx63("span", { className: "mui-checkbox__box", "aria-hidden": "true", children: /* @__PURE__ */ jsxs32(
       "svg",
       {
         className: "mui-checkbox__check",
@@ -2646,7 +2677,7 @@ function Checkbox({
         fill: "none",
         xmlns: "http://www.w3.org/2000/svg",
         children: [
-          /* @__PURE__ */ jsx62(
+          /* @__PURE__ */ jsx63(
             "path",
             {
               className: "mui-checkbox__tick",
@@ -2657,7 +2688,7 @@ function Checkbox({
               strokeLinejoin: "round"
             }
           ),
-          /* @__PURE__ */ jsx62(
+          /* @__PURE__ */ jsx63(
             "path",
             {
               className: "mui-checkbox__dash",
@@ -2670,12 +2701,12 @@ function Checkbox({
         ]
       }
     ) }),
-    label != null && /* @__PURE__ */ jsx62("span", { className: "mui-checkbox__label", children: label })
+    label != null && /* @__PURE__ */ jsx63("span", { className: "mui-checkbox__label", children: label })
   ] });
 }
 
 // src/components/Table/Table.tsx
-import { jsx as jsx63, jsxs as jsxs32 } from "react/jsx-runtime";
+import { jsx as jsx64, jsxs as jsxs33 } from "react/jsx-runtime";
 function useOverflows(ref) {
   const [overflows, setOverflows] = useState13(false);
   useEffect13(() => {
@@ -2708,15 +2739,15 @@ function Table({
   const scrollable = useOverflows(scrollRef);
   return (
     // A frame that scrolls takes focus, so keyboard users can scroll it too.
-    /* @__PURE__ */ jsx63(
+    /* @__PURE__ */ jsx64(
       "div",
       {
         ref: scrollRef,
         className: "mui-table-scroll",
         style: { maxHeight },
         tabIndex: scrollable ? 0 : void 0,
-        children: /* @__PURE__ */ jsxs32("table", { className: classes, ...rest, children: [
-          caption != null && /* @__PURE__ */ jsx63("caption", { className: "mui-table__caption", children: caption }),
+        children: /* @__PURE__ */ jsxs33("table", { className: classes, ...rest, children: [
+          caption != null && /* @__PURE__ */ jsx64("caption", { className: "mui-table__caption", children: caption }),
           children
         ] })
       }
@@ -2724,10 +2755,10 @@ function Table({
   );
 }
 function TableHead({ className = "", ...rest }) {
-  return /* @__PURE__ */ jsx63("thead", { className: ["mui-table__head", className].filter(Boolean).join(" "), ...rest });
+  return /* @__PURE__ */ jsx64("thead", { className: ["mui-table__head", className].filter(Boolean).join(" "), ...rest });
 }
 function TableBody({ className = "", ...rest }) {
-  return /* @__PURE__ */ jsx63("tbody", { className: ["mui-table__body", className].filter(Boolean).join(" "), ...rest });
+  return /* @__PURE__ */ jsx64("tbody", { className: ["mui-table__body", className].filter(Boolean).join(" "), ...rest });
 }
 function TableRow({
   selected = false,
@@ -2741,7 +2772,7 @@ function TableRow({
     selected && "mui-table__row--selected",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx63("tr", { className: classes, "aria-selected": selected || void 0, ...rest });
+  return /* @__PURE__ */ jsx64("tr", { className: classes, "aria-selected": selected || void 0, ...rest });
 }
 function cellClass(base, { align = "start", tone = "default", mono = false }, className) {
   return [
@@ -2758,18 +2789,18 @@ function TableHeaderCell({
   className = "",
   ...rest
 }) {
-  return /* @__PURE__ */ jsx63("th", { scope, className: cellClass("mui-table__th", { align }, className), ...rest });
+  return /* @__PURE__ */ jsx64("th", { scope, className: cellClass("mui-table__th", { align }, className), ...rest });
 }
 function TableCell({ align, tone, mono, className = "", ...rest }) {
-  return /* @__PURE__ */ jsx63("td", { className: cellClass("mui-table__td", { align, tone, mono }, className), ...rest });
+  return /* @__PURE__ */ jsx64("td", { className: cellClass("mui-table__td", { align, tone, mono }, className), ...rest });
 }
 function nextSort(sort, key) {
   if (sort?.key !== key) return { key, direction: "asc" };
   return sort.direction === "asc" ? { key, direction: "desc" } : null;
 }
 function SortIcon() {
-  return /* @__PURE__ */ jsxs32("svg", { className: "mui-table__sort-icon", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: [
-    /* @__PURE__ */ jsx63(
+  return /* @__PURE__ */ jsxs33("svg", { className: "mui-table__sort-icon", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsx64(
       "path",
       {
         className: "mui-table__sort-asc",
@@ -2780,7 +2811,7 @@ function SortIcon() {
         strokeLinejoin: "round"
       }
     ),
-    /* @__PURE__ */ jsx63(
+    /* @__PURE__ */ jsx64(
       "path",
       {
         className: "mui-table__sort-desc",
@@ -2838,9 +2869,9 @@ function DataTable({
   };
   let body;
   if (loading) {
-    body = Array.from({ length: loadingRows }, (_, r) => /* @__PURE__ */ jsxs32(TableRow, { "aria-hidden": "true", children: [
-      selectable && /* @__PURE__ */ jsx63(TableCell, { className: "mui-table__select", children: /* @__PURE__ */ jsx63(Skeleton, { width: checkboxBox, height: checkboxBox, className: "mui-table__skeleton" }) }),
-      columns.map((column, c) => /* @__PURE__ */ jsx63(TableCell, { align: column.align, children: /* @__PURE__ */ jsx63(
+    body = Array.from({ length: loadingRows }, (_, r) => /* @__PURE__ */ jsxs33(TableRow, { "aria-hidden": "true", children: [
+      selectable && /* @__PURE__ */ jsx64(TableCell, { className: "mui-table__select", children: /* @__PURE__ */ jsx64(Skeleton, { width: checkboxBox, height: checkboxBox, className: "mui-table__skeleton" }) }),
+      columns.map((column, c) => /* @__PURE__ */ jsx64(TableCell, { align: column.align, children: /* @__PURE__ */ jsx64(
         Skeleton,
         {
           width: SKELETON_WIDTHS[(r + c) % SKELETON_WIDTHS.length],
@@ -2850,12 +2881,12 @@ function DataTable({
       ) }, column.key))
     ] }, r));
   } else if (rows.length === 0) {
-    body = /* @__PURE__ */ jsx63(TableRow, { children: /* @__PURE__ */ jsx63(TableCell, { colSpan: span, tone: "muted", className: "mui-table__empty", children: empty }) });
+    body = /* @__PURE__ */ jsx64(TableRow, { children: /* @__PURE__ */ jsx64(TableCell, { colSpan: span, tone: "muted", className: "mui-table__empty", children: empty }) });
   } else {
     body = rows.map((row, index) => {
       const key = keys[index];
       const checked = selectable && selected.has(key);
-      return /* @__PURE__ */ jsxs32(
+      return /* @__PURE__ */ jsxs33(
         TableRow,
         {
           selected: checked || isRowSelected?.(row, index),
@@ -2870,7 +2901,7 @@ function DataTable({
             }
           }),
           children: [
-            selectable && /* @__PURE__ */ jsx63(
+            selectable && /* @__PURE__ */ jsx64(
               TableCell,
               {
                 className: "mui-table__select",
@@ -2878,7 +2909,7 @@ function DataTable({
                   event.stopPropagation();
                   if (event.target === event.currentTarget) toggleRow(key);
                 },
-                children: /* @__PURE__ */ jsx63(
+                children: /* @__PURE__ */ jsx64(
                   Checkbox,
                   {
                     size: checkboxSize,
@@ -2889,16 +2920,16 @@ function DataTable({
                 )
               }
             ),
-            columns.map((column) => /* @__PURE__ */ jsx63(TableCell, { align: column.align, tone: column.tone, mono: column.mono, children: column.cell ? column.cell(row, index) : row[column.key] }, column.key))
+            columns.map((column) => /* @__PURE__ */ jsx64(TableCell, { align: column.align, tone: column.tone, mono: column.mono, children: column.cell ? column.cell(row, index) : row[column.key] }, column.key))
           ]
         },
         key
       );
     });
   }
-  return /* @__PURE__ */ jsxs32(Table, { size, "aria-busy": loading || void 0, ...tableProps, children: [
-    /* @__PURE__ */ jsx63(TableHead, { children: /* @__PURE__ */ jsxs32(TableRow, { children: [
-      selectable && /* @__PURE__ */ jsx63(TableHeaderCell, { className: "mui-table__select", children: /* @__PURE__ */ jsx63(
+  return /* @__PURE__ */ jsxs33(Table, { size, "aria-busy": loading || void 0, ...tableProps, children: [
+    /* @__PURE__ */ jsx64(TableHead, { children: /* @__PURE__ */ jsxs33(TableRow, { children: [
+      selectable && /* @__PURE__ */ jsx64(TableHeaderCell, { className: "mui-table__select", children: /* @__PURE__ */ jsx64(
         Checkbox,
         {
           size: checkboxSize,
@@ -2911,13 +2942,13 @@ function DataTable({
       ) }),
       columns.map((column) => {
         const direction = sort?.key === column.key ? sort.direction : void 0;
-        return /* @__PURE__ */ jsx63(
+        return /* @__PURE__ */ jsx64(
           TableHeaderCell,
           {
             align: column.align,
             style: { width: column.width },
             "aria-sort": direction === "asc" ? "ascending" : direction === "desc" ? "descending" : void 0,
-            children: column.sortable ? /* @__PURE__ */ jsxs32(
+            children: column.sortable ? /* @__PURE__ */ jsxs33(
               "button",
               {
                 type: "button",
@@ -2925,7 +2956,7 @@ function DataTable({
                 onClick: () => onSortChange?.(nextSort(sort, column.key)),
                 children: [
                   column.header,
-                  /* @__PURE__ */ jsx63(SortIcon, {})
+                  /* @__PURE__ */ jsx64(SortIcon, {})
                 ]
               }
             ) : column.header
@@ -2934,12 +2965,12 @@ function DataTable({
         );
       })
     ] }) }),
-    /* @__PURE__ */ jsx63(TableBody, { children: body })
+    /* @__PURE__ */ jsx64(TableBody, { children: body })
   ] });
 }
 
 // src/components/Prose/Prose.tsx
-import { jsx as jsx64 } from "react/jsx-runtime";
+import { jsx as jsx65 } from "react/jsx-runtime";
 var MARKERS = {
   disc: "disc",
   circle: "circle",
@@ -2950,7 +2981,7 @@ var MARKERS = {
 function Prose({ as: Tag = "div", marker, className = "", style, ...rest }) {
   const classes = ["mui-prose", className].filter(Boolean).join(" ");
   const markerStyle = marker ? { "--list-marker": MARKERS[marker], ...style } : style;
-  return /* @__PURE__ */ jsx64(Tag, { className: classes, style: markerStyle, ...rest });
+  return /* @__PURE__ */ jsx65(Tag, { className: classes, style: markerStyle, ...rest });
 }
 
 // src/motion.ts
@@ -2998,8 +3029,8 @@ var motionTokens = {
 
 // src/components/Slider/Slider.tsx
 import { useRef as useRef13, useState as useState14 } from "react";
-import { jsx as jsx65, jsxs as jsxs33 } from "react/jsx-runtime";
-var GRIP = /* @__PURE__ */ jsx65("svg", { className: "mui-slider__grip", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx65(
+import { jsx as jsx66, jsxs as jsxs34 } from "react/jsx-runtime";
+var GRIP = /* @__PURE__ */ jsx66("svg", { className: "mui-slider__grip", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx66(
   "path",
   {
     d: "M5.5 5v6M8 5v6M10.5 5v6",
@@ -3130,8 +3161,8 @@ function Slider({
     className
   ].filter(Boolean).join(" ");
   const fillEnd = percent(values[values.length - 1]);
-  return /* @__PURE__ */ jsxs33("div", { className: classes, style, children: [
-    /* @__PURE__ */ jsxs33(
+  return /* @__PURE__ */ jsxs34("div", { className: classes, style, children: [
+    /* @__PURE__ */ jsxs34(
       "div",
       {
         ref: trackRef,
@@ -3141,14 +3172,14 @@ function Slider({
         onPointerUp: endDrag,
         onPointerCancel: endDrag,
         children: [
-          /* @__PURE__ */ jsx65("div", { className: "mui-slider__track", "aria-hidden": "true", children: /* @__PURE__ */ jsx65(
+          /* @__PURE__ */ jsx66("div", { className: "mui-slider__track", "aria-hidden": "true", children: /* @__PURE__ */ jsx66(
             "div",
             {
               className: "mui-slider__fill",
               style: { "--mui-slider-at": fillEnd / 100 }
             }
           ) }),
-          values.map((v, index) => /* @__PURE__ */ jsx65(
+          values.map((v, index) => /* @__PURE__ */ jsx66(
             "button",
             {
               ref: (el) => {
@@ -3174,34 +3205,34 @@ function Slider({
         ]
       }
     ),
-    name != null && /* @__PURE__ */ jsx65("input", { type: "hidden", name, value: values[0] })
+    name != null && /* @__PURE__ */ jsx66("input", { type: "hidden", name, value: values[0] })
   ] });
 }
 
 // src/components/Alert/ToneIcon.tsx
-import { Fragment as Fragment2, jsx as jsx66, jsxs as jsxs34 } from "react/jsx-runtime";
+import { Fragment as Fragment2, jsx as jsx67, jsxs as jsxs35 } from "react/jsx-runtime";
 var PATHS = {
-  info: /* @__PURE__ */ jsxs34(Fragment2, { children: [
-    /* @__PURE__ */ jsx66("circle", { cx: "8", cy: "8", r: "6.25" }),
-    /* @__PURE__ */ jsx66("path", { d: "M8 7.25V11" }),
-    /* @__PURE__ */ jsx66("path", { d: "M8 4.9v.1" })
+  info: /* @__PURE__ */ jsxs35(Fragment2, { children: [
+    /* @__PURE__ */ jsx67("circle", { cx: "8", cy: "8", r: "6.25" }),
+    /* @__PURE__ */ jsx67("path", { d: "M8 7.25V11" }),
+    /* @__PURE__ */ jsx67("path", { d: "M8 4.9v.1" })
   ] }),
-  success: /* @__PURE__ */ jsxs34(Fragment2, { children: [
-    /* @__PURE__ */ jsx66("circle", { cx: "8", cy: "8", r: "6.25" }),
-    /* @__PURE__ */ jsx66("path", { d: "M5.25 8.25 7.1 10.1 10.75 6" })
+  success: /* @__PURE__ */ jsxs35(Fragment2, { children: [
+    /* @__PURE__ */ jsx67("circle", { cx: "8", cy: "8", r: "6.25" }),
+    /* @__PURE__ */ jsx67("path", { d: "M5.25 8.25 7.1 10.1 10.75 6" })
   ] }),
-  warning: /* @__PURE__ */ jsxs34(Fragment2, { children: [
-    /* @__PURE__ */ jsx66("path", { d: "M8 2.25 14.25 13.25H1.75Z" }),
-    /* @__PURE__ */ jsx66("path", { d: "M8 6.5v3" }),
-    /* @__PURE__ */ jsx66("path", { d: "M8 11.4v.1" })
+  warning: /* @__PURE__ */ jsxs35(Fragment2, { children: [
+    /* @__PURE__ */ jsx67("path", { d: "M8 2.25 14.25 13.25H1.75Z" }),
+    /* @__PURE__ */ jsx67("path", { d: "M8 6.5v3" }),
+    /* @__PURE__ */ jsx67("path", { d: "M8 11.4v.1" })
   ] }),
-  error: /* @__PURE__ */ jsxs34(Fragment2, { children: [
-    /* @__PURE__ */ jsx66("circle", { cx: "8", cy: "8", r: "6.25" }),
-    /* @__PURE__ */ jsx66("path", { d: "M5.9 5.9l4.2 4.2M10.1 5.9l-4.2 4.2" })
+  error: /* @__PURE__ */ jsxs35(Fragment2, { children: [
+    /* @__PURE__ */ jsx67("circle", { cx: "8", cy: "8", r: "6.25" }),
+    /* @__PURE__ */ jsx67("path", { d: "M5.9 5.9l4.2 4.2M10.1 5.9l-4.2 4.2" })
   ] })
 };
 function ToneIcon({ tone, className }) {
-  return /* @__PURE__ */ jsx66(
+  return /* @__PURE__ */ jsx67(
     "svg",
     {
       className,
@@ -3218,13 +3249,13 @@ function ToneIcon({ tone, className }) {
 }
 
 // src/components/Alert/Alert.tsx
-import { jsx as jsx67, jsxs as jsxs35 } from "react/jsx-runtime";
+import { jsx as jsx68, jsxs as jsxs36 } from "react/jsx-runtime";
 function Alert({ tone = "info", title, className = "", children, ...rest }) {
   const classes = ["mui-alert", `mui-alert--${tone}`, className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs35("div", { className: classes, role: tone === "error" ? "alert" : "status", ...rest, children: [
-    /* @__PURE__ */ jsx67(ToneIcon, { tone, className: "mui-alert__icon" }),
-    /* @__PURE__ */ jsxs35("div", { className: "mui-alert__body", children: [
-      title != null && /* @__PURE__ */ jsx67("div", { className: "mui-alert__title", children: title }),
+  return /* @__PURE__ */ jsxs36("div", { className: classes, role: tone === "error" ? "alert" : "status", ...rest, children: [
+    /* @__PURE__ */ jsx68(ToneIcon, { tone, className: "mui-alert__icon" }),
+    /* @__PURE__ */ jsxs36("div", { className: "mui-alert__body", children: [
+      title != null && /* @__PURE__ */ jsx68("div", { className: "mui-alert__title", children: title }),
       children
     ] })
   ] });
@@ -3236,7 +3267,7 @@ import {
   useContext as useContext2,
   useState as useState15
 } from "react";
-import { jsx as jsx68, jsxs as jsxs36 } from "react/jsx-runtime";
+import { jsx as jsx69, jsxs as jsxs37 } from "react/jsx-runtime";
 var RadioGroupContext = createContext2(null);
 function Radio({ label, size, className = "", checked, onChange, ...rest }) {
   const group = useContext2(RadioGroupContext);
@@ -3255,8 +3286,8 @@ function Radio({ label, size, className = "", checked, onChange, ...rest }) {
   }
   const resolvedSize = size ?? group?.size ?? "medium";
   const classes = ["mui-radio", `mui-radio--${resolvedSize}`, className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs36("label", { className: classes, children: [
-    /* @__PURE__ */ jsx68(
+  return /* @__PURE__ */ jsxs37("label", { className: classes, children: [
+    /* @__PURE__ */ jsx69(
       "input",
       {
         type: "radio",
@@ -3267,8 +3298,8 @@ function Radio({ label, size, className = "", checked, onChange, ...rest }) {
         onChange: resolvedOnChange
       }
     ),
-    /* @__PURE__ */ jsx68("span", { className: "mui-radio__dot", "aria-hidden": "true" }),
-    label !== void 0 && /* @__PURE__ */ jsx68("span", { className: "mui-radio__label", children: label })
+    /* @__PURE__ */ jsx69("span", { className: "mui-radio__dot", "aria-hidden": "true" }),
+    label !== void 0 && /* @__PURE__ */ jsx69("span", { className: "mui-radio__label", children: label })
   ] });
 }
 function RadioGroup({
@@ -3294,7 +3325,7 @@ function RadioGroup({
     onChange?.(next);
   };
   const classes = ["mui-radio-group", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx68(RadioGroupContext.Provider, { value: { name, size, value: currentValue, onChange: handleChange }, children: /* @__PURE__ */ jsx68(
+  return /* @__PURE__ */ jsx69(RadioGroupContext.Provider, { value: { name, size, value: currentValue, onChange: handleChange }, children: /* @__PURE__ */ jsx69(
     "div",
     {
       role: "radiogroup",
@@ -3308,13 +3339,13 @@ function RadioGroup({
 }
 
 // src/components/Switch/Switch.tsx
-import { jsx as jsx69, jsxs as jsxs37 } from "react/jsx-runtime";
+import { jsx as jsx70, jsxs as jsxs38 } from "react/jsx-runtime";
 function Switch({ label, size = "medium", className = "", ...rest }) {
   const classes = ["mui-switch", `mui-switch--${size}`, className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs37("label", { className: classes, children: [
-    /* @__PURE__ */ jsx69("input", { className: "mui-switch__input", type: "checkbox", role: "switch", ...rest }),
-    /* @__PURE__ */ jsx69("span", { className: "mui-switch__track", "aria-hidden": "true", children: /* @__PURE__ */ jsx69("span", { className: "mui-switch__thumb", children: /* @__PURE__ */ jsxs37("svg", { className: "mui-switch__icon", viewBox: "0 0 16 16", fill: "none", children: [
-      /* @__PURE__ */ jsx69(
+  return /* @__PURE__ */ jsxs38("label", { className: classes, children: [
+    /* @__PURE__ */ jsx70("input", { className: "mui-switch__input", type: "checkbox", role: "switch", ...rest }),
+    /* @__PURE__ */ jsx70("span", { className: "mui-switch__track", "aria-hidden": "true", children: /* @__PURE__ */ jsx70("span", { className: "mui-switch__thumb", children: /* @__PURE__ */ jsxs38("svg", { className: "mui-switch__icon", viewBox: "0 0 16 16", fill: "none", children: [
+      /* @__PURE__ */ jsx70(
         "path",
         {
           className: "mui-switch__tick",
@@ -3325,7 +3356,7 @@ function Switch({ label, size = "medium", className = "", ...rest }) {
           strokeLinejoin: "round"
         }
       ),
-      /* @__PURE__ */ jsx69(
+      /* @__PURE__ */ jsx70(
         "path",
         {
           className: "mui-switch__x",
@@ -3336,12 +3367,12 @@ function Switch({ label, size = "medium", className = "", ...rest }) {
         }
       )
     ] }) }) }),
-    label != null && /* @__PURE__ */ jsx69("span", { className: "mui-switch__label", children: label })
+    label != null && /* @__PURE__ */ jsx70("span", { className: "mui-switch__label", children: label })
   ] });
 }
 
 // src/components/MaskedIcon/MaskedIcon.tsx
-import { jsx as jsx70 } from "react/jsx-runtime";
+import { jsx as jsx71 } from "react/jsx-runtime";
 var toDimension = (value) => typeof value === "number" ? `${value}px` : value;
 function MaskedIcon({
   src,
@@ -3359,7 +3390,7 @@ function MaskedIcon({
     ["--mui-masked-icon-size"]: toDimension(size),
     ["--mui-masked-icon-src"]: `url("${src}")`
   };
-  return /* @__PURE__ */ jsx70("span", { className: classes, style: mergedStyle, ...a11y, ...rest, children: /* @__PURE__ */ jsx70("span", { className: "mui-masked-icon__glyph" }) });
+  return /* @__PURE__ */ jsx71("span", { className: classes, style: mergedStyle, ...a11y, ...rest, children: /* @__PURE__ */ jsx71("span", { className: "mui-masked-icon__glyph" }) });
 }
 
 // src/components/SearchBar/SearchBar.tsx
@@ -3369,17 +3400,17 @@ import { useState as useState17, useEffect as useEffect14, useRef as useRef14, u
 import { useState as useState16 } from "react";
 
 // src/components/SearchBar/SuggestionItem.tsx
-import { jsx as jsx71, jsxs as jsxs38 } from "react/jsx-runtime";
+import { jsx as jsx72, jsxs as jsxs39 } from "react/jsx-runtime";
 var TYPE_LABEL = {
   artist: "Artist",
   shop: "Shop",
   location: "Location"
 };
 function ArtistsIcon(props) {
-  return /* @__PURE__ */ jsxs38("svg", { viewBox: "0 0 40 40", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: [
-    /* @__PURE__ */ jsxs38("g", { clipPath: "url(#mui-sugg-artist-clip)", children: [
-      /* @__PURE__ */ jsx71("circle", { cx: "20.5", cy: "12.5", r: "9", stroke: "currentColor", strokeWidth: "3" }),
-      /* @__PURE__ */ jsx71(
+  return /* @__PURE__ */ jsxs39("svg", { viewBox: "0 0 40 40", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: [
+    /* @__PURE__ */ jsxs39("g", { clipPath: "url(#mui-sugg-artist-clip)", children: [
+      /* @__PURE__ */ jsx72("circle", { cx: "20.5", cy: "12.5", r: "9", stroke: "currentColor", strokeWidth: "3" }),
+      /* @__PURE__ */ jsx72(
         "path",
         {
           d: "M8.24856 26.6286L5.04856 34.6286C4.78581 35.2855 5.26957 36 5.97703 36H35.023C35.7304 36 36.2142 35.2855 35.9514 34.6286L32.7514 26.6286C32.5996 26.249 32.2319 26 31.823 26H9.17703C8.76813 26 8.40042 26.249 8.24856 26.6286Z",
@@ -3389,12 +3420,12 @@ function ArtistsIcon(props) {
         }
       )
     ] }),
-    /* @__PURE__ */ jsx71("defs", { children: /* @__PURE__ */ jsx71("clipPath", { id: "mui-sugg-artist-clip", children: /* @__PURE__ */ jsx71("rect", { width: "40", height: "40", fill: "white" }) }) })
+    /* @__PURE__ */ jsx72("defs", { children: /* @__PURE__ */ jsx72("clipPath", { id: "mui-sugg-artist-clip", children: /* @__PURE__ */ jsx72("rect", { width: "40", height: "40", fill: "white" }) }) })
   ] });
 }
 function ShopsIcon(props) {
-  return /* @__PURE__ */ jsxs38("svg", { viewBox: "0 0 40 40", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: [
-    /* @__PURE__ */ jsx71("g", { clipPath: "url(#mui-sugg-shop-clip)", children: /* @__PURE__ */ jsx71(
+  return /* @__PURE__ */ jsxs39("svg", { viewBox: "0 0 40 40", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: [
+    /* @__PURE__ */ jsx72("g", { clipPath: "url(#mui-sugg-shop-clip)", children: /* @__PURE__ */ jsx72(
       "path",
       {
         fillRule: "evenodd",
@@ -3405,11 +3436,11 @@ function ShopsIcon(props) {
         strokeLinejoin: "bevel"
       }
     ) }),
-    /* @__PURE__ */ jsx71("defs", { children: /* @__PURE__ */ jsx71("clipPath", { id: "mui-sugg-shop-clip", children: /* @__PURE__ */ jsx71("rect", { width: "40", height: "40", fill: "white" }) }) })
+    /* @__PURE__ */ jsx72("defs", { children: /* @__PURE__ */ jsx72("clipPath", { id: "mui-sugg-shop-clip", children: /* @__PURE__ */ jsx72("rect", { width: "40", height: "40", fill: "white" }) }) })
   ] });
 }
 function LocationIcon(props) {
-  return /* @__PURE__ */ jsx71("svg", { viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: /* @__PURE__ */ jsx71(
+  return /* @__PURE__ */ jsx72("svg", { viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...props, children: /* @__PURE__ */ jsx72(
     "path",
     {
       d: "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z",
@@ -3419,9 +3450,9 @@ function LocationIcon(props) {
 }
 function TypeIcon({ type }) {
   const className = "mui-suggestion-item__icon";
-  if (type === "artist") return /* @__PURE__ */ jsx71(ArtistsIcon, { className, "aria-hidden": "true" });
-  if (type === "shop") return /* @__PURE__ */ jsx71(ShopsIcon, { className, "aria-hidden": "true" });
-  return /* @__PURE__ */ jsx71(LocationIcon, { className, "aria-hidden": "true" });
+  if (type === "artist") return /* @__PURE__ */ jsx72(ArtistsIcon, { className, "aria-hidden": "true" });
+  if (type === "shop") return /* @__PURE__ */ jsx72(ShopsIcon, { className, "aria-hidden": "true" });
+  return /* @__PURE__ */ jsx72(LocationIcon, { className, "aria-hidden": "true" });
 }
 function SuggestionItem({
   suggestion,
@@ -3431,7 +3462,7 @@ function SuggestionItem({
   showTypeBadge = false
 }) {
   const { type, label, detail, artistCount } = suggestion;
-  return /* @__PURE__ */ jsxs38(
+  return /* @__PURE__ */ jsxs39(
     "li",
     {
       id,
@@ -3448,22 +3479,22 @@ function SuggestionItem({
         onSelect?.(suggestion);
       },
       children: [
-        /* @__PURE__ */ jsx71(TypeIcon, { type }),
-        /* @__PURE__ */ jsx71("span", { className: "mui-suggestion-item__label", children: label }),
-        detail && /* @__PURE__ */ jsx71("span", { className: "mui-suggestion-item__detail", children: detail }),
-        type === "location" && artistCount !== void 0 && /* @__PURE__ */ jsxs38("span", { className: "mui-suggestion-item__count", children: [
+        /* @__PURE__ */ jsx72(TypeIcon, { type }),
+        /* @__PURE__ */ jsx72("span", { className: "mui-suggestion-item__label", children: label }),
+        detail && /* @__PURE__ */ jsx72("span", { className: "mui-suggestion-item__detail", children: detail }),
+        type === "location" && artistCount !== void 0 && /* @__PURE__ */ jsxs39("span", { className: "mui-suggestion-item__count", children: [
           artistCount,
           " ",
           artistCount === 1 ? "artist" : "artists"
         ] }),
-        showTypeBadge && /* @__PURE__ */ jsx71("span", { className: "mui-suggestion-item__badge", children: TYPE_LABEL[type] })
+        showTypeBadge && /* @__PURE__ */ jsx72("span", { className: "mui-suggestion-item__badge", children: TYPE_LABEL[type] })
       ]
     }
   );
 }
 
 // src/components/SearchBar/SuggestionMenu.tsx
-import { jsx as jsx72 } from "react/jsx-runtime";
+import { jsx as jsx73 } from "react/jsx-runtime";
 function SuggestionMenu({
   items,
   activeIndex = -1,
@@ -3476,16 +3507,16 @@ function SuggestionMenu({
   "aria-label": ariaLabel = "Suggestions"
 }) {
   if (items.length === 0) {
-    return emptyLabel ? /* @__PURE__ */ jsx72("div", { className: "mui-suggestion-menu__empty", role: "status", children: emptyLabel }) : null;
+    return emptyLabel ? /* @__PURE__ */ jsx73("div", { className: "mui-suggestion-menu__empty", role: "status", children: emptyLabel }) : null;
   }
-  return /* @__PURE__ */ jsx72(
+  return /* @__PURE__ */ jsx73(
     "ul",
     {
       id,
       role: "listbox",
       "aria-label": ariaLabel,
       className: `mui-suggestion-menu${className ? ` ${className}` : ""}`,
-      children: items.map((suggestion, index) => /* @__PURE__ */ jsx72(
+      children: items.map((suggestion, index) => /* @__PURE__ */ jsx73(
         SuggestionItem,
         {
           id: `${itemIdPrefix}-${index}`,
@@ -3528,7 +3559,7 @@ function useSuggestionNav({ count, onSelect, onClose }) {
 }
 
 // src/components/SearchBar/SearchBar.tsx
-import { jsx as jsx73, jsxs as jsxs39 } from "react/jsx-runtime";
+import { jsx as jsx74, jsxs as jsxs40 } from "react/jsx-runtime";
 function SearchBar({
   onSearch,
   suggestions = [],
@@ -3673,7 +3704,7 @@ function SearchBar({
     keepOpen && "mui-search-bar--keep-open",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx73(
+  return /* @__PURE__ */ jsx74(
     "div",
     {
       className: classes,
@@ -3681,16 +3712,16 @@ function SearchBar({
       "data-debug": debug ? "true" : void 0,
       "data-keep-open": keepOpen ? "true" : void 0,
       "data-testid": "search-bar",
-      children: /* @__PURE__ */ jsxs39("div", { className: "mui-search-bar__wrapper", children: [
-        /* @__PURE__ */ jsx73(
+      children: /* @__PURE__ */ jsxs40("div", { className: "mui-search-bar__wrapper", children: [
+        /* @__PURE__ */ jsx74(
           "span",
           {
             className: `mui-search-bar__icon mui-search-bar__icon--${size}`,
             "aria-hidden": "true",
-            children: /* @__PURE__ */ jsx73(SearchIcon, {})
+            children: /* @__PURE__ */ jsx74(SearchIcon, {})
           }
         ),
-        /* @__PURE__ */ jsx73(
+        /* @__PURE__ */ jsx74(
           "input",
           {
             "aria-label": named ? void 0 : "Search",
@@ -3711,7 +3742,7 @@ function SearchBar({
             "data-testid": "search-input"
           }
         ),
-        query && /* @__PURE__ */ jsx73(
+        query && /* @__PURE__ */ jsx74(
           "button",
           {
             className: "mui-search-bar__clear",
@@ -3723,7 +3754,7 @@ function SearchBar({
             },
             "aria-label": "Clear search",
             type: "button",
-            children: /* @__PURE__ */ jsxs39(
+            children: /* @__PURE__ */ jsxs40(
               "svg",
               {
                 viewBox: "0 0 16 16",
@@ -3732,14 +3763,14 @@ function SearchBar({
                 strokeWidth: "1.5",
                 strokeLinecap: "round",
                 children: [
-                  /* @__PURE__ */ jsx73("line", { x1: "4", y1: "4", x2: "12", y2: "12" }),
-                  /* @__PURE__ */ jsx73("line", { x1: "12", y1: "4", x2: "4", y2: "12" })
+                  /* @__PURE__ */ jsx74("line", { x1: "4", y1: "4", x2: "12", y2: "12" }),
+                  /* @__PURE__ */ jsx74("line", { x1: "12", y1: "4", x2: "4", y2: "12" })
                 ]
               }
             )
           }
         ),
-        showSuggestions && filteredSuggestions.length > 0 && /* @__PURE__ */ jsx73(
+        showSuggestions && filteredSuggestions.length > 0 && /* @__PURE__ */ jsx74(
           SuggestionMenu,
           {
             id: menuId,
@@ -3769,9 +3800,9 @@ var sampleSuggestions = [
 ];
 
 // src/components/List/List.tsx
-import { Fragment as Fragment3, jsx as jsx74, jsxs as jsxs40 } from "react/jsx-runtime";
+import { Fragment as Fragment3, jsx as jsx75, jsxs as jsxs41 } from "react/jsx-runtime";
 function List({ className = "", children, ...rest }) {
-  return /* @__PURE__ */ jsx74("div", { role: "list", className: ["mui-list", className].filter(Boolean).join(" "), ...rest, children });
+  return /* @__PURE__ */ jsx75("div", { role: "list", className: ["mui-list", className].filter(Boolean).join(" "), ...rest, children });
 }
 function ListRow({
   variant = "compact",
@@ -3791,19 +3822,19 @@ function ListRow({
     active && "mui-list-row--active",
     className
   ].filter(Boolean).join(" ");
-  const inner = /* @__PURE__ */ jsxs40(Fragment3, { children: [
-    start != null && /* @__PURE__ */ jsx74("div", { className: "mui-list-row__start", children: start }),
-    /* @__PURE__ */ jsxs40("div", { className: "mui-list-row__text", children: [
-      /* @__PURE__ */ jsx74("span", { className: "mui-list-row__title", children: title }),
-      description != null && /* @__PURE__ */ jsx74("span", { className: "mui-list-row__description", children: description })
+  const inner = /* @__PURE__ */ jsxs41(Fragment3, { children: [
+    start != null && /* @__PURE__ */ jsx75("div", { className: "mui-list-row__start", children: start }),
+    /* @__PURE__ */ jsxs41("div", { className: "mui-list-row__text", children: [
+      /* @__PURE__ */ jsx75("span", { className: "mui-list-row__title", children: title }),
+      description != null && /* @__PURE__ */ jsx75("span", { className: "mui-list-row__description", children: description })
     ] }),
-    (end != null || children != null) && /* @__PURE__ */ jsxs40("div", { className: "mui-list-row__end", children: [
+    (end != null || children != null) && /* @__PURE__ */ jsxs41("div", { className: "mui-list-row__end", children: [
       end,
       children
     ] })
   ] });
   if (href != null) {
-    return /* @__PURE__ */ jsx74("div", { role: "listitem", children: /* @__PURE__ */ jsx74(
+    return /* @__PURE__ */ jsx75("div", { role: "listitem", children: /* @__PURE__ */ jsx75(
       "a",
       {
         className: classes,
@@ -3814,12 +3845,12 @@ function ListRow({
       }
     ) });
   }
-  return /* @__PURE__ */ jsx74("div", { role: "listitem", className: classes, ...rest, children: inner });
+  return /* @__PURE__ */ jsx75("div", { role: "listitem", className: classes, ...rest, children: inner });
 }
 
 // src/components/SegmentedControl/SegmentedControl.tsx
 import { useRef as useRef15 } from "react";
-import { jsx as jsx75, jsxs as jsxs41 } from "react/jsx-runtime";
+import { jsx as jsx76, jsxs as jsxs42 } from "react/jsx-runtime";
 function SegmentedControl({
   options,
   value,
@@ -3865,10 +3896,10 @@ function SegmentedControl({
     fullWidth && "mui-segmented--full",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsx75("div", { className: classes, role: "radiogroup", "aria-label": ariaLabel, children: options.map((opt, i) => {
+  return /* @__PURE__ */ jsx76("div", { className: classes, role: "radiogroup", "aria-label": ariaLabel, children: options.map((opt, i) => {
     const selected = opt.value === value;
     const tabbable = selected || selectedIndex === -1 && i === 0;
-    return /* @__PURE__ */ jsxs41(
+    return /* @__PURE__ */ jsxs42(
       "button",
       {
         ref: (el) => {
@@ -3882,8 +3913,8 @@ function SegmentedControl({
         onClick: () => onChange(opt.value),
         onKeyDown: (e) => onKeyDown(e, i),
         children: [
-          opt.icon != null && /* @__PURE__ */ jsx75("span", { className: "mui-segmented__icon", "aria-hidden": "true", children: opt.icon }),
-          /* @__PURE__ */ jsx75("span", { className: "mui-segmented__label", children: opt.label })
+          opt.icon != null && /* @__PURE__ */ jsx76("span", { className: "mui-segmented__icon", "aria-hidden": "true", children: opt.icon }),
+          /* @__PURE__ */ jsx76("span", { className: "mui-segmented__label", children: opt.label })
         ]
       },
       opt.value
@@ -3896,7 +3927,7 @@ import {
   useEffect as useEffect15,
   useRef as useRef16
 } from "react";
-import { jsx as jsx76, jsxs as jsxs42 } from "react/jsx-runtime";
+import { jsx as jsx77, jsxs as jsxs43 } from "react/jsx-runtime";
 function Timeline({
   variant = "rail",
   card = false,
@@ -3969,9 +4000,9 @@ function Timeline({
     };
   }, [reveal, children]);
   const classes = ["mui-timeline", `mui-timeline--${variant}`, card && "mui-timeline--card", progress && "mui-timeline--progress", className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs42("ol", { ref, className: classes, ...rest, children: [
+  return /* @__PURE__ */ jsxs43("ol", { ref, className: classes, ...rest, children: [
     children,
-    endCap && /* @__PURE__ */ jsx76("li", { className: "mui-timeline__cap", "aria-hidden": "true", children: /* @__PURE__ */ jsx76("span", { className: "mui-timeline__dot mui-timeline__dot--minor" }) })
+    endCap && /* @__PURE__ */ jsx77("li", { className: "mui-timeline__cap", "aria-hidden": "true", children: /* @__PURE__ */ jsx77("span", { className: "mui-timeline__dot mui-timeline__dot--minor" }) })
   ] });
 }
 function TimelineItem({
@@ -3986,12 +4017,12 @@ function TimelineItem({
   ...rest
 }) {
   const classes = ["mui-timeline__item", `mui-timeline__item--${weight}`, className].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs42("li", { className: classes, ...rest, children: [
-    /* @__PURE__ */ jsx76("span", { className: `mui-timeline__dot mui-timeline__dot--${weight}`, "aria-hidden": "true", children: weight === "major" && icon }),
-    /* @__PURE__ */ jsxs42("div", { className: "mui-timeline__content", children: [
-      /* @__PURE__ */ jsx76(Title, { className: "mui-timeline__title", children: href ? /* @__PURE__ */ jsx76("a", { className: "mui-timeline__link", href, children: title }) : title }),
-      meta != null && /* @__PURE__ */ jsx76("p", { className: "mui-timeline__meta", children: meta }),
-      children != null && /* @__PURE__ */ jsx76("div", { className: "mui-timeline__body", children })
+  return /* @__PURE__ */ jsxs43("li", { className: classes, ...rest, children: [
+    /* @__PURE__ */ jsx77("span", { className: `mui-timeline__dot mui-timeline__dot--${weight}`, "aria-hidden": "true", children: weight === "major" && icon }),
+    /* @__PURE__ */ jsxs43("div", { className: "mui-timeline__content", children: [
+      /* @__PURE__ */ jsx77(Title, { className: "mui-timeline__title", children: href ? /* @__PURE__ */ jsx77("a", { className: "mui-timeline__link", href, children: title }) : title }),
+      meta != null && /* @__PURE__ */ jsx77("p", { className: "mui-timeline__meta", children: meta }),
+      children != null && /* @__PURE__ */ jsx77("div", { className: "mui-timeline__body", children })
     ] })
   ] });
 }
@@ -3999,7 +4030,7 @@ function TimelineItem({
 // src/components/Toast/Toast.tsx
 import { useEffect as useEffect16, useState as useState18, useSyncExternalStore } from "react";
 import { createPortal as createPortal3 } from "react-dom";
-import { jsx as jsx77, jsxs as jsxs43 } from "react/jsx-runtime";
+import { jsx as jsx78, jsxs as jsxs44 } from "react/jsx-runtime";
 var STORE_KEY = "__manhartUiToastStore";
 var store = globalThis[STORE_KEY] ?? (globalThis[STORE_KEY] = { records: [], counter: 0, listeners: /* @__PURE__ */ new Set() });
 var EMPTY = [];
@@ -4090,9 +4121,9 @@ function Toaster({ position = "bottom-right", max = 3, label = "Notifications", 
   }, []);
   if (!mounted) return null;
   return createPortal3(
-    /* @__PURE__ */ jsx77("section", { className: ["mui-toaster", className].filter(Boolean).join(" "), "aria-label": label, children: POSITIONS.map((pos) => {
+    /* @__PURE__ */ jsx78("section", { className: ["mui-toaster", className].filter(Boolean).join(" "), "aria-label": label, children: POSITIONS.map((pos) => {
       const visible = items.filter((r) => (narrow ? "bottom-center" : r.position ?? position) === pos).slice(0, max);
-      return /* @__PURE__ */ jsx77(
+      return /* @__PURE__ */ jsx78(
         "ol",
         {
           className: `mui-toaster__list mui-toaster__list--${pos}`,
@@ -4106,7 +4137,7 @@ function Toaster({ position = "bottom-right", max = 3, label = "Notifications", 
             if (!event.currentTarget.contains(event.relatedTarget) && !event.currentTarget.matches(":hover"))
               setPausedAt((p) => p === pos ? null : p);
           },
-          children: visible.map((record) => /* @__PURE__ */ jsx77(ToastItem, { record, paused: hidden || pausedAt === pos }, record.id))
+          children: visible.map((record) => /* @__PURE__ */ jsx78(ToastItem, { record, paused: hidden || pausedAt === pos }, record.id))
         },
         pos
       );
@@ -4124,12 +4155,12 @@ function ToastItem({ record, paused }) {
     const timer = window.setTimeout(() => remove(id), 400);
     return () => window.clearTimeout(timer);
   }, [closing, id]);
-  const glyph = icon === false ? null : icon !== void 0 ? /* @__PURE__ */ jsx77("span", { className: "mui-toast__icon", "aria-hidden": "true", children: icon }) : tone === "loading" ? /* @__PURE__ */ jsxs43("svg", { className: "mui-toast__icon mui-toast__spinner", viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", "aria-hidden": "true", children: [
-    /* @__PURE__ */ jsx77("circle", { cx: "8", cy: "8", r: "6.25", opacity: "0.25" }),
-    /* @__PURE__ */ jsx77("path", { d: "M8 1.75A6.25 6.25 0 0 1 14.25 8" })
-  ] }) : tone === "neutral" ? null : /* @__PURE__ */ jsx77(ToneIcon, { tone, className: "mui-toast__icon" });
+  const glyph = icon === false ? null : icon !== void 0 ? /* @__PURE__ */ jsx78("span", { className: "mui-toast__icon", "aria-hidden": "true", children: icon }) : tone === "loading" ? /* @__PURE__ */ jsxs44("svg", { className: "mui-toast__icon mui-toast__spinner", viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsx78("circle", { cx: "8", cy: "8", r: "6.25", opacity: "0.25" }),
+    /* @__PURE__ */ jsx78("path", { d: "M8 1.75A6.25 6.25 0 0 1 14.25 8" })
+  ] }) : tone === "neutral" ? null : /* @__PURE__ */ jsx78(ToneIcon, { tone, className: "mui-toast__icon" });
   const classes = ["mui-toast", `mui-toast--${tone}`, closing && "mui-toast--closing"].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs43(
+  return /* @__PURE__ */ jsxs44(
     "li",
     {
       className: classes,
@@ -4141,13 +4172,13 @@ function ToastItem({ record, paused }) {
       },
       children: [
         glyph,
-        /* @__PURE__ */ jsxs43("div", { className: "mui-toast__body", children: [
-          /* @__PURE__ */ jsx77("div", { className: "mui-toast__message", children: message }),
-          description != null && /* @__PURE__ */ jsx77("div", { className: "mui-toast__description", children: description })
+        /* @__PURE__ */ jsxs44("div", { className: "mui-toast__body", children: [
+          /* @__PURE__ */ jsx78("div", { className: "mui-toast__message", children: message }),
+          description != null && /* @__PURE__ */ jsx78("div", { className: "mui-toast__description", children: description })
         ] }),
-        (link || action) && /* @__PURE__ */ jsxs43("div", { className: "mui-toast__actions", children: [
-          link && /* @__PURE__ */ jsx77(TextLink, { className: "mui-toast__link", href: link.href, target: link.target, rel: link.rel ?? (link.target === "_blank" ? "noopener noreferrer" : void 0), children: link.label }),
-          action && /* @__PURE__ */ jsx77(
+        (link || action) && /* @__PURE__ */ jsxs44("div", { className: "mui-toast__actions", children: [
+          link && /* @__PURE__ */ jsx78(TextLink, { className: "mui-toast__link", href: link.href, target: link.target, rel: link.rel ?? (link.target === "_blank" ? "noopener noreferrer" : void 0), children: link.label }),
+          action && /* @__PURE__ */ jsx78(
             Button,
             {
               size: "small",
@@ -4160,9 +4191,9 @@ function ToastItem({ record, paused }) {
             }
           )
         ] }),
-        dismissible && /* @__PURE__ */ jsx77("button", { type: "button", className: "mui-toast__close", "aria-label": "Dismiss notification", onClick: () => close(id, "close"), children: /* @__PURE__ */ jsx77(CloseIcon, { size: 14 }) }),
+        dismissible && /* @__PURE__ */ jsx78("button", { type: "button", className: "mui-toast__close", "aria-label": "Dismiss notification", onClick: () => close(id, "close"), children: /* @__PURE__ */ jsx78(CloseIcon, { size: 14 }) }),
         timed && !closing && // The timer *is* this animation: pausing it pauses the toast, its end closes it.
-        /* @__PURE__ */ jsx77(
+        /* @__PURE__ */ jsx78(
           "span",
           {
             className: ["mui-toast__timer", countdown && "mui-toast__timer--visible"].filter(Boolean).join(" "),
@@ -4210,7 +4241,7 @@ var chain = (theirs, ours) => (event) => {
 };
 
 // src/components/Tooltip/Tooltip.tsx
-import { Fragment as Fragment4, jsx as jsx78, jsxs as jsxs44 } from "react/jsx-runtime";
+import { Fragment as Fragment4, jsx as jsx79, jsxs as jsxs45 } from "react/jsx-runtime";
 var GAP = 8;
 var CLOSE_GRACE = 100;
 var SKIP_WINDOW = 300;
@@ -4323,10 +4354,10 @@ function Tooltip({
       if (event.key === "Enter" || event.key === " ") hide(true);
     })
   };
-  return /* @__PURE__ */ jsxs44(Fragment4, { children: [
+  return /* @__PURE__ */ jsxs45(Fragment4, { children: [
     cloneElement(child, triggerProps),
     mounted && open && createPortal4(
-      /* @__PURE__ */ jsxs44(
+      /* @__PURE__ */ jsxs45(
         "div",
         {
           ref: tip,
@@ -4338,8 +4369,8 @@ function Tooltip({
           onPointerEnter: () => window.clearTimeout(timer.current),
           onPointerLeave: () => hide(false),
           children: [
-            /* @__PURE__ */ jsx78("span", { className: "mui-tooltip__label", children: content }),
-            shortcut != null && /* @__PURE__ */ jsx78("kbd", { className: "mui-tooltip__shortcut", children: shortcut })
+            /* @__PURE__ */ jsx79("span", { className: "mui-tooltip__label", children: content }),
+            shortcut != null && /* @__PURE__ */ jsx79("kbd", { className: "mui-tooltip__shortcut", children: shortcut })
           ]
         }
       ),
@@ -4351,7 +4382,7 @@ function Tooltip({
 // src/components/Popover/Popover.tsx
 import { Children as Children2, cloneElement as cloneElement2, isValidElement as isValidElement2, useEffect as useEffect19, useId as useId5, useRef as useRef18, useState as useState20 } from "react";
 import { createPortal as createPortal5 } from "react-dom";
-import { Fragment as Fragment5, jsx as jsx79, jsxs as jsxs45 } from "react/jsx-runtime";
+import { Fragment as Fragment5, jsx as jsx80, jsxs as jsxs46 } from "react/jsx-runtime";
 var GAP2 = 8;
 var SHEET_QUERY = "(max-width: 640px)";
 function usePhone(enabled) {
@@ -4501,12 +4532,12 @@ function Popover({
   };
   const render = (slot) => typeof slot === "function" ? slot(api) : slot;
   const size = typeof width === "number" ? `${width}px` : width;
-  return /* @__PURE__ */ jsxs45(Fragment5, { children: [
+  return /* @__PURE__ */ jsxs46(Fragment5, { children: [
     cloneElement2(child, triggerProps),
     mounted && open && createPortal5(
-      /* @__PURE__ */ jsxs45(Fragment5, { children: [
-        sheet && /* @__PURE__ */ jsx79("div", { className: "mui-popover__scrim", "aria-hidden": "true" }),
-        /* @__PURE__ */ jsxs45(
+      /* @__PURE__ */ jsxs46(Fragment5, { children: [
+        sheet && /* @__PURE__ */ jsx80("div", { className: "mui-popover__scrim", "aria-hidden": "true" }),
+        /* @__PURE__ */ jsxs46(
           "div",
           {
             ref: panel,
@@ -4523,12 +4554,12 @@ function Popover({
             },
             onKeyDown: onPanelKeyDown,
             children: [
-              title != null && /* @__PURE__ */ jsxs45("div", { className: "mui-popover__header", children: [
-                /* @__PURE__ */ jsx79("h2", { className: "mui-popover__title", id: titleId, children: title }),
-                /* @__PURE__ */ jsx79("button", { type: "button", className: "mui-popover__close", "aria-label": "Close", onClick: () => close2("trigger"), children: /* @__PURE__ */ jsx79(CloseIcon, { size: 16 }) })
+              title != null && /* @__PURE__ */ jsxs46("div", { className: "mui-popover__header", children: [
+                /* @__PURE__ */ jsx80("h2", { className: "mui-popover__title", id: titleId, children: title }),
+                /* @__PURE__ */ jsx80("button", { type: "button", className: "mui-popover__close", "aria-label": "Close", onClick: () => close2("trigger"), children: /* @__PURE__ */ jsx80(CloseIcon, { size: 16 }) })
               ] }),
-              /* @__PURE__ */ jsx79("div", { className: "mui-popover__body", children: render(content) }),
-              footer != null && /* @__PURE__ */ jsx79("div", { className: "mui-popover__footer", children: render(footer) })
+              /* @__PURE__ */ jsx80("div", { className: "mui-popover__body", children: render(content) }),
+              footer != null && /* @__PURE__ */ jsx80("div", { className: "mui-popover__footer", children: render(footer) })
             ]
           }
         )
@@ -4541,7 +4572,7 @@ function Popover({
 // src/components/Drawer/Drawer.tsx
 import { useEffect as useEffect20, useId as useId6, useRef as useRef19, useState as useState21 } from "react";
 import { createPortal as createPortal6 } from "react-dom";
-import { Fragment as Fragment6, jsx as jsx80, jsxs as jsxs46 } from "react/jsx-runtime";
+import { Fragment as Fragment6, jsx as jsx81, jsxs as jsxs47 } from "react/jsx-runtime";
 var SWIPE_START = 10;
 var SWIPE_CLOSE = 0.3;
 var SWIPE_FLICK = 0.5;
@@ -4701,8 +4732,8 @@ function Drawer({
     className
   ].filter(Boolean).join(" ");
   return createPortal6(
-    /* @__PURE__ */ jsxs46(Fragment6, { children: [
-      modal && /* @__PURE__ */ jsx80(
+    /* @__PURE__ */ jsxs47(Fragment6, { children: [
+      modal && /* @__PURE__ */ jsx81(
         "div",
         {
           className: "mui-drawer__backdrop",
@@ -4712,7 +4743,7 @@ function Drawer({
           onClick: () => closeOnBackdrop && onClose()
         }
       ),
-      /* @__PURE__ */ jsxs46(
+      /* @__PURE__ */ jsxs47(
         "div",
         {
           ref: panel,
@@ -4730,13 +4761,13 @@ function Drawer({
           onPointerCancel: onPointerEnd,
           ...rest,
           children: [
-            swipe && vertical && /* @__PURE__ */ jsx80("div", { className: "mui-drawer__handle", "aria-hidden": "true" }),
-            title != null && /* @__PURE__ */ jsxs46("div", { className: "mui-drawer__header", children: [
-              /* @__PURE__ */ jsx80("h2", { className: "mui-drawer__title", id: titleId, children: title }),
-              /* @__PURE__ */ jsx80("button", { type: "button", className: "mui-drawer__close", "aria-label": "Close", onClick: onClose, children: /* @__PURE__ */ jsx80(CloseIcon, { size: 18 }) })
+            swipe && vertical && /* @__PURE__ */ jsx81("div", { className: "mui-drawer__handle", "aria-hidden": "true" }),
+            title != null && /* @__PURE__ */ jsxs47("div", { className: "mui-drawer__header", children: [
+              /* @__PURE__ */ jsx81("h2", { className: "mui-drawer__title", id: titleId, children: title }),
+              /* @__PURE__ */ jsx81("button", { type: "button", className: "mui-drawer__close", "aria-label": "Close", onClick: onClose, children: /* @__PURE__ */ jsx81(CloseIcon, { size: 18 }) })
             ] }),
-            /* @__PURE__ */ jsx80("div", { className: "mui-drawer__body", children }),
-            footer != null && /* @__PURE__ */ jsx80("div", { className: "mui-drawer__footer", children: footer })
+            /* @__PURE__ */ jsx81("div", { className: "mui-drawer__body", children }),
+            footer != null && /* @__PURE__ */ jsx81("div", { className: "mui-drawer__footer", children: footer })
           ]
         }
       )
@@ -4747,7 +4778,7 @@ function Drawer({
 
 // src/components/Pagination/Pagination.tsx
 import { useId as useId7 } from "react";
-import { Fragment as Fragment7, jsx as jsx81, jsxs as jsxs47 } from "react/jsx-runtime";
+import { Fragment as Fragment7, jsx as jsx82, jsxs as jsxs48 } from "react/jsx-runtime";
 function paginationRange(page, pageCount, siblings = 1) {
   const slots = siblings * 2 + 5;
   if (pageCount <= slots) return Array.from({ length: pageCount }, (_, i) => i + 1);
@@ -4790,52 +4821,52 @@ function Pagination({
     const classes = ["mui-pagination__item", extra.className, extra.current && "mui-pagination__item--current"].filter(Boolean).join(" ");
     const shared = { className: classes, "aria-label": extra.label, "aria-current": extra.current ? "page" : void 0 };
     if (!enabled) {
-      return href ? /* @__PURE__ */ jsx81("span", { ...shared, "aria-disabled": "true", className: `${classes} mui-pagination__item--disabled`, children: content }) : /* @__PURE__ */ jsx81("button", { type: "button", ...shared, disabled: true, children: content });
+      return href ? /* @__PURE__ */ jsx82("span", { ...shared, "aria-disabled": "true", className: `${classes} mui-pagination__item--disabled`, children: content }) : /* @__PURE__ */ jsx82("button", { type: "button", ...shared, disabled: true, children: content });
     }
     if (href) {
-      return /* @__PURE__ */ jsx81(LinkAs, { ...shared, ...{ [linkProp]: href(target) }, children: content });
+      return /* @__PURE__ */ jsx82(LinkAs, { ...shared, ...{ [linkProp]: href(target) }, children: content });
     }
-    return /* @__PURE__ */ jsx81("button", { type: "button", ...shared, onClick: () => !extra.current && onPageChange?.(target), children: content });
+    return /* @__PURE__ */ jsx82("button", { type: "button", ...shared, onClick: () => !extra.current && onPageChange?.(target), children: content });
   };
-  const chevron = (dir, double = false) => /* @__PURE__ */ jsxs47("span", { className: `mui-pagination__chevron mui-pagination__chevron--${dir}`, "aria-hidden": "true", children: [
-    /* @__PURE__ */ jsx81(ChevronIcon, { size: 12 }),
-    double && /* @__PURE__ */ jsx81(ChevronIcon, { size: 12 })
+  const chevron = (dir, double = false) => /* @__PURE__ */ jsxs48("span", { className: `mui-pagination__chevron mui-pagination__chevron--${dir}`, "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsx82(ChevronIcon, { size: 12 }),
+    double && /* @__PURE__ */ jsx82(ChevronIcon, { size: 12 })
   ] });
-  const first = showFirstLast && pageCount != null && /* @__PURE__ */ jsx81("li", { children: control(1, canPrev, chevron("prev", true), { className: "mui-pagination__edge", label: "First page" }) });
-  const lastCtl = showFirstLast && pageCount != null && /* @__PURE__ */ jsx81("li", { children: control(pageCount, canNext, chevron("next", true), { className: "mui-pagination__edge", label: "Last page" }) });
-  const prev = /* @__PURE__ */ jsx81("li", { children: control(current - 1, canPrev, /* @__PURE__ */ jsxs47(Fragment7, { children: [
+  const first = showFirstLast && pageCount != null && /* @__PURE__ */ jsx82("li", { children: control(1, canPrev, chevron("prev", true), { className: "mui-pagination__edge", label: "First page" }) });
+  const lastCtl = showFirstLast && pageCount != null && /* @__PURE__ */ jsx82("li", { children: control(pageCount, canNext, chevron("next", true), { className: "mui-pagination__edge", label: "Last page" }) });
+  const prev = /* @__PURE__ */ jsx82("li", { children: control(current - 1, canPrev, /* @__PURE__ */ jsxs48(Fragment7, { children: [
     chevron("prev"),
-    /* @__PURE__ */ jsx81("span", { className: "mui-pagination__step-label", children: prevLabel })
+    /* @__PURE__ */ jsx82("span", { className: "mui-pagination__step-label", children: prevLabel })
   ] }), {
     className: "mui-pagination__step",
     label: typeof prevLabel === "string" ? void 0 : "Previous page"
   }) });
-  const next = /* @__PURE__ */ jsx81("li", { children: control(current + 1, canNext, /* @__PURE__ */ jsxs47(Fragment7, { children: [
-    /* @__PURE__ */ jsx81("span", { className: "mui-pagination__step-label", children: nextLabel }),
+  const next = /* @__PURE__ */ jsx82("li", { children: control(current + 1, canNext, /* @__PURE__ */ jsxs48(Fragment7, { children: [
+    /* @__PURE__ */ jsx82("span", { className: "mui-pagination__step-label", children: nextLabel }),
     chevron("next")
   ] }), {
     className: "mui-pagination__step",
     label: typeof nextLabel === "string" ? void 0 : "Next page"
   }) });
-  const status = pageCount != null && /* @__PURE__ */ jsxs47("li", { className: "mui-pagination__status", "aria-live": "polite", children: [
+  const status = pageCount != null && /* @__PURE__ */ jsxs48("li", { className: "mui-pagination__status", "aria-live": "polite", children: [
     "Page ",
     current,
     " of ",
     pageCount
   ] });
   const pages = pageCount != null && paginationRange(current, pageCount, siblings).map(
-    (item) => typeof item === "number" ? /* @__PURE__ */ jsx81("li", { className: "mui-pagination__page", children: control(item, true, item, { className: "", label: `Page ${item}`, current: item === current }) }, item) : /* @__PURE__ */ jsx81("li", { className: "mui-pagination__page mui-pagination__ellipsis", "aria-hidden": "true", children: "\u2026" }, item)
+    (item) => typeof item === "number" ? /* @__PURE__ */ jsx82("li", { className: "mui-pagination__page", children: control(item, true, item, { className: "", label: `Page ${item}`, current: item === current }) }, item) : /* @__PURE__ */ jsx82("li", { className: "mui-pagination__page mui-pagination__ellipsis", "aria-hidden": "true", children: "\u2026" }, item)
   );
   const from = total != null && pageSize ? Math.min((current - 1) * pageSize + 1, total) : null;
   const to = total != null && pageSize ? Math.min(current * pageSize, total) : null;
-  return /* @__PURE__ */ jsxs47(
+  return /* @__PURE__ */ jsxs48(
     "nav",
     {
       "aria-label": ariaLabel,
       className: ["mui-pagination", `mui-pagination--${variant}`, `mui-pagination--${size}`, className].filter(Boolean).join(" "),
       ...rest,
       children: [
-        total != null && from != null && /* @__PURE__ */ jsx81("p", { className: "mui-pagination__summary", children: total === 0 ? "No results" : /* @__PURE__ */ jsxs47(Fragment7, { children: [
+        total != null && from != null && /* @__PURE__ */ jsx82("p", { className: "mui-pagination__summary", children: total === 0 ? "No results" : /* @__PURE__ */ jsxs48(Fragment7, { children: [
           "Showing ",
           from,
           "\u2013",
@@ -4843,7 +4874,7 @@ function Pagination({
           " of ",
           total.toLocaleString()
         ] }) }),
-        /* @__PURE__ */ jsxs47("ul", { className: "mui-pagination__list", children: [
+        /* @__PURE__ */ jsxs48("ul", { className: "mui-pagination__list", children: [
           first,
           prev,
           variant === "numbered" && pages,
@@ -4851,9 +4882,9 @@ function Pagination({
           next,
           lastCtl
         ] }),
-        pageSizeOptions && onPageSizeChange && pageSize != null && /* @__PURE__ */ jsxs47("div", { className: "mui-pagination__size", children: [
-          /* @__PURE__ */ jsx81("span", { id: sizeLabelId, className: "mui-pagination__size-label", children: "Rows per page" }),
-          /* @__PURE__ */ jsx81(
+        pageSizeOptions && onPageSizeChange && pageSize != null && /* @__PURE__ */ jsxs48("div", { className: "mui-pagination__size", children: [
+          /* @__PURE__ */ jsx82("span", { id: sizeLabelId, className: "mui-pagination__size-label", children: "Rows per page" }),
+          /* @__PURE__ */ jsx82(
             Select,
             {
               "aria-labelledby": sizeLabelId,
@@ -4872,16 +4903,16 @@ function Pagination({
 // src/components/Combobox/Combobox.tsx
 import { Fragment as Fragment8, useEffect as useEffect21, useId as useId8, useMemo as useMemo2, useRef as useRef20, useState as useState22 } from "react";
 import { createPortal as createPortal7 } from "react-dom";
-import { Fragment as Fragment9, jsx as jsx82, jsxs as jsxs48 } from "react/jsx-runtime";
+import { Fragment as Fragment9, jsx as jsx83, jsxs as jsxs49 } from "react/jsx-runtime";
 var PHONE = "(max-width: 640px)";
 var fold = (s) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 function highlight(label, query) {
   if (!query) return label;
   const at2 = fold(label).indexOf(fold(query));
   if (at2 < 0) return label;
-  return /* @__PURE__ */ jsxs48(Fragment9, { children: [
+  return /* @__PURE__ */ jsxs49(Fragment9, { children: [
     label.slice(0, at2),
-    /* @__PURE__ */ jsx82("mark", { className: "mui-combobox__match", children: label.slice(at2, at2 + query.length) }),
+    /* @__PURE__ */ jsx83("mark", { className: "mui-combobox__match", children: label.slice(at2, at2 + query.length) }),
     label.slice(at2 + query.length)
   ] });
 }
@@ -4897,7 +4928,7 @@ function usePhone2(enabled) {
   }, [enabled]);
   return phone;
 }
-var Check = () => /* @__PURE__ */ jsx82("svg", { width: "14", height: "14", viewBox: "0 0 14 14", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx82("path", { d: "M2.5 7.5 5.5 10.5 11.5 3.5", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "round", strokeLinejoin: "round" }) });
+var Check = () => /* @__PURE__ */ jsx83("svg", { width: "14", height: "14", viewBox: "0 0 14 14", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx83("path", { d: "M2.5 7.5 5.5 10.5 11.5 3.5", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "round", strokeLinejoin: "round" }) });
 function Combobox(props) {
   const {
     options,
@@ -5124,7 +5155,7 @@ function Combobox(props) {
     index += 1;
     const i = index;
     const selected = values.includes(option.value);
-    return /* @__PURE__ */ jsxs48(
+    return /* @__PURE__ */ jsxs49(
       "li",
       {
         id: optionId2(i),
@@ -5136,17 +5167,17 @@ function Combobox(props) {
         onPointerMove: () => !option.disabled && active !== i && setActive(i),
         onClick: () => choose(option),
         children: [
-          /* @__PURE__ */ jsx82("span", { className: "mui-combobox__check", children: selected && /* @__PURE__ */ jsx82(Check, {}) }),
-          /* @__PURE__ */ jsxs48("span", { className: "mui-combobox__text", children: [
-            /* @__PURE__ */ jsx82("span", { className: "mui-combobox__label", children: highlight(option.label, filter) }),
-            option.description && /* @__PURE__ */ jsx82("span", { className: "mui-combobox__description", children: highlight(option.description, filter) })
+          /* @__PURE__ */ jsx83("span", { className: "mui-combobox__check", children: selected && /* @__PURE__ */ jsx83(Check, {}) }),
+          /* @__PURE__ */ jsxs49("span", { className: "mui-combobox__text", children: [
+            /* @__PURE__ */ jsx83("span", { className: "mui-combobox__label", children: highlight(option.label, filter) }),
+            option.description && /* @__PURE__ */ jsx83("span", { className: "mui-combobox__description", children: highlight(option.description, filter) })
           ] })
         ]
       },
       option.value
     );
   };
-  const listbox = /* @__PURE__ */ jsxs48(
+  const listbox = /* @__PURE__ */ jsxs49(
     "ul",
     {
       ref: list,
@@ -5160,11 +5191,11 @@ function Combobox(props) {
       "data-side": inSheet ? void 0 : position?.side,
       children: [
         ordered.ungrouped.map(renderOption),
-        ordered.groups.map(([group, items]) => /* @__PURE__ */ jsxs48(Fragment8, { children: [
-          /* @__PURE__ */ jsx82("li", { role: "presentation", className: "mui-combobox__group", id: `mui-combobox-${uid}-g-${group}`, children: group }),
+        ordered.groups.map(([group, items]) => /* @__PURE__ */ jsxs49(Fragment8, { children: [
+          /* @__PURE__ */ jsx83("li", { role: "presentation", className: "mui-combobox__group", id: `mui-combobox-${uid}-g-${group}`, children: group }),
           items.map(renderOption)
         ] }, group)),
-        canCreate && /* @__PURE__ */ jsxs48(
+        canCreate && /* @__PURE__ */ jsxs49(
           "li",
           {
             id: optionId2(-1),
@@ -5175,8 +5206,8 @@ function Combobox(props) {
             onPointerMove: () => setActive(flat.length),
             onClick: create,
             children: [
-              /* @__PURE__ */ jsx82("span", { className: "mui-combobox__check", children: "+" }),
-              /* @__PURE__ */ jsxs48("span", { className: "mui-combobox__label", children: [
+              /* @__PURE__ */ jsx83("span", { className: "mui-combobox__check", children: "+" }),
+              /* @__PURE__ */ jsxs49("span", { className: "mui-combobox__label", children: [
                 "Create \u201C",
                 trimmed,
                 "\u201D"
@@ -5184,11 +5215,11 @@ function Combobox(props) {
             ]
           }
         ),
-        loading && /* @__PURE__ */ jsxs48("li", { role: "presentation", className: "mui-combobox__status", children: [
-          /* @__PURE__ */ jsx82("span", { className: "mui-combobox__spinner", "aria-hidden": "true" }),
+        loading && /* @__PURE__ */ jsxs49("li", { role: "presentation", className: "mui-combobox__status", children: [
+          /* @__PURE__ */ jsx83("span", { className: "mui-combobox__spinner", "aria-hidden": "true" }),
           " Searching\u2026"
         ] }),
-        !loading && count === 0 && /* @__PURE__ */ jsx82("li", { role: "presentation", className: "mui-combobox__status", children: emptyText })
+        !loading && count === 0 && /* @__PURE__ */ jsx83("li", { role: "presentation", className: "mui-combobox__status", children: emptyText })
       ]
     }
   );
@@ -5202,9 +5233,9 @@ function Combobox(props) {
     spellCheck: false,
     onKeyDown
   };
-  const tags = multiple && hasValue && /* @__PURE__ */ jsx82("ul", { className: "mui-combobox__tags", "aria-label": "Selected", children: values.map((value) => /* @__PURE__ */ jsxs48("li", { className: "mui-combobox__tag", children: [
-    /* @__PURE__ */ jsx82("span", { className: "mui-combobox__tag-label", children: labelOf(value) }),
-    /* @__PURE__ */ jsx82(
+  const tags = multiple && hasValue && /* @__PURE__ */ jsx83("ul", { className: "mui-combobox__tags", "aria-label": "Selected", children: values.map((value) => /* @__PURE__ */ jsxs49("li", { className: "mui-combobox__tag", children: [
+    /* @__PURE__ */ jsx83("span", { className: "mui-combobox__tag-label", children: labelOf(value) }),
+    /* @__PURE__ */ jsx83(
       "button",
       {
         type: "button",
@@ -5212,11 +5243,11 @@ function Combobox(props) {
         "aria-label": `Remove ${labelOf(value)}`,
         disabled,
         onClick: () => commit(values.filter((v) => v !== value)),
-        children: /* @__PURE__ */ jsx82(CloseIcon, { size: 12 })
+        children: /* @__PURE__ */ jsx83(CloseIcon, { size: 12 })
       }
     )
   ] }, value)) });
-  return /* @__PURE__ */ jsxs48(
+  return /* @__PURE__ */ jsxs49(
     "div",
     {
       className: [
@@ -5229,9 +5260,9 @@ function Combobox(props) {
         className
       ].filter(Boolean).join(" "),
       children: [
-        /* @__PURE__ */ jsxs48("div", { ref: field, className: "mui-combobox__field", onClick: () => !disabled && input.current?.focus(), children: [
+        /* @__PURE__ */ jsxs49("div", { ref: field, className: "mui-combobox__field", onClick: () => !disabled && input.current?.focus(), children: [
           tags,
-          /* @__PURE__ */ jsx82(
+          /* @__PURE__ */ jsx83(
             "input",
             {
               ref: input,
@@ -5253,12 +5284,12 @@ function Combobox(props) {
               onClick: () => !open && setOpen(true)
             }
           ),
-          clearable && hasValue && !disabled && /* @__PURE__ */ jsx82("button", { type: "button", className: "mui-combobox__clear", "aria-label": "Clear", onClick: clear, children: /* @__PURE__ */ jsx82(CloseIcon, { size: 14 }) }),
-          /* @__PURE__ */ jsx82("span", { className: "mui-combobox__chevron", "aria-hidden": "true", children: /* @__PURE__ */ jsx82("svg", { width: "12", height: "12", viewBox: "0 0 12 12", fill: "none", children: /* @__PURE__ */ jsx82("path", { d: "M3 4.5 6 7.5 9 4.5", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" }) }) })
+          clearable && hasValue && !disabled && /* @__PURE__ */ jsx83("button", { type: "button", className: "mui-combobox__clear", "aria-label": "Clear", onClick: clear, children: /* @__PURE__ */ jsx83(CloseIcon, { size: 14 }) }),
+          /* @__PURE__ */ jsx83("span", { className: "mui-combobox__chevron", "aria-hidden": "true", children: /* @__PURE__ */ jsx83("svg", { width: "12", height: "12", viewBox: "0 0 12 12", fill: "none", children: /* @__PURE__ */ jsx83("path", { d: "M3 4.5 6 7.5 9 4.5", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" }) }) })
         ] }),
-        name && values.map((value) => /* @__PURE__ */ jsx82("input", { type: "hidden", name, value }, value)),
+        name && values.map((value) => /* @__PURE__ */ jsx83("input", { type: "hidden", name, value }, value)),
         mounted && open && !phone && createPortal7(listbox, document.body),
-        phone && /* @__PURE__ */ jsxs48(
+        phone && /* @__PURE__ */ jsxs49(
           Drawer,
           {
             open,
@@ -5267,9 +5298,9 @@ function Combobox(props) {
             size: "lg",
             title: sheetTitle ?? ariaLabel ?? placeholder ?? "Choose",
             className: "mui-combobox__sheet",
-            footer: multiple ? /* @__PURE__ */ jsx82(Button, { onClick: close2, children: "Done" }) : void 0,
+            footer: multiple ? /* @__PURE__ */ jsx83(Button, { onClick: close2, children: "Done" }) : void 0,
             children: [
-              /* @__PURE__ */ jsx82(
+              /* @__PURE__ */ jsx83(
                 "input",
                 {
                   ref: sheetInput,
@@ -5431,7 +5462,7 @@ var dates = {
 
 // src/components/Calendar/PeriodGrid.tsx
 import { useEffect as useEffect22, useRef as useRef21, useState as useState23 } from "react";
-import { jsx as jsx83, jsxs as jsxs49 } from "react/jsx-runtime";
+import { jsx as jsx84, jsxs as jsxs50 } from "react/jsx-runtime";
 var yearBlock = (year) => year - (year % 12 + 12) % 12;
 function PeriodGrid({
   view,
@@ -5496,9 +5527,9 @@ function PeriodGrid({
     }
     moveFocus.current = true;
   };
-  return /* @__PURE__ */ jsxs49("div", { className: "mui-calendar__period", style: width ? { width } : void 0, children: [
-    /* @__PURE__ */ jsxs49("div", { className: "mui-calendar__header", children: [
-      /* @__PURE__ */ jsx83(
+  return /* @__PURE__ */ jsxs50("div", { className: "mui-calendar__period", style: width ? { width } : void 0, children: [
+    /* @__PURE__ */ jsxs50("div", { className: "mui-calendar__header", children: [
+      /* @__PURE__ */ jsx84(
         "button",
         {
           type: "button",
@@ -5506,11 +5537,11 @@ function PeriodGrid({
           "aria-label": months ? "Previous year" : "Previous years",
           disabled: !canPrev,
           onClick: () => shift(-1),
-          children: /* @__PURE__ */ jsx83(ChevronIcon, { size: "0.875em" })
+          children: /* @__PURE__ */ jsx84(ChevronIcon, { size: "0.875em" })
         }
       ),
-      onTitle ? /* @__PURE__ */ jsx83("button", { type: "button", className: "mui-calendar__title mui-calendar__title--button", "aria-live": "polite", onClick: onTitle, children: title }) : /* @__PURE__ */ jsx83("div", { className: "mui-calendar__title", "aria-live": "polite", children: title }),
-      /* @__PURE__ */ jsx83(
+      onTitle ? /* @__PURE__ */ jsx84("button", { type: "button", className: "mui-calendar__title mui-calendar__title--button", "aria-live": "polite", onClick: onTitle, children: title }) : /* @__PURE__ */ jsx84("div", { className: "mui-calendar__title", "aria-live": "polite", children: title }),
+      /* @__PURE__ */ jsx84(
         "button",
         {
           type: "button",
@@ -5518,13 +5549,13 @@ function PeriodGrid({
           "aria-label": months ? "Next year" : "Next years",
           disabled: !canNext,
           onClick: () => shift(1),
-          children: /* @__PURE__ */ jsx83(ChevronIcon, { size: "0.875em" })
+          children: /* @__PURE__ */ jsx84(ChevronIcon, { size: "0.875em" })
         }
       )
     ] }),
-    /* @__PURE__ */ jsx83("div", { ref: grid, className: "mui-calendar__periods", role: "grid", "aria-label": months ? `Months of ${year}` : `Years ${title}`, children: [0, 1, 2, 3].map((row) => /* @__PURE__ */ jsx83("div", { role: "row", className: "mui-calendar__periods-row", children: values.slice(row * 3, row * 3 + 3).map((value) => {
+    /* @__PURE__ */ jsx84("div", { ref: grid, className: "mui-calendar__periods", role: "grid", "aria-label": months ? `Months of ${year}` : `Years ${title}`, children: [0, 1, 2, 3].map((row) => /* @__PURE__ */ jsx84("div", { role: "row", className: "mui-calendar__periods-row", children: values.slice(row * 3, row * 3 + 3).map((value) => {
       const disabled = off(value);
-      return /* @__PURE__ */ jsx83("div", { role: "gridcell", "aria-selected": value === selected, children: /* @__PURE__ */ jsx83(
+      return /* @__PURE__ */ jsx84("div", { role: "gridcell", "aria-selected": value === selected, children: /* @__PURE__ */ jsx84(
         "button",
         {
           type: "button",
@@ -5550,7 +5581,7 @@ function PeriodGrid({
 }
 
 // src/components/Calendar/Calendar.tsx
-import { jsx as jsx84, jsxs as jsxs50 } from "react/jsx-runtime";
+import { jsx as jsx85, jsxs as jsxs51 } from "react/jsx-runtime";
 var monthOf = (iso) => iso.slice(0, 7);
 var firstOf = (month) => `${month}-01`;
 var SUNDAY = "2026-01-04";
@@ -5711,9 +5742,9 @@ function Calendar(props) {
     const gridStart = addDays(monthFirst, -((weekday(monthFirst) - weekStart + 7) % 7));
     const titleId = `${id}-title-${index}`;
     const weeks = Array.from({ length: 6 }, (_, w) => Array.from({ length: 7 }, (_2, d) => addDays(gridStart, w * 7 + d)));
-    return /* @__PURE__ */ jsxs50("div", { className: "mui-calendar__month", children: [
-      /* @__PURE__ */ jsxs50("div", { className: "mui-calendar__header", children: [
-        index === 0 ? /* @__PURE__ */ jsx84(
+    return /* @__PURE__ */ jsxs51("div", { className: "mui-calendar__month", children: [
+      /* @__PURE__ */ jsxs51("div", { className: "mui-calendar__header", children: [
+        index === 0 ? /* @__PURE__ */ jsx85(
           "button",
           {
             type: "button",
@@ -5721,10 +5752,10 @@ function Calendar(props) {
             "aria-label": "Previous month",
             disabled: !canPrev,
             onClick: () => setMonth(monthOf(addMonths(first, -1))),
-            children: /* @__PURE__ */ jsx84(ChevronIcon, { size: "0.875em" })
+            children: /* @__PURE__ */ jsx85(ChevronIcon, { size: "0.875em" })
           }
-        ) : /* @__PURE__ */ jsx84("span", { className: "mui-calendar__nav-spacer", "aria-hidden": "true" }),
-        index === 0 ? /* @__PURE__ */ jsx84(
+        ) : /* @__PURE__ */ jsx85("span", { className: "mui-calendar__nav-spacer", "aria-hidden": "true" }),
+        index === 0 ? /* @__PURE__ */ jsx85(
           "button",
           {
             type: "button",
@@ -5738,8 +5769,8 @@ function Calendar(props) {
             },
             children: title
           }
-        ) : /* @__PURE__ */ jsx84("div", { className: "mui-calendar__title", id: titleId, "aria-live": "polite", children: title }),
-        index === months - 1 ? /* @__PURE__ */ jsx84(
+        ) : /* @__PURE__ */ jsx85("div", { className: "mui-calendar__title", id: titleId, "aria-live": "polite", children: title }),
+        index === months - 1 ? /* @__PURE__ */ jsx85(
           "button",
           {
             type: "button",
@@ -5747,20 +5778,20 @@ function Calendar(props) {
             "aria-label": "Next month",
             disabled: !canNext,
             onClick: () => setMonth(monthOf(addMonths(first, 1))),
-            children: /* @__PURE__ */ jsx84(ChevronIcon, { size: "0.875em" })
+            children: /* @__PURE__ */ jsx85(ChevronIcon, { size: "0.875em" })
           }
-        ) : /* @__PURE__ */ jsx84("span", { className: "mui-calendar__nav-spacer", "aria-hidden": "true" })
+        ) : /* @__PURE__ */ jsx85("span", { className: "mui-calendar__nav-spacer", "aria-hidden": "true" })
       ] }),
-      /* @__PURE__ */ jsxs50("table", { className: "mui-calendar__grid", role: "grid", "aria-labelledby": titleId, "aria-multiselectable": range || void 0, children: [
-        /* @__PURE__ */ jsx84("thead", { children: /* @__PURE__ */ jsxs50("tr", { children: [
-          showWeekNumbers && /* @__PURE__ */ jsx84("th", { scope: "col", className: "mui-calendar__weekday mui-calendar__weekday--week", children: /* @__PURE__ */ jsx84("abbr", { title: "Week", children: size === "small" ? "#" : "Wk" }) }),
-          labels.map((label) => /* @__PURE__ */ jsx84("th", { scope: "col", className: "mui-calendar__weekday", children: /* @__PURE__ */ jsx84("abbr", { title: label.long, children: label.short }) }, label.long))
+      /* @__PURE__ */ jsxs51("table", { className: "mui-calendar__grid", role: "grid", "aria-labelledby": titleId, "aria-multiselectable": range || void 0, children: [
+        /* @__PURE__ */ jsx85("thead", { children: /* @__PURE__ */ jsxs51("tr", { children: [
+          showWeekNumbers && /* @__PURE__ */ jsx85("th", { scope: "col", className: "mui-calendar__weekday mui-calendar__weekday--week", children: /* @__PURE__ */ jsx85("abbr", { title: "Week", children: size === "small" ? "#" : "Wk" }) }),
+          labels.map((label) => /* @__PURE__ */ jsx85("th", { scope: "col", className: "mui-calendar__weekday", children: /* @__PURE__ */ jsx85("abbr", { title: label.long, children: label.short }) }, label.long))
         ] }) }),
-        /* @__PURE__ */ jsx84("tbody", { onPointerLeave: () => setHover(null), children: weeks.map((week) => /* @__PURE__ */ jsxs50("tr", { children: [
-          showWeekNumbers && /* @__PURE__ */ jsx84("th", { scope: "row", className: "mui-calendar__week", children: isoWeek(week[0]) }),
+        /* @__PURE__ */ jsx85("tbody", { onPointerLeave: () => setHover(null), children: weeks.map((week) => /* @__PURE__ */ jsxs51("tr", { children: [
+          showWeekNumbers && /* @__PURE__ */ jsx85("th", { scope: "row", className: "mui-calendar__week", children: isoWeek(week[0]) }),
           week.map((iso) => {
             const outside = iso < monthFirst || iso > monthLast;
-            if (outside && !showOutsideDays) return /* @__PURE__ */ jsx84("td", { className: "mui-calendar__cell", role: "presentation" }, iso);
+            if (outside && !showOutsideDays) return /* @__PURE__ */ jsx85("td", { className: "mui-calendar__cell", role: "presentation" }, iso);
             const off = disabled(iso);
             const inSpan = span !== null && iso >= span.start && iso <= span.end;
             const isStart = span !== null && iso === span.start;
@@ -5780,7 +5811,7 @@ function Calendar(props) {
               renderDay && "mui-calendar__cell--meta"
             ].filter(Boolean).join(" ");
             const tabbable = iso === focused && !outside;
-            return /* @__PURE__ */ jsx84("td", { role: "gridcell", className: classes, "aria-selected": selected, children: /* @__PURE__ */ jsxs50(
+            return /* @__PURE__ */ jsx85("td", { role: "gridcell", className: classes, "aria-selected": selected, children: /* @__PURE__ */ jsxs51(
               "button",
               {
                 type: "button",
@@ -5803,8 +5834,8 @@ function Calendar(props) {
                 },
                 onPointerEnter: () => anchor && !off && setHover(iso),
                 children: [
-                  /* @__PURE__ */ jsx84("span", { className: "mui-calendar__num", children: dayNumber(iso, locale) }),
-                  renderDay && /* @__PURE__ */ jsx84("span", { className: "mui-calendar__meta", children: renderDay(iso) })
+                  /* @__PURE__ */ jsx85("span", { className: "mui-calendar__num", children: dayNumber(iso, locale) }),
+                  renderDay && /* @__PURE__ */ jsx85("span", { className: "mui-calendar__meta", children: renderDay(iso) })
                 ]
               }
             ) }, iso);
@@ -5813,7 +5844,7 @@ function Calendar(props) {
       ] })
     ] }, monthFirst);
   };
-  return /* @__PURE__ */ jsxs50(
+  return /* @__PURE__ */ jsxs51(
     "div",
     {
       ref: root,
@@ -5827,7 +5858,7 @@ function Calendar(props) {
       role: "group",
       "aria-label": ariaLabel,
       children: [
-        view === "days" ? Array.from({ length: months }, (_, i) => renderMonth(i)) : /* @__PURE__ */ jsx84(
+        view === "days" ? Array.from({ length: months }, (_, i) => renderMonth(i)) : /* @__PURE__ */ jsx85(
           PeriodGrid,
           {
             view,
@@ -5854,7 +5885,7 @@ function Calendar(props) {
           },
           view
         ),
-        name && /* @__PURE__ */ jsx84("input", { type: "hidden", name, value: formValue ?? "" })
+        name && /* @__PURE__ */ jsx85("input", { type: "hidden", name, value: formValue ?? "" })
       ]
     }
   );
@@ -5862,7 +5893,7 @@ function Calendar(props) {
 
 // src/components/DatePicker/DatePicker.tsx
 import { useEffect as useEffect24, useId as useId10, useRef as useRef23, useState as useState25 } from "react";
-import { Fragment as Fragment10, jsx as jsx85, jsxs as jsxs51 } from "react/jsx-runtime";
+import { Fragment as Fragment10, jsx as jsx86, jsxs as jsxs52 } from "react/jsx-runtime";
 var PHONE2 = "(max-width: 640px)";
 var MEDIUM = { dateStyle: "medium" };
 var SHORT = { month: "short", day: "numeric" };
@@ -6005,7 +6036,7 @@ function DatePicker(props) {
       setValue(next);
       close2();
     };
-    const calendar = rangeProps ? /* @__PURE__ */ jsx85(
+    const calendar = rangeProps ? /* @__PURE__ */ jsx86(
       Calendar,
       {
         ...calendarProps,
@@ -6016,13 +6047,13 @@ function DatePicker(props) {
         allowBlockedInRange: rangeProps.allowBlockedInRange,
         onChange: (next) => next?.end && choose(next)
       }
-    ) : /* @__PURE__ */ jsx85(Calendar, { ...calendarProps, defaultValue: single, onChange: (next) => choose(next) });
+    ) : /* @__PURE__ */ jsx86(Calendar, { ...calendarProps, defaultValue: single, onChange: (next) => choose(next) });
     if (!presets.length) return calendar;
-    return /* @__PURE__ */ jsxs51("div", { className: "mui-date-picker__layout", children: [
-      /* @__PURE__ */ jsx85("div", { className: "mui-date-picker__presets", role: "group", "aria-label": "Presets", children: presets.map((preset) => {
+    return /* @__PURE__ */ jsxs52("div", { className: "mui-date-picker__layout", children: [
+      /* @__PURE__ */ jsx86("div", { className: "mui-date-picker__presets", role: "group", "aria-label": "Presets", children: presets.map((preset) => {
         const resolve = () => typeof preset.value === "function" ? preset.value() : preset.value;
         const active = same(resolve(), value);
-        return /* @__PURE__ */ jsx85(
+        return /* @__PURE__ */ jsx86(
           "button",
           {
             type: "button",
@@ -6037,8 +6068,8 @@ function DatePicker(props) {
       calendar
     ] });
   };
-  const footer = clearable && hasValue || showToday && !range && allowed2(today2) ? ({ close: close2 }) => /* @__PURE__ */ jsxs51(Fragment10, { children: [
-    clearable && hasValue && /* @__PURE__ */ jsx85(
+  const footer = clearable && hasValue || showToday && !range && allowed2(today2) ? ({ close: close2 }) => /* @__PURE__ */ jsxs52(Fragment10, { children: [
+    clearable && hasValue && /* @__PURE__ */ jsx86(
       "button",
       {
         type: "button",
@@ -6050,7 +6081,7 @@ function DatePicker(props) {
         children: "Clear"
       }
     ),
-    showToday && !range && allowed2(today2) && /* @__PURE__ */ jsx85(
+    showToday && !range && allowed2(today2) && /* @__PURE__ */ jsx86(
       "button",
       {
         type: "button",
@@ -6063,7 +6094,7 @@ function DatePicker(props) {
       }
     )
   ] }) : void 0;
-  const popover = (child, anchor) => /* @__PURE__ */ jsx85(
+  const popover = (child, anchor) => /* @__PURE__ */ jsx86(
     Popover,
     {
       open,
@@ -6080,9 +6111,9 @@ function DatePicker(props) {
   );
   if (trigger) {
     const label = ariaLabel ? `${ariaLabel}, ${triggerText || placeholder}` : void 0;
-    return /* @__PURE__ */ jsxs51("div", { className: classes, children: [
+    return /* @__PURE__ */ jsxs52("div", { className: classes, children: [
       popover(
-        /* @__PURE__ */ jsxs51(
+        /* @__PURE__ */ jsxs52(
           "button",
           {
             type: "button",
@@ -6093,8 +6124,8 @@ function DatePicker(props) {
             "aria-labelledby": !ariaLabel && ariaLabelledBy ? `${ariaLabelledBy} ${labelId}` : void 0,
             "aria-describedby": group.describedBy,
             children: [
-              /* @__PURE__ */ jsx85(CalendarIcon, { className: "mui-date-picker__trigger-icon" }),
-              /* @__PURE__ */ jsx85(
+              /* @__PURE__ */ jsx86(CalendarIcon, { className: "mui-date-picker__trigger-icon" }),
+              /* @__PURE__ */ jsx86(
                 "span",
                 {
                   id: labelId,
@@ -6102,16 +6133,16 @@ function DatePicker(props) {
                   children: triggerText || placeholder
                 }
               ),
-              /* @__PURE__ */ jsx85(ChevronIcon, { className: "mui-date-picker__trigger-chevron", size: "0.75em" })
+              /* @__PURE__ */ jsx86(ChevronIcon, { className: "mui-date-picker__trigger-chevron", size: "0.75em" })
             ]
           }
         )
       ),
-      name && /* @__PURE__ */ jsx85("input", { type: "hidden", name, value: formValue })
+      name && /* @__PURE__ */ jsx86("input", { type: "hidden", name, value: formValue })
     ] });
   }
-  return /* @__PURE__ */ jsxs51("div", { ref: field, className: classes, children: [
-    /* @__PURE__ */ jsx85(
+  return /* @__PURE__ */ jsxs52("div", { ref: field, className: classes, children: [
+    /* @__PURE__ */ jsx86(
       Input,
       {
         id,
@@ -6133,8 +6164,8 @@ function DatePicker(props) {
         onKeyDown
       }
     ),
-    /* @__PURE__ */ jsxs51("div", { className: "mui-date-picker__actions", children: [
-      clearable && hasValue && !disabled && /* @__PURE__ */ jsx85(
+    /* @__PURE__ */ jsxs52("div", { className: "mui-date-picker__actions", children: [
+      clearable && hasValue && !disabled && /* @__PURE__ */ jsx86(
         "button",
         {
           type: "button",
@@ -6145,21 +6176,21 @@ function DatePicker(props) {
             setText("");
             field.current?.querySelector(".mui-input")?.focus();
           },
-          children: /* @__PURE__ */ jsx85(CloseIcon, { size: "0.875em" })
+          children: /* @__PURE__ */ jsx86(CloseIcon, { size: "0.875em" })
         }
       ),
       popover(
-        /* @__PURE__ */ jsx85("button", { type: "button", className: "mui-date-picker__button", "aria-label": buttonLabel, disabled, children: /* @__PURE__ */ jsx85(CalendarIcon, {}) }),
+        /* @__PURE__ */ jsx86("button", { type: "button", className: "mui-date-picker__button", "aria-label": buttonLabel, disabled, children: /* @__PURE__ */ jsx86(CalendarIcon, {}) }),
         field
       )
     ] }),
-    name && /* @__PURE__ */ jsx85("input", { type: "hidden", name, value: formValue })
+    name && /* @__PURE__ */ jsx86("input", { type: "hidden", name, value: formValue })
   ] });
 }
 
 // src/components/MonthPicker/MonthPicker.tsx
 import { useId as useId11, useState as useState26 } from "react";
-import { Fragment as Fragment11, jsx as jsx86, jsxs as jsxs52 } from "react/jsx-runtime";
+import { Fragment as Fragment11, jsx as jsx87, jsxs as jsxs53 } from "react/jsx-runtime";
 var MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
 function MonthPicker({
   value: valueProp,
@@ -6199,7 +6230,7 @@ function MonthPicker({
   const shown = value ? formatter(locale, format).format(new Date(Date.UTC(Number(value.slice(0, 4)), Number(value.slice(5)) - 1, 1))) : "";
   const inRange = (month) => (!min || month >= min.slice(0, 7)) && (!max || month <= max.slice(0, 7));
   const label = ariaLabel ? `${ariaLabel}, ${shown || placeholder}` : void 0;
-  return /* @__PURE__ */ jsxs52(
+  return /* @__PURE__ */ jsxs53(
     "div",
     {
       className: [
@@ -6212,7 +6243,7 @@ function MonthPicker({
         className
       ].filter(Boolean).join(" "),
       children: [
-        /* @__PURE__ */ jsx86(
+        /* @__PURE__ */ jsx87(
           Popover,
           {
             open,
@@ -6227,7 +6258,7 @@ function MonthPicker({
             width: "auto",
             "aria-label": "Choose month",
             className: "mui-date-picker__popover",
-            content: ({ close: close2 }) => /* @__PURE__ */ jsx86("div", { className: "mui-calendar mui-calendar--medium", children: /* @__PURE__ */ jsx86(
+            content: ({ close: close2 }) => /* @__PURE__ */ jsx87("div", { className: "mui-calendar mui-calendar--medium", children: /* @__PURE__ */ jsx87(
               PeriodGrid,
               {
                 view,
@@ -6251,8 +6282,8 @@ function MonthPicker({
               },
               view
             ) }),
-            footer: clearable ? ({ close: close2 }) => /* @__PURE__ */ jsxs52(Fragment11, { children: [
-              value && /* @__PURE__ */ jsx86(
+            footer: clearable ? ({ close: close2 }) => /* @__PURE__ */ jsxs53(Fragment11, { children: [
+              value && /* @__PURE__ */ jsx87(
                 "button",
                 {
                   type: "button",
@@ -6264,7 +6295,7 @@ function MonthPicker({
                   children: "Clear"
                 }
               ),
-              inRange(thisMonth) && /* @__PURE__ */ jsx86(
+              inRange(thisMonth) && /* @__PURE__ */ jsx87(
                 "button",
                 {
                   type: "button",
@@ -6277,7 +6308,7 @@ function MonthPicker({
                 }
               )
             ] }) : void 0,
-            children: /* @__PURE__ */ jsxs52(
+            children: /* @__PURE__ */ jsxs53(
               "button",
               {
                 type: "button",
@@ -6288,15 +6319,15 @@ function MonthPicker({
                 "aria-labelledby": !ariaLabel && ariaLabelledBy ? `${ariaLabelledBy} ${labelId}` : void 0,
                 "aria-describedby": group.describedBy,
                 children: [
-                  /* @__PURE__ */ jsx86(CalendarIcon, { className: "mui-date-picker__trigger-icon" }),
-                  /* @__PURE__ */ jsx86("span", { id: labelId, className: shown ? "mui-date-picker__trigger-label" : "mui-date-picker__trigger-label mui-date-picker__trigger-label--empty", children: shown || placeholder }),
-                  /* @__PURE__ */ jsx86(ChevronIcon, { className: "mui-date-picker__trigger-chevron", size: "0.75em" })
+                  /* @__PURE__ */ jsx87(CalendarIcon, { className: "mui-date-picker__trigger-icon" }),
+                  /* @__PURE__ */ jsx87("span", { id: labelId, className: shown ? "mui-date-picker__trigger-label" : "mui-date-picker__trigger-label mui-date-picker__trigger-label--empty", children: shown || placeholder }),
+                  /* @__PURE__ */ jsx87(ChevronIcon, { className: "mui-date-picker__trigger-chevron", size: "0.75em" })
                 ]
               }
             )
           }
         ),
-        name && /* @__PURE__ */ jsx86("input", { type: "hidden", name, value: value ?? "" })
+        name && /* @__PURE__ */ jsx87("input", { type: "hidden", name, value: value ?? "" })
       ]
     }
   );
@@ -6391,7 +6422,7 @@ import { useEffect as useEffect27, useState as useState28 } from "react";
 
 // src/components/TimePicker/ClockDial.tsx
 import { useEffect as useEffect26, useId as useId12, useRef as useRef24, useState as useState27 } from "react";
-import { jsx as jsx87, jsxs as jsxs53 } from "react/jsx-runtime";
+import { jsx as jsx88, jsxs as jsxs54 } from "react/jsx-runtime";
 var SIZE = 240;
 var C = SIZE / 2;
 var OUTER = 96;
@@ -6547,9 +6578,9 @@ function ClockDial({ value, onChange, hour12, step, locale, allowed: allowed2, o
   const valueText = formatTime(value, locale, hour12);
   const amText = new Intl.DateTimeFormat(locale, { hour: "numeric", hour12: true, timeZone: "UTC" }).formatToParts(new Date(Date.UTC(2e3, 0, 1, 1))).find((p) => p.type === "dayPeriod")?.value ?? "AM";
   const pmText = new Intl.DateTimeFormat(locale, { hour: "numeric", hour12: true, timeZone: "UTC" }).formatToParts(new Date(Date.UTC(2e3, 0, 1, 13))).find((p) => p.type === "dayPeriod")?.value ?? "PM";
-  return /* @__PURE__ */ jsxs53("div", { className: "mui-clock", children: [
-    /* @__PURE__ */ jsxs53("div", { className: "mui-clock__header", children: [
-      /* @__PURE__ */ jsx87(
+  return /* @__PURE__ */ jsxs54("div", { className: "mui-clock", children: [
+    /* @__PURE__ */ jsxs54("div", { className: "mui-clock__header", children: [
+      /* @__PURE__ */ jsx88(
         "button",
         {
           type: "button",
@@ -6560,8 +6591,8 @@ function ClockDial({ value, onChange, hour12, step, locale, allowed: allowed2, o
           children: hour12 ? hourOn12 : two(h24)
         }
       ),
-      /* @__PURE__ */ jsx87("span", { className: "mui-clock__colon", "aria-hidden": "true", children: ":" }),
-      /* @__PURE__ */ jsx87(
+      /* @__PURE__ */ jsx88("span", { className: "mui-clock__colon", "aria-hidden": "true", children: ":" }),
+      /* @__PURE__ */ jsx88(
         "button",
         {
           type: "button",
@@ -6572,12 +6603,12 @@ function ClockDial({ value, onChange, hour12, step, locale, allowed: allowed2, o
           children: two(minute)
         }
       ),
-      hour12 && /* @__PURE__ */ jsxs53("div", { className: "mui-clock__period", role: "group", "aria-label": "AM or PM", children: [
-        /* @__PURE__ */ jsx87("button", { type: "button", "aria-pressed": !pm, onClick: () => pm && setHour(h24 - 12), children: amText }),
-        /* @__PURE__ */ jsx87("button", { type: "button", "aria-pressed": pm, onClick: () => !pm && setHour(h24 + 12), children: pmText })
+      hour12 && /* @__PURE__ */ jsxs54("div", { className: "mui-clock__period", role: "group", "aria-label": "AM or PM", children: [
+        /* @__PURE__ */ jsx88("button", { type: "button", "aria-pressed": !pm, onClick: () => pm && setHour(h24 - 12), children: amText }),
+        /* @__PURE__ */ jsx88("button", { type: "button", "aria-pressed": pm, onClick: () => !pm && setHour(h24 + 12), children: pmText })
       ] })
     ] }),
-    /* @__PURE__ */ jsx87(
+    /* @__PURE__ */ jsx88(
       "div",
       {
         ref: face,
@@ -6596,17 +6627,17 @@ function ClockDial({ value, onChange, hour12, step, locale, allowed: allowed2, o
         onPointerUp,
         onPointerCancel: () => dragging.current = false,
         onKeyDown,
-        children: /* @__PURE__ */ jsxs53("svg", { viewBox: `0 0 ${SIZE} ${SIZE}`, "aria-hidden": "true", children: [
-          /* @__PURE__ */ jsx87("circle", { className: "mui-clock__dial", cx: C, cy: C, r: C - 4 }),
-          /* @__PURE__ */ jsxs53("g", { className: "mui-clock__arm", style: { transform: `rotate(${angle}deg)` }, children: [
-            /* @__PURE__ */ jsx87("line", { className: "mui-clock__hand", x1: C, y1: C, x2: C, y2: C - handR }),
-            /* @__PURE__ */ jsx87("circle", { className: "mui-clock__knob", cx: C, cy: C - handR, r: mode === "hours" && innerRing ? 15 : 18 }),
-            mode === "minutes" && minute % 5 !== 0 && /* @__PURE__ */ jsx87("circle", { className: "mui-clock__tick", cx: C, cy: C - handR, r: 3 })
+        children: /* @__PURE__ */ jsxs54("svg", { viewBox: `0 0 ${SIZE} ${SIZE}`, "aria-hidden": "true", children: [
+          /* @__PURE__ */ jsx88("circle", { className: "mui-clock__dial", cx: C, cy: C, r: C - 4 }),
+          /* @__PURE__ */ jsxs54("g", { className: "mui-clock__arm", style: { transform: `rotate(${angle}deg)` }, children: [
+            /* @__PURE__ */ jsx88("line", { className: "mui-clock__hand", x1: C, y1: C, x2: C, y2: C - handR }),
+            /* @__PURE__ */ jsx88("circle", { className: "mui-clock__knob", cx: C, cy: C - handR, r: mode === "hours" && innerRing ? 15 : 18 }),
+            mode === "minutes" && minute % 5 !== 0 && /* @__PURE__ */ jsx88("circle", { className: "mui-clock__tick", cx: C, cy: C - handR, r: 3 })
           ] }),
-          /* @__PURE__ */ jsx87("circle", { className: "mui-clock__pivot", cx: C, cy: C, r: 3.5 }),
-          /* @__PURE__ */ jsx87("g", { className: "mui-clock__labels", children: labels.map((label) => {
+          /* @__PURE__ */ jsx88("circle", { className: "mui-clock__pivot", cx: C, cy: C, r: 3.5 }),
+          /* @__PURE__ */ jsx88("g", { className: "mui-clock__labels", children: labels.map((label) => {
             const at2 = polar(label.deg, label.r);
-            return /* @__PURE__ */ jsx87(
+            return /* @__PURE__ */ jsx88(
               "text",
               {
                 x: at2.x,
@@ -6627,12 +6658,12 @@ function ClockDial({ value, onChange, hour12, step, locale, allowed: allowed2, o
         ] })
       }
     ),
-    /* @__PURE__ */ jsx87("p", { id: `${id}-hint`, className: "mui-clock__hint", children: mode === "hours" ? "Pick the hour." : "Now the minutes." })
+    /* @__PURE__ */ jsx88("p", { id: `${id}-hint`, className: "mui-clock__hint", children: mode === "hours" ? "Pick the hour." : "Now the minutes." })
   ] });
 }
 
 // src/components/TimePicker/ClockPopover.tsx
-import { Fragment as Fragment12, jsx as jsx88, jsxs as jsxs54 } from "react/jsx-runtime";
+import { Fragment as Fragment12, jsx as jsx89, jsxs as jsxs55 } from "react/jsx-runtime";
 var nearestNow = (allowed2) => {
   const d = /* @__PURE__ */ new Date();
   const base = d.getHours() * 60 + d.getMinutes();
@@ -6676,7 +6707,7 @@ function ClockPopover({
   const canSet = allowed2(start) && (!range || allowed2(finish) && validRange);
   const fromMin = toMinutes(from ?? null);
   const length = fromMin !== null ? toMinutes(start) - fromMin : null;
-  return /* @__PURE__ */ jsx88(
+  return /* @__PURE__ */ jsx89(
     Popover,
     {
       open,
@@ -6686,12 +6717,12 @@ function ClockPopover({
       width: "auto",
       "aria-label": label,
       className: "mui-date-picker__popover mui-time-picker__clock-popover",
-      content: ({ close: close2 }) => /* @__PURE__ */ jsxs54(Fragment12, { children: [
-        range && /* @__PURE__ */ jsx88("div", { className: "mui-clock__phases", role: "group", "aria-label": "Edit", children: ["start", "end"].map((p) => /* @__PURE__ */ jsxs54("button", { type: "button", "aria-pressed": phase === p, onClick: () => setPhase(p), children: [
-          /* @__PURE__ */ jsx88("span", { children: p === "start" ? "Start" : "End" }),
-          /* @__PURE__ */ jsx88("strong", { children: formatTime(p === "start" ? start : finish, locale, hour12) })
+      content: ({ close: close2 }) => /* @__PURE__ */ jsxs55(Fragment12, { children: [
+        range && /* @__PURE__ */ jsx89("div", { className: "mui-clock__phases", role: "group", "aria-label": "Edit", children: ["start", "end"].map((p) => /* @__PURE__ */ jsxs55("button", { type: "button", "aria-pressed": phase === p, onClick: () => setPhase(p), children: [
+          /* @__PURE__ */ jsx89("span", { children: p === "start" ? "Start" : "End" }),
+          /* @__PURE__ */ jsx89("strong", { children: formatTime(p === "start" ? start : finish, locale, hour12) })
         ] }, p)) }),
-        /* @__PURE__ */ jsx88(
+        /* @__PURE__ */ jsx89(
           ClockDial,
           {
             value: editing,
@@ -6711,13 +6742,13 @@ function ClockPopover({
           },
           range ? phase : "one"
         ),
-        range && !validRange ? /* @__PURE__ */ jsx88("p", { className: "mui-clock__error", children: "End has to be after the start." }) : !allowed2(editing) ? /* @__PURE__ */ jsxs54("p", { className: "mui-clock__error", children: [
+        range && !validRange ? /* @__PURE__ */ jsx89("p", { className: "mui-clock__error", children: "End has to be after the start." }) : !allowed2(editing) ? /* @__PURE__ */ jsxs55("p", { className: "mui-clock__error", children: [
           formatTime(editing, locale, hour12),
           " isn't available."
-        ] }) : length !== null && length > 0 && /* @__PURE__ */ jsx88("p", { className: "mui-clock__note", children: formatDuration(length, locale) })
+        ] }) : length !== null && length > 0 && /* @__PURE__ */ jsx89("p", { className: "mui-clock__note", children: formatDuration(length, locale) })
       ] }),
-      footer: ({ close: close2 }) => /* @__PURE__ */ jsxs54(Fragment12, { children: [
-        onClear && /* @__PURE__ */ jsx88(
+      footer: ({ close: close2 }) => /* @__PURE__ */ jsxs55(Fragment12, { children: [
+        onClear && /* @__PURE__ */ jsx89(
           "button",
           {
             type: "button",
@@ -6729,9 +6760,9 @@ function ClockPopover({
             children: "Clear"
           }
         ),
-        /* @__PURE__ */ jsx88("button", { type: "button", className: "mui-date-picker__footer-button mui-clock__now", onClick: () => setEditing(nearestNow(allowed2)), children: "Now" }),
-        /* @__PURE__ */ jsx88("button", { type: "button", className: "mui-date-picker__footer-button mui-clock__cancel", onClick: close2, children: "Cancel" }),
-        /* @__PURE__ */ jsx88(
+        /* @__PURE__ */ jsx89("button", { type: "button", className: "mui-date-picker__footer-button mui-clock__now", onClick: () => setEditing(nearestNow(allowed2)), children: "Now" }),
+        /* @__PURE__ */ jsx89("button", { type: "button", className: "mui-date-picker__footer-button mui-clock__cancel", onClick: close2, children: "Cancel" }),
+        /* @__PURE__ */ jsx89(
           "button",
           {
             type: "button",
@@ -6753,7 +6784,7 @@ function ClockPopover({
 // src/components/TimePicker/TimeList.tsx
 import { useEffect as useEffect28, useRef as useRef25, useState as useState29 } from "react";
 import { createPortal as createPortal8 } from "react-dom";
-import { jsx as jsx89, jsxs as jsxs55 } from "react/jsx-runtime";
+import { jsx as jsx90, jsxs as jsxs56 } from "react/jsx-runtime";
 var optionId = (listId, index) => `${listId}-opt-${index}`;
 function TimeList({
   id,
@@ -6826,7 +6857,7 @@ function TimeList({
   if (!mounted || !open) return null;
   const width = anchor.current?.getBoundingClientRect().width;
   return createPortal8(
-    /* @__PURE__ */ jsxs55(
+    /* @__PURE__ */ jsxs56(
       "ul",
       {
         ref: list,
@@ -6844,8 +6875,8 @@ function TimeList({
         onKeyDown,
         onMouseDown: (event) => event.preventDefault(),
         children: [
-          heading && /* @__PURE__ */ jsx89("li", { role: "presentation", className: "mui-time-picker__heading", children: heading }),
-          options.map((option, index) => /* @__PURE__ */ jsxs55(
+          heading && /* @__PURE__ */ jsx90("li", { role: "presentation", className: "mui-time-picker__heading", children: heading }),
+          options.map((option, index) => /* @__PURE__ */ jsxs56(
             "li",
             {
               id: optionId(id, index),
@@ -6856,13 +6887,13 @@ function TimeList({
               onPointerEnter: () => !option.disabled && onActive(index),
               onClick: () => !option.disabled && onPick(option),
               children: [
-                /* @__PURE__ */ jsx89("span", { className: "mui-time-picker__time", children: option.label }),
-                option.hint && /* @__PURE__ */ jsx89("span", { className: "mui-time-picker__hint", children: option.hint })
+                /* @__PURE__ */ jsx90("span", { className: "mui-time-picker__time", children: option.label }),
+                option.hint && /* @__PURE__ */ jsx90("span", { className: "mui-time-picker__hint", children: option.hint })
               ]
             },
             option.value
           )),
-          options.length === 0 && /* @__PURE__ */ jsx89("li", { role: "presentation", className: "mui-time-picker__empty", children: "No times" })
+          options.length === 0 && /* @__PURE__ */ jsx90("li", { role: "presentation", className: "mui-time-picker__empty", children: "No times" })
         ]
       }
     ),
@@ -6871,7 +6902,7 @@ function TimeList({
 }
 
 // src/components/TimePicker/TimePicker.tsx
-import { Fragment as Fragment13, jsx as jsx90, jsxs as jsxs56 } from "react/jsx-runtime";
+import { Fragment as Fragment13, jsx as jsx91, jsxs as jsxs57 } from "react/jsx-runtime";
 var allowed = (time, rules) => {
   const m = toMinutes(time);
   return m !== null && m >= rules.min && m <= rules.max && !rules.isTimeDisabled?.(time);
@@ -7037,7 +7068,7 @@ function TimeField({
   };
   const hasValue = Boolean(value);
   const activeId = open && active >= 0 ? optionId(listId, active) : void 0;
-  return /* @__PURE__ */ jsxs56(
+  return /* @__PURE__ */ jsxs57(
     "div",
     {
       ref: field,
@@ -7048,7 +7079,7 @@ function TimeField({
         clearable && hasValue && !disabled && "mui-date-picker--clearable"
       ].filter(Boolean).join(" "),
       children: [
-        /* @__PURE__ */ jsx90(
+        /* @__PURE__ */ jsx91(
           Input,
           {
             id,
@@ -7075,8 +7106,8 @@ function TimeField({
             onKeyDown
           }
         ),
-        /* @__PURE__ */ jsxs56("div", { className: "mui-date-picker__actions", children: [
-          clearable && hasValue && !disabled && /* @__PURE__ */ jsx90(
+        /* @__PURE__ */ jsxs57("div", { className: "mui-date-picker__actions", children: [
+          clearable && hasValue && !disabled && /* @__PURE__ */ jsx91(
             "button",
             {
               type: "button",
@@ -7089,10 +7120,10 @@ function TimeField({
                 setText("");
                 field.current?.querySelector(".mui-input")?.focus();
               },
-              children: /* @__PURE__ */ jsx90(CloseIcon, { size: "0.875em" })
+              children: /* @__PURE__ */ jsx91(CloseIcon, { size: "0.875em" })
             }
           ),
-          clock ? /* @__PURE__ */ jsx90(
+          clock ? /* @__PURE__ */ jsx91(
             ClockPopover,
             {
               open: clockOpen,
@@ -7110,20 +7141,20 @@ function TimeField({
               anchor: field,
               align: "end",
               label: `Choose ${label ?? "time"}`,
-              children: /* @__PURE__ */ jsx90(
+              children: /* @__PURE__ */ jsx91(
                 "button",
                 {
                   type: "button",
                   className: "mui-date-picker__button",
                   "aria-label": `Choose ${label ?? "time"}${shown ? `, ${shown}` : ""}`,
                   disabled,
-                  children: /* @__PURE__ */ jsx90(ClockIcon, {})
+                  children: /* @__PURE__ */ jsx91(ClockIcon, {})
                 }
               )
             }
-          ) : /* @__PURE__ */ jsx90("span", { className: "mui-date-picker__button mui-time-picker__icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx90(ClockIcon, {}) })
+          ) : /* @__PURE__ */ jsx91("span", { className: "mui-date-picker__button mui-time-picker__icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx91(ClockIcon, {}) })
         ] }),
-        /* @__PURE__ */ jsx90(
+        /* @__PURE__ */ jsx91(
           TimeList,
           {
             id: listId,
@@ -7208,9 +7239,9 @@ function TimePicker(props) {
     setValue({ start, end: next });
   };
   const formValue = single ?? (start && end ? `${start}/${end}` : "");
-  const hidden = name ? /* @__PURE__ */ jsx90("input", { type: "hidden", name, value: formValue }) : null;
+  const hidden = name ? /* @__PURE__ */ jsx91("input", { type: "hidden", name, value: formValue }) : null;
   if (trigger) {
-    return /* @__PURE__ */ jsx90(
+    return /* @__PURE__ */ jsx91(
       TimeTrigger,
       {
         ...{ range, single, start, end, setValue, startOptions, locale, hour12, size, align, clearable, disabled, id, className, picker, clockHour12 },
@@ -7227,9 +7258,9 @@ function TimePicker(props) {
     );
   }
   const common = { rules, locale, hour12, size, align, clearable, invalid, disabled, picker, clockHour12 };
-  return /* @__PURE__ */ jsxs56("div", { className: ["mui-time-picker", range && "mui-time-picker--range", className].filter(Boolean).join(" "), children: [
-    range ? /* @__PURE__ */ jsxs56(Fragment13, { children: [
-      /* @__PURE__ */ jsx90(
+  return /* @__PURE__ */ jsxs57("div", { className: ["mui-time-picker", range && "mui-time-picker--range", className].filter(Boolean).join(" "), children: [
+    range ? /* @__PURE__ */ jsxs57(Fragment13, { children: [
+      /* @__PURE__ */ jsx91(
         TimeField,
         {
           ...common,
@@ -7244,8 +7275,8 @@ function TimePicker(props) {
           listLabel: "Start times"
         }
       ),
-      /* @__PURE__ */ jsx90("span", { className: "mui-time-picker__dash", "aria-hidden": "true", children: "\u2013" }),
-      /* @__PURE__ */ jsx90(
+      /* @__PURE__ */ jsx91("span", { className: "mui-time-picker__dash", "aria-hidden": "true", children: "\u2013" }),
+      /* @__PURE__ */ jsx91(
         TimeField,
         {
           ...common,
@@ -7259,7 +7290,7 @@ function TimePicker(props) {
           listLabel: "End times"
         }
       )
-    ] }) : /* @__PURE__ */ jsx90(
+    ] }) : /* @__PURE__ */ jsx91(
       TimeField,
       {
         ...common,
@@ -7377,14 +7408,14 @@ function TimeTrigger({
     invalid && "mui-date-picker--invalid",
     className
   ].filter(Boolean).join(" ");
-  const face = /* @__PURE__ */ jsxs56(Fragment13, { children: [
-    /* @__PURE__ */ jsx90(ClockIcon, { className: "mui-date-picker__trigger-icon" }),
-    /* @__PURE__ */ jsx90("span", { id: labelId, className: shown ? "mui-date-picker__trigger-label" : "mui-date-picker__trigger-label mui-date-picker__trigger-label--empty", children: shown || placeholder }),
-    /* @__PURE__ */ jsx90(ChevronIcon, { className: "mui-date-picker__trigger-chevron", size: "0.75em" })
+  const face = /* @__PURE__ */ jsxs57(Fragment13, { children: [
+    /* @__PURE__ */ jsx91(ClockIcon, { className: "mui-date-picker__trigger-icon" }),
+    /* @__PURE__ */ jsx91("span", { id: labelId, className: shown ? "mui-date-picker__trigger-label" : "mui-date-picker__trigger-label mui-date-picker__trigger-label--empty", children: shown || placeholder }),
+    /* @__PURE__ */ jsx91(ChevronIcon, { className: "mui-date-picker__trigger-chevron", size: "0.75em" })
   ] });
   if (picker === "clock") {
-    return /* @__PURE__ */ jsxs56("div", { ref: wrapper, className: classes, children: [
-      /* @__PURE__ */ jsx90(
+    return /* @__PURE__ */ jsxs57("div", { ref: wrapper, className: classes, children: [
+      /* @__PURE__ */ jsx91(
         ClockPopover,
         {
           open: clockOpen,
@@ -7400,7 +7431,7 @@ function TimeTrigger({
           locale,
           align,
           label: range ? "Choose times" : "Choose time",
-          children: /* @__PURE__ */ jsx90(
+          children: /* @__PURE__ */ jsx91(
             "button",
             {
               type: "button",
@@ -7418,8 +7449,8 @@ function TimeTrigger({
       hidden
     ] });
   }
-  return /* @__PURE__ */ jsxs56("div", { ref: wrapper, className: classes, children: [
-    /* @__PURE__ */ jsx90(
+  return /* @__PURE__ */ jsxs57("div", { ref: wrapper, className: classes, children: [
+    /* @__PURE__ */ jsx91(
       "button",
       {
         ref: button,
@@ -7443,7 +7474,7 @@ function TimeTrigger({
         children: face
       }
     ),
-    /* @__PURE__ */ jsx90(
+    /* @__PURE__ */ jsx91(
       TimeList,
       {
         id: listId,
@@ -7468,8 +7499,8 @@ function TimeTrigger({
 }
 
 // src/components/Breadcrumbs/Breadcrumbs.tsx
-import { jsx as jsx91, jsxs as jsxs57 } from "react/jsx-runtime";
-var Separator = () => /* @__PURE__ */ jsx91("span", { className: "mui-breadcrumbs__separator", "aria-hidden": "true", children: /* @__PURE__ */ jsx91(ChevronIcon, { size: 10 }) });
+import { jsx as jsx92, jsxs as jsxs58 } from "react/jsx-runtime";
+var Separator = () => /* @__PURE__ */ jsx92("span", { className: "mui-breadcrumbs__separator", "aria-hidden": "true", children: /* @__PURE__ */ jsx92(ChevronIcon, { size: 10 }) });
 function Breadcrumbs({
   items,
   maxItems = 4,
@@ -7482,18 +7513,18 @@ function Breadcrumbs({
   ...rest
 }) {
   if (items.length === 0) return null;
-  const link = (item, className2, onClick) => item.href != null ? /* @__PURE__ */ jsx91(LinkAs, { className: className2, onClick, ...{ [linkProp]: item.href }, children: item.label }) : /* @__PURE__ */ jsx91("span", { className: `${className2} mui-breadcrumbs__text`, children: item.label });
+  const link = (item, className2, onClick) => item.href != null ? /* @__PURE__ */ jsx92(LinkAs, { className: className2, onClick, ...{ [linkProp]: item.href }, children: item.label }) : /* @__PURE__ */ jsx92("span", { className: `${className2} mui-breadcrumbs__text`, children: item.label });
   const last = items.length - 1;
   const collapse = items.length > maxItems && maxItems >= 3;
   const tail = Math.max(1, maxItems - 2);
   const hidden = collapse ? items.slice(1, items.length - tail) : [];
   const shown = collapse ? [{ item: items[0], index: 0 }, ...items.slice(items.length - tail).map((item, i) => ({ item, index: items.length - tail + i }))] : items.map((item, index) => ({ item, index }));
   const parent = [...items.slice(0, last)].reverse().find((item) => item.href != null);
-  const crumb = ({ item, index }) => /* @__PURE__ */ jsxs57("li", { className: "mui-breadcrumbs__item", children: [
-    index > 0 && /* @__PURE__ */ jsx91(Separator, {}),
-    index === last ? /* @__PURE__ */ jsx91("span", { className: "mui-breadcrumbs__current", "aria-current": "page", children: item.label }) : link(item, "mui-breadcrumbs__link")
+  const crumb = ({ item, index }) => /* @__PURE__ */ jsxs58("li", { className: "mui-breadcrumbs__item", children: [
+    index > 0 && /* @__PURE__ */ jsx92(Separator, {}),
+    index === last ? /* @__PURE__ */ jsx92("span", { className: "mui-breadcrumbs__current", "aria-current": "page", children: item.label }) : link(item, "mui-breadcrumbs__link")
   ] }, index);
-  return /* @__PURE__ */ jsxs57(
+  return /* @__PURE__ */ jsxs58(
     "nav",
     {
       "aria-label": ariaLabel,
@@ -7505,11 +7536,11 @@ function Breadcrumbs({
       ].filter(Boolean).join(" "),
       ...rest,
       children: [
-        /* @__PURE__ */ jsxs57("ol", { className: "mui-breadcrumbs__list", children: [
+        /* @__PURE__ */ jsxs58("ol", { className: "mui-breadcrumbs__list", children: [
           crumb(shown[0]),
-          collapse && /* @__PURE__ */ jsxs57("li", { className: "mui-breadcrumbs__item", children: [
-            /* @__PURE__ */ jsx91(Separator, {}),
-            /* @__PURE__ */ jsx91(
+          collapse && /* @__PURE__ */ jsxs58("li", { className: "mui-breadcrumbs__item", children: [
+            /* @__PURE__ */ jsx92(Separator, {}),
+            /* @__PURE__ */ jsx92(
               Popover,
               {
                 "aria-label": "Hidden levels",
@@ -7517,16 +7548,16 @@ function Breadcrumbs({
                 sheet: false,
                 content: ({ close: close2 }) => (
                   // Close on follow: in-app routes and hash links don't unmount the trail.
-                  /* @__PURE__ */ jsx91("ul", { className: "mui-breadcrumbs__menu", children: hidden.map((item, i) => /* @__PURE__ */ jsx91("li", { children: link(item, "mui-breadcrumbs__menu-link", close2) }, i)) })
+                  /* @__PURE__ */ jsx92("ul", { className: "mui-breadcrumbs__menu", children: hidden.map((item, i) => /* @__PURE__ */ jsx92("li", { children: link(item, "mui-breadcrumbs__menu-link", close2) }, i)) })
                 ),
-                children: /* @__PURE__ */ jsx91("button", { type: "button", className: "mui-breadcrumbs__more", "aria-label": `Show ${hidden.length} more levels`, children: "\u2026" })
+                children: /* @__PURE__ */ jsx92("button", { type: "button", className: "mui-breadcrumbs__more", "aria-label": `Show ${hidden.length} more levels`, children: "\u2026" })
               }
             )
           ] }),
           shown.slice(1).map(crumb)
         ] }),
-        backOnMobile && parent && /* @__PURE__ */ jsxs57(LinkAs, { className: "mui-breadcrumbs__back", ...{ [linkProp]: parent.href }, children: [
-          /* @__PURE__ */ jsx91("span", { className: "mui-breadcrumbs__back-chevron", "aria-hidden": "true", children: /* @__PURE__ */ jsx91(ChevronIcon, { size: 10 }) }),
+        backOnMobile && parent && /* @__PURE__ */ jsxs58(LinkAs, { className: "mui-breadcrumbs__back", ...{ [linkProp]: parent.href }, children: [
+          /* @__PURE__ */ jsx92("span", { className: "mui-breadcrumbs__back-chevron", "aria-hidden": "true", children: /* @__PURE__ */ jsx92(ChevronIcon, { size: 10 }) }),
           parent.label
         ] })
       ]
@@ -7536,7 +7567,7 @@ function Breadcrumbs({
 
 // src/components/Avatar/Avatar.tsx
 import { Children as Children3, cloneElement as cloneElement3, isValidElement as isValidElement3, useEffect as useEffect30, useState as useState31 } from "react";
-import { jsx as jsx92, jsxs as jsxs58 } from "react/jsx-runtime";
+import { jsx as jsx93, jsxs as jsxs59 } from "react/jsx-runtime";
 var STATUS_LABEL = { online: "online", away: "away", busy: "busy", offline: "offline" };
 function avatarInitials(name) {
   const words = name.trim().split(/\s+/).filter(Boolean);
@@ -7564,7 +7595,7 @@ function Avatar({
   useEffect30(() => setFailed(false), [src]);
   const showImage = src != null && src !== "" && !failed;
   const initials = avatarInitials(name);
-  const avatar = /* @__PURE__ */ jsxs58(
+  const avatar = /* @__PURE__ */ jsxs59(
     "span",
     {
       role: "img",
@@ -7579,19 +7610,19 @@ function Avatar({
       "data-hue": showImage ? void 0 : hueOf(name),
       ...rest,
       children: [
-        showImage ? /* @__PURE__ */ jsx92("img", { className: "mui-avatar__image", src, alt: "", draggable: false, onError: () => setFailed(true) }) : /* @__PURE__ */ jsx92("span", { className: "mui-avatar__initials", "aria-hidden": "true", children: size === "xs" ? initials.slice(0, 1) : initials }),
-        status && /* @__PURE__ */ jsx92("span", { className: `mui-avatar__status mui-avatar__status--${status}`, "aria-hidden": "true" })
+        showImage ? /* @__PURE__ */ jsx93("img", { className: "mui-avatar__image", src, alt: "", draggable: false, onError: () => setFailed(true) }) : /* @__PURE__ */ jsx93("span", { className: "mui-avatar__initials", "aria-hidden": "true", children: size === "xs" ? initials.slice(0, 1) : initials }),
+        status && /* @__PURE__ */ jsx93("span", { className: `mui-avatar__status mui-avatar__status--${status}`, "aria-hidden": "true" })
       ]
     }
   );
-  return tooltip ? /* @__PURE__ */ jsx92(Tooltip, { content: name, children: avatar }) : avatar;
+  return tooltip ? /* @__PURE__ */ jsx93(Tooltip, { content: name, children: avatar }) : avatar;
 }
 function AvatarGroup({ max = 4, size = "md", className = "", children, ...rest }) {
   const avatars = Children3.toArray(children).filter(isValidElement3);
   const overflow = avatars.length > max;
   const visible = overflow ? avatars.slice(0, Math.max(1, max - 1)) : avatars;
   const hidden = overflow ? avatars.slice(visible.length) : [];
-  return /* @__PURE__ */ jsxs58(
+  return /* @__PURE__ */ jsxs59(
     "div",
     {
       role: "group",
@@ -7600,14 +7631,14 @@ function AvatarGroup({ max = 4, size = "md", className = "", children, ...rest }
       ...rest,
       children: [
         visible.map((avatar, i) => cloneElement3(avatar, { key: avatar.key ?? i, size })),
-        overflow && /* @__PURE__ */ jsx92(Tooltip, { content: hidden.map((a) => a.props.name).join(", "), children: /* @__PURE__ */ jsx92(
+        overflow && /* @__PURE__ */ jsx93(Tooltip, { content: hidden.map((a) => a.props.name).join(", "), children: /* @__PURE__ */ jsx93(
           "span",
           {
             role: "img",
             tabIndex: 0,
             "aria-label": `${hidden.length} more: ${hidden.map((a) => a.props.name).join(", ")}`,
             className: `mui-avatar mui-avatar--${size} mui-avatar--circle mui-avatar--more`,
-            children: /* @__PURE__ */ jsxs58("span", { className: "mui-avatar__initials", "aria-hidden": "true", children: [
+            children: /* @__PURE__ */ jsxs59("span", { className: "mui-avatar__initials", "aria-hidden": "true", children: [
               "+",
               hidden.length
             ] })
@@ -7673,6 +7704,7 @@ export {
   MonthPicker,
   MoonIcon,
   NodeIcon,
+  NvgIcon,
   OrangeIcon,
   Pagination,
   Pill,

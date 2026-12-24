@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { SunIcon, MoonIcon, MetalIcon, OrangeIcon } from "../icons";
+import { SunIcon, MoonIcon, MetalIcon, OrangeIcon, NvgIcon } from "../icons";
 
 /**
  * Default glyph per manhart theme, for `<ThemeToggle icons={MANHART_THEME_ICONS} />`.
@@ -11,4 +11,5 @@ export const MANHART_THEME_ICONS: Record<string, ReactNode> = {
   dark: <MoonIcon size={18} />,
   metal: <MetalIcon size={18} />,
   orange: <OrangeIcon size={18} />,
+  nvg: <NvgIcon size={18} />,
 };
