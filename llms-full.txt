@@ -260,6 +260,7 @@ One row per folder; every export is listed so a search for `Toaster` or `DataTab
 | **Media** | | | |
 | Media | Media | The image/video primitive. | src/components/Media/Media.prompt.md |
 | Lightbox | Lightbox | Click-to-zoom image. | src/components/Lightbox/Lightbox.prompt.md |
+| Figure | Figure | An image sized against the text column it sits in: fill the column, keep its own width, or break out to `big`, `wide` or full-bleed. | src/components/Figure/Figure.prompt.md |
 | MaskedIcon | MaskedIcon | Renders any SVG/image **URL** as a CSS mask filled with `currentColor`, so an external icon file tints to the surrounding text color. | src/components/MaskedIcon/MaskedIcon.prompt.md |
 | icons | ArrowIcon, ChevronIcon, MenuIcon, CloseIcon, GithubIcon, GlobeIcon, SearchIcon, CheckIcon, CopyIcon, CalendarIcon, ClockIcon, ReactIcon, TypeScriptIcon, SupabaseIcon, AstroIcon, SassIcon, NodeIcon, SwiftIcon, BlueskyIcon, DiscordIcon, XIcon, LockIcon, SunIcon, MoonIcon, MetalIcon, OrangeIcon, SentryIcon, AndurilIcon, GarminIcon, MarlinIcon | Inline SVG icon components. | src/components/icons/icons.prompt.md |
 | Avatar | Avatar, AvatarGroup, avatarInitials | A person's or organisation's picture. | src/components/Avatar/Avatar.prompt.md |
@@ -1864,6 +1865,51 @@ Rules:
 - Body scroll lock writes inline `overflow` on `<body>`; don't fight it in CSS.
 - Don't override `.mui-lightbox*` classes; theme via tokens.
 - Uses state/portal → client component (`"use client"` in Next.js RSC).
+
+## Figure
+
+Use the `Figure` component from manhart-ui (already installed in this project).
+
+An image sized against the text column it sits in: fill the column, keep its own width, or break out to `big`, `wide` or full-bleed. Optional browser-window frame, caption and click-to-zoom. From manhart.io's `BrowserImage`.
+
+Import:
+```tsx
+import { Figure } from "manhart-ui";
+```
+
+Props:
+
+Extends `HTMLAttributes<HTMLElement>` minus `children`; the rest go to the
+outer `<figure>`.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `src` | `string` | — | Required. Image URL. |
+| `alt` | `string` | — | Required. Alt text; names the zoom button when `zoom` is on. |
+| `size` | `"column" \| "inline" \| "big" \| "wide" \| "full"` | `"column"` | Width against the column: fill it, the image's own width (centred, capped at the column), 70ch, 90vw, or edge to edge up to 1440px at a fixed 550px tall, cropped. |
+| `frame` | `"none" \| "browser"` | `"none"` | `browser` adds a 24px window bar with three dots. |
+| `caption` | `ReactNode` | — | Under the figure, and under the zoomed image. |
+| `zoom` | `boolean` | `true`, `false` for `full` | Click to open the image in a `Lightbox`. |
+| `zoomSrc` | `string` | `src` | Larger image for the zoomed view. |
+
+Example:
+```tsx
+import { Figure } from "manhart-ui";
+
+<Figure
+  src="/shots/editor.png"
+  alt="The editor with the layers panel open"
+  size="big"
+  frame="browser"
+  caption="Layers, before the cleanup."
+/>
+```
+
+Rules:
+- Token-driven — theme via tokens; never override `.mui-*` classes.
+- `wide` and `full` measure `vw`, which counts the scrollbar: clip x-overflow on the page (`overflow-x: clip` on the page wrapper) or they can cause a sideways scroll.
+- `inline` shows the image at its natural pixel width; a 2x screenshot shows at double size. Pass a 1x image or use `column`.
+- Don't override `.mui-figure*` classes; theme via tokens.
 
 ## Table
 

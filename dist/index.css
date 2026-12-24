@@ -1858,6 +1858,91 @@ a.mui-card {
   outline-offset: var(--focus-offset);
 }
 
+/* src/components/Figure/figure.css */
+.mui-figure {
+  --mui-figure-w: 100%;
+  width: var(--mui-figure-w);
+  margin: var(--space-6) calc((100% - var(--mui-figure-w)) / 2);
+}
+.mui-figure--big {
+  --mui-figure-w: min(70ch, 92vw);
+}
+.mui-figure--wide {
+  --mui-figure-w: 90vw;
+}
+.mui-figure--full {
+  --mui-figure-w: min(100vw, 1440px);
+}
+.mui-figure__frame {
+  overflow: hidden;
+  background: var(--surface100);
+  border: var(--border-width) solid var(--surface400);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--card-shadow);
+}
+.mui-figure--big .mui-figure__frame,
+.mui-figure--full .mui-figure__frame {
+  border-radius: var(--radius-md);
+}
+.mui-figure--full .mui-figure__frame {
+  border-inline: none;
+}
+.mui-figure--inline .mui-figure__frame {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.mui-figure__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 24px;
+  padding: 0 var(--space-2);
+  background: var(--surface300);
+  border-bottom: var(--border-width) solid var(--surface400);
+}
+.mui-figure__bar span {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--surface400);
+}
+.mui-figure__img,
+.mui-figure__zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+.mui-figure--inline :is(.mui-figure__img, .mui-figure__zoom img) {
+  width: auto;
+  max-width: 100%;
+}
+.mui-figure--full :is(.mui-figure__img, .mui-figure__zoom img) {
+  height: 550px;
+  object-fit: cover;
+}
+.mui-figure__zoom:focus-visible {
+  outline-offset: calc(var(--focus-width) * -1);
+}
+.mui-figure__caption {
+  margin-top: var(--space-3);
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  text-align: center;
+  text-wrap: pretty;
+}
+@media (max-width: 48rem) {
+  .mui-figure {
+    --mui-figure-w: 100%;
+  }
+  .mui-figure--full :is(.mui-figure__img, .mui-figure__zoom img) {
+    height: auto;
+    max-height: 550px;
+  }
+}
+
 /* src/components/Checkbox/checkbox.css */
 .mui-checkbox {
   --mui-checkbox-size: var(--control-md);

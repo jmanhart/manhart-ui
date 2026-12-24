@@ -260,6 +260,7 @@ One row per folder; every export is listed so a search for `Toaster` or `DataTab
 | **Media** | | | |
 | Media | Media | The image/video primitive. | src/components/Media/Media.prompt.md |
 | Lightbox | Lightbox | Click-to-zoom image. | src/components/Lightbox/Lightbox.prompt.md |
+| Figure | Figure | An image sized against the text column it sits in: fill the column, keep its own width, or break out to `big`, `wide` or full-bleed. | src/components/Figure/Figure.prompt.md |
 | MaskedIcon | MaskedIcon | Renders any SVG/image **URL** as a CSS mask filled with `currentColor`, so an external icon file tints to the surrounding text color. | src/components/MaskedIcon/MaskedIcon.prompt.md |
 | icons | ArrowIcon, ChevronIcon, MenuIcon, CloseIcon, GithubIcon, GlobeIcon, SearchIcon, CheckIcon, CopyIcon, CalendarIcon, ClockIcon, ReactIcon, TypeScriptIcon, SupabaseIcon, AstroIcon, SassIcon, NodeIcon, SwiftIcon, BlueskyIcon, DiscordIcon, XIcon, LockIcon, SunIcon, MoonIcon, MetalIcon, OrangeIcon, SentryIcon, AndurilIcon, GarminIcon, MarlinIcon | Inline SVG icon components. | src/components/icons/icons.prompt.md |
 | Avatar | Avatar, AvatarGroup, avatarInitials | A person's or organisation's picture. | src/components/Avatar/Avatar.prompt.md |

@@ -121,6 +121,9 @@ export type { MediaProps, MediaFit } from "./components/Media/Media";
 export { Lightbox } from "./components/Lightbox/Lightbox";
 export type { LightboxProps } from "./components/Lightbox/Lightbox";
 
+export { Figure } from "./components/Figure/Figure";
+export type { FigureProps, FigureSize, FigureFrame } from "./components/Figure/Figure";
+
 export {
   Table,
   TableHead,

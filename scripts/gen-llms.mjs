@@ -44,7 +44,7 @@ const AREAS = {
   Overlays: ["Modal", "Drawer", "Popover", "Tooltip"],
   Feedback: ["Alert", "Toast", "Pill", "Progress", "Skeleton"],
   Typography: ["Prose", "Typewriter", "CodeBlock"],
-  Media: ["Media", "Lightbox", "MaskedIcon", "Avatar", "icons"],
+  Media: ["Media", "Lightbox", "Figure", "MaskedIcon", "Avatar", "icons"],
   Theme: ["ThemeToggle"],
 };
 
