@@ -803,6 +803,12 @@ html[data-theme=nvg] :is(h1, h2, h3, h4) {
     opacity: 1;
   }
 }
+/* ---- Images ---- every image and video is seen through the tube
+   (--media-filter). Zero specificity, so an app can opt one out. */
+:where(html[data-theme=nvg]) :where(img, video) {
+  filter: var(--media-filter);
+}
+
 /* ---- Cursor ---- a crosshair in the phosphor, same stroke as the icons,
    with a dark halo so it reads on light media. Over anything clickable a
    ring closes round it (target locked). Text fields keep the I-beam. */
