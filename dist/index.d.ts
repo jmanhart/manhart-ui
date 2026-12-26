@@ -1,5 +1,5 @@
 import * as react from 'react';
-import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, LabelHTMLAttributes, ElementType, Key, TdHTMLAttributes, ThHTMLAttributes, SVGProps, KeyboardEvent, LiHTMLAttributes, MouseEvent, ReactElement, RefObject, DependencyList } from 'react';
+import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, Ref, TextareaHTMLAttributes, LabelHTMLAttributes, ElementType, Key, TdHTMLAttributes, ThHTMLAttributes, SVGProps, KeyboardEvent, LiHTMLAttributes, MouseEvent, ReactElement, RefObject, DependencyList } from 'react';
 import { RevealOptions } from './reveal.js';
 export { revealOnScroll } from './reveal.js';
 
@@ -93,6 +93,8 @@ declare function Background({ pattern, intensity, fixed, className, children, ..
 
 type InputSize = "small" | "medium" | "large";
 interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
+    /** The native `<input>`, e.g. to focus it (React 19+). */
+    ref?: Ref<HTMLInputElement>;
     /** Visual size: 40 / 52 / 64px tall. */
     size?: InputSize;
     /** Visual validation state, driving border/background accents. */
@@ -106,6 +108,8 @@ declare function Input({ type, size, invalid: invalidProp, className, "aria-desc
 
 type TextareaSize = "small" | "medium" | "large";
 interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+    /** The native `<textarea>`, e.g. to focus it (React 19+). */
+    ref?: Ref<HTMLTextAreaElement>;
     /** Visual size; padding and type match Input at the same size. */
     size?: TextareaSize;
     /** Visual validation state, driving border/background accents. */

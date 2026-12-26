@@ -1,10 +1,12 @@
-import type { TextareaHTMLAttributes } from "react";
+import type { Ref, TextareaHTMLAttributes } from "react";
 import { useFormGroupField } from "../FormGroup/FormGroup";
 import "./textarea.css";
 
 export type TextareaSize = "small" | "medium" | "large";
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  /** The native `<textarea>`, e.g. to focus it (React 19+). */
+  ref?: Ref<HTMLTextAreaElement>;
   /** Visual size; padding and type match Input at the same size. */
   size?: TextareaSize;
   /** Visual validation state, driving border/background accents. */

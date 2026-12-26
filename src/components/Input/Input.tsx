@@ -1,10 +1,12 @@
-import type { InputHTMLAttributes } from "react";
+import type { InputHTMLAttributes, Ref } from "react";
 import { useFormGroupField } from "../FormGroup/FormGroup";
 import "./input.css";
 
 export type InputSize = "small" | "medium" | "large";
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
+  /** The native `<input>`, e.g. to focus it (React 19+). */
+  ref?: Ref<HTMLInputElement>;
   /** Visual size: 40 / 52 / 64px tall. */
   size?: InputSize;
   /** Visual validation state, driving border/background accents. */
