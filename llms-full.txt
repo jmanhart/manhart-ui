@@ -1,6 +1,6 @@
 Everything in one file, for tools that can't read files. If you can, read `llms.txt` and the per-component prompts instead — it's a fraction of the size.
 
-# manhart-ui 0.64.0 — build with this kit
+# manhart-ui 0.64.1 — build with this kit
 
 You are building UI with manhart-ui, a token-driven React design system. Use its components and tokens instead of writing your own buttons, fields, menus, cards or colours.
 
