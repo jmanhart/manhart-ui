@@ -46,6 +46,7 @@ const GROUPS = [
   ["Elevation (z-index)", /^--z-/],
   ["State", /^--opacity-/],
   ["Motion (durations drop to 0ms under prefers-reduced-motion)", /^--(duration|ease)-/],
+  ["Glitch", /^--glitch-/],
   ["Scrollbar", /^--sb-/],
 ];
 

@@ -16,6 +16,10 @@
       "types": "./dist/reveal.d.ts",
       "import": "./dist/reveal.js"
     },
+    "./glitch": {
+      "types": "./dist/glitch.d.ts",
+      "import": "./dist/glitch.js"
+    },
     "./components.css": "./dist/index.css",
     "./tokens.css": "./dist/tokens.css",
     "./tokens.json": "./dist/tokens.json",

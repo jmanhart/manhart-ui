@@ -241,7 +241,8 @@ html[data-theme="nvg"] body::after {
     nvg-grain-in 1.2s ease-out both;
 }
 
-/* Power on: dark, a bloom as the tube lights, a flicker, then clear. */
+/* Power on: dark, a bloom as the tube lights, a flicker, then clear.
+   glitchPage() skips it by name. */
 html[data-theme="nvg"]::before {
   background: #000000;
   opacity: 0;
