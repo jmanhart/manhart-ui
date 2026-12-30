@@ -115,6 +115,13 @@ for `nvg`. Drop the ones you don't ship.
   dependency: if the app uses it, pass `motionTokens.enter` / `.exit` /
   `.state` / `.move` / `.spring` (from "manhart-ui") as `transition`, inside
   `<MotionConfig reducedMotion="user">`.
+- **Glitch:** `glitch(element, 1 | 2 | 3 | 4)` breaks an element up once: 1
+  twitch (selecting), 2 interference (rare news), 3 breakup (something failed),
+  4 a dark screen coming alive (an entrance). `glitchPage(update)` does the
+  whole screen and runs `update` in the middle; for themes use `<ThemeToggle
+  glitch />` or `applyTheme(name, { glitch: true })`. Import from "manhart-ui",
+  or "manhart-ui/glitch" without React. Never on hover, scroll or anything
+  frequent. Reduced motion is handled.
 - **Long-form content** (Markdown, case studies, release notes): wrap it in
   `<Prose>` (or `class="mui-prose"`) so plain `ul` / `ol` / `blockquote` / `hr`
   get the kit's styles. Bullets default to `disc` (`--list-marker`); pick

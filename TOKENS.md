@@ -256,6 +256,13 @@ Use them as `var(--token)`; never hard-code a colour, size or font the kit has a
 | `--ease-spring` | `cubic-bezier(0.34, 1.4, 0.64, 1)` |  |  |  |  |
 | `--duration-stagger` | `40ms` |  |  |  |  |
 
+## Glitch
+
+| Token | light (base) | dark | orange | metal | nvg |
+|---|---|---|---|---|---|
+| `--glitch-ghost` | `color-mix(in srgb, var(--text-primary) 45%, transparent)` |  |  |  |  |
+| `--glitch-alarm` | `var(--red100)` |  |  |  |  |
+
 ## Scrollbar
 
 | Token | light (base) | dark | orange | metal | nvg |
