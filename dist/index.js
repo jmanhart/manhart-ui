@@ -1,5 +1,9 @@
 "use client";
 import {
+  glitch,
+  glitchPage
+} from "./chunk-GXB3JVEA.js";
+import {
   revealOnScroll
 } from "./chunk-2SWNOXAF.js";
 
@@ -236,7 +240,7 @@ function exitDuration(root) {
 }
 function applyTheme(name, options = {}) {
   if (typeof document === "undefined") return name;
-  const { storageKey = THEME_STORAGE_KEY, persist = true, transition = true } = options;
+  const { storageKey = THEME_STORAGE_KEY, persist = true, transition = true, glitch: glitch2 = false } = options;
   const root = document.documentElement;
   if (persist) {
     try {
@@ -248,6 +252,9 @@ function applyTheme(name, options = {}) {
     window.clearTimeout(pendingExit);
     pendingExit = void 0;
     root.removeAttribute("data-theme-exit");
+  } else if (glitch2 && root.getAttribute("data-theme") !== name) {
+    void glitchPage(() => swap(root, name, transition));
+    return name;
   } else if (transition && root.getAttribute("data-theme") !== name) {
     const exit = exitDuration(root);
     if (exit > 0) {
@@ -293,6 +300,7 @@ function ThemeToggle({
   onThemeChange,
   renderLabel,
   icons,
+  glitch: glitch2 = false,
   className = "",
   ...rest
 }) {
@@ -316,9 +324,9 @@ function ThemeToggle({
     const index = themes.findIndex((t) => t.name === theme);
     const next = themes[(index + 1) % themes.length];
     setTheme(next.name);
-    applyTheme(next.name, { storageKey });
+    applyTheme(next.name, { storageKey, glitch: glitch2 });
     onThemeChange?.(next.name);
-  }, [theme, themes, storageKey, onThemeChange]);
+  }, [theme, themes, storageKey, glitch2, onThemeChange]);
   const active = themes.find((t) => t.name === theme) ?? themes[0];
   const classes = ["mui-theme-toggle", className].filter(Boolean).join(" ");
   return /* @__PURE__ */ jsx9(
@@ -7785,6 +7793,8 @@ export {
   avatarInitials,
   dates,
   getStoredTheme,
+  glitch,
+  glitchPage,
   motionTokens,
   paginationRange,
   prismCodeTheme,

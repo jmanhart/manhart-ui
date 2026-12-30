@@ -1,5 +1,6 @@
 import * as react from 'react';
 import { ButtonHTMLAttributes, ReactNode, HTMLAttributes, AnchorHTMLAttributes, InputHTMLAttributes, Ref, TextareaHTMLAttributes, LabelHTMLAttributes, ElementType, Key, TdHTMLAttributes, ThHTMLAttributes, SVGProps, KeyboardEvent, LiHTMLAttributes, MouseEvent, ReactElement, RefObject, DependencyList } from 'react';
+export { GlitchLevel, GlitchOptions, GlitchPageOptions, glitch, glitchPage } from './glitch.js';
 import { RevealOptions } from './reveal.js';
 export { revealOnScroll } from './reveal.js';
 
@@ -165,6 +166,8 @@ interface ApplyThemeOptions {
     persist?: boolean;
     /** Suppress CSS transitions during the swap (instant snap). Defaults to true. */
     transition?: boolean;
+    /** Break the whole page up into the new theme, in place of any exit. Defaults to false. */
+    glitch?: boolean;
 }
 /**
  * Apply a theme by setting `data-theme` on <html>, momentarily adding the
@@ -174,6 +177,9 @@ interface ApplyThemeOptions {
  * A theme that sets `--theme-exit-duration` (NVG) gets `data-theme-exit` on
  * <html> for that long first, so its CSS can play a power-off, then the swap
  * happens. Calling again during an exit finishes it at once.
+ *
+ * With `glitch`, the page breaks up into the new theme instead (`glitchPage`),
+ * and the swap happens in the next frame.
  */
 declare function applyTheme(name: string, options?: ApplyThemeOptions): string;
 /** Read the persisted theme, or null if none/unavailable. */
@@ -193,6 +199,8 @@ interface ThemeToggleBaseProps {
     /** Map of theme name -> glyph. When set, the toggle shows the active theme's
      *  icon instead of its label. Pass `MANHART_THEME_ICONS` for the default set. */
     icons?: Record<string, ReactNode>;
+    /** Break the whole page up into the next theme on each switch. Defaults to false. */
+    glitch?: boolean;
 }
 type ThemeToggleProps = ThemeToggleBaseProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof ThemeToggleBaseProps | "onClick" | "type">;
 /**
@@ -203,7 +211,7 @@ type ThemeToggleProps = ThemeToggleBaseProps & Omit<ButtonHTMLAttributes<HTMLBut
  * raw apply logic lives in `./theme` so apps can reuse it in a pre-hydration
  * script to prevent a flash of the wrong theme.
  */
-declare function ThemeToggle({ themes, defaultTheme, storageKey, onThemeChange, renderLabel, icons, className, ...rest }: ThemeToggleProps): react.JSX.Element;
+declare function ThemeToggle({ themes, defaultTheme, storageKey, onThemeChange, renderLabel, icons, glitch, className, ...rest }: ThemeToggleProps): react.JSX.Element;
 
 /**
  * Default glyph per manhart theme, for `<ThemeToggle icons={MANHART_THEME_ICONS} />`.
