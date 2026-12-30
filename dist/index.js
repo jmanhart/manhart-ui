@@ -2,7 +2,7 @@
 import {
   glitch,
   glitchPage
-} from "./chunk-GXB3JVEA.js";
+} from "./chunk-5MN2RZWC.js";
 import {
   revealOnScroll
 } from "./chunk-2SWNOXAF.js";

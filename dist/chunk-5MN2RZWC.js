@@ -140,6 +140,7 @@ function glitch(element, level, options = {}) {
   return element.animate(toKeyframes(frames(tear(view), shifter(), view), rest), { id, duration });
 }
 var PAGE_DURATION = 800;
+var BACKDROP = "--glitch-backdrop";
 var PICTURE = { clipPath: "none", translate: "none", filter: "none", opacity: 1, backgroundColor: "transparent" };
 function pageFrames({ odd, even }, shift) {
   return {
@@ -184,6 +185,7 @@ async function glitchPage(update = () => {
   const transition = document.startViewTransition(() => {
     update();
     skipPowerOn();
+    root.style.setProperty(BACKDROP, getComputedStyle(document.body).getPropertyValue("--surface000"));
   });
   page = transition;
   const playing = [];
@@ -204,6 +206,7 @@ async function glitchPage(update = () => {
     page = null;
     for (const animation of playing) animation.cancel();
     root.removeAttribute("data-glitch-page");
+    root.style.removeProperty(BACKDROP);
   }
 }
 function skipPowerOn() {
