@@ -3,6 +3,7 @@
 // flash. Keeping it here is the single source of truth so the two never drift.
 
 import { glitchPage } from "../../glitch";
+import type { GlitchStrength } from "../../glitch";
 
 export interface ThemeOption {
   /** Value written to `data-theme` on <html> and persisted to storage. */
@@ -34,8 +35,8 @@ export interface ApplyThemeOptions {
   persist?: boolean;
   /** Suppress CSS transitions during the swap (instant snap). Defaults to true. */
   transition?: boolean;
-  /** Break the whole page up into the new theme, in place of any exit. Defaults to false. */
-  glitch?: boolean;
+  /** Break the whole page up into the new theme, in place of any exit. `true` is "full". Defaults to false. */
+  glitch?: boolean | GlitchStrength;
 }
 
 // A theme exit in progress: the timer that will swap to the next theme.
@@ -83,7 +84,7 @@ export function applyTheme(name: string, options: ApplyThemeOptions = {}): strin
     pendingExit = undefined;
     root.removeAttribute("data-theme-exit");
   } else if (glitch && root.getAttribute("data-theme") !== name) {
-    void glitchPage(() => swap(root, name, transition));
+    void glitchPage(() => swap(root, name, transition), { strength: glitch === true ? "full" : glitch });
     return name;
   } else if (transition && root.getAttribute("data-theme") !== name) {
     const exit = exitDuration(root);

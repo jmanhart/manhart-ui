@@ -8,7 +8,10 @@ import {
   getStoredTheme,
   type ThemeOption,
 } from "./theme";
+import type { GlitchStrength } from "../../glitch";
 import "./theme-toggle.css";
+
+type ThemeGlitch = boolean | GlitchStrength;
 
 interface ThemeToggleBaseProps {
   /** Themes to cycle through, in order. Defaults to the manhart.io set. */
@@ -24,8 +27,9 @@ interface ThemeToggleBaseProps {
   /** Map of theme name -> glyph. When set, the toggle shows the active theme's
    *  icon instead of its label. Pass `MANHART_THEME_ICONS` for the default set. */
   icons?: Record<string, ReactNode>;
-  /** Break the whole page up into the next theme on each switch. Defaults to false. */
-  glitch?: boolean;
+  /** Break the whole page up into the next theme on each switch. `true` is "full"; "lite" is one quick tear. A
+   *  function gets the theme names and picks per switch. Defaults to false. */
+  glitch?: ThemeGlitch | ((next: string, current: string) => ThemeGlitch);
 }
 
 export type ThemeToggleProps = ThemeToggleBaseProps &
@@ -83,7 +87,7 @@ export function ThemeToggle({
     const index = themes.findIndex((t) => t.name === theme);
     const next = themes[(index + 1) % themes.length];
     setTheme(next.name);
-    applyTheme(next.name, { storageKey, glitch });
+    applyTheme(next.name, { storageKey, glitch: typeof glitch === "function" ? glitch(next.name, theme) : glitch });
     onThemeChange?.(next.name);
   }, [theme, themes, storageKey, glitch, onThemeChange]);
 

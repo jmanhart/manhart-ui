@@ -23,7 +23,7 @@ Extends `ButtonHTMLAttributes<HTMLButtonElement>` minus `onClick` and `type`
 | `onThemeChange` | `(theme: string) => void` | — | Receives the new theme **name** (not an event) after each click. |
 | `renderLabel` | `(theme: ThemeOption) => ReactNode` | — | Custom content for the active theme; wins over `icons`. |
 | `icons` | `Record<string, ReactNode>` | — | Theme name → glyph; shows the active icon instead of the label. Pass `MANHART_THEME_ICONS` for the default set. |
-| `glitch` | `boolean` | `false` | Breaks the whole page up into the next theme on each switch (`glitchPage`). |
+| `glitch` | `boolean \| "full" \| "lite" \| (next, current) => …` | `false` | Breaks the whole page up into the next theme on each switch (`glitchPage`). `true` is `"full"`; `"lite"` is one quick tear. A function gets the theme names and picks per switch. |
 | `className` | `string` | `""` | Appended to `mui-theme-toggle`. |
 
 Example:
