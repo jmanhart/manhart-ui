@@ -139,35 +139,60 @@ function glitch(element, level, options = {}) {
   const rest = { clipPath, translate, filter, opacity: Number(opacity), backgroundColor };
   return element.animate(toKeyframes(frames(tear(view), shifter(), view), rest), { id, duration });
 }
-var PAGE_DURATION = 800;
 var BACKDROP = "--glitch-backdrop";
 var PICTURE = { clipPath: "none", translate: "none", filter: "none", opacity: 1, backgroundColor: "transparent" };
-function pageFrames({ odd, even }, shift) {
-  return {
-    before: [
-      { translate: shift(14) },
-      { offset: 0.08, translate: shift(-24), filter: "contrast(1.4)" },
-      { offset: 0.22, translate: shift(12) },
-      { offset: 0.32, opacity: 0 },
-      { opacity: 0 }
-    ],
-    // On top of the old one.
-    after: [
-      { opacity: 0 },
-      { offset: 0.14, clipPath: odd, translate: shift(36) },
-      { offset: 0.22, clipPath: even, translate: shift(-30) },
-      { offset: 0.32, opacity: 0 },
-      { offset: 0.4, clipPath: slit(FULL, 6e-3), filter: WHITE_HOT },
-      { offset: 0.47, clipPath: slit(FULL, 0.06), filter: WHITE_HOT },
-      { offset: 0.53, clipPath: odd, translate: shift(26) },
-      { offset: 0.61, translate: "0 2%", opacity: 0.8 },
-      { offset: 0.69, translate: shift(-14), filter: "contrast(1.4)" },
-      { offset: 0.78, translate: shift(5) },
-      { offset: 0.88 },
-      {}
-    ]
-  };
-}
+var PAGE = {
+  // The old screen tears into the new one, drops out, and the new one comes up
+  // from a slit. No part of the screen goes dark and back more than twice, since
+  // from a dark theme to a light one that's a flash.
+  full: {
+    duration: 800,
+    frames: ({ odd, even }, shift) => ({
+      before: [
+        { translate: shift(14) },
+        { offset: 0.08, translate: shift(-24), filter: "contrast(1.4)" },
+        { offset: 0.22, translate: shift(12) },
+        { offset: 0.32, opacity: 0 },
+        { opacity: 0 }
+      ],
+      after: [
+        { opacity: 0 },
+        { offset: 0.14, clipPath: odd, translate: shift(36) },
+        { offset: 0.22, clipPath: even, translate: shift(-30) },
+        { offset: 0.32, opacity: 0 },
+        { offset: 0.4, clipPath: slit(FULL, 6e-3), filter: WHITE_HOT },
+        { offset: 0.47, clipPath: slit(FULL, 0.06), filter: WHITE_HOT },
+        { offset: 0.53, clipPath: odd, translate: shift(26) },
+        { offset: 0.61, translate: "0 2%", opacity: 0.8 },
+        { offset: 0.69, translate: shift(-14), filter: "contrast(1.4)" },
+        { offset: 0.78, translate: shift(5) },
+        { offset: 0.88 },
+        {}
+      ]
+    })
+  },
+  // The old screen slips, the new one tears through it once, and it settles. Every
+  // part changes once and never goes back, so there's no flash at all.
+  lite: {
+    duration: 360,
+    frames: ({ odd }, shift) => ({
+      before: [
+        { translate: shift(8) },
+        { offset: 0.22, translate: shift(-6) },
+        { offset: 0.52, opacity: 0 },
+        { opacity: 0 }
+      ],
+      after: [
+        { opacity: 0 },
+        { offset: 0.22, clipPath: odd, translate: shift(20) },
+        { offset: 0.52, translate: shift(-9) },
+        { offset: 0.7, translate: shift(3) },
+        { offset: 0.86 },
+        {}
+      ]
+    })
+  }
+};
 var page = null;
 async function glitchPage(update = () => {
 }, options = {}) {
@@ -195,7 +220,8 @@ async function glitchPage(update = () => {
       () => false
     );
     if (canPlay) {
-      const { duration = PAGE_DURATION } = options;
+      const { frames: pageFrames, duration: usual } = PAGE[options.strength ?? "full"];
+      const { duration = usual } = options;
       const { before, after } = pageFrames(tear(FULL), shifter());
       const play = (frames, pseudoElement) => playing.push(root.animate(toKeyframes(frames, PICTURE), { duration, fill: "both", pseudoElement }));
       play(before, "::view-transition-old(root)");

@@ -2,7 +2,7 @@
 import {
   glitch,
   glitchPage
-} from "./chunk-5MN2RZWC.js";
+} from "./chunk-CRYIOOXN.js";
 export {
   glitch,
   glitchPage

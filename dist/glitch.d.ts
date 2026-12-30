@@ -8,8 +8,15 @@ interface GlitchOptions {
     /** How long it takes, in ms. Each level has its own default: 220, 360, 480, 1700. */
     duration?: number;
 }
+/**
+ * How hard the whole screen breaks up. "full" is an entrance: it tears, drops out
+ * and comes back from a slit. "lite" is one quick tear, for the way back out.
+ */
+type GlitchStrength = "full" | "lite";
 interface GlitchPageOptions {
-    /** How long it takes, in ms. Default 800. */
+    /** Default "full". */
+    strength?: GlitchStrength;
+    /** How long it takes, in ms. Default 800, or 360 for "lite". */
     duration?: number;
 }
 /**
@@ -30,4 +37,4 @@ declare function glitch(element: Element, level: GlitchLevel, options?: GlitchOp
  */
 declare function glitchPage(update?: () => void, options?: GlitchPageOptions): Promise<void>;
 
-export { type GlitchLevel, type GlitchOptions, type GlitchPageOptions, glitch, glitchPage };
+export { type GlitchLevel, type GlitchOptions, type GlitchPageOptions, type GlitchStrength, glitch, glitchPage };

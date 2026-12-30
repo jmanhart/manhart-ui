@@ -2,7 +2,7 @@
 import {
   glitch,
   glitchPage
-} from "./chunk-5MN2RZWC.js";
+} from "./chunk-CRYIOOXN.js";
 import {
   revealOnScroll
 } from "./chunk-2SWNOXAF.js";
@@ -253,7 +253,7 @@ function applyTheme(name, options = {}) {
     pendingExit = void 0;
     root.removeAttribute("data-theme-exit");
   } else if (glitch2 && root.getAttribute("data-theme") !== name) {
-    void glitchPage(() => swap(root, name, transition));
+    void glitchPage(() => swap(root, name, transition), { strength: glitch2 === true ? "full" : glitch2 });
     return name;
   } else if (transition && root.getAttribute("data-theme") !== name) {
     const exit = exitDuration(root);
@@ -324,7 +324,7 @@ function ThemeToggle({
     const index = themes.findIndex((t) => t.name === theme);
     const next = themes[(index + 1) % themes.length];
     setTheme(next.name);
-    applyTheme(next.name, { storageKey, glitch: glitch2 });
+    applyTheme(next.name, { storageKey, glitch: typeof glitch2 === "function" ? glitch2(next.name, theme) : glitch2 });
     onThemeChange?.(next.name);
   }, [theme, themes, storageKey, glitch2, onThemeChange]);
   const active = themes.find((t) => t.name === theme) ?? themes[0];
