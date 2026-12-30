@@ -119,7 +119,9 @@ for `nvg`. Drop the ones you don't ship.
   twitch (selecting), 2 interference (rare news), 3 breakup (something failed),
   4 a dark screen coming alive (an entrance). `glitchPage(update)` does the
   whole screen and runs `update` in the middle; for themes use `<ThemeToggle
-  glitch />` or `applyTheme(name, { glitch: true })`. Import from "manhart-ui",
+  glitch />` or `applyTheme(name, { glitch: true })`. `"lite"` in place of
+  `true` (or `glitchPage(update, { strength: "lite" })`) is one quick tear, for
+  leaving a theme that glitched in. Import from "manhart-ui",
   or "manhart-ui/glitch" without React. Never on hover, scroll or anything
   frequent. Reduced motion is handled.
 - **Long-form content** (Markdown, case studies, release notes): wrap it in
