@@ -243,7 +243,7 @@ export type { MonthPickerProps } from "./components/MonthPicker/MonthPicker";
 
 export { dates } from "./lib/date";
 export { glitch, glitchPage } from "./glitch";
-export type { GlitchLevel, GlitchOptions, GlitchPageOptions } from "./glitch";
+export type { GlitchLevel, GlitchOptions, GlitchPageOptions, GlitchStrength } from "./glitch";
 export { revealOnScroll } from "./reveal";
 export type { RevealOptions } from "./reveal";
 export { useRevealOnScroll } from "./useRevealOnScroll";
