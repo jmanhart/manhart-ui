@@ -24,6 +24,8 @@ interface ThemeToggleBaseProps {
   /** Map of theme name -> glyph. When set, the toggle shows the active theme's
    *  icon instead of its label. Pass `MANHART_THEME_ICONS` for the default set. */
   icons?: Record<string, ReactNode>;
+  /** Break the whole page up into the next theme on each switch. Defaults to false. */
+  glitch?: boolean;
 }
 
 export type ThemeToggleProps = ThemeToggleBaseProps &
@@ -47,6 +49,7 @@ export function ThemeToggle({
   onThemeChange,
   renderLabel,
   icons,
+  glitch = false,
   className = "",
   ...rest
 }: ThemeToggleProps) {
@@ -80,9 +83,9 @@ export function ThemeToggle({
     const index = themes.findIndex((t) => t.name === theme);
     const next = themes[(index + 1) % themes.length];
     setTheme(next.name);
-    applyTheme(next.name, { storageKey });
+    applyTheme(next.name, { storageKey, glitch });
     onThemeChange?.(next.name);
-  }, [theme, themes, storageKey, onThemeChange]);
+  }, [theme, themes, storageKey, glitch, onThemeChange]);
 
   const active = themes.find((t) => t.name === theme) ?? themes[0];
   const classes = ["mui-theme-toggle", className].filter(Boolean).join(" ");

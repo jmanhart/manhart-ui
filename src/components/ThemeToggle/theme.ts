@@ -2,6 +2,8 @@
 // apply the stored theme before hydration (inline <head> script) to avoid a
 // flash. Keeping it here is the single source of truth so the two never drift.
 
+import { glitchPage } from "../../glitch";
+
 export interface ThemeOption {
   /** Value written to `data-theme` on <html> and persisted to storage. */
   name: string;
@@ -32,6 +34,8 @@ export interface ApplyThemeOptions {
   persist?: boolean;
   /** Suppress CSS transitions during the swap (instant snap). Defaults to true. */
   transition?: boolean;
+  /** Break the whole page up into the new theme, in place of any exit. Defaults to false. */
+  glitch?: boolean;
 }
 
 // A theme exit in progress: the timer that will swap to the next theme.
@@ -55,11 +59,14 @@ function exitDuration(root: HTMLElement): number {
  * A theme that sets `--theme-exit-duration` (NVG) gets `data-theme-exit` on
  * <html> for that long first, so its CSS can play a power-off, then the swap
  * happens. Calling again during an exit finishes it at once.
+ *
+ * With `glitch`, the page breaks up into the new theme instead (`glitchPage`),
+ * and the swap happens in the next frame.
  */
 export function applyTheme(name: string, options: ApplyThemeOptions = {}): string {
   if (typeof document === "undefined") return name;
 
-  const { storageKey = THEME_STORAGE_KEY, persist = true, transition = true } =
+  const { storageKey = THEME_STORAGE_KEY, persist = true, transition = true, glitch = false } =
     options;
   const root = document.documentElement;
 
@@ -75,6 +82,9 @@ export function applyTheme(name: string, options: ApplyThemeOptions = {}): strin
     window.clearTimeout(pendingExit);
     pendingExit = undefined;
     root.removeAttribute("data-theme-exit");
+  } else if (glitch && root.getAttribute("data-theme") !== name) {
+    void glitchPage(() => swap(root, name, transition));
+    return name;
   } else if (transition && root.getAttribute("data-theme") !== name) {
     const exit = exitDuration(root);
     if (exit > 0) {

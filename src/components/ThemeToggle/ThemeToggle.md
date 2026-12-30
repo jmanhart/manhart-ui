@@ -52,6 +52,7 @@ Extends `ButtonHTMLAttributes<HTMLButtonElement>` minus `onClick` and `type`
 | `onThemeChange` | `(theme: string) => void` | — | Receives the new theme **name** (not an event) after each click. |
 | `renderLabel` | `(theme: ThemeOption) => ReactNode` | — | Custom content for the active theme; wins over `icons`. |
 | `icons` | `Record<string, ReactNode>` | — | Theme name → glyph; shows the active icon instead of the label. Pass `MANHART_THEME_ICONS` for the default set. |
+| `glitch` | `boolean` | `false` | Breaks the whole page up into the next theme on each switch (`glitchPage`). |
 | `className` | `string` | `""` | Appended to `mui-theme-toggle`. |
 
 ## Theme helpers (`theme.ts`)
@@ -64,7 +65,7 @@ Extends `ButtonHTMLAttributes<HTMLButtonElement>` minus `onClick` and `type`
 | `MANHART_THEME_ICONS` | `{ light: SunIcon, dark: MoonIcon, metal: MetalIcon, orange: OrangeIcon }` (18px) | Opt-in; not bundled unless imported. |
 | `applyTheme(name, options?)` | `(string, ApplyThemeOptions) => string` | Sets `data-theme={name}` on `<html>`; returns `name`. No-op on the server. |
 | `getStoredTheme(storageKey?)` | `(string = "manhart-theme") => string \| null` | `null` when unset or storage unavailable. Not validated against any theme list. |
-| `ApplyThemeOptions` | `{ storageKey?; persist? = true; transition? = true }` | `persist` writes localStorage (errors swallowed). `transition` adds `theme-transitioning` to `<html>` for one frame so colors snap instead of animating. |
+| `ApplyThemeOptions` | `{ storageKey?; persist? = true; transition? = true; glitch? = false }` | `persist` writes localStorage (errors swallowed). `transition` adds `theme-transitioning` to `<html>` for one frame so colors snap instead of animating. `glitch` breaks the page up into the new theme, in place of any `--theme-exit-duration` exit; the swap then happens in the next frame, not before `applyTheme` returns. |
 
 ## Behavior
 
