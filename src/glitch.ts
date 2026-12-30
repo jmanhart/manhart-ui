@@ -232,6 +232,8 @@ export function glitch(element: Element, level: GlitchLevel, options: GlitchOpti
 }
 
 const PAGE_DURATION = 800;
+/** What's behind the pictures. */
+const BACKDROP = "--glitch-backdrop";
 const PICTURE: Rest = { clipPath: "none", translate: "none", filter: "none", opacity: 1, backgroundColor: "transparent" };
 
 /**
@@ -294,6 +296,8 @@ export async function glitchPage(update: () => void = () => {}, options: GlitchP
   const transition = document.startViewTransition(() => {
     update();
     skipPowerOn();
+    // From <body>, since a theme can be a class there, and then <html> has another theme's.
+    root.style.setProperty(BACKDROP, getComputedStyle(document.body).getPropertyValue("--surface000"));
   });
   page = transition;
   const playing: Animation[] = [];
@@ -317,6 +321,7 @@ export async function glitchPage(update: () => void = () => {}, options: GlitchP
     // They'd still hold their last frame, and hide the old picture in the app's next view transition.
     for (const animation of playing) animation.cancel();
     root.removeAttribute("data-glitch-page");
+    root.style.removeProperty(BACKDROP);
   }
 }
 

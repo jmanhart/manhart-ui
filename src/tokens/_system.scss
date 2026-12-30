@@ -36,7 +36,7 @@ html[data-glitch-page] * {
 }
 
 html[data-glitch-page]::view-transition {
-  background: var(--surface000);
+  background: var(--glitch-backdrop, var(--surface000)); /* Set by glitchPage(). */
   pointer-events: none;
 }
 
